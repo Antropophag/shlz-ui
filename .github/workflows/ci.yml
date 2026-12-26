@@ -119,7 +119,7 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Run browser and visual tests
-        run: npm run test:e2e
+        run: npm run test:e2e -- --workers=2
 
       - name: Verify Vue package, SSR and browser integration
         run: npm run test:vue

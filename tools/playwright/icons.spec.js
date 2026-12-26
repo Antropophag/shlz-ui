@@ -17,6 +17,7 @@ const representativeIcons = [
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/?full=1#icons");
+  await expect(page.locator(".shlz-icon-card")).toHaveCount(181);
   await page.addStyleTag({
     content: `
       .shlz-docs-sidebar { display: none !important; }
@@ -29,7 +30,6 @@ test("all catalog icon families resolve to painted production sprite symbols", a
   page,
 }) => {
   const cards = page.locator(".shlz-icon-card");
-  await expect(cards).toHaveCount(181);
   await expect(page.locator("[data-icon-related-name]")).toHaveCount(63);
   const failures = await cards.evaluateAll((items) =>
     items.flatMap((card) => {
