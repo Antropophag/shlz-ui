@@ -9,6 +9,8 @@ import {
   type VNodeProps,
 } from "vue";
 
+import { controlledTextEditing } from "./text-editing.js";
+
 export type InputProps = Omit<
   InputHTMLAttributes,
   "type" | "size" | "value" | "aria-label" | "aria-labelledby" | "aria-invalid"
@@ -23,38 +25,6 @@ export type InputProps = Omit<
 
 export interface InputHandle {
   readonly element: HTMLInputElement | null;
-}
-
-// Browsers can send the final input either before or after compositionend.
-function textEditing(update: (value: string) => void) {
-  let composing = false;
-  let committed: string | undefined;
-  return {
-    displayValue(model: string, input: HTMLInputElement | null) {
-      // A parent replacement makes the same string a new edit, not an IME echo.
-      if (model !== committed) committed = undefined;
-      return composing && input ? input.value : model;
-    },
-    listeners: {
-      onCompositionstart() {
-        composing = true;
-        committed = undefined;
-      },
-      onCompositionend(event: CompositionEvent) {
-        if (!composing) return;
-        composing = false;
-        committed = (event.currentTarget as HTMLInputElement).value;
-        update(committed);
-      },
-      onInput(event: InputEvent) {
-        if (composing || event.isComposing) return;
-        const value = (event.currentTarget as HTMLInputElement).value;
-        const duplicate = value === committed;
-        committed = undefined;
-        if (!duplicate) update(value);
-      },
-    },
-  };
 }
 
 const InputImplementation = defineComponent({
@@ -78,7 +48,9 @@ const InputImplementation = defineComponent({
     const id = useId();
     const labelId = `${id}-label`;
     const errorId = `${id}-error`;
-    const editing = textEditing((value) => emit("update:modelValue", value));
+    const editing = controlledTextEditing<HTMLInputElement>((value) =>
+      emit("update:modelValue", value),
+    );
     return () => {
       const { class: className, style, ...native } = attrs;
       const error = props.error?.trim();

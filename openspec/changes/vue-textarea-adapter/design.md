@@ -18,6 +18,6 @@ Issue #92 delegates Vue adapter API choices and makes V04 field conventions the 
 
 ## Risks / Trade-offs
 
-- Sharing concepts with Input without introducing a common abstraction duplicates a small editing helper, but keeps V05 reviewable and avoids changing the established Input contract.
+- Input and Textarea share one internal generic controlled-text editing helper for IME ordering and duplicate suppression. Their public components and native compositions remain separate, so the established Input contract does not widen.
 - Browser-dispatched composition events prove adapter ordering but do not automate a real operating-system IME.
 - The source shell clips resized content; the adapter forwards native attributes but does not promise resize or auto-grow behavior.

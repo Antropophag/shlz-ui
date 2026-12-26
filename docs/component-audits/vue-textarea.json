@@ -68,7 +68,7 @@
         "pass: source-backed 58px shell and 8px radius are asserted in the Vue consumer"
       ],
       "realInteractionVisual": [
-        "pass: real hover and click focus assert #EEF0F4 fill and #253D98 border; application error asserts #CC1F1F"
+        "pass: real hover and Tab-driven focus-visible assert #EEF0F4 fill and #253D98 border; application error asserts #CC1F1F"
       ],
       "runtimeBehavior": [
         "pass: native multiline input/change, IME sequences, maxlength, form reset, readonly focus, disabled omission and isolated adjacent hydrated edits"

@@ -9,6 +9,8 @@ import {
   type VNodeProps,
 } from "vue";
 
+import { controlledTextEditing } from "./text-editing.js";
+
 export type TextareaProps = Omit<
   TextareaHTMLAttributes,
   "value" | "aria-label" | "aria-labelledby" | "aria-invalid"
@@ -21,38 +23,6 @@ export type TextareaProps = Omit<
 
 export interface TextareaHandle {
   readonly element: HTMLTextAreaElement | null;
-}
-
-// Browsers can send the final input either before or after compositionend.
-function multilineEditing(update: (value: string) => void) {
-  let composing = false;
-  let committed: string | undefined;
-  return {
-    displayValue(model: string, textarea: HTMLTextAreaElement | null) {
-      // A parent replacement makes the same string a new edit, not an IME echo.
-      if (model !== committed) committed = undefined;
-      return composing && textarea ? textarea.value : model;
-    },
-    listeners: {
-      onCompositionstart() {
-        composing = true;
-        committed = undefined;
-      },
-      onCompositionend(event: CompositionEvent) {
-        if (!composing) return;
-        composing = false;
-        committed = (event.currentTarget as HTMLTextAreaElement).value;
-        update(committed);
-      },
-      onInput(event: InputEvent) {
-        if (composing || event.isComposing) return;
-        const value = (event.currentTarget as HTMLTextAreaElement).value;
-        const duplicate = value === committed;
-        committed = undefined;
-        if (!duplicate) update(value);
-      },
-    },
-  };
 }
 
 const TextareaImplementation = defineComponent({
@@ -74,7 +44,7 @@ const TextareaImplementation = defineComponent({
     const id = useId();
     const labelId = `${id}-label`;
     const errorId = `${id}-error`;
-    const editing = multilineEditing((value) =>
+    const editing = controlledTextEditing<HTMLTextAreaElement>((value) =>
       emit("update:modelValue", value),
     );
     return () => {
