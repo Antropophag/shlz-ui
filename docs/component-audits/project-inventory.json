@@ -36,7 +36,10 @@
       "docs": ["docs/components/vue.md", "docs/component-audits/vue-icon.json"],
       "executable_fixtures": [
         "apps/vue-consumer/app.js#icon-vue-search",
-        "apps/vue-consumer/app.js#button-vue-stress"
+        "apps/vue-consumer/app.js#icon-vue-small",
+        "apps/vue-consumer/app.js#icon-vue-large",
+        "apps/vue-consumer/app.js#icon-vue-leading",
+        "apps/vue-consumer/app.js#icon-vue-trailing"
       ],
       "live_consumers": ["apps/vue-consumer/app.js#icon-vue-probe"],
       "data_workspace_consumers": [],

@@ -20,13 +20,13 @@ export const ShlzIcon = defineComponent({
   setup(props, { attrs }) {
     return () => {
       const label = props.label?.trim();
-      const data = Object.fromEntries(
+      const dataAttrs = Object.fromEntries(
         Object.entries(attrs).filter(([key]) => key.startsWith("data-")),
       );
       return h(
         "svg",
         {
-          ...data,
+          ...dataAttrs,
           id: attrs.id,
           class: ["shlz-icon", attrs.class],
           style: attrs.style,
