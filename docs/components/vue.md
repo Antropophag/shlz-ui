@@ -43,7 +43,7 @@ const draft = ref("Initial");
 </template>
 ```
 
-Supply a nonblank `label` and a string `v-model` (`modelValue` / `update:modelValue`). The parent owns validation, accepted edits and reset. Native `input` and `change` listeners receive the original events, including intermediate IME input. The model receives committed text, not partial composition. A parent update does not emit edits. No numeric coercion, model modifiers, masking or Advanced actions are supported.
+Supply a nonblank `label` (Vue warns in development for empty or whitespace-only labels) and a string `v-model` (`modelValue` / `update:modelValue`). The parent owns validation, accepted edits and reset. Native `input` and `change` listeners receive the original events, including intermediate IME input. The model receives committed text, not partial composition. A parent update does not emit edits. No numeric coercion, model modifiers, masking or Advanced actions are supported.
 
 `type` accepts text (default), email, password, search, tel and url. `size` is large (40px, default) or medium (32px). See [Input](input.md) for the shared layout. Class and style target the label wrapper. Native attributes including `id`, `name`, `form`, `autocomplete`, `disabled`, `readonly`, constraints and listeners target the input. The adapter owns value, naming and invalid state. A nonblank `error` adds a description without replacing existing `aria-describedby` references. Use distinct application IDs and matching SSR props. An `InputHandle` ref exposes the native `element` for focus.
 

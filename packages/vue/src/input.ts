@@ -61,7 +61,11 @@ const InputImplementation = defineComponent({
   name: "ShlzInput",
   inheritAttrs: false,
   props: {
-    label: { type: String, required: true },
+    label: {
+      type: String,
+      required: true,
+      validator: (value: string) => value.trim().length > 0,
+    },
     modelValue: { type: String, required: true },
     error: String,
     size: { type: String as PropType<InputProps["size"]>, default: "large" },

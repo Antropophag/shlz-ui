@@ -116,6 +116,13 @@ import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
 import { ShlzButton, ShlzIcon, ShlzInput } from '@shlz/vue';
 const fields = () => renderToString(createSSRApp({render: () => ['first','second'].map(id => h(ShlzInput, {id,label:id,modelValue:'a&b',error:'Check', 'aria-describedby':'hint'}))}));
+for (const label of ['', '   ']) {
+  const warnings = [];
+  const app = createSSRApp({render: () => h(ShlzInput, {label, modelValue:''})});
+  app.config.warnHandler = warning => warnings.push(warning);
+  await renderToString(app);
+  assert.ok(warnings.some(warning => warning.includes('custom validator') && warning.includes('label')));
+}
 const markup = await fields();
 assert.equal(markup, await fields());
 const links = [...markup.matchAll(/aria-describedby="hint ([^"]+)"/g)].map(match => match[1]);
@@ -143,6 +150,7 @@ console.log('Packed Vue consumer: types, server-safe import, SSR and isolated re
   process.stdout.write(
     execFileSync(process.execPath, ["consumer.mjs"], {
       cwd: dir,
+      env: { ...process.env, NODE_ENV: "development" },
       encoding: "utf8",
     }),
   );
