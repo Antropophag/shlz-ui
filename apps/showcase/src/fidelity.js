@@ -8,7 +8,8 @@ import { snackbarCountdown } from "./snackbar-contours.js";
 
 const urls = import.meta.glob("../generated/source-references/*.svg", {
   eager: true,
-  query: "?url",
+  // Inline data URLs bypass lazy loading even when verification is closed.
+  query: "?url&no-inline",
   import: "default",
 });
 const urlByFile = Object.fromEntries(

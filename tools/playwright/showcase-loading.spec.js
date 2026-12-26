@@ -33,6 +33,21 @@ test("keeps the root shell usable without requesting deferred source evidence", 
   ).toBe(false);
 });
 
+test("lazy fidelity images stay outside the documentation bundle", async ({
+  page,
+}) => {
+  await page.goto("/#button");
+  const images = page.locator('#fidelity img[loading="lazy"]');
+  await expect(images.first()).toBeAttached();
+  const sources = await images.evaluateAll((items) =>
+    items.map((item) => item.src),
+  );
+  expect(sources.filter((src) => !/^https?:/.test(src))).toHaveLength(0);
+  await page.locator(".shlz-verification-harness > summary").click();
+  await images.first().scrollIntoViewIfNeeded();
+  await images.first().evaluate((image) => image.decode());
+});
+
 test("loads a direct hash and shares concurrent work", async ({ page }) => {
   await page.goto("/");
   const shared = await page.evaluate(() => {
