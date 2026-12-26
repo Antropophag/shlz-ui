@@ -10,4 +10,4 @@
 
 ## 3. Final review
 
-- [ ] 3.1 Run repository regression checks and review the candidate against the specification and component gate; resolve findings and verify delivery.
+- [x] 3.1 Run repository regression checks and review the candidate against the specification and component gate; resolve findings and verify delivery.
