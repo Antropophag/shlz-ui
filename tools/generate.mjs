@@ -172,6 +172,22 @@ await writeFile(
   path.join(iconDist, "manifest.json"),
   `${JSON.stringify(manifest, null, 2)}\n`,
 );
+// Keep source evidence in the public manifest, not in the browser bundle.
+const catalog = manifest.map(
+  ({ name, category, file, colorMode, comment, sourceNames, variants }) => ({
+    name,
+    category,
+    file,
+    colorMode,
+    comment,
+    sourceName: sourceNames?.[0],
+    variantCount: variants.length,
+  }),
+);
+await writeFile(
+  path.join(root, "apps/showcase/generated/icon-catalog.json"),
+  `${JSON.stringify(catalog)}\n`,
+);
 await writeFile(
   path.join(iconDist, "compatibility-aliases.json"),
   `${JSON.stringify(compatibilityAliases, null, 2)}\n`,
