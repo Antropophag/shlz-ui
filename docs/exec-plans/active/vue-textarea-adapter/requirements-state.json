@@ -9,35 +9,50 @@
       "owner": "user",
       "blocking": true,
       "status": "resolved",
-      "provenance": { "kind": "user-prompt", "ref": "Issue #92 V05 only; implementation through a draft PR is explicitly authorized" }
+      "provenance": {
+        "kind": "user-prompt",
+        "ref": "Issue #92 V05 only; implementation through a draft PR is explicitly authorized"
+      }
     },
     {
       "id": "source",
       "owner": "repo",
       "blocking": true,
       "status": "resolved",
-      "provenance": { "kind": "repository-policy", "ref": "AGENTS.md, shlz-design-source/raw/svg/Textarea.svg and docs/components/textarea.md" }
+      "provenance": {
+        "kind": "repository-policy",
+        "ref": "AGENTS.md, shlz-design-source/raw/svg/Textarea.svg and docs/components/textarea.md"
+      }
     },
     {
       "id": "architecture",
       "owner": "repo",
       "blocking": true,
       "status": "resolved",
-      "provenance": { "kind": "repository-policy", "ref": "AGENTS.md framework-neutral core and optional Vue adapter layering" }
+      "provenance": {
+        "kind": "repository-policy",
+        "ref": "AGENTS.md framework-neutral core and optional Vue adapter layering"
+      }
     },
     {
       "id": "textarea-api",
       "owner": "agent",
       "blocking": true,
       "status": "delegated",
-      "provenance": { "kind": "user-prompt", "ref": "All Vue adapter API decisions explicitly delegated; synthesized in vue-textarea-adapter" }
+      "provenance": {
+        "kind": "user-prompt",
+        "ref": "All Vue adapter API decisions explicitly delegated; synthesized in vue-textarea-adapter"
+      }
     },
     {
       "id": "ssr",
       "owner": "agent",
       "blocking": true,
       "status": "delegated",
-      "provenance": { "kind": "user-prompt", "ref": "Delegated API decisions plus established server-safe Vue adapter requirement" }
+      "provenance": {
+        "kind": "user-prompt",
+        "ref": "Delegated API decisions plus established server-safe Vue adapter requirement"
+      }
     }
   ],
   "openSpec": {
@@ -46,6 +61,9 @@
   },
   "authorization": {
     "status": "pre-authorized",
-    "provenance": { "kind": "user-prompt", "ref": "Authorized implementation after OpenSpec synthesis through PR" }
+    "provenance": {
+      "kind": "user-prompt",
+      "ref": "Authorized implementation after OpenSpec synthesis through PR"
+    }
   }
 }

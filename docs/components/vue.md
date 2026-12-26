@@ -1,6 +1,6 @@
 # Vue adapter
 
-`@shlz/vue` is an optional, private, packable workspace. It exports `ShlzButton`, `ShlzIcon` and `ShlzInput`; the remaining adapters are tracked in [issue #92](https://github.com/Antropophag/shlz-ui/issues/92). It is not published to a registry. It supports Vue >=3.5.0 <3.6.0, verified with 3.5.42. No Nuxt module, auto-import integration or independent Nuxt verification is included.
+`@shlz/vue` is an optional, private, packable workspace. It exports `ShlzButton`, `ShlzIcon`, `ShlzInput` and `ShlzTextarea`; the remaining adapters are tracked in [issue #92](https://github.com/Antropophag/shlz-ui/issues/92). It is not published to a registry. It supports Vue >=3.5.0 <3.6.0, verified with 3.5.42. No Nuxt module, auto-import integration or independent Nuxt verification is included.
 
 ## Consumer setup
 
@@ -47,6 +47,33 @@ Supply a nonblank `label` (Vue warns in development for empty or whitespace-only
 
 `type` accepts text (default), email, password, search, tel and url. `size` is large (40px, default) or medium (32px). See [Input](input.md) for the shared layout. Class and style target the label wrapper. Native attributes including `id`, `name`, `form`, `autocomplete`, `disabled`, `readonly`, constraints and listeners target the input. The adapter owns value, naming and invalid state. A nonblank `error` adds a description without replacing existing `aria-describedby` references. Use distinct application IDs and matching SSR props. An `InputHandle` ref exposes the native `element` for focus.
 
+## ShlzTextarea
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { ShlzTextarea } from "@shlz/vue";
+const comment = ref("First line\nSecond line");
+</script>
+
+<template>
+  <form class="shlz-scope" @reset.prevent="comment = 'First line\nSecond line'">
+    <ShlzTextarea
+      v-model="comment"
+      name="comment"
+      label="Comment"
+      maxlength="1200"
+      :error="comment.trim() ? '' : 'Required'"
+    />
+    <button type="reset">Reset</button>
+  </form>
+</template>
+```
+
+`ShlzTextarea` requires a nonblank visible `label` and controlled string `v-model`. It forwards native textarea attributes and listeners, preserves newline content, defers model publication during IME composition and reflects parent replacements without synthetic edits. Class and style target the wrapping field; `id`, `name`, `form`, `maxlength`, `readonly`, `disabled`, `required`, `autocomplete`, `rows`, `wrap`, `aria-*`, data attributes and listeners target the native textarea. A `TextareaHandle` exposes that native `element`.
+
+The parent owns validation, reset, persistence, counter display and any announcements. No size variants, auto-grow, rich text or resize behavior are promised. A nonblank `error` appends a stable description without replacing existing `aria-describedby` references. Matching SSR props preserve native nodes and distinct generated label/error IDs. See [Textarea](textarea.md) for the framework-neutral source-backed composition.
+
 ## ShlzIcon
 
 ```vue
@@ -82,4 +109,4 @@ Import and render with `createSSRApp` and `vue/server-renderer`; load CSS in the
 
 The small consumer in `apps/vue-consumer/` is an executable form/lifecycle example. Run `npm run generate && npm run build:packages && node apps/vue-consumer/server.mjs`, then visit localhost port 4175. This is a local development/test server, not deployment infrastructure.
 
-`npm run test:vue` verifies packed consumption, TypeScript, independent server renders, hydration DOM identity, native events/forms, reactive state, mount/unmount, source paints, sizes and narrow content. Vue occurrences have separate manifests `docs/component-audits/vue-button.json`, `docs/component-audits/vue-icon.json` and `docs/component-audits/vue-input.json` so existing Showcase census expectations remain scoped to their own surfaces. The parent Button manifest links that evidence; neither manifest certifies another component.
+`npm run test:vue` verifies packed consumption, TypeScript, independent server renders, hydration DOM identity, native events/forms, reactive state, mount/unmount, source paints, sizes and narrow content. Vue occurrences have separate manifests `docs/component-audits/vue-button.json`, `docs/component-audits/vue-icon.json`, `docs/component-audits/vue-input.json` and `docs/component-audits/vue-textarea.json` so existing Showcase census expectations remain scoped to their own surfaces. The parent Button manifest links that evidence; neither manifest certifies another component.

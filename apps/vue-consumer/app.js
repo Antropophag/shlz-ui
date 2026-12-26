@@ -1,5 +1,5 @@
 import { createSSRApp, defineComponent, h, ref } from "vue";
-import { ShlzButton, ShlzIcon, ShlzInput } from "@shlz/vue";
+import { ShlzButton, ShlzIcon, ShlzInput, ShlzTextarea } from "@shlz/vue";
 
 const spriteUrl = "/packages/icons/dist/sprite.svg";
 
@@ -17,8 +17,14 @@ export function createConsumer(iconSizeProbe = false) {
         const draftInput = ref(null);
         const draftProps = ref({});
         const edits = [];
-        const resetDraft = () => {
+        const comment = ref("First line\nSecond line");
+        const commentTextarea = ref(null);
+        const commentProps = ref({ maxlength: 1200 });
+        const commentEdits = [];
+        const notes = ref(["", ""]);
+        const resetFields = () => {
           draft.value = "Initial";
+          comment.value = "First line\nSecond line";
         };
         expose({
           setDraft: (value) => {
@@ -27,6 +33,12 @@ export function createConsumer(iconSizeProbe = false) {
           setDraftProps: (next) => Object.assign(draftProps.value, next),
           focusDraft: () => draftInput.value.element.focus(),
           readDraft: () => ({ value: draft.value, edits }),
+          setComment: (value) => {
+            comment.value = value;
+          },
+          setCommentProps: (next) => Object.assign(commentProps.value, next),
+          focusComment: () => commentTextarea.value.element.focus(),
+          readComment: () => ({ value: comment.value, edits: commentEdits }),
           setIconProps: (next) => Object.assign(iconProps.value, next),
           setPresentation: (next) => Object.assign(presentation.value, next),
         });
@@ -67,7 +79,7 @@ export function createConsumer(iconSizeProbe = false) {
                       id: "action-form",
                       onReset: (event) => {
                         event.preventDefault();
-                        resetDraft();
+                        resetFields();
                       },
                       onSubmit: (event) => {
                         event.preventDefault();
@@ -120,6 +132,26 @@ export function createConsumer(iconSizeProbe = false) {
                         value: "save",
                       }),
                       action("Reset", { type: "reset" }),
+                      h(ShlzTextarea, {
+                        ...commentProps.value,
+                        ref: commentTextarea,
+                        id: "comment",
+                        name: "comment",
+                        label: "Comment",
+                        placeholder: "Add details",
+                        "data-component-audit-id": "vue-textarea-comment",
+                        "aria-describedby": "comment-hint",
+                        modelValue: comment.value,
+                        "onUpdate:modelValue": (value) => {
+                          commentEdits.push(["model", value]);
+                          comment.value = value;
+                        },
+                        onInput: (event) =>
+                          commentEdits.push([event.type, event.target.value]),
+                        onChange: (event) =>
+                          commentEdits.push([event.type, event.target.value]),
+                      }),
+                      h("span", { id: "comment-hint" }, "Plain text only"),
                     ],
                   ),
                   action("External submit", {
@@ -211,6 +243,39 @@ export function createConsumer(iconSizeProbe = false) {
                     icon("trailing"),
                   ]),
                 ],
+              ),
+              h(ShlzTextarea, {
+                label: "Review notes",
+                id: "review-notes",
+                name: "reviewNotes",
+                form: "action-form",
+                modelValue: "Readonly\nnotes",
+                readonly: true,
+                error: "Review required",
+                "data-component-audit-id": "vue-textarea-review-notes",
+              }),
+              h(ShlzTextarea, {
+                label: "Archived notes",
+                id: "archived-notes",
+                name: "archivedNotes",
+                form: "action-form",
+                modelValue: "Unavailable",
+                disabled: true,
+                error: "Archived",
+                "data-component-audit-id": "vue-textarea-archived-notes",
+              }),
+              ...notes.value.map((value, index) =>
+                h(ShlzTextarea, {
+                  key: index,
+                  id: `note-${index}`,
+                  label: "Note",
+                  error: value ? "" : "Enter a note",
+                  modelValue: value,
+                  "data-component-audit-id": `vue-textarea-note-${index}`,
+                  "onUpdate:modelValue": (next) => {
+                    notes.value[index] = next;
+                  },
+                }),
               ),
               h(ShlzInput, {
                 label: "Reference",

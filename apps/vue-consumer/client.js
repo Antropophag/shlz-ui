@@ -7,6 +7,13 @@ window.serverFields = [...document.querySelectorAll("input")].map((node) => ({
   label: node.getAttribute("aria-labelledby"),
   description: node.getAttribute("aria-describedby"),
 }));
+window.serverTextareas = [...document.querySelectorAll("textarea")].map(
+  (node) => ({
+    node,
+    label: node.getAttribute("aria-labelledby"),
+    description: node.getAttribute("aria-describedby"),
+  }),
+);
 window.serverIcons = [...document.querySelectorAll("svg.shlz-icon")];
 window.serverButton = document.querySelector("#reactive-button");
 const app = createConsumer(
@@ -20,5 +27,11 @@ window.draftForm = {
   configure: consumer.setDraftProps,
   focus: consumer.focusDraft,
   read: consumer.readDraft,
+};
+window.commentForm = {
+  set: consumer.setComment,
+  configure: consumer.setCommentProps,
+  focus: consumer.focusComment,
+  read: consumer.readComment,
 };
 window.consumerHydrated = true;

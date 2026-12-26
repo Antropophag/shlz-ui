@@ -2,10 +2,7 @@
   "kind": "route",
   "payload": {
     "intent": "Issue #92 V05: implement a Vue Textarea adapter with controlled multiline editing, long-content coverage and model updates",
-    "material": [
-      "newCapability",
-      "publicContract"
-    ],
+    "material": ["newCapability", "publicContract"],
     "materialSignals": {
       "deploymentSemantics": false,
       "destructiveOrIrreversible": false,

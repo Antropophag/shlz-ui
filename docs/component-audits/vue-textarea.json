@@ -1,0 +1,100 @@
+{
+  "component": "vue-textarea",
+  "authoritativeSource": "shlz-design-source/raw/svg/Textarea.svg",
+  "referenceSources": [
+    "docs/components/form-controls-source-spec.md",
+    "docs/components/textarea.md"
+  ],
+  "implementation": [
+    "packages/vue/src/textarea.ts",
+    "packages/styles/components/field.css"
+  ],
+  "behavior": null,
+  "docs": "docs/components/vue.md",
+  "rootSelector": "textarea.shlz-textarea",
+  "legacySelectors": ["textarea"],
+  "diagnosticBoundaries": ["[inert]"],
+  "diagnosticOccurrenceCount": 0,
+  "occurrences": [
+    { "id": "vue-textarea-comment", "kind": "live-consumer" },
+    { "id": "vue-textarea-review-notes", "kind": "executable-fixture" },
+    { "id": "vue-textarea-archived-notes", "kind": "executable-fixture" },
+    { "id": "vue-textarea-note-0", "kind": "executable-fixture" },
+    { "id": "vue-textarea-note-1", "kind": "executable-fixture" }
+  ],
+  "supportedSizes": ["58px source shell"],
+  "supportedStates": [
+    "default",
+    "hover",
+    "focus",
+    "disabled",
+    "readonly",
+    "error",
+    "filled",
+    "placeholder"
+  ],
+  "contentStress": [
+    "multiline",
+    "very-long Cyrillic and Latin text",
+    "320px viewport",
+    "wrapping"
+  ],
+  "sourceClaims": [
+    {
+      "claim": "Textarea.svg records a five-state by filled by counter matrix and a 395px by approximately 58px source shell",
+      "classification": "source-fact",
+      "evidence": "shlz-design-source/raw/svg/Textarea.svg"
+    },
+    {
+      "claim": "The parent owns model, error, reset, maxlength policy and any counter; the native textarea owns focus and form participation",
+      "classification": "repository-decision",
+      "evidence": "openspec/changes/vue-textarea-adapter/specs/adapters/vue-textarea/spec.md"
+    }
+  ],
+  "browserTests": ["tools/playwright-vue/textarea.spec.js"],
+  "visualSnapshots": [],
+  "evidence": {
+    "source-integrity": "pass: original Textarea.svg state, filled and counter matrix inspected and remains unchanged",
+    "structural-contract": "pass: packed ESM, public TypeScript, server rendering and native composition",
+    "runtime-browser": "pass: multiline edits, native input/change, both IME orderings, selection, parent replacement, reset and hydration",
+    "accessibility": "pass: visible labels, changing errors, preserved descriptions, exposed focus, maxlength, readonly and disabled semantics",
+    "focused-visual": "pass: measured 58px source shell and real hover, focus and invalid paint with active-text contrast",
+    "consumer-integration": "pass: application-owned Comment model, reset and native FormData with external readonly/disabled fixtures",
+    "responsive-content-stress": "pass: 320px viewport with long Cyrillic and Latin multiline wrapping"
+  },
+  "interactionEvidence": {
+    "types": {
+      "staticVisual": [
+        "pass: source-backed 58px shell and 8px radius are asserted in the Vue consumer"
+      ],
+      "realInteractionVisual": [
+        "pass: real hover and click focus assert #EEF0F4 fill and #253D98 border; application error asserts #CC1F1F"
+      ],
+      "runtimeBehavior": [
+        "pass: native multiline input/change, IME sequences, maxlength, form reset, readonly focus, disabled omission and isolated adjacent hydrated edits"
+      ]
+    },
+    "materialStates": [
+      "default",
+      "hover",
+      "focus-visible",
+      "invalid",
+      "readonly",
+      "disabled"
+    ],
+    "browserTest": "tools/playwright-vue/textarea.spec.js",
+    "manualStateWalk": "pass: pointer hover/down, Tab focus, multiline Enter/typing, readonly, disabled, invalid and 320px long-content surfaces inspected in Chromium"
+  },
+  "observedCounts": {
+    "classifiedRoots": 5,
+    "liveConsumers": 1,
+    "fixtures": 4,
+    "unclassified": 0,
+    "inertDiagnostics": 0
+  },
+  "findings": [],
+  "acceptedDeviations": [],
+  "knownLimitations": [
+    "No library-owned counter, auto-grow, rich text or resize contract. Composition tests use browser-dispatched events, not OS IME automation."
+  ]
+}

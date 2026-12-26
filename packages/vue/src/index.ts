@@ -10,6 +10,11 @@ import {
 import { iconHref, iconViewBox, type IconName } from "@shlz/icons";
 
 export { ShlzInput, type InputProps, type InputHandle } from "./input.js";
+export {
+  ShlzTextarea,
+  type TextareaProps,
+  type TextareaHandle,
+} from "./textarea.js";
 
 export const ShlzIcon = defineComponent({
   name: "ShlzIcon",

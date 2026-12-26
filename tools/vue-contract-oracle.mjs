@@ -19,7 +19,7 @@ const resolvedModule = await realpath(modulePath);
 const relativeModule = path.relative(root, resolvedModule);
 if (relativeModule.startsWith("..") || path.isAbsolute(relativeModule))
   throw new Error("Oracle target symlink escapes this checkout");
-const { ShlzButton, ShlzIcon, ShlzInput } = await import(
+const { ShlzButton, ShlzIcon, ShlzInput, ShlzTextarea } = await import(
   pathToFileURL(resolvedModule)
 );
 const fieldCases = {
@@ -47,6 +47,30 @@ const checkField = async (key, value) => {
   assert.equal(html.includes("aria-describedby="), value === "present");
   assert.equal(/\sdisabled(?:[\s=>])/.test(html), !!props.disabled);
   assert.equal(/\sreadonly(?:[\s=>])/.test(html), !!props.readonly);
+};
+const textareaCases = {
+  error: ["absent", "present"],
+  disabled: ["false", "true"],
+  readonly: ["false", "true"],
+  maxlength: ["absent", "present"],
+};
+const checkTextarea = async (key, value) => {
+  assert.ok(ShlzTextarea && textareaCases[key]?.includes(value));
+  const props = { label: "Comment", modelValue: "First\nSecond" };
+  if (key === "error") props.error = value === "present" ? "Required" : "  ";
+  else if (key === "disabled" || key === "readonly")
+    props[key] = value === "true";
+  else if (key === "maxlength" && value === "present") props.maxlength = 500;
+  const html = await renderToString(
+    createSSRApp({ render: () => h(ShlzTextarea, props) }),
+  );
+  assert.match(html, /^<label\b[^>]*shlz-field--textarea/);
+  assert.match(html, /<textarea\b[^>]*>First\nSecond<\/textarea>/);
+  assert.equal(html.includes('aria-invalid="true"'), value === "present");
+  assert.equal(html.includes("aria-describedby="), value === "present");
+  assert.equal(/\sdisabled(?:[\s=>])/.test(html), !!props.disabled);
+  assert.equal(/\sreadonly(?:[\s=>])/.test(html), !!props.readonly);
+  assert.equal(html.includes('maxlength="500"'), props.maxlength === 500);
 };
 const checkIcon = async (mode) => {
   assert.ok(ShlzIcon);
@@ -110,11 +134,16 @@ const check = async (setId, value) => {
 };
 if (set?.startsWith("vue-input."))
   await checkField(set.slice("vue-input.".length), member);
+else if (set?.startsWith("vue-textarea."))
+  await checkTextarea(set.slice("vue-textarea.".length), member);
 else if (set === "vue-icon.mode") await checkIcon(member);
 else if (set) await check(set, member);
 else {
   for (const [key, values] of Object.entries(fieldCases)) {
     for (const value of values) await checkField(key, value);
+  }
+  for (const [key, values] of Object.entries(textareaCases)) {
+    for (const value of values) await checkTextarea(key, value);
   }
   await checkIcon("decorative");
   await checkIcon("named");

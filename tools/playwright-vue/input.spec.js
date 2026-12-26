@@ -107,7 +107,12 @@ test("one native edit, retained caret, parent replacement and form reset", async
   await page.keyboard.type("z");
   await expect(reference).toHaveValue("Fixed");
   await expect(page.getByLabel("Unavailable", { exact: true })).toBeDisabled();
-  expect(await data()).toEqual({ draft: "Inxitial", reference: "Fixed" });
+  expect(await data()).toEqual({
+    draft: "Inxitial",
+    comment: "First line\nSecond line",
+    reviewNotes: "Readonly\nnotes",
+    reference: "Fixed",
+  });
   await setDraft(page, "");
   await expect(draft).toHaveValue("");
   await setDraft(page, "Parent");
@@ -115,7 +120,12 @@ test("one native edit, retained caret, parent replacement and form reset", async
   await page.getByRole("button", { name: "Reset", exact: true }).click();
   await expect(draft).toHaveValue("Initial");
   expect(await readDraft(page)).toEqual({ value: "Initial", edits });
-  expect(await data()).toEqual({ draft: "Initial", reference: "Fixed" });
+  expect(await data()).toEqual({
+    draft: "Initial",
+    comment: "First line\nSecond line",
+    reviewNotes: "Readonly\nnotes",
+    reference: "Fixed",
+  });
 });
 
 for (const trailingInput of [false, true]) {
