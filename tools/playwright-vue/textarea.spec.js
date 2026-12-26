@@ -196,10 +196,17 @@ test("real states and long narrow multiline content", async ({ page }) => {
   await configure(page, { error: "Required" });
   await expect(shell).toHaveCSS("border-top-color", "rgb(204, 31, 31)");
   await contrast(page.getByText("Required", { exact: true }));
+  await comment.blur();
   await configure(page, { error: "", readonly: true });
   await expect(comment).toHaveAttribute("readonly", "");
+  await expect(shell).toHaveCSS("background-color", "rgb(245, 245, 245)");
+  await expect(shell).toHaveCSS("border-top-color", "rgba(0, 0, 0, 0)");
+  await expect(shell).toHaveCSS("opacity", "1");
   await configure(page, { readonly: false, disabled: true });
   await expect(comment).toBeDisabled();
+  await expect(shell).toHaveCSS("background-color", "rgb(245, 245, 245)");
+  await expect(shell).toHaveCSS("border-top-color", "rgba(0, 0, 0, 0)");
+  await expect(shell).toHaveCSS("opacity", "0.5");
   expect(
     await shell.evaluate((node) => node.getBoundingClientRect().right),
   ).toBeLessThanOrEqual(320);
