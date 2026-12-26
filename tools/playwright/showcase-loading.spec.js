@@ -135,6 +135,25 @@ test("preserves navigation focus while loading and responds to hash changes", as
   ).toBeHidden();
 });
 
+test("pending navigation keeps the latest keyboard focus", async ({ page }) => {
+  const chunk = /\/main-[^/]+\.js$/;
+  const gate = Promise.withResolvers();
+  await page.route(chunk, async (route) => {
+    await gate.promise;
+    await route.continue();
+  });
+  await page.goto("/");
+  const requested = page.waitForRequest(chunk);
+  await page.getByRole("link", { name: "Input", exact: true }).press("Enter");
+  await requested;
+  const search = page.locator("[data-shlz-shell-search]");
+  await search.fill("Composer");
+  gate.resolve();
+  await expect(page.locator("#input")).toHaveCount(1);
+  await expect(search).toBeFocused();
+  await expect(search).toHaveValue("Composer");
+});
+
 test("reports a deferred import failure and retries without losing the hash", async ({
   page,
 }) => {

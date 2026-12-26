@@ -64,10 +64,14 @@ export const loadShowcase = () => {
   loader.dataset.state = state;
   loader.setAttribute("aria-busy", "true");
   status.textContent = "Loading component documentation…";
-  const focusedTarget = document.activeElement?.closest?.(
-    "[data-showcase-target]",
-  )?.dataset.showcaseTarget;
   const eagerHeader = app.querySelector(":scope > .shlz-hero");
+  // The import replaces the shell before its promise resolves. Track changes
+  // while it downloads rather than restoring the link that started the load.
+  let focused = document.activeElement;
+  const rememberFocus = (event) => {
+    focused = event.target;
+  };
+  document.addEventListener("focusin", rememberFocus);
   pending = importShowcase()
     .then(() => {
       const loadedContent = app.querySelector(".shlz-docs-content");
@@ -78,7 +82,11 @@ export const loadShowcase = () => {
       }
       state = "ready";
       setActiveTarget(window.location.hash.slice(1));
-      if (focusedTarget) {
+      const focusedTarget = focused?.closest("[data-showcase-target]")?.dataset
+        .showcaseTarget;
+      if (eagerHeader?.contains(focused) && focused.isConnected) {
+        focused.focus({ preventScroll: true });
+      } else if (focusedTarget) {
         document
           .querySelector(`[data-shlz-docs-link][href="#${focusedTarget}"]`)
           ?.focus({ preventScroll: true });
@@ -90,7 +98,8 @@ export const loadShowcase = () => {
       loader.removeAttribute("aria-busy");
       status.innerHTML = `Component documentation could not be loaded. <button class="shlz-button shlz-button--sm" type="button" data-showcase-retry>Retry</button>`;
       throw error;
-    });
+    })
+    .finally(() => document.removeEventListener("focusin", rememberFocus));
   return pending;
 };
 
