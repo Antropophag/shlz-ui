@@ -9,6 +9,6 @@ import "@shlz/styles/shlz.css";
 
 Render inside `.shlz-scope`. `ShlzButton` accepts `variant` (neutral/primary/text), `size` (md/sm/xs), `iconOnly`, `type` (button/submit/reset) and `disabled`. It renders native slot content and forwards native attrs/listeners. Icon-only is supported at md/sm and requires an accessible name. A component ref exposes its native `element`.
 
-Only Button is available. No loading state, model, Nuxt module or publication workflow is included. Matching-input SSR/hydration is supported. Vue and SHLZ styles are peers. See `docs/components/vue.md` in the repository for the consumer contract and evidence.
+`ShlzIcon` accepts a typed `name`, an application-owned same-origin `spriteUrl` for `@shlz/icons/sprite.svg` and an optional `label`. Without a nonblank label the icon is decorative. Name the parent button instead of its icon. No loading state, model, Nuxt module or publication workflow is included. Matching-input SSR/hydration is supported. Vue and SHLZ styles are peers. See `docs/components/vue.md` in the repository for the consumer contract and evidence.
 
 The prop type rejects `iconOnly: true` with `size: "xs"`. JavaScript inputs combining them render the supported `sm` icon-only size, including SSR and reactive updates.

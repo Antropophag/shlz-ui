@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { collectHydrationErrors } from "./hydration.js";
 import {
   readComponentAuditManifest,
   expectClassifiedComponentOccurrences,
@@ -20,12 +21,7 @@ test.beforeEach(async ({ page }) => {
 test("SSR DOM survives hydration and application lifecycle dispatches once", async ({
   page,
 }) => {
-  const errors = [];
-  page.on("console", (message) => {
-    if (["warning", "error"].includes(message.type()))
-      errors.push(message.text());
-  });
-  page.on("pageerror", (error) => errors.push(error.message));
+  const errors = collectHydrationErrors(page);
   await page.reload();
   await page.waitForFunction(() => window.consumerHydrated);
   expect(
@@ -133,7 +129,7 @@ test("classified occurrences, source sizes, icons and narrow content", async ({
     await long.evaluate((node) => node.scrollWidth <= node.clientWidth),
   ).toBe(true);
   for (const id of ["leading-icon", "trailing-icon"])
-    await expect(page.locator(`#${id} img`)).toHaveCount(1);
+    await expect(page.locator(`#${id} svg.shlz-button__icon`)).toHaveCount(1);
 });
 
 test("real visual states retain authoritative Button paints", async ({
@@ -198,12 +194,7 @@ test("real visual states retain authoritative Button paints", async ({
 test("unsupported icon-only xs is normalized during SSR, hydration and reactive updates", async ({
   page,
 }) => {
-  const errors = [];
-  page.on("console", (message) => {
-    if (["warning", "error"].includes(message.type()))
-      errors.push(message.text());
-  });
-  page.on("pageerror", (error) => errors.push(error.message));
+  const errors = collectHydrationErrors(page);
   await page.goto("/?iconSizeProbe=1");
   await page.waitForFunction(() => window.consumerHydrated);
   const button = page.locator("#reactive-button");

@@ -1,0 +1,51 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "40e50922259832995e5fc711b1425b808b5dda9628b56f8d38baba42288eb87f",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "adapters/vue-icon",
+        "content": "- **WHEN** the label is absent, empty or whitespace-only\n- **THEN** the SVG has aria-hidden=true and no image role or accessible label, leaving the button name unchanged",
+        "id": "adapters/vue-icon::Accessible naming::Decorative inside a named button",
+        "name": "Decorative inside a named button",
+        "requirement": "Accessible naming",
+        "requirementContent": "The adapter SHALL use optional string `label` as its sole accessible naming input."
+      },
+      {
+        "capability": "adapters/vue-icon",
+        "content": "- **WHEN** a nonblank label is supplied or updated\n- **THEN** the SVG exposes role img and the trimmed accessible label without aria-hidden",
+        "id": "adapters/vue-icon::Accessible naming::Informative image",
+        "name": "Informative image",
+        "requirement": "Accessible naming",
+        "requirementContent": "The adapter SHALL use optional string `label` as its sole accessible naming input."
+      },
+      {
+        "capability": "adapters/vue-icon",
+        "content": "- **WHEN** a caller changes the name or sprite URL\n- **THEN** the SVG viewBox and use reference match the new inputs, including supported compatibility names",
+        "id": "adapters/vue-icon::Public sprite interface::Change icon after mounting",
+        "name": "Change icon after mounting",
+        "requirement": "Public sprite interface",
+        "requirementContent": "`@shlz/vue` SHALL export `ShlzIcon` requiring `name` of type `IconName` from `@shlz/icons` and `spriteUrl` of type string. Consumers supply a trusted, same-origin sprite URL without a fragment. The adapter SHALL render a non-focusable `svg.shlz-icon` using the public viewBox and sprite reference for the current inputs."
+      },
+      {
+        "capability": "adapters/vue-icon",
+        "content": "- **WHEN** a TypeScript consumer supplies an unknown literal name or omits the sprite URL\n- **THEN** type checking rejects the usage",
+        "id": "adapters/vue-icon::Public sprite interface::Type checking",
+        "name": "Type checking",
+        "requirement": "Public sprite interface",
+        "requirementContent": "`@shlz/vue` SHALL export `ShlzIcon` requiring `name` of type `IconName` from `@shlz/icons` and `spriteUrl` of type string. Consumers supply a trusted, same-origin sprite URL without a fragment. The adapter SHALL render a non-focusable `svg.shlz-icon` using the public viewBox and sprite reference for the current inputs."
+      },
+      {
+        "capability": "adapters/vue-icon",
+        "content": "- **WHEN** a browser hydrates either naming mode with identical inputs\n- **THEN** the SVG is reused without hydration mismatch and subsequent input changes update its semantics",
+        "id": "adapters/vue-icon::Server rendering::Hydrate the server output",
+        "name": "Hydrate the server output",
+        "requirement": "Server rendering",
+        "requirementContent": "The adapter SHALL support server import and rendering without DOM globals and matching-input hydration."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "7542f38853974c28327e9343c008ad1a308290edc317a8eb851c3438506db29d"
+}

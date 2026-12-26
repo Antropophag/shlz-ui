@@ -376,7 +376,7 @@
     }
   ],
   "terminologyCensus": {
-    "vueAdapterDisposition": "Four additional unrelated native-event references: apps/vue-consumer/app.js, docs/components/vue.md, tools/playwright-vue/button.spec.js, tools/vue-package-smoke.mjs. These do not implement higher-level messaging compositions.",
+    "vueAdapterDisposition": "Four unrelated native-event or console message references: apps/vue-consumer/app.js, docs/components/vue.md, tools/playwright-vue/hydration.js, tools/vue-package-smoke.mjs. These do not implement higher-level messaging compositions.",
     "auditEvidencePaths": [
       "apps/showcase/src/bootstrap.js",
       "tools/playwright/messaging-history-planner-wave12.spec.js"

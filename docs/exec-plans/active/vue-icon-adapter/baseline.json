@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "feature/vue-icon",
+    "commit": "7d76cb6e9804ff97f7fd143dfc21c9bafa788e48",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "feature/vue-icon",
+      "headRefOid": "7d76cb6e9804ff97f7fd143dfc21c9bafa788e48",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/117"
+    },
+    "repository": {
+      "checkoutDigest": "a6c9b73fc6ec8abe44fd020f208223dbbc9cfa7949a69c295529143ca4be6c5b",
+      "digest": "4bd059fa853a56a82ed804190e9e4631ebd2773143c2267aaecc3724bdb66bb0",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/feature/vue-icon"
+  },
+  "requirementsDigest": "30a8550d5ff41f5345fe6b5fa78593201fd4c4de7234954850d759ede8a9bc0f",
+  "routeDigest": "0e43da4aba9d0e4ecd172bbcd77b13595f13b6a10a211996e4811d34621e09ae",
+  "version": 1,
+  "digest": "91df6215b4a9a1d51b651a73dd66ff11474f698e03ee3e2d06abd1e9a4a75063"
+}

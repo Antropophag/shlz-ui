@@ -1,10 +1,10 @@
 # Vue adapter
 
-`@shlz/vue` is an optional, private, packable workspace. This first slice exports only `ShlzButton`; the remaining adapters are tracked in [issue #92](https://github.com/Antropophag/shlz-ui/issues/92). It is not published to a registry. It supports Vue >=3.5.0 <3.6.0, verified with 3.5.42. No Nuxt module, auto-import integration or independent Nuxt verification is included.
+`@shlz/vue` is an optional, private, packable workspace. It exports `ShlzButton` and `ShlzIcon`; the remaining adapters are tracked in [issue #92](https://github.com/Antropophag/shlz-ui/issues/92). It is not published to a registry. It supports Vue >=3.5.0 <3.6.0, verified with 3.5.42. No Nuxt module, auto-import integration or independent Nuxt verification is included.
 
 ## Consumer setup
 
-Install the packed `@shlz/vue`, `@shlz/styles` and its `@shlz/tokens` dependency with compatible Vue. The adapter exports ESM JavaScript and declarations; no consumer SFC compilation of library files is necessary.
+Install the packed `@shlz/vue`, `@shlz/icons`, `@shlz/styles` and its `@shlz/tokens` dependency with compatible Vue. The adapter exports ESM JavaScript and declarations; no consumer SFC compilation of library files is necessary.
 
 ```vue
 <script setup lang="ts">
@@ -20,6 +20,19 @@ import "@shlz/styles/shlz.css";
 ```
 
 The application supplies `save`, fonts and business state. See [Button](button.md) for the source-backed appearance and unsupported states. Native HTML/PHP consumers continue to load the standalone CSS without Vue.
+
+## ShlzIcon
+
+```vue
+<ShlzIcon name="search" :sprite-url="spriteUrl" label="Search" />
+<ShlzButton icon-only aria-label="Add">
+  <ShlzIcon name="plus" :sprite-url="spriteUrl" class="shlz-button__icon" />
+</ShlzButton>
+```
+
+Import `ShlzIcon` from `@shlz/vue`. Supply an `IconName` and a trusted same-origin `spriteUrl` without a fragment (for example the URL of `@shlz/icons/sprite.svg` emitted by your bundler). Use the same URL on server and client. The application owns hosting. Unknown names, missing assets and interactive SVG content are unsupported.
+
+The optional `label` is trimmed. Empty or absent labels hide the SVG from assistive technology; a nonempty label names an image. Keep button icons decorative and name the button itself. The icon has no keyboard actions, focus or events. Only class, style, id and data attributes pass through. The existing `.shlz-icon` defaults to 1em; the 24×24 viewBoxes of Search1 and Plus 4 describe geometry, not a fixed display size. Narrow containers and long labels must not change that geometry.
 
 ## ShlzButton
 
@@ -39,8 +52,8 @@ A component ref exposes `element` after mount. Type the ref as `ButtonHandle | n
 
 ## SSR and evidence
 
-Import and render with `createSSRApp` and `vue/server-renderer`; load CSS in the application browser entry. Use matching server/client props and slot content for hydration. This stateless Button uses no browser globals during rendering and generates no IDs. SSR compatibility here applies only to this exported component.
+Import and render with `createSSRApp` and `vue/server-renderer`; load CSS in the application browser entry. Use matching server/client props and slot content for hydration. Both Button and Icon render without browser globals and generate no IDs.
 
 The small consumer in `apps/vue-consumer/` is an executable form/lifecycle example. Run `npm run generate && npm run build:packages && node apps/vue-consumer/server.mjs`, then visit localhost port 4175. This is a local development/test server, not deployment infrastructure.
 
-`npm run test:vue` verifies packed consumption, TypeScript, independent server renders, hydration DOM identity, native events/forms, reactive state, mount/unmount, source paints, sizes and narrow content. Vue occurrences have a separate `docs/component-audits/vue-button.json` so existing Showcase census expectations remain scoped to their own surfaces. The parent Button manifest links that evidence; neither manifest certifies another component.
+`npm run test:vue` verifies packed consumption, TypeScript, independent server renders, hydration DOM identity, native events/forms, reactive state, mount/unmount, source paints, sizes and narrow content. Vue occurrences have separate manifests `docs/component-audits/vue-button.json` and `docs/component-audits/vue-icon.json` so existing Showcase census expectations remain scoped to their own surfaces. The parent Button manifest links that evidence; neither manifest certifies another component.

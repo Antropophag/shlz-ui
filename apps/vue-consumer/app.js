@@ -1,5 +1,7 @@
 import { createSSRApp, defineComponent, h, ref } from "vue";
-import { ShlzButton } from "@shlz/vue";
+import { ShlzButton, ShlzIcon } from "@shlz/vue";
+
+const spriteUrl = "/packages/icons/dist/sprite.svg";
 
 export function createConsumer(iconSizeProbe = false) {
   return createSSRApp(
@@ -9,7 +11,9 @@ export function createConsumer(iconSizeProbe = false) {
           size: iconSizeProbe ? "xs" : "md",
           iconOnly: iconSizeProbe,
         });
+        const iconProps = ref({ name: "search", spriteUrl, label: "Search" });
         expose({
+          setIconProps: (next) => Object.assign(iconProps.value, next),
           setPresentation: (next) => Object.assign(presentation.value, next),
         });
         const count = ref(0);
@@ -18,11 +22,12 @@ export function createConsumer(iconSizeProbe = false) {
         const visible = ref(true);
         const variant = ref("neutral");
         const button = ref(null);
-        const icon = () =>
-          h("img", {
+        const icon = (id) =>
+          h(ShlzIcon, {
             class: "shlz-button__icon",
-            src: "/packages/icons/dist/icons/plus.svg",
-            alt: "",
+            name: "plus",
+            spriteUrl,
+            "data-component-audit-id": `icon-vue-${id}`,
           });
         const action = (label, props = {}) => h(ShlzButton, props, () => label);
         return () =>
@@ -33,7 +38,11 @@ export function createConsumer(iconSizeProbe = false) {
               style: "max-width:720px;margin:24px auto;padding:16px",
             },
             [
-              h("h1", "Vue Button consumer"),
+              h("h1", "Vue Button and Icon consumer"),
+              h(ShlzIcon, {
+                ...iconProps.value,
+                "data-component-audit-id": "icon-vue-search",
+              }),
               h(
                 "section",
                 { "data-component-audit-id": "button-vue-consumer" },
@@ -55,7 +64,7 @@ export function createConsumer(iconSizeProbe = false) {
                       visible.value &&
                         action(
                           presentation.value.iconOnly
-                            ? icon()
+                            ? icon("probe")
                             : `Actions: ${count.value}`,
                           {
                             size: presentation.value.size,
@@ -148,7 +157,7 @@ export function createConsumer(iconSizeProbe = false) {
                       "aria-label": "Add",
                       size: "sm",
                     },
-                    icon,
+                    () => icon("small"),
                   ),
                   h(
                     ShlzButton,
@@ -157,15 +166,15 @@ export function createConsumer(iconSizeProbe = false) {
                       style: "justify-self:start",
                       "aria-label": "Add large",
                     },
-                    icon,
+                    () => icon("large"),
                   ),
                   h(ShlzButton, { id: "leading-icon" }, () => [
-                    icon(),
+                    icon("leading"),
                     "Leading",
                   ]),
                   h(ShlzButton, { id: "trailing-icon" }, () => [
                     "Trailing",
-                    icon(),
+                    icon("trailing"),
                   ]),
                 ],
               ),

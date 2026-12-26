@@ -15,7 +15,7 @@ try {
   run(["run", "build:packages"]);
   const tarballs = path.join(dir, "tarballs");
   mkdirSync(tarballs);
-  const targets = ["tokens", "styles", "vue"].map((name) => {
+  const targets = ["tokens", "styles", "icons", "vue"].map((name) => {
     const packed = JSON.parse(
       run(
         ["pack", "--json", "--pack-destination", tarballs],
@@ -46,6 +46,14 @@ try {
   writeFileSync(
     path.join(dir, "consumer.ts"),
     `import { h, ref } from 'vue';
+import { ShlzIcon } from '@shlz/vue';
+type IconProps = InstanceType<typeof ShlzIcon>['$props'];
+const search: IconProps = { name: 'search', spriteUrl: '/icons.svg', label: 'Search' };
+h(ShlzIcon, search);
+// @ts-expect-error names come from the public icon catalog
+const unknownIcon: IconProps = { name: 'not-an-shlz-icon', spriteUrl: '/icons.svg' }; void unknownIcon;
+// @ts-expect-error the application supplies the sprite URL
+const missingSprite: IconProps = { name: 'search' }; void missingSprite;
 import { ShlzButton, type ButtonHandle, type ButtonVariant, type ButtonSize } from '@shlz/vue';
 const buttonRef = ref<InstanceType<typeof ShlzButton> | null>(null);
 const native: HTMLButtonElement | null | undefined = buttonRef.value?.element; void native;
@@ -94,7 +102,16 @@ const invalid: ButtonVariant = 'loading'; void invalid;
     String.raw`import assert from 'node:assert/strict';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
-import { ShlzButton } from '@shlz/vue';
+import { ShlzButton, ShlzIcon } from '@shlz/vue';
+const image = label => renderToString(createSSRApp({render: () => h(ShlzIcon, {name:'search',spriteUrl:'/icons.svg',label,role:'button',tabindex:0,'aria-labelledby':'wrong',viewBox:'wrong'})}));
+const [hidden, named] = await Promise.all([image('  '), image(' Search ')]);
+assert.match(hidden, /aria-hidden="true"/);
+assert.doesNotMatch(hidden, /aria-label|role=|tabindex|wrong/);
+assert.match(named, /role="img"/);
+assert.match(named, /aria-label="Search"/);
+assert.doesNotMatch(named, /aria-hidden|wrong/);
+assert.ok(named.includes('href="/icons.svg#shlz-icon-search"'));
+assert.ok(named.includes('viewBox="0 0 24 24"'));
 assert.equal(typeof window, 'undefined'); assert.equal(typeof document, 'undefined');
 const render = (label, props={}) => renderToString(createSSRApp({render: () => h(ShlzButton, props, () => label)}));
 const [a,b] = await Promise.all([render('First'), render('Second', {variant:'primary',size:'sm',disabled:true,'aria-label':'Save',class:'custom'})]);

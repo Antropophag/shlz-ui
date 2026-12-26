@@ -1,0 +1,44 @@
+{
+  "kind": "requirements",
+  "payload": {
+    "authorization": "approved",
+    "change": "vue-icon-adapter",
+    "decisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "ssr",
+        "owner": "agent",
+        "status": "delegated"
+      },
+      {
+        "blocking": true,
+        "id": "source",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "architecture",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "icon-api",
+        "owner": "agent",
+        "status": "delegated"
+      }
+    ],
+    "intent": "Issue #92 V03: typed Vue Icon adapter with SSR and accessible rendering",
+    "revision": 1
+  },
+  "routeDigest": "0e43da4aba9d0e4ecd172bbcd77b13595f13b6a10a211996e4811d34621e09ae",
+  "version": 1,
+  "digest": "30a8550d5ff41f5345fe6b5fa78593201fd4c4de7234954850d759ede8a9bc0f"
+}
