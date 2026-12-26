@@ -97,9 +97,10 @@ test(
     const surface = picker.locator("[data-shlz-popover]");
     await expect(surface).toBeVisible();
     await expect(trigger).toHaveAttribute("aria-expanded", "true");
-    await expect(
-      surface.getByRole("button", { name: /12 августа 2026/ }),
-    ).toBeFocused();
+    const selectedDay = surface.getByRole("button", {
+      name: /12 августа 2026/,
+    });
+    await expect(selectedDay).toBeFocused();
     await expectNoAccessibilityViolations(page, "[data-single-picker]");
     verifyMaterialState("date-picker-calendar", "picker-open");
 
@@ -111,7 +112,11 @@ test(
 
     await trigger.press("Space");
     await expect(surface).toBeVisible();
+    await expect(selectedDay).toBeFocused();
     await page.keyboard.press("ArrowRight");
+    await expect(
+      surface.getByRole("button", { name: /13 августа 2026/ }),
+    ).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(surface).toBeHidden();
     await expect(trigger).toBeFocused();
