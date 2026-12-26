@@ -76,6 +76,7 @@ test("multiline edit, stable selection, parent replacement and form reset", asyn
 }) => {
   const comment = page.locator("#comment");
   await page.getByText("Comment", { exact: true }).click();
+  await expect(comment).toBeFocused();
   await comment.evaluate((node) => node.setSelectionRange(5, 5));
   await comment.evaluate((node) => {
     node.value = "First\nAdded line\nSecond line";
@@ -186,7 +187,12 @@ test("real states and long narrow multiline content", async ({ page }) => {
   await contrast(comment, "::placeholder");
   await comment.hover();
   await expect(shell).toHaveCSS("background-color", "rgb(238, 240, 244)");
-  await comment.click();
+  await page.getByRole("button", { name: "Reset", exact: true }).focus();
+  await page.keyboard.press("Tab");
+  await expect(comment).toBeFocused();
+  expect(await comment.evaluate((node) => node.matches(":focus-visible"))).toBe(
+    true,
+  );
   await page.mouse.move(0, 0);
   await expect(shell).toHaveCSS("border-top-color", "rgb(37, 61, 152)");
   const value = `${"Очень длинная строка ".repeat(25)}\n${"long content ".repeat(25)}`;
