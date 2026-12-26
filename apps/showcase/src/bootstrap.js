@@ -75,6 +75,9 @@ export const loadShowcase = () => {
       if (!fullDocumentMode && eagerHeader && loadedShell && loadedContent) {
         loadedContent.querySelector(":scope > .shlz-hero")?.remove();
         app.replaceChildren(eagerHeader, loadedShell);
+        filterNavigation();
+      } else if (fullDocumentMode) {
+        syncFontSelection();
       }
       state = "ready";
       setActiveTarget(window.location.hash.slice(1));
@@ -115,23 +118,37 @@ document.addEventListener("click", (event) => {
   }
 });
 
-document
-  .querySelector("[data-shlz-shell-search]")
-  ?.addEventListener("input", (event) => {
-    const query = event.currentTarget.value.trim().toLocaleLowerCase();
-    document
-      .querySelectorAll("[data-showcase-target], [data-shlz-docs-link]")
-      .forEach((link) => {
-        link.hidden = Boolean(
-          query && !link.textContent.toLocaleLowerCase().includes(query),
-        );
-      });
-  });
+const search = app.querySelector("[data-shlz-shell-search]");
+const filterNavigation = () => {
+  const query = search.value.trim().toLocaleLowerCase();
+  for (const link of app.querySelectorAll("[data-shlz-docs-link]")) {
+    link.hidden = !link.textContent.toLocaleLowerCase().includes(query);
+  }
+};
+search.addEventListener("input", filterNavigation);
 
-document.querySelectorAll('[name="shlz-font-profile"]').forEach((control) => {
-  control.addEventListener("change", () => {
-    document.body.dataset.shlzFont = control.value;
-  });
+// The full-document mode replaces the header, but the app root survives.
+const profileKey = "shlz-font-profile";
+const syncFontSelection = () => {
+  const profile = document.body.dataset.shlzFont === "fira" ? "fira" : "golos";
+  app.querySelector(`[name="shlz-font-profile"][value="${profile}"]`).checked =
+    true;
+};
+try {
+  if (window.localStorage.getItem(profileKey) === "fira")
+    document.body.dataset.shlzFont = "fira";
+} catch {
+  // Storage may be disabled; keep the default profile.
+}
+syncFontSelection();
+app.addEventListener("change", ({ target }) => {
+  if (!target.matches('input[name="shlz-font-profile"]')) return;
+  document.body.dataset.shlzFont = target.value;
+  try {
+    window.localStorage.setItem(profileKey, target.value);
+  } catch {
+    // The current page still reflects the selection without persistence.
+  }
 });
 
 window.__shlzShowcaseLoader = Object.freeze({

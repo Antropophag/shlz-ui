@@ -173,6 +173,32 @@ test("search filters the eager index and a result loads its documentation", asyn
     .getByRole("link", { name: "Composer / Rich Text Toolbar" })
     .click();
   await expect(page.locator("#composer-demo")).toBeVisible();
+  const search = page.locator("[data-shlz-shell-search]");
+  await expect(search).toHaveValue("Composer");
+  const button = page.locator('[data-shlz-docs-link][href="#button"]');
+  await expect(button).toBeHidden();
+  await search.clear();
+  await expect(button).toBeVisible();
+});
+
+test("the visible typography selection survives loading and reload", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByLabel("Fira Sans").check();
+  await page.getByRole("link", { name: "Input", exact: true }).click();
+  await expect(page.locator("#input")).toHaveCount(1);
+  await expect(page.getByLabel("Fira Sans")).toBeChecked();
+  await page.goto("/?fresh");
+  await expect(page.getByLabel("Fira Sans")).toBeChecked();
+  await expect(page.locator("body")).toHaveCSS("font-family", /Fira Sans/);
+  await page.getByRole("link", { name: "Input", exact: true }).click();
+  await expect(page.locator("#input")).toHaveCount(1);
+  await page.getByLabel("Golos Text").check();
+  await page.reload();
+  await expect(page.locator("#input")).toHaveCount(1);
+  await expect(page.getByLabel("Golos Text")).toBeChecked();
+  await expect(page.locator("body")).toHaveCSS("font-family", /Golos Text/);
 });
 
 test("initial and loaded states remain contained at narrow enlarged text", async ({

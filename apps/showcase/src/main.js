@@ -480,19 +480,6 @@ for (const checkbox of document.querySelectorAll("[data-shlz-indeterminate]")) {
   checkbox.indeterminate = true;
 }
 
-for (const control of document.querySelectorAll('[name="shlz-font-profile"]')) {
-  control.addEventListener("change", () => {
-    document.body.dataset.shlzFont = control.value;
-    window.localStorage.setItem("shlz-font-profile", control.value);
-  });
-}
-const savedFontProfile = window.localStorage.getItem("shlz-font-profile");
-if (savedFontProfile === "fira") {
-  document.body.dataset.shlzFont = savedFontProfile;
-  document.querySelector('[name="shlz-font-profile"][value="fira"]').checked =
-    true;
-}
-
 document
   .querySelector("#tabs-demo > h3")
   ?.insertAdjacentHTML("afterend", renderComponentDocumentation("tabs"));
