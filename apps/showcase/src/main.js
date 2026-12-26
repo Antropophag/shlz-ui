@@ -87,10 +87,16 @@ const sourceReferenceUrls = import.meta.glob(
   { eager: true, query: "?url", import: "default" },
 );
 const app = document.querySelector("#app");
-const showcaseIconUrl = (name) =>
-  Object.entries(iconUrls).find(([source]) =>
-    source.endsWith(`/${name}.svg`),
-  )?.[1];
+const iconEntries = Object.entries(iconUrls);
+const iconUrlByName = new Map();
+for (const [source, url] of iconEntries) {
+  const name = source
+    .split("/")
+    .pop()
+    .replace(/\.svg$/, "");
+  if (!iconUrlByName.has(name)) iconUrlByName.set(name, url);
+}
+const showcaseIconUrl = (name) => iconUrlByName.get(name);
 const sourceReferenceUrl = (name) =>
   Object.entries(sourceReferenceUrls).find(([source]) =>
     source.endsWith(`/${name}.svg`),
@@ -220,21 +226,20 @@ const relatedByTarget = groupBy(
 const catalogManifest = manifest.filter(
   ({ name }) => !relatedTargetByName.has(name),
 );
-const iconGroups = [...groupBy(catalogManifest, ({ category }) => category)]
-  .map(([category, icons]) => {
-    const cards = icons.map(
-      ({ name, file, colorMode, comment, variantCount }) => {
-        const url = Object.entries(iconUrls).find(([source]) =>
-          source.endsWith(file),
-        )?.[1];
-        const aliases = aliasesByTarget.get(name) ?? [];
-        const related = relatedByTarget.get(name) ?? [];
-        return `<figure class="shlz-icon-card" data-icon-name="${name}" data-icon-color-mode="${colorMode}" title="${comment ?? ""}"><img src="${url}" alt=""/><figcaption>${name}<small>${colorMode} · ${variantCount} variant${variantCount === 1 ? "" : "s"}</small>${aliases.length ? `<small>compat: ${aliases.map(({ alias }) => alias).join(", ")}</small>` : ""}${related.map(({ name: relatedName }) => `<small data-icon-related-name="${relatedName}">source variant: ${relatedName}</small>`).join("")}</figcaption></figure>`;
-      },
-    );
-    return `<section class="shlz-icon-category"><h3>${category} <small>${icons.length} visual families</small></h3><div class="shlz-icon-grid">${cards.join("")}</div></section>`;
-  })
-  .join("");
+const renderIconGroups = () =>
+  [...groupBy(catalogManifest, ({ category }) => category)]
+    .map(([category, icons]) => {
+      const cards = icons.map(
+        ({ name, file, colorMode, comment, variantCount }) => {
+          const url = iconUrls[`../../../packages/icons/dist/${file}`];
+          const aliases = aliasesByTarget.get(name) ?? [];
+          const related = relatedByTarget.get(name) ?? [];
+          return `<figure class="shlz-icon-card" data-icon-name="${name}" data-icon-color-mode="${colorMode}" title="${comment ?? ""}"><img src="${url}" alt=""/><figcaption>${name}<small>${colorMode} · ${variantCount} variant${variantCount === 1 ? "" : "s"}</small>${aliases.length ? `<small>compat: ${aliases.map(({ alias }) => alias).join(", ")}</small>` : ""}${related.map(({ name: relatedName }) => `<small data-icon-related-name="${relatedName}">source variant: ${relatedName}</small>`).join("")}</figcaption></figure>`;
+        },
+      );
+      return `<section class="shlz-icon-category"><h3>${category} <small>${icons.length} visual families</small></h3><div class="shlz-icon-grid">${cards.join("")}</div></section>`;
+    })
+    .join("");
 
 const modalLongContent = Array.from(
   { length: 12 },
@@ -634,7 +639,8 @@ app.append(document.querySelector("#icons"));
 const hydrateIconCatalog = () => {
   if (window.location.hash !== "#icons") return;
   const content = document.querySelector("[data-icon-catalog-content]");
-  if (content && !content.childElementCount) content.innerHTML = iconGroups;
+  if (content && !content.childElementCount)
+    content.innerHTML = renderIconGroups();
 };
 hydrateIconCatalog();
 window.addEventListener("hashchange", hydrateIconCatalog);
@@ -651,7 +657,7 @@ const monochromeIconNames = new Set([
     .map(({ alias }) => alias),
 ]);
 const monochromeIconUrls = new Map(
-  Object.entries(iconUrls)
+  iconEntries
     .map(([source, url]) => [
       new window.URL(url, document.baseURI).pathname,
       source
