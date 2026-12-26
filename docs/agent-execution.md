@@ -46,7 +46,7 @@ For each PR, immediately before merging:
 
 1. Fetch the target branch and verify its current rules permit delegation. A proposed rule cannot authorize its own adoption. Respect stricter requirements such as human-only release merges.
 2. Confirm the repository, target, open non-draft status and remote head SHA match the reviewed delivery. Verify mergeability, passing required checks for that SHA, required approvals, no unresolved review threads and no actionable feedback.
-3. Use the hosting platform's normal protected merge workflow, pinned to that SHA (`gh pr merge --match-head-commit <sha>`). Never bypass branch protections or push directly to the target.
+3. Use the hosting platform's normal protected merge workflow, pinned to that SHA (`gh pr merge <number> --repo <owner/repo> --match-head-commit <sha>`). Never bypass branch protections or push directly to the target.
 4. Read back the remote PR. Confirm `MERGED`, the expected head and target, and report the merge commit before proceeding to the next PR. A queued merge is not a completed merge.
 
 If scope is unclear, the head changes, a gate is pending or blocked, or verification fails, stop and report the blocker.

@@ -78,7 +78,7 @@ Completion boundary: each of Messaging, History, and Planner has a source/absenc
 
 ## Product-roadmap advancement
 
-Audit dispositions remain recorded in the inventory and reports, but do not consume product entries. A numbered entry advances only when its pre-execution route receipt derives product execution from a structured expected production delta, records product-roadmap eligibility, and delivery proves that same delta. Completing or merging bounded evidence does not authorize the next numbered wave. After the current episode, stop unless the user separately requests another wave. For an explicit merge instruction, follow [User-directed merge](/docs/agent-execution.md#user-directed-merge); merging does not authorize another wave.
+Audit dispositions remain recorded in the inventory and reports, but do not consume product entries. A numbered entry advances only when its pre-execution route receipt derives product execution from a structured expected production delta, records product-roadmap eligibility, and delivery proves that same delta. Completing or merging bounded evidence does not authorize the next numbered wave. After the current episode, stop unless the user separately requests another wave. For an explicit merge instruction, follow [User-directed merge](agent-execution.md#user-directed-merge); merging does not authorize another wave.
 
 ## Promoted capability — Date Picker / Calendar
 
