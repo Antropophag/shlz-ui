@@ -133,7 +133,7 @@ test("classified occurrences, source sizes, icons and narrow content", async ({
     await long.evaluate((node) => node.scrollWidth <= node.clientWidth),
   ).toBe(true);
   for (const id of ["leading-icon", "trailing-icon"])
-    await expect(page.locator(`#${id} img`)).toHaveCount(1);
+    await expect(page.locator(`#${id} svg.shlz-button__icon`)).toHaveCount(1);
 });
 
 test("real visual states retain authoritative Button paints", async ({

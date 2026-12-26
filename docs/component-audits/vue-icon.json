@@ -1,0 +1,79 @@
+{
+  "component": "vue-icon",
+  "authoritativeSource": "shlz-design-source/raw/svg/UI Kit – Basic elements/icons/intarface/Search1.svg",
+  "referenceSources": [
+    "shlz-design-source/raw/svg/UI Kit – Basic elements/icons/intarface/Plus 4.svg",
+    "docs/icon-methodology.md"
+  ],
+  "implementation": ["packages/vue/src/index.ts"],
+  "behavior": null,
+  "docs": "docs/components/vue.md",
+  "rootSelector": "svg.shlz-icon",
+  "legacySelectors": ["svg", "img"],
+  "diagnosticBoundaries": ["[inert]"],
+  "diagnosticOccurrenceCount": 0,
+  "occurrences": [
+    { "id": "icon-vue-search", "kind": "content-stress-fixture" },
+    { "id": "icon-vue-small", "kind": "executable-fixture" },
+    { "id": "icon-vue-large", "kind": "executable-fixture" },
+    { "id": "icon-vue-leading", "kind": "executable-fixture" },
+    { "id": "icon-vue-trailing", "kind": "executable-fixture" },
+    { "id": "icon-vue-probe", "kind": "live-consumer", "probeOnly": true }
+  ],
+  "supportedSizes": ["1em", "button icon context"],
+  "supportedStates": ["decorative", "named"],
+  "contentStress": ["blank label", "long label", "320px viewport"],
+  "sourceClaims": [
+    {
+      "claim": "Search uses a 24 by 24 viewBox and two paths",
+      "classification": "source-fact",
+      "evidence": "shlz-design-source/raw/svg/UI Kit – Basic elements/icons/intarface/Search1.svg"
+    },
+    {
+      "claim": "Plus uses two rounded strokes on a 24 by 24 canvas",
+      "classification": "source-fact",
+      "evidence": "shlz-design-source/raw/svg/UI Kit – Basic elements/icons/intarface/Plus 4.svg"
+    },
+    {
+      "claim": "CSS determines displayed size and the optional label determines accessible naming",
+      "classification": "repository-decision",
+      "evidence": "docs/components/vue.md"
+    }
+  ],
+  "browserTests": ["tools/playwright-vue/icon.spec.js"],
+  "visualSnapshots": [],
+  "evidence": {
+    "source-integrity": "pass: inspected original Search1 and Plus 4 paths and viewBoxes; no source edits",
+    "structural-contract": "pass: packed ESM, SSR and TS including invalid name and missing URL",
+    "runtime-browser": "pass: retained SSR nodes and changed symbol, viewBox, sprite URL and label after hydration",
+    "accessibility": "pass: named image and hidden decorative modes; button names unchanged",
+    "focused-visual": "pass: Search ink bounds match the plain sprite at 1em; Plus alias has nonempty geometry",
+    "consumer-integration": "pass: reactive button owns activation and disabled state, not the nested SVG",
+    "responsive-content-stress": "pass: 320px viewport, long label with unchanged geometry and blank label"
+  },
+  "interactionEvidence": {
+    "types": {
+      "staticVisual": [
+        "pass: measured Search SVG and ink geometry against plain sprite"
+      ],
+      "realInteractionVisual": [
+        "not-applicable: SVG owns no interactive states"
+      ],
+      "runtimeBehavior": ["not-applicable: activation belongs to the button"]
+    },
+    "materialStates": [],
+    "browserTest": "tools/playwright-vue/icon.spec.js",
+    "manualStateWalk": "pass: at 320px Tab focused the reactive button, Enter/Space/pointer click produced three actions, disabling worked, long label preserved 320px document width"
+  },
+  "observedCounts": {
+    "defaultRoots": 5,
+    "probeRoots": 6,
+    "unclassified": 0,
+    "inertDiagnostics": 0
+  },
+  "acceptedDeviations": [],
+  "findings": [],
+  "knownLimitations": [
+    "Host must serve a matching same-origin sprite. No interactive SVG or independent Nuxt support."
+  ]
+}

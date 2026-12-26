@@ -2,10 +2,7 @@
   "kind": "route",
   "payload": {
     "intent": "Issue #92 V03: typed Vue Icon adapter with SSR and accessible rendering",
-    "material": [
-      "newCapability",
-      "publicContract"
-    ],
+    "material": ["newCapability", "publicContract"],
     "materialSignals": {
       "deploymentSemantics": false,
       "destructiveOrIrreversible": false,

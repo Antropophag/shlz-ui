@@ -19,7 +19,27 @@ const resolvedModule = await realpath(modulePath);
 const relativeModule = path.relative(root, resolvedModule);
 if (relativeModule.startsWith("..") || path.isAbsolute(relativeModule))
   throw new Error("Oracle target symlink escapes this checkout");
-const { ShlzButton } = await import(pathToFileURL(resolvedModule));
+const { ShlzButton, ShlzIcon } = await import(pathToFileURL(resolvedModule));
+const checkIcon = async (mode) => {
+  assert.ok(ShlzIcon);
+  assert.ok(["decorative", "named"].includes(mode));
+  const named = mode === "named";
+  const html = await renderToString(
+    createSSRApp({
+      render: () =>
+        h(ShlzIcon, {
+          name: "search",
+          spriteUrl: "/sprite.svg",
+          label: named ? " Search " : " ",
+        }),
+    }),
+  );
+  assert.match(html, /^<svg\b/);
+  assert.ok(html.includes('href="/sprite.svg#shlz-icon-search"'));
+  assert.equal(html.includes('aria-hidden="true"'), !named);
+  assert.equal(html.includes('role="img"'), named);
+  assert.equal(html.includes('aria-label="Search"'), named);
+};
 const render = (props = {}) =>
   renderToString(
     createSSRApp({ render: () => h(ShlzButton, props, () => "Action") }),
@@ -60,8 +80,11 @@ const check = async (setId, value) => {
   if (setId === "vue-button.iconOnly")
     assert.equal(html.includes("shlz-button--icon"), value === "true");
 };
-if (set) await check(set, member);
+if (set === "vue-icon.mode") await checkIcon(member);
+else if (set) await check(set, member);
 else {
+  await checkIcon("decorative");
+  await checkIcon("named");
   for (const [id, values] of Object.entries({
     variant: ["neutral", "primary", "text"],
     size: ["md", "sm", "xs"],

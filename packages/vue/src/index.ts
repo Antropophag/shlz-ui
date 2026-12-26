@@ -7,6 +7,41 @@ import {
   type VNodeProps,
 } from "vue";
 
+import { iconHref, iconViewBox, type IconName } from "@shlz/icons";
+
+export const ShlzIcon = defineComponent({
+  name: "ShlzIcon",
+  inheritAttrs: false,
+  props: {
+    name: { type: String as PropType<IconName>, required: true },
+    spriteUrl: { type: String, required: true },
+    label: String,
+  },
+  setup(props, { attrs }) {
+    return () => {
+      const label = props.label?.trim();
+      const data = Object.fromEntries(
+        Object.entries(attrs).filter(([key]) => key.startsWith("data-")),
+      );
+      return h(
+        "svg",
+        {
+          ...data,
+          id: attrs.id,
+          class: ["shlz-icon", attrs.class],
+          style: attrs.style,
+          viewBox: iconViewBox(props.name),
+          focusable: "false",
+          ...(label
+            ? { role: "img", "aria-label": label }
+            : { "aria-hidden": "true" }),
+        },
+        [h("use", { href: iconHref(props.spriteUrl, props.name) })],
+      );
+    };
+  },
+});
+
 export type ButtonVariant = "neutral" | "primary" | "text";
 export type ButtonSize = "md" | "sm" | "xs";
 export type ButtonProps = Omit<ButtonHTMLAttributes, "type" | "disabled"> & {
