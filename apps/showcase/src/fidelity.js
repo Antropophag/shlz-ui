@@ -2,6 +2,8 @@ import { tableSorter, tableFilter } from "./table-parts.js";
 import references from "../generated/source-references/manifest.json";
 import { iconHref, iconViewBox } from "@shlz/icons";
 import spriteUrl from "@shlz/icons/sprite.svg?url";
+import clearIconUrl from "../../../packages/icons/dist/icons/close-remove.svg?url";
+import searchIconUrl from "../../../packages/icons/dist/icons/search.svg?url";
 
 import { renderComponentDocumentation } from "./component-docs.js";
 import { snackbarCountdown } from "./snackbar-contours.js";
@@ -15,12 +17,8 @@ const urls = import.meta.glob("../generated/source-references/*.svg", {
 const urlByFile = Object.fromEntries(
   Object.entries(urls).map(([file, url]) => [file.split("/").pop(), url]),
 );
-const iconUrls = import.meta.glob(
-  "../../../packages/icons/dist/icons/{arrow-left-md,arrow-right-md,search,close-remove,close,checkmark,user,filter,sort-asc}.svg",
-  { eager: true, query: "?url", import: "default" },
-);
-const iconUrl = (name) =>
-  Object.entries(iconUrls).find(([file]) => file.endsWith(`/${name}.svg`))?.[1];
+const fieldIcons = { "close-remove": clearIconUrl, search: searchIconUrl };
+const iconUrl = (name) => fieldIcons[name];
 const icon = (name, className = "") =>
   `<svg class="shlz-icon${className ? ` ${className}` : ""}" viewBox="${iconViewBox(name)}" aria-hidden="true"><use href="${iconHref(spriteUrl, name)}"></use></svg>`;
 
