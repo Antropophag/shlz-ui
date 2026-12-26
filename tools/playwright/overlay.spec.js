@@ -95,6 +95,9 @@ const expectOccurrenceSubset = async (page, component, ids, diagnostics) =>
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/?full=1");
+  await page.waitForFunction(
+    () => window.__shlzShowcaseLoader?.state === "ready",
+  );
 });
 
 test("Modal and Drawer occurrence guards classify Showcase and plain HTML roots", async ({
