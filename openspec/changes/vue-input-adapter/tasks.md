@@ -11,4 +11,4 @@
 
 ## 3. Verification
 
-- [ ] 3.1 Run regressions, review the candidate independently for Standards and Spec, address findings and verify delivery.
+- [x] 3.1 Run regressions, review the candidate independently for Standards and Spec, address findings and verify delivery.
