@@ -2,9 +2,7 @@
   "kind": "route",
   "payload": {
     "intent": "Resolve PR #83 review: disable credential persistence in the smoke checkout and preserve the documented negative smoke-selection oracle.",
-    "material": [
-      "permissionsOrSecurity"
-    ],
+    "material": ["permissionsOrSecurity"],
     "materialSignals": {
       "deploymentSemantics": false,
       "destructiveOrIrreversible": false,

@@ -2,9 +2,7 @@
   "kind": "route",
   "payload": {
     "intent": "Correct all thirteen audited rounded-control layout, content-containment, and typography defects in one unmerged PR.",
-    "material": [
-      "publicContract"
-    ],
+    "material": ["publicContract"],
     "materialSignals": {
       "deploymentSemantics": false,
       "destructiveOrIrreversible": false,

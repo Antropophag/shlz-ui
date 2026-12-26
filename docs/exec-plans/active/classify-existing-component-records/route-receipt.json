@@ -2,10 +2,7 @@
   "kind": "route",
   "payload": {
     "intent": "Reconcile unresolved design-source component and composition records with existing repository implementation and ownership evidence, retaining unresolved wherever proof is insufficient.",
-    "material": [
-      "newCapability",
-      "publicContract"
-    ],
+    "material": ["newCapability", "publicContract"],
     "materialSignals": {
       "deploymentSemantics": false,
       "destructiveOrIrreversible": false,
