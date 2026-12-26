@@ -22,6 +22,15 @@ Every icon browser test SHALL wait for the complete catalog before accessing its
 - **WHEN** navigation finishes before catalog rendering
 - **THEN** shared setup waits for the existing 181-card assertion to pass before test-specific DOM reads
 
+### Requirement: Overlay test readiness
+
+Overlay browser tests SHALL wait for Showcase initialization before using Modal and Drawer controllers.
+
+#### Scenario: Navigation finishes before enhancement
+
+- **WHEN** the full document is still loading after navigation
+- **THEN** overlay setup waits for the loader's ready state before running test-specific checks
+
 ### Requirement: Preserve failure reporting
 
 CI SHALL propagate a failing Chromium command without weakening the configured retry policy.
