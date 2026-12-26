@@ -57,7 +57,7 @@ import {
 } from "./composer-showcase.js";
 import tokens from "@shlz/tokens/tokens.json";
 import provenance from "@shlz/tokens/provenance.json";
-import manifest from "@shlz/icons/manifest.json";
+import manifest from "../generated/icon-catalog.json";
 import compatibilityAliases from "@shlz/icons/compatibility-aliases.json";
 import { iconHref, iconViewBox } from "@shlz/icons";
 import spriteUrl from "@shlz/icons/sprite.svg?url";
@@ -205,8 +205,7 @@ const catalogRelationOverrides = new Map([
   ["calendar-sidebar", "delivery-4"],
 ]);
 const relatedTargetByName = new Map(
-  manifest.flatMap(({ name, sourceNames = [] }) => {
-    const sourceName = sourceNames[0];
+  manifest.flatMap(({ name, sourceName }) => {
     const target =
       catalogRelationOverrides.get(name) ??
       aliasTargetByName.get(sourceName) ??
@@ -223,14 +222,16 @@ const catalogManifest = manifest.filter(
 );
 const iconGroups = [...groupBy(catalogManifest, ({ category }) => category)]
   .map(([category, icons]) => {
-    const cards = icons.map(({ name, file, colorMode, comment, variants }) => {
-      const url = Object.entries(iconUrls).find(([source]) =>
-        source.endsWith(file),
-      )?.[1];
-      const aliases = aliasesByTarget.get(name) ?? [];
-      const related = relatedByTarget.get(name) ?? [];
-      return `<figure class="shlz-icon-card" data-icon-name="${name}" data-icon-color-mode="${colorMode}" title="${comment ?? ""}"><img src="${url}" alt=""/><figcaption>${name}<small>${colorMode} · ${variants.length} variant${variants.length === 1 ? "" : "s"}</small>${aliases.length ? `<small>compat: ${aliases.map(({ alias }) => alias).join(", ")}</small>` : ""}${related.map(({ name: relatedName }) => `<small data-icon-related-name="${relatedName}">source variant: ${relatedName}</small>`).join("")}</figcaption></figure>`;
-    });
+    const cards = icons.map(
+      ({ name, file, colorMode, comment, variantCount }) => {
+        const url = Object.entries(iconUrls).find(([source]) =>
+          source.endsWith(file),
+        )?.[1];
+        const aliases = aliasesByTarget.get(name) ?? [];
+        const related = relatedByTarget.get(name) ?? [];
+        return `<figure class="shlz-icon-card" data-icon-name="${name}" data-icon-color-mode="${colorMode}" title="${comment ?? ""}"><img src="${url}" alt=""/><figcaption>${name}<small>${colorMode} · ${variantCount} variant${variantCount === 1 ? "" : "s"}</small>${aliases.length ? `<small>compat: ${aliases.map(({ alias }) => alias).join(", ")}</small>` : ""}${related.map(({ name: relatedName }) => `<small data-icon-related-name="${relatedName}">source variant: ${relatedName}</small>`).join("")}</figcaption></figure>`;
+      },
+    );
     return `<section class="shlz-icon-category"><h3>${category} <small>${icons.length} visual families</small></h3><div class="shlz-icon-grid">${cards.join("")}</div></section>`;
   })
   .join("");

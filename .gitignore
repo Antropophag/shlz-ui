@@ -1,5 +1,6 @@
 node_modules/
 dist/
+/apps/showcase/generated/icon-catalog.json
 coverage/
 test-results/
 playwright-report/
