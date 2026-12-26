@@ -41,7 +41,9 @@
       ],
       "executable_fixtures": [
         "apps/vue-consumer/app.js#vue-input-reference",
-        "apps/vue-consumer/app.js#vue-input-unavailable"
+        "apps/vue-consumer/app.js#vue-input-unavailable",
+        "apps/vue-consumer/app.js#vue-input-alias-0",
+        "apps/vue-consumer/app.js#vue-input-alias-1"
       ],
       "live_consumers": ["apps/vue-consumer/app.js#vue-input-draft"],
       "data_workspace_consumers": [],
@@ -80,7 +82,7 @@
       "measurement": {
         "date": "2026-12-27",
         "surface": "apps/vue-consumer",
-        "method": "Three hydrated native inputs: one controlled Draft and two external fixtures, no unclassified roots.",
+        "method": "Five hydrated native inputs: one controlled Draft, two external fixtures and two adjacent alias fields, no unclassified roots.",
         "source": "tools/playwright-vue/input.spec.js"
       }
     },

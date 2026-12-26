@@ -117,8 +117,7 @@ const InputImplementation = defineComponent({
   },
 });
 
-export const ShlzInput = InputImplementation as unknown as {
-  new (): Omit<InstanceType<typeof InputImplementation>, "$props"> & {
-    $props: InputProps & VNodeProps;
-  } & InputHandle;
-};
+export const ShlzInput = InputImplementation as unknown as new () => Omit<
+  InstanceType<typeof InputImplementation>,
+  "$props"
+> & { $props: InputProps & VNodeProps } & InputHandle;

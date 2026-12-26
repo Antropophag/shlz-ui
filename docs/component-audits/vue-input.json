@@ -18,7 +18,9 @@
   "occurrences": [
     { "id": "vue-input-draft", "kind": "live-consumer" },
     { "id": "vue-input-reference", "kind": "executable-fixture" },
-    { "id": "vue-input-unavailable", "kind": "executable-fixture" }
+    { "id": "vue-input-unavailable", "kind": "executable-fixture" },
+    { "id": "vue-input-alias-0", "kind": "executable-fixture" },
+    { "id": "vue-input-alias-1", "kind": "executable-fixture" }
   ],
   "supportedSizes": ["large", "medium"],
   "supportedStates": [
@@ -64,7 +66,7 @@
         "pass: hover and native click focus measured #EEF0F4 fill and #253D98 focus border at both sizes; application error changes border to #CC1F1F"
       ],
       "runtimeBehavior": [
-        "pass: native input/change, IME sequences, form reset, readonly focus, disabled omission and hydration executed"
+        "pass: native input/change, IME sequences, form reset, readonly focus, disabled omission and isolated edits on adjacent hydrated fields with identical initial errors"
       ]
     },
     "materialStates": [
@@ -79,9 +81,9 @@
     "manualStateWalk": "pass: at 320px checked pointer hover/down, Tab to Run action, Shift+Tab back, Space and Enter submit, 540-character Cyrillic draft without page overflow, 32px invalid border and disabled opacity 0.5"
   },
   "observedCounts": {
-    "classifiedRoots": 3,
+    "classifiedRoots": 5,
     "liveConsumers": 1,
-    "fixtures": 2,
+    "fixtures": 4,
     "unclassified": 0,
     "inertDiagnostics": 0
   },

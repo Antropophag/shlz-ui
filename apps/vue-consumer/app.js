@@ -13,6 +13,7 @@ export function createConsumer(iconSizeProbe = false) {
         });
         const iconProps = ref({ name: "search", spriteUrl, label: "Search" });
         const draft = ref("Initial");
+        const aliases = ref(["", ""]);
         const draftInput = ref(null);
         const draftProps = ref({});
         const edits = [];
@@ -230,6 +231,19 @@ export function createConsumer(iconSizeProbe = false) {
                 error: "Unavailable now",
                 "data-component-audit-id": "vue-input-unavailable",
               }),
+              ...aliases.value.map((value, index) =>
+                h(ShlzInput, {
+                  key: index,
+                  id: `alias-${index}`,
+                  "data-component-audit-id": `vue-input-alias-${index}`,
+                  label: "Alias",
+                  error: value ? "" : "Enter an alias",
+                  modelValue: value,
+                  "onUpdate:modelValue": (next) => {
+                    aliases.value[index] = next;
+                  },
+                }),
+              ),
             ],
           );
       },

@@ -43,6 +43,20 @@ test("hydrated form retains its fields, labels and distinct descriptions", async
   expect(fields.every((item) => item.retained)).toBe(true);
   for (const key of ["label", "description"])
     expect(new Set(fields.map((item) => item[key])).size).toBe(fields.length);
+  const first = page.locator("#alias-0");
+  const second = page.locator("#alias-1");
+  for (const field of [first, second]) {
+    await expect(field).toHaveAccessibleName("Alias");
+    await expect(field).toHaveAccessibleDescription("Enter an alias");
+  }
+  const secondDescription = await second.getAttribute("aria-describedby");
+  await first.fill("Edited");
+  await expect(first).not.toHaveAttribute("aria-invalid");
+  await expect(first).not.toHaveAttribute("aria-describedby");
+  await expect(second).toHaveValue("");
+  await expect(second).toHaveAttribute("aria-invalid", "true");
+  await expect(second).toHaveAttribute("aria-describedby", secondDescription);
+  await expect(second).toHaveAccessibleDescription("Enter an alias");
   const draft = page.locator("#draft");
   await expect(draft).toHaveAccessibleName("Draft");
   await expect(draft).toHaveAccessibleDescription("Short title");
