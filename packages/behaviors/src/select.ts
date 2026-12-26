@@ -78,9 +78,11 @@ export class SelectController {
   }
 
   destroy(): void {
-    this.close();
+    if (this.#abortController.signal.aborted) return;
+    const owner = controllers.get(this.root);
+    if (!owner || owner === this) this.close();
     this.#abortController.abort();
-    controllers.delete(this.root);
+    if (owner === this) controllers.delete(this.root);
   }
 
   setValue(value: string, { emit = false } = {}): void {

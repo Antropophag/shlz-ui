@@ -11,6 +11,9 @@ const auditManifest = await readComponentAuditManifest(
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/?full=1");
+  await page.waitForFunction(
+    () => window.__shlzShowcaseLoader?.state === "ready",
+  );
 });
 
 test("every executable Showcase Select uses the reusable contract", async ({
@@ -394,6 +397,44 @@ test("events, setValue, teardown and ARIA relationship integrity are determinist
     }
   });
   expect(duplicateError).toContain("globally unique ARIA relationship IDs");
+});
+
+test("stale Select teardown leaves its replacement open and registered", async ({
+  page,
+}) => {
+  const state = await page.evaluate(() => {
+    const current = () =>
+      window
+        .__shlzEnhanceSelects()
+        .find(
+          ({ root }) =>
+            root.dataset.componentAuditId === "request-status-empty",
+        );
+    const original = current();
+    original.destroy();
+    const replacement = current();
+    replacement.open();
+    original.destroy();
+    const openAfterStaleDestroy = replacement.expanded;
+    const enhancedAgain = current();
+    const independent = new replacement.constructor(replacement.root);
+    replacement.open();
+    independent.destroy();
+    return {
+      openAfterStaleDestroy,
+      replacementCreated: replacement !== original,
+      replacementPreserved:
+        enhancedAgain === replacement && current() === replacement,
+      replacementExpanded: replacement.expanded,
+    };
+  });
+
+  expect(state).toEqual({
+    openAfterStaleDestroy: true,
+    replacementCreated: true,
+    replacementPreserved: true,
+    replacementExpanded: true,
+  });
 });
 
 test("closed Select remains contained on a narrow viewport", async ({
