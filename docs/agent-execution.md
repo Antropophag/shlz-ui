@@ -34,9 +34,22 @@ The result requires runtime-issued identity, terminal completion, report digest,
 
 `conformance` compares the declared surface with the actual diff from baseline and rejects missing, unexpected, or newly material direct-route work. Push the candidate, open or update a PR targeting `main`, then run `delivery`; it queries Git/GitHub and requires every applicable receipt to bind the same repository, branch, PR, contract, and candidate head.
 
-The user owns merge. Report CI, review threads, checks, limitations, and residual risks; never merge the PR.
+Report CI, review threads, checks, limitations, and residual risks. Leave the PR open by default.
 
 Runtime metrics are reported only when supplied by the runtime. Missing tokens and active context remain `unavailable`; bytes and file counts are labeled observations. Keep raw logs/streams local or in CI and retain no more than eight compact episode receipts in Git.
+
+## User-directed merge
+
+The user owns the decision. After delivery, an agent may execute a merge only on an explicit user instruction identifying the PR or a bounded group of PRs. Implementation approval, readiness and green CI alone do not authorize a merge.
+
+For each PR, immediately before merging:
+
+1. Fetch the target branch and verify its current rules permit delegation. A proposed rule cannot authorize its own adoption. Respect stricter requirements such as human-only release merges.
+2. Confirm the repository, target, open non-draft status and remote head SHA match the reviewed delivery. Verify mergeability, passing required checks for that SHA, required approvals, no unresolved review threads and no actionable feedback.
+3. Use the hosting platform's normal protected merge workflow, pinned to that SHA (`gh pr merge --match-head-commit <sha>`). Never bypass branch protections or push directly to the target.
+4. Read back the remote PR. Confirm `MERGED`, the expected head and target, and report the merge commit before proceeding to the next PR. A queued merge is not a completed merge.
+
+If scope is unclear, the head changes, a gate is pending or blocked, or verification fails, stop and report the blocker.
 
 ## Repository identity compatibility
 
