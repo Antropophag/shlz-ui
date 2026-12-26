@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { execFile } from "node:child_process";
-import { readFile } from "node:fs/promises";
+import { cp, mkdtemp, readFile, rm, symlink } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { promisify } from "node:util";
 import {
   flatten,
@@ -257,7 +259,31 @@ test("sprite symbols retain root paint defaults, definitions, and scoped referen
   }
 });
 
-test("production icon generation is deterministic", async () => {
+async function generationRoot(t) {
+  const root = await mkdtemp(path.join(tmpdir(), "shlz-generate-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  // Only the read-only design input is shared. Never link a dist parent.
+  await symlink(
+    path.resolve("shlz-design-source"),
+    path.join(root, "shlz-design-source"),
+    "junction",
+  );
+  return root;
+}
+
+test("production icon generation is deterministic", async (t) => {
+  const root = await generationRoot(t);
+  for (const input of [
+    "packages/tokens/tokens.json",
+    "packages/tokens/provenance.json",
+    "packages/icons/normalized",
+    "packages/icons/compatibility-aliases.json",
+    "packages/styles/components",
+    "packages/styles/foundation.css",
+    "packages/styles/typography-profiles.css",
+  ]) {
+    await cp(input, path.join(root, input), { recursive: true });
+  }
   const files = [
     "packages/icons/dist/manifest.json",
     "packages/icons/dist/compatibility-aliases.json",
@@ -266,22 +292,25 @@ test("production icon generation is deterministic", async () => {
     "packages/icons/dist/index.d.ts",
   ];
   const before = await Promise.all(files.map((file) => readFile(file, "utf8")));
-  await execFileAsync(process.execPath, ["tools/generate.mjs"]);
-  const after = await Promise.all(files.map((file) => readFile(file, "utf8")));
+  await execFileAsync(process.execPath, [path.resolve("tools/generate.mjs")], {
+    cwd: root,
+  });
+  const after = await Promise.all(
+    files.map((file) => readFile(path.join(root, file), "utf8")),
+  );
   assert.deepEqual(after, before);
 });
 
-test("source references are deterministic raw SVG fixtures", async () => {
-  const before = await generateSourceReferences();
-  const first = await readFile(
+test("source references are deterministic raw SVG fixtures", async (t) => {
+  const root = await generationRoot(t);
+  const tooltipPath = path.join(
+    root,
     "apps/showcase/generated/source-references/tooltip.svg",
-    "utf8",
   );
-  const after = await generateSourceReferences();
-  const second = await readFile(
-    "apps/showcase/generated/source-references/tooltip.svg",
-    "utf8",
-  );
+  const before = await generateSourceReferences(root);
+  const first = await readFile(tooltipPath, "utf8");
+  const after = await generateSourceReferences(root);
+  const second = await readFile(tooltipPath, "utf8");
   assert.deepEqual(after, before);
   assert.equal(second, first);
   assert.match(first, /viewBox="0 440 572 330"/);
