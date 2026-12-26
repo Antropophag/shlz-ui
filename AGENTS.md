@@ -112,7 +112,7 @@ After choosing the direct or OpenSpec workflow, select the smallest materially u
 
 For M/L/XL work, or whenever scope/context growth is uncertain, use the receipt-based execution workflow in `docs/agent-execution.md` after requirements readiness and OpenSpec synthesis. Keep OpenSpec normative; store no more than the compact route-to-delivery receipts under `docs/exec-plans/`. Use isolated execution only for a genuinely useful physical context boundary.
 
-Normal new implementation starts from clean current `origin/main` on a task branch/worktree. An explicitly based episode may instead start from a clean, fully pushed, verified open-PR head; its immutable baseline scopes routing, validation, and review. Both paths end with proportionate validation/review plus an unmerged PR. Never commit or push implementation directly to `main`. Before completion, create conformance and delivery receipts; material scope discovered on a direct route requires re-routing.
+Normal new implementation starts from clean current `origin/main` on a task branch/worktree. An explicitly based episode may instead start from a clean, fully pushed, verified open-PR head; its immutable baseline scopes routing, validation, and review. Both paths deliver a validated, reviewed, open PR. For an explicit user request to merge one or more PRs after delivery, follow [User-directed merge](docs/agent-execution.md#user-directed-merge). Never commit or push implementation directly to `main`. Before completion, create conformance and delivery receipts; material scope discovered on a direct route requires re-routing.
 
 ## Subagent model limit
 
