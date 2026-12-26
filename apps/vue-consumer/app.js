@@ -1,5 +1,5 @@
 import { createSSRApp, defineComponent, h, ref } from "vue";
-import { ShlzButton, ShlzIcon } from "@shlz/vue";
+import { ShlzButton, ShlzIcon, ShlzInput } from "@shlz/vue";
 
 const spriteUrl = "/packages/icons/dist/sprite.svg";
 
@@ -12,7 +12,21 @@ export function createConsumer(iconSizeProbe = false) {
           iconOnly: iconSizeProbe,
         });
         const iconProps = ref({ name: "search", spriteUrl, label: "Search" });
+        const draft = ref("Initial");
+        const aliases = ref(["", ""]);
+        const draftInput = ref(null);
+        const draftProps = ref({});
+        const edits = [];
+        const resetDraft = () => {
+          draft.value = "Initial";
+        };
         expose({
+          setDraft: (value) => {
+            draft.value = value;
+          },
+          setDraftProps: (next) => Object.assign(draftProps.value, next),
+          focusDraft: () => draftInput.value.element.focus(),
+          readDraft: () => ({ value: draft.value, edits }),
           setIconProps: (next) => Object.assign(iconProps.value, next),
           setPresentation: (next) => Object.assign(presentation.value, next),
         });
@@ -38,7 +52,7 @@ export function createConsumer(iconSizeProbe = false) {
               style: "max-width:720px;margin:24px auto;padding:16px",
             },
             [
-              h("h1", "Vue Button and Icon consumer"),
+              h("h1", "Vue form consumer"),
               h(ShlzIcon, {
                 ...iconProps.value,
                 "data-component-audit-id": "icon-vue-search",
@@ -51,16 +65,36 @@ export function createConsumer(iconSizeProbe = false) {
                     "form",
                     {
                       id: "action-form",
+                      onReset: (event) => {
+                        event.preventDefault();
+                        resetDraft();
+                      },
                       onSubmit: (event) => {
                         event.preventDefault();
                         submitted.value++;
                       },
                     },
                     [
-                      h("label", [
-                        "Draft ",
-                        h("input", { name: "draft", value: "Initial" }),
-                      ]),
+                      h(ShlzInput, {
+                        ...draftProps.value,
+                        ref: draftInput,
+                        id: "draft",
+                        name: "draft",
+                        label: "Draft",
+                        placeholder: "Enter a draft",
+                        "data-component-audit-id": "vue-input-draft",
+                        "aria-describedby": "draft-hint",
+                        modelValue: draft.value,
+                        "onUpdate:modelValue": (value) => {
+                          edits.push(["model", value]);
+                          draft.value = value;
+                        },
+                        onInput: (event) =>
+                          edits.push([event.type, event.target.value]),
+                        onChange: (event) =>
+                          edits.push([event.type, event.target.value]),
+                      }),
+                      h("span", { id: "draft-hint" }, "Short title"),
                       visible.value &&
                         action(
                           presentation.value.iconOnly
@@ -177,6 +211,38 @@ export function createConsumer(iconSizeProbe = false) {
                     icon("trailing"),
                   ]),
                 ],
+              ),
+              h(ShlzInput, {
+                label: "Reference",
+                name: "reference",
+                form: "action-form",
+                modelValue: "Fixed",
+                readonly: true,
+                error: "Outdated",
+                size: "medium",
+                "data-component-audit-id": "vue-input-reference",
+              }),
+              h(ShlzInput, {
+                label: "Unavailable",
+                name: "unavailable",
+                form: "action-form",
+                modelValue: "Inactive",
+                disabled: true,
+                error: "Unavailable now",
+                "data-component-audit-id": "vue-input-unavailable",
+              }),
+              ...aliases.value.map((value, index) =>
+                h(ShlzInput, {
+                  key: index,
+                  id: `alias-${index}`,
+                  "data-component-audit-id": `vue-input-alias-${index}`,
+                  label: "Alias",
+                  error: value ? "" : "Enter an alias",
+                  modelValue: value,
+                  "onUpdate:modelValue": (next) => {
+                    aliases.value[index] = next;
+                  },
+                }),
               ),
             ],
           );

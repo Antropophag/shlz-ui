@@ -1,0 +1,83 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "f08edb83f3c8a7e7d4094446bc97d22e46605a03a3edf4f5f9c7becfad32ed0b",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "adapters/vue-input",
+        "content": "- **WHEN** an error appears and is later cleared\n- **THEN** the persistent label remains the accessible name, the error is appended to existing description references only while present, and clearing removes the adapter's invalid state and error reference",
+        "id": "adapters/vue-input::Application-owned form and errors::Description changes",
+        "name": "Description changes",
+        "requirement": "Application-owned form and errors",
+        "requirementContent": "The adapter SHALL forward native form attributes to the input, expose the input as `element`, and render nonblank `error` text as a linked description with `aria-invalid=true`. The application owns validation and the reset value."
+      },
+      {
+        "capability": "adapters/vue-input",
+        "content": "- **WHEN** the application submits named enabled, readonly and disabled fields\n- **THEN** enabled and readonly values participate in FormData, disabled values do not, and only enabled non-readonly fields are editable",
+        "id": "adapters/vue-input::Application-owned form and errors::Form participation",
+        "name": "Form participation",
+        "requirement": "Application-owned form and errors",
+        "requirementContent": "The adapter SHALL forward native form attributes to the input, expose the input as `element`, and render nonblank `error` text as a linked description with `aria-invalid=true`. The application owns validation and the reset value."
+      },
+      {
+        "capability": "adapters/vue-input",
+        "content": "- **WHEN** the consumer handles form reset by restoring its initial model\n- **THEN** the displayed and submitted values match that model without a spurious edit",
+        "id": "adapters/vue-input::Application-owned form and errors::Reset policy",
+        "name": "Reset policy",
+        "requirement": "Application-owned form and errors",
+        "requirementContent": "The adapter SHALL forward native form attributes to the input, expose the input as `element`, and render nonblank `error` text as a linked description with `aria-invalid=true`. The application owns validation and the reset value."
+      },
+      {
+        "capability": "adapters/vue-input",
+        "content": "- **WHEN** two server-rendered fields with errors hydrate with identical props\n- **THEN** their references remain distinct and stable, explicit input IDs are preserved and editing one field does not change the other",
+        "id": "adapters/vue-input::Server-safe form instances::Hydrate adjacent fields",
+        "name": "Hydrate adjacent fields",
+        "requirement": "Server-safe form instances",
+        "requirementContent": "The adapter SHALL render without DOM globals and hydrate matching inputs without replacing the native controls or changing their label and error associations."
+      },
+      {
+        "capability": "adapters/vue-input",
+        "content": "- **WHEN** a user clicks the visible label of an enabled field with a placeholder\n- **THEN** the associated input receives focus and retains its accessible label after text entry",
+        "id": "adapters/vue-input::Typed single-line field::Focus by label",
+        "name": "Focus by label",
+        "requirement": "Typed single-line field",
+        "requirementContent": "`@shlz/vue` SHALL export `ShlzInput` requiring a string `modelValue` and a visible string `label`. Consumers SHALL provide a nonblank label. The adapter SHALL render the documented native label and input composition. Size SHALL be `large` (default, 40px) or `medium` (32px). Type SHALL default to `text` and also support `email`, `password`, `search`, `tel` and `url`."
+      },
+      {
+        "capability": "adapters/vue-input",
+        "content": "- **WHEN** a typed consumer omits the label, supplies a numeric model, requests a checkbox or selects an unsupported size\n- **THEN** type checking rejects the usage",
+        "id": "adapters/vue-input::Typed single-line field::Packed type checking",
+        "name": "Packed type checking",
+        "requirement": "Typed single-line field",
+        "requirementContent": "`@shlz/vue` SHALL export `ShlzInput` requiring a string `modelValue` and a visible string `label`. Consumers SHALL provide a nonblank label. The adapter SHALL render the documented native label and input composition. Size SHALL be `large` (default, 40px) or `medium` (32px). Type SHALL default to `text` and also support `email`, `password`, `search`, `tel` and `url`."
+      },
+      {
+        "capability": "adapters/vue-input",
+        "content": "- **WHEN** a user enters text through an IME\n- **THEN** intermediate composing events reach native listeners without publishing partial model values and the committed string reaches the model once",
+        "id": "adapters/vue-input::Vue editing contract::Composition",
+        "name": "Composition",
+        "requirement": "Vue editing contract",
+        "requirementContent": "The adapter SHALL emit `update:modelValue` with the native string on committed edits, forward native `input` and `change` listeners once per corresponding event, and reflect parent updates without emitting in response."
+      },
+      {
+        "capability": "adapters/vue-input",
+        "content": "- **WHEN** a user edits text and commits by leaving the field\n- **THEN** each input event updates the model once, the native change listener receives the original change event and no extra model update occurs on blur",
+        "id": "adapters/vue-input::Vue editing contract::Ordinary edit and change",
+        "name": "Ordinary edit and change",
+        "requirement": "Vue editing contract",
+        "requirementContent": "The adapter SHALL emit `update:modelValue` with the native string on committed edits, forward native `input` and `change` listeners once per corresponding event, and reflect parent updates without emitting in response."
+      },
+      {
+        "capability": "adapters/vue-input",
+        "content": "- **WHEN** the parent clears or replaces the model\n- **THEN** the displayed value changes without synthetic input, change or model feedback",
+        "id": "adapters/vue-input::Vue editing contract::Parent replacement",
+        "name": "Parent replacement",
+        "requirement": "Vue editing contract",
+        "requirementContent": "The adapter SHALL emit `update:modelValue` with the native string on committed edits, forward native `input` and `change` listeners once per corresponding event, and reflect parent updates without emitting in response."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "fc70eddb9513ce9b5555e609b033e54c155dc4f0bc8bdb9dffcacfbec0f7d29c"
+}

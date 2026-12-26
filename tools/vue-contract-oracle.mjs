@@ -19,7 +19,35 @@ const resolvedModule = await realpath(modulePath);
 const relativeModule = path.relative(root, resolvedModule);
 if (relativeModule.startsWith("..") || path.isAbsolute(relativeModule))
   throw new Error("Oracle target symlink escapes this checkout");
-const { ShlzButton, ShlzIcon } = await import(pathToFileURL(resolvedModule));
+const { ShlzButton, ShlzIcon, ShlzInput } = await import(
+  pathToFileURL(resolvedModule)
+);
+const fieldCases = {
+  type: ["text", "email", "password", "search", "tel", "url"],
+  size: ["large", "medium"],
+  error: ["absent", "present"],
+  disabled: ["false", "true"],
+  readonly: ["false", "true"],
+};
+const checkField = async (key, value) => {
+  assert.ok(ShlzInput && fieldCases[key]?.includes(value));
+  const props = { label: "Draft", modelValue: "Example" };
+  if (key === "error") props.error = value === "present" ? "Required" : "  ";
+  else if (key === "disabled" || key === "readonly")
+    props[key] = value === "true";
+  else props[key] = value;
+  const html = await renderToString(
+    createSSRApp({ render: () => h(ShlzInput, props) }),
+  );
+  assert.match(html, /^<label\b/);
+  assert.match(html, /<input\b[^>]*value="Example"/);
+  assert.ok(html.includes(`type="${props.type ?? "text"}"`));
+  assert.equal(html.includes("shlz-field--medium"), props.size === "medium");
+  assert.equal(html.includes('aria-invalid="true"'), value === "present");
+  assert.equal(html.includes("aria-describedby="), value === "present");
+  assert.equal(/\sdisabled(?:[\s=>])/.test(html), !!props.disabled);
+  assert.equal(/\sreadonly(?:[\s=>])/.test(html), !!props.readonly);
+};
 const checkIcon = async (mode) => {
   assert.ok(ShlzIcon);
   assert.ok(["decorative", "named"].includes(mode));
@@ -80,9 +108,14 @@ const check = async (setId, value) => {
   if (setId === "vue-button.iconOnly")
     assert.equal(html.includes("shlz-button--icon"), value === "true");
 };
-if (set === "vue-icon.mode") await checkIcon(member);
+if (set?.startsWith("vue-input."))
+  await checkField(set.slice("vue-input.".length), member);
+else if (set === "vue-icon.mode") await checkIcon(member);
 else if (set) await check(set, member);
 else {
+  for (const [key, values] of Object.entries(fieldCases)) {
+    for (const value of values) await checkField(key, value);
+  }
   await checkIcon("decorative");
   await checkIcon("named");
   for (const [id, values] of Object.entries({

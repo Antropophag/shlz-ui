@@ -46,7 +46,19 @@ try {
   writeFileSync(
     path.join(dir, "consumer.ts"),
     `import { h, ref } from 'vue';
-import { ShlzIcon } from '@shlz/vue';
+import { ShlzIcon, ShlzInput, type InputProps, type InputHandle } from '@shlz/vue';
+type Field = InstanceType<typeof ShlzInput>['$props'];
+const field: Field = { modelValue: 'draft', label: 'Draft', type: 'text', size: 'medium', name: 'draft', readonly: true, 'onUpdate:modelValue': value => value.trim(), onInput: event => event.preventDefault() };
+const typedField: InputProps = field; h(ShlzInput, typedField);
+const focusInput = (handle: InputHandle) => handle.element?.focus(); void focusInput;
+// @ts-expect-error a visible label is required
+const noLabel: Field = { modelValue: '' }; void noLabel;
+// @ts-expect-error only string values
+const numeric: Field = { ...field, modelValue: 1 }; void numeric;
+// @ts-expect-error not a checkable control
+const checkbox: Field = { ...field, type: 'checkbox' }; void checkbox;
+// @ts-expect-error unsupported size
+const small: Field = { ...field, size: 'small' }; void small;
 type IconProps = InstanceType<typeof ShlzIcon>['$props'];
 const search: IconProps = { name: 'search', spriteUrl: '/icons.svg', label: 'Search' };
 h(ShlzIcon, search);
@@ -102,7 +114,22 @@ const invalid: ButtonVariant = 'loading'; void invalid;
     String.raw`import assert from 'node:assert/strict';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
-import { ShlzButton, ShlzIcon } from '@shlz/vue';
+import { ShlzButton, ShlzIcon, ShlzInput } from '@shlz/vue';
+const fields = () => renderToString(createSSRApp({render: () => ['first','second'].map(id => h(ShlzInput, {id,label:id,modelValue:'a&b',error:'Check', 'aria-describedby':'hint'}))}));
+for (const label of ['', '   ']) {
+  const warnings = [];
+  const app = createSSRApp({render: () => h(ShlzInput, {label, modelValue:''})});
+  app.config.warnHandler = warning => warnings.push(warning);
+  await renderToString(app);
+  assert.ok(warnings.some(warning => warning.includes('custom validator') && warning.includes('label')));
+}
+const markup = await fields();
+assert.equal(markup, await fields());
+const links = [...markup.matchAll(/aria-describedby="hint ([^"]+)"/g)].map(match => match[1]);
+assert.equal(new Set(links).size, 2);
+for (const id of links) assert.ok(markup.includes('id="'+id+'"'));
+assert.match(markup, /value="a&amp;b"/);
+assert.match(markup, /aria-invalid="true"/);
 const image = label => renderToString(createSSRApp({render: () => h(ShlzIcon, {name:'search',spriteUrl:'/icons.svg',label,role:'button',tabindex:0,'aria-labelledby':'wrong',viewBox:'wrong'})}));
 const [hidden, named] = await Promise.all([image('  '), image(' Search ')]);
 assert.match(hidden, /aria-hidden="true"/);
@@ -123,6 +150,7 @@ console.log('Packed Vue consumer: types, server-safe import, SSR and isolated re
   process.stdout.write(
     execFileSync(process.execPath, ["consumer.mjs"], {
       cwd: dir,
+      env: { ...process.env, NODE_ENV: "development" },
       encoding: "utf8",
     }),
   );
