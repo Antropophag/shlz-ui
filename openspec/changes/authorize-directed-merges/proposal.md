@@ -10,7 +10,7 @@ Allow explicit, scoped delegation after delivery. Keep implementation, readiness
 
 ### New Capabilities
 
-- `harness/directed-merge`: user-directed merge execution after PR delivery.
+- `governance/directed-merge`: user-directed merge execution after PR delivery.
 
 ### Modified Capabilities
 
