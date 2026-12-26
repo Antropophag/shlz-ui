@@ -66,8 +66,9 @@ const checkTextarea = async (key, value) => {
   );
   assert.match(html, /^<label\b[^>]*shlz-field--textarea/);
   assert.match(html, /<textarea\b[^>]*>First\nSecond<\/textarea>/);
-  assert.equal(html.includes('aria-invalid="true"'), value === "present");
-  assert.equal(html.includes("aria-describedby="), value === "present");
+  const errorPresent = key === "error" && value === "present";
+  assert.equal(html.includes('aria-invalid="true"'), errorPresent);
+  assert.equal(html.includes("aria-describedby="), errorPresent);
   assert.equal(/\sdisabled(?:[\s=>])/.test(html), !!props.disabled);
   assert.equal(/\sreadonly(?:[\s=>])/.test(html), !!props.readonly);
   assert.equal(html.includes('maxlength="500"'), props.maxlength === 500);
