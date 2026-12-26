@@ -13,6 +13,19 @@ The Browser and visual tests job SHALL run the full Chromium suite with two work
 - **WHEN** the CI command discovers tests with two workers
 - **THEN** it selects the same test identities as the single-worker command and preserves order within each file
 
+### Requirement: Catalog test readiness
+
+Every icon browser test SHALL wait for the complete catalog before accessing its cards, regardless of worker count.
+
+#### Scenario: Deferred catalog rendering
+
+- **WHEN** navigation finishes before catalog rendering
+- **THEN** shared setup waits for the existing 181-card assertion to pass before test-specific DOM reads
+
+### Requirement: Preserve failure reporting
+
+CI SHALL propagate a failing Chromium command without weakening the configured retry policy.
+
 #### Scenario: Browser failure
 
 - **WHEN** a Chromium test exhausts its configured retries

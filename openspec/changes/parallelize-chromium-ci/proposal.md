@@ -19,4 +19,4 @@ None.
 
 ## Impact
 
-Only the CI invocation changes. Runner contention can cause timing regressions; compare identical test selections and verify the full Linux suite. No package, permission, deployment, snapshot or browser coverage changes.
+The worker override affects CI only. All icon browser tests also wait for the existing complete catalog count before inspecting the deferred DOM, including in local runs. Runner contention can cause timing regressions; compare identical test selections and verify the full Linux suite. No package, permission, deployment, snapshot or browser coverage changes.
