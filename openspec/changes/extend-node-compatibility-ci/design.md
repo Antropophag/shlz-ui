@@ -8,7 +8,7 @@ Expose runtime-specific failures on pull requests and main without renaming exis
 
 ## Decisions
 
-Use a separate read-only matrix with fail-fast disabled. Each leg installs from the lock, generates assets, builds packages and runs all unit tests. Reusing the whole Required checks job would change its check name and triple unrelated work; a calendar-only test would miss other runtime differences. Reuse pinned actions and disable credential persistence on checkout.
+Use a separate read-only matrix with fail-fast disabled. Each leg installs from the lock with dependency lifecycle scripts disabled, generates assets, builds packages and runs all unit tests. Reusing the whole Required checks job would change its check name and triple unrelated work; a calendar-only test would miss other runtime differences. A shared composite action would couple the full-history release validation checkout to an unprivileged shallow compatibility checkout. Keep those policies separate and share the existing npm scripts instead. Reuse pinned actions and disable credential persistence on checkout.
 
 ## Risks / Trade-offs
 
