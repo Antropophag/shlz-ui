@@ -421,7 +421,7 @@
         {
           "name": "xls-file",
           "category": "interface",
-          "semanticColors": ["#079455", "white", "#DBDBDB", "#D4D4D8"],
+          "semanticColors": ["white", "#DBDBDB", "#D4D4D8", "#079455"],
           "paintPolicy": "preserved-source-colors"
         },
         {
