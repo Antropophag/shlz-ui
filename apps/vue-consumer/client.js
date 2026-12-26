@@ -9,5 +9,5 @@ const app = createConsumer(
 );
 const consumer = app.mount("#app");
 window.setButtonPresentation = consumer.setPresentation;
-window.setImage = consumer.setImage;
+window.setIconProps = consumer.setIconProps;
 window.consumerHydrated = true;

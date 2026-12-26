@@ -11,9 +11,9 @@ export function createConsumer(iconSizeProbe = false) {
           size: iconSizeProbe ? "xs" : "md",
           iconOnly: iconSizeProbe,
         });
-        const image = ref({ name: "search", spriteUrl, label: "Search" });
+        const iconProps = ref({ name: "search", spriteUrl, label: "Search" });
         expose({
-          setImage: (next) => Object.assign(image.value, next),
+          setIconProps: (next) => Object.assign(iconProps.value, next),
           setPresentation: (next) => Object.assign(presentation.value, next),
         });
         const count = ref(0);
@@ -40,7 +40,7 @@ export function createConsumer(iconSizeProbe = false) {
             [
               h("h1", "Vue Button and Icon consumer"),
               h(ShlzIcon, {
-                ...image.value,
+                ...iconProps.value,
                 "data-component-audit-id": "icon-vue-search",
               }),
               h(

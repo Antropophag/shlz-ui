@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { collectHydrationErrors } from "./hydration.js";
 import {
   readComponentAuditManifest,
   expectClassifiedComponentOccurrences,
@@ -15,12 +16,7 @@ for (const probe of [false, true]) {
   test(`hydrated icon census and button naming (probe=${probe})`, async ({
     page,
   }) => {
-    const errors = [];
-    page.on("console", (message) => {
-      if (["warning", "error"].includes(message.type()))
-        errors.push(message.text());
-    });
-    page.on("pageerror", (error) => errors.push(error.message));
+    const errors = collectHydrationErrors(page);
     await page.goto(probe ? "/?iconSizeProbe=1" : "/");
     await page.waitForFunction(() => window.consumerHydrated);
     const inventory = await expectClassifiedComponentOccurrences(page, {
@@ -98,11 +94,11 @@ test("search geometry matches the plain sprite at 320px and labels update withou
   });
   expect(initial.ink).toEqual(reference);
   const label = "Длинная подпись поиска ".repeat(12).trim();
-  await page.evaluate((value) => window.setImage({ label: value }), label);
+  await page.evaluate((value) => window.setIconProps({ label: value }), label);
   await expect(icon).toHaveAccessibleName(label);
   expect(await geometry()).toEqual(initial);
   await page.evaluate(() =>
-    window.setImage({
+    window.setIconProps({
       name: "arrow-closed",
       spriteUrl: "/packages/icons/dist/sprite.svg?v=2",
       label: "  ",
@@ -116,7 +112,7 @@ test("search geometry matches the plain sprite at 320px and labels update withou
   await expect(icon).toHaveAttribute("aria-hidden", "true");
   await expect(icon).not.toHaveAttribute("role");
   await expect(icon).not.toHaveAttribute("aria-label");
-  await page.evaluate(() => window.setImage({ label: "  Expand  " }));
+  await page.evaluate(() => window.setIconProps({ label: "  Expand  " }));
   await expect(icon).toHaveAccessibleName("Expand");
   await expect(icon).not.toHaveAttribute("aria-hidden");
 });
