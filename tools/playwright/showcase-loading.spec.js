@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { canonicalIconNames } from "@shlz/icons";
+import { inspectComponentOccurrences } from "./component-audit.js";
 
 test("keeps the root shell usable without requesting deferred source evidence", async ({
   page,
@@ -62,6 +63,37 @@ test("loads a direct hash and shares concurrent work", async ({ page }) => {
   await page.goto("/#file-upload-demo");
   await expect(page.locator("#file-upload-demo")).toBeVisible();
   await expect(page).toHaveURL(/#file-upload-demo$/);
+});
+
+test("component inventory joins an existing deferred Showcase load", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.evaluate(() => {
+    window.__SHLZ_SHOWCASE_IMPORT__ = () =>
+      new Promise((resolve) => {
+        window.releaseShowcaseImport = () => {
+          const occurrence = document.createElement("div");
+          occurrence.dataset.componentAuditId = "deferred-showcase-fixture";
+          occurrence.dataset.deferredShowcaseFixture = "";
+          document.body.append(occurrence);
+          resolve();
+        };
+      });
+    void window.__shlzShowcaseLoader.load();
+  });
+
+  const inventoryPromise = inspectComponentOccurrences(page, {
+    occurrences: [{ id: "deferred-showcase-fixture" }],
+    rootSelector: "[data-deferred-showcase-fixture]",
+    legacySelectors: [],
+    diagnosticBoundaries: [],
+  });
+  await page.evaluate(() => window.releaseShowcaseImport());
+
+  await expect(inventoryPromise).resolves.toMatchObject({
+    occurrences: ["deferred-showcase-fixture"],
+  });
 });
 
 test("Icons is a searchable direct destination with the complete catalog", async ({

@@ -6,7 +6,20 @@ export const readComponentAuditManifest = async (manifestUrl) =>
   JSON.parse(await readFile(fileURLToPath(manifestUrl), "utf8"));
 
 export const inspectComponentOccurrences = (page, manifest) =>
-  page.evaluate((contract) => {
+  page.evaluate(async (contract) => {
+    const showcaseLoader = window.__shlzShowcaseLoader;
+    if (showcaseLoader?.state === "loading") {
+      try {
+        await showcaseLoader.load();
+      } catch (error) {
+        throw new Error("Showcase loading failed before component inventory", {
+          cause: error,
+        });
+      }
+    }
+    if (showcaseLoader?.state === "error")
+      throw new Error("Showcase loader is in an error state");
+
     const classifiedIds = new Set(
       contract.occurrences.map((occurrence) => occurrence.id),
     );
