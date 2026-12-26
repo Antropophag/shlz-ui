@@ -36,7 +36,7 @@
     "check:focused": "npm run test:harness && npm run check:openspec",
     "harness": "node tools/harness.mjs",
     "lint": "eslint . && stylelint 'packages/**/*.css' 'apps/**/*.css' && prettier --check .",
-    "check": "npm run check:openspec && npm run generate && npm run test && npm run lint && npm run build && node tools/validate.mjs && npm run test:packages && npm run test:e2e && npm run test:vue",
+    "check": "npm run check:openspec && npm run build && npm run test && npm run lint && node tools/validate.mjs && npm run test:packages && npm run test:e2e && npm run test:vue",
     "format": "prettier --write .",
     "test:vue": "node tools/vue-package-smoke.mjs && playwright test --config playwright.vue.config.js"
   },
