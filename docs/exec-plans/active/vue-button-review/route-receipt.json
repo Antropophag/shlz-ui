@@ -2,9 +2,7 @@
   "kind": "route",
   "payload": {
     "intent": "Resolve PR #93 reviews: enforce supported Vue icon-only Button sizes and deliver ready unmerged PR.",
-    "material": [
-      "publicContract"
-    ],
+    "material": ["publicContract"],
     "materialSignals": {
       "deploymentSemantics": false,
       "destructiveOrIrreversible": false,

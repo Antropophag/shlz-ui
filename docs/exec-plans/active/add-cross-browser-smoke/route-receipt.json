@@ -2,10 +2,7 @@
   "kind": "route",
   "payload": {
     "intent": "Continue add-cross-browser-smoke: run seven existing functional scenarios in Chromium, Firefox and WebKit in a separate CI job while preserving the full Chromium suite.",
-    "material": [
-      "newCapability",
-      "externalAutomation"
-    ],
+    "material": ["newCapability", "externalAutomation"],
     "materialSignals": {
       "deploymentSemantics": false,
       "destructiveOrIrreversible": false,
