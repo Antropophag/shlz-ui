@@ -2,6 +2,8 @@ import { tableSorter, tableFilter } from "./table-parts.js";
 import references from "../generated/source-references/manifest.json";
 import { iconHref, iconViewBox } from "@shlz/icons";
 import spriteUrl from "@shlz/icons/sprite.svg?url";
+import clearIconUrl from "../../../packages/icons/dist/icons/close-remove.svg?url";
+import searchIconUrl from "../../../packages/icons/dist/icons/search.svg?url";
 
 import { renderComponentDocumentation } from "./component-docs.js";
 import { snackbarCountdown } from "./snackbar-contours.js";
@@ -15,12 +17,6 @@ const urls = import.meta.glob("../generated/source-references/*.svg", {
 const urlByFile = Object.fromEntries(
   Object.entries(urls).map(([file, url]) => [file.split("/").pop(), url]),
 );
-const iconUrls = import.meta.glob(
-  "../../../packages/icons/dist/icons/{arrow-left-md,arrow-right-md,search,close-remove,close,checkmark,user,filter,sort-asc}.svg",
-  { eager: true, query: "?url", import: "default" },
-);
-const iconUrl = (name) =>
-  Object.entries(iconUrls).find(([file]) => file.endsWith(`/${name}.svg`))?.[1];
 const icon = (name, className = "") =>
   `<svg class="shlz-icon${className ? ` ${className}` : ""}" viewBox="${iconViewBox(name)}" aria-hidden="true"><use href="${iconHref(spriteUrl, name)}"></use></svg>`;
 
@@ -127,7 +123,7 @@ const inputField = ({
   advanced = false,
   secondary = false,
 } = {}) =>
-  `<label class="shlz-field${size === "medium" ? " shlz-field--medium" : ""}${state ? ` shlz-field--${state}` : ""}"><span class="shlz-field__label">Label</span><span class="shlz-field__control"><input class="shlz-input" ${state === "disabled" ? "disabled" : ""} ${filled ? 'value="Input"' : 'placeholder="Placeholder"'}>${advanced ? `<button class="shlz-field__action" type="button" tabindex="-1" aria-label="Clear"><img class="shlz-field__icon" src="${iconUrl("close-remove")}" alt=""></button>` : ""}</span>${secondary ? '<span class="shlz-field__advanced-actions"><button class="shlz-field__action" type="button">Action</button><button class="shlz-field__action" type="button">Action</button></span>' : ""}</label>`;
+  `<label class="shlz-field${size === "medium" ? " shlz-field--medium" : ""}${state ? ` shlz-field--${state}` : ""}"><span class="shlz-field__label">Label</span><span class="shlz-field__control"><input class="shlz-input" ${state === "disabled" ? "disabled" : ""} ${filled ? 'value="Input"' : 'placeholder="Placeholder"'}>${advanced ? `<button class="shlz-field__action" type="button" tabindex="-1" aria-label="Clear"><img class="shlz-field__icon" src="${clearIconUrl}" alt=""></button>` : ""}</span>${secondary ? '<span class="shlz-field__advanced-actions"><button class="shlz-field__action" type="button">Action</button><button class="shlz-field__action" type="button">Action</button></span>' : ""}</label>`;
 const textareaField = ({ state = "", filled = false, count = false } = {}) =>
   `<label class="shlz-field shlz-field--textarea${state ? ` shlz-field--${state}` : ""}"><span class="shlz-field__label">Label</span><span class="shlz-field__control"><textarea class="shlz-textarea" ${state === "disabled" ? "disabled" : ""} ${state === "error" ? 'aria-invalid="true"' : ""} placeholder="Placeholder">${filled ? "Input text" : ""}</textarea></span>${count || state === "error" ? `<span class="shlz-field__secondary">${state === "error" ? '<span class="shlz-field__message">Error message</span>' : ""}${count ? '<span class="shlz-field__counter">12 / 100</span>' : ""}</span>` : ""}</label>`;
 const chevron = `<svg class="shlz-select__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5 12 15.5 19 8.5"/></svg>`;
@@ -142,7 +138,7 @@ const selectField = ({
   placeholder = "Placeholder",
   value = "Selected option",
 } = {}) =>
-  `<label class="shlz-field shlz-field--select${size === "medium" ? " shlz-field--medium" : ""}${state ? ` shlz-field--${state}` : ""}${multiple ? " shlz-field--multiple" : ""}${status ? " shlz-field--status" : ""}"><span class="shlz-field__label">${label}</span><span class="shlz-field__control">${multiple ? `${filled ? `<span class="shlz-field__chips"><span class="shlz-field__chip">Option 1${status ? "" : `<button class="shlz-field__chip-remove" type="button" tabindex="-1" aria-label="Remove Option 1"><img class="shlz-field__icon" src="${iconUrl("close-remove")}" alt=""></button>`}</span><span class="shlz-field__chip">${status ? "In progress" : `Option 2<button class="shlz-field__chip-remove" type="button" tabindex="-1" aria-label="Remove Option 2"><img class="shlz-field__icon" src="${iconUrl("close-remove")}" alt=""></button>`}</span></span><span class="shlz-field__indicator"><span class="shlz-field__count">3</span>${chevron}</span>` : `<span class="shlz-select shlz-select--placeholder">${placeholder}</span>${chevron}`}` : status ? `${filled ? '<span class="shlz-field__chip">In progress</span>' : `<span class="shlz-select shlz-select--placeholder">${placeholder}</span>`}${chevron}` : search ? `<img class="shlz-field__icon" src="${iconUrl("search")}" alt=""><input class="shlz-input" ${state === "disabled" ? "disabled" : ""} ${filled ? 'value="Search text"' : 'placeholder="Search"'}>` : `<select class="shlz-select" ${state === "disabled" ? "disabled" : ""} ${filled ? "" : "required"}>${filled ? `<option value="selected" selected>${value}</option>` : `<option value="" selected>${placeholder}</option><option value="example">${value}</option>`}</select><span class="shlz-field__indicator" aria-hidden="true">${chevron}</span>`}</span></label>`;
+  `<label class="shlz-field shlz-field--select${size === "medium" ? " shlz-field--medium" : ""}${state ? ` shlz-field--${state}` : ""}${multiple ? " shlz-field--multiple" : ""}${status ? " shlz-field--status" : ""}"><span class="shlz-field__label">${label}</span><span class="shlz-field__control">${multiple ? `${filled ? `<span class="shlz-field__chips"><span class="shlz-field__chip">Option 1${status ? "" : `<button class="shlz-field__chip-remove" type="button" tabindex="-1" aria-label="Remove Option 1"><img class="shlz-field__icon" src="${clearIconUrl}" alt=""></button>`}</span><span class="shlz-field__chip">${status ? "In progress" : `Option 2<button class="shlz-field__chip-remove" type="button" tabindex="-1" aria-label="Remove Option 2"><img class="shlz-field__icon" src="${clearIconUrl}" alt=""></button>`}</span></span><span class="shlz-field__indicator"><span class="shlz-field__count">3</span>${chevron}</span>` : `<span class="shlz-select shlz-select--placeholder">${placeholder}</span>${chevron}`}` : status ? `${filled ? '<span class="shlz-field__chip">In progress</span>' : `<span class="shlz-select shlz-select--placeholder">${placeholder}</span>`}${chevron}` : search ? `<img class="shlz-field__icon" src="${searchIconUrl}" alt=""><input class="shlz-input" ${state === "disabled" ? "disabled" : ""} ${filled ? 'value="Search text"' : 'placeholder="Search"'}>` : `<select class="shlz-select" ${state === "disabled" ? "disabled" : ""} ${filled ? "" : "required"}>${filled ? `<option value="selected" selected>${value}</option>` : `<option value="" selected>${placeholder}</option><option value="example">${value}</option>`}</select><span class="shlz-field__indicator" aria-hidden="true">${chevron}</span>`}</span></label>`;
 const executableSelect = ({
   id,
   label,
