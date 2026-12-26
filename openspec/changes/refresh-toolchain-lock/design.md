@@ -8,7 +8,7 @@ Refresh npm resolutions without changing package exports, introducing overrides 
 
 ## Decisions
 
-Update the exact pin explicitly and resolve the remaining fixes with npm in lock-only mode without lifecycle scripts. Reject forced upgrades and inspect version and integrity changes rather than rebuilding the entire graph. The workspace owns the lock; downstream applications retain their own resolution policy.
+Update the exact pin explicitly and resolve the remaining fixes with npm in lock-only mode without lifecycle scripts. Reject forced upgrades and inspect version and integrity changes rather than rebuilding the entire graph. A broad refresh would change unrelated tools, while overrides would impose transitive constraints even after parent packages update. Neither is needed because the existing ranges admit patched versions. The workspace owns the lock; downstream applications retain their own resolution policy.
 
 ## Risks / Trade-offs
 

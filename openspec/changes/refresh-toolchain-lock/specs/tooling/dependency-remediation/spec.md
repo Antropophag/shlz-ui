@@ -6,12 +6,12 @@ Keep the workspace install free of the reported vulnerable resolutions without r
 
 ### Requirement: Remediate audited workspace resolutions
 
-The locked workspace SHALL eliminate the eleven baseline npm findings without excluding development dependencies or changing published package contracts.
+The locked workspace SHALL eliminate all reported advisories affecting the eleven vulnerable package resolutions at baseline without excluding development dependencies or changing published package contracts.
 
 #### Scenario: Clean workspace install
 
 - **WHEN** a maintainer installs the locked workspace and audits it against the advisory set reported for 1864b3c
-- **THEN** neither the full tree nor the production subset reports any of those findings
+- **THEN** neither the full tree nor the production subset reports any of those advisories
 
 #### Scenario: Consumer compatibility
 
