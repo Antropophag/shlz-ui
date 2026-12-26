@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "feature/vue-input",
+    "commit": "8a2dece1b3c604c2628566b554d4655615a4e7d3",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "feature/vue-input",
+      "headRefOid": "8a2dece1b3c604c2628566b554d4655615a4e7d3",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/118"
+    },
+    "repository": {
+      "checkoutDigest": "978939ec2b080d37abc08c322dd6cafce1ecdf0873da46a9a027b8264851a068",
+      "digest": "db8156b6d0b9f3a642070b14f3e63cb9c7f87b3b75c49ddef0a9c04485f0fbc8",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/feature/vue-input"
+  },
+  "requirementsDigest": "a6246a9796cc8dea345f1dd3c94bf5e72dc8510c2907e337d7666e073e920700",
+  "routeDigest": "18dcf738707794eb0ae5cfe6aa567bd9ec75591e42218ff11376a94dabdd3d7b",
+  "version": 1,
+  "digest": "0f41d747d8214d5a012a945f095dfb1a2761899c893468500f6990c4a000c736"
+}

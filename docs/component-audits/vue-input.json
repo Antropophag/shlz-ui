@@ -1,0 +1,93 @@
+{
+  "component": "vue-input",
+  "authoritativeSource": "shlz-design-source/raw/svg/UI Kit – Basic elements.zip",
+  "referenceSources": [
+    "docs/components/form-controls-source-spec.md",
+    "docs/components/input.md"
+  ],
+  "implementation": [
+    "packages/vue/src/input.ts",
+    "packages/styles/components/field.css"
+  ],
+  "behavior": null,
+  "docs": "docs/components/vue.md",
+  "rootSelector": "input.shlz-input",
+  "legacySelectors": ["input"],
+  "diagnosticBoundaries": ["[inert]"],
+  "diagnosticOccurrenceCount": 0,
+  "occurrences": [
+    { "id": "vue-input-draft", "kind": "live-consumer" },
+    { "id": "vue-input-reference", "kind": "executable-fixture" },
+    { "id": "vue-input-unavailable", "kind": "executable-fixture" }
+  ],
+  "supportedSizes": ["large", "medium"],
+  "supportedStates": [
+    "default",
+    "hover",
+    "focus",
+    "disabled",
+    "readonly",
+    "error",
+    "filled",
+    "placeholder"
+  ],
+  "contentStress": ["long Cyrillic value", "320px viewport", "empty model"],
+  "sourceClaims": [
+    {
+      "claim": "components/Input/variants/ includes 222x40 and 222x32 shells with 20 and 16 radii, #EEF0F4 hover and #253D98 focus border",
+      "classification": "source-fact",
+      "evidence": "shlz-design-source/raw/svg/UI Kit – Basic elements.zip"
+    },
+    {
+      "claim": "The parent owns model, error and reset. Native input owns focus and form participation.",
+      "classification": "repository-decision",
+      "evidence": "docs/components/vue.md"
+    }
+  ],
+  "browserTests": ["tools/playwright-vue/input.spec.js"],
+  "visualSnapshots": [],
+  "evidence": {
+    "source-integrity": "pass: inspected original Input variants inside the Basic elements archive, separate from Input Number",
+    "structural-contract": "pass: packed ESM, SSR and public TS including invalid model, size, type and missing label",
+    "runtime-browser": "pass: typed edits, caret, both composition orderings, reactive changes and reset",
+    "accessibility": "pass: label click and handle focus, descriptions and errors, readonly and disabled semantics, active text contrast",
+    "focused-visual": "pass: measured heights 40/32, radii 20/16, hover fill, focus and invalid borders",
+    "consumer-integration": "pass: controlled Draft and external readonly/disabled fields participate in native FormData according to availability",
+    "responsive-content-stress": "pass: 320px viewport, empty placeholder and 600-character Cyrillic value at both sizes"
+  },
+  "interactionEvidence": {
+    "types": {
+      "staticVisual": [
+        "pass: measured 40/32px shells with 20/16px radii in the Vue consumer"
+      ],
+      "realInteractionVisual": [
+        "pass: hover and native click focus measured #EEF0F4 fill and #253D98 focus border at both sizes; application error changes border to #CC1F1F"
+      ],
+      "runtimeBehavior": [
+        "pass: native input/change, IME sequences, form reset, readonly focus, disabled omission and hydration executed"
+      ]
+    },
+    "materialStates": [
+      "default",
+      "hover",
+      "focus",
+      "error",
+      "readonly",
+      "disabled"
+    ],
+    "browserTest": "tools/playwright-vue/input.spec.js",
+    "manualStateWalk": "pass: at 320px checked pointer hover/down, Tab to Run action, Shift+Tab back, Space and Enter submit, 540-character Cyrillic draft without page overflow, 32px invalid border and disabled opacity 0.5"
+  },
+  "observedCounts": {
+    "classifiedRoots": 3,
+    "liveConsumers": 1,
+    "fixtures": 2,
+    "unclassified": 0,
+    "inertDiagnostics": 0
+  },
+  "findings": [],
+  "acceptedDeviations": [],
+  "knownLimitations": [
+    "Controlled string model only; no Advanced actions, masking or model modifiers. Composition tests use browser-dispatched events, not OS IME automation."
+  ]
+}

@@ -23,6 +23,68 @@
   ],
   "families": [
     {
+      "canonical_name": "Vue Input",
+      "category": "framework-adapters",
+      "implementation_status": "reusable",
+      "audit_status": "VERIFIED",
+      "authoritative_source": [
+        "shlz-design-source/raw/svg/UI Kit – Basic elements.zip"
+      ],
+      "production_implementation": [
+        "packages/vue/src/input.ts",
+        "packages/styles/components/field.css"
+      ],
+      "behavior": [],
+      "docs": [
+        "docs/components/vue.md",
+        "docs/component-audits/vue-input.json"
+      ],
+      "executable_fixtures": [
+        "apps/vue-consumer/app.js#vue-input-reference",
+        "apps/vue-consumer/app.js#vue-input-unavailable"
+      ],
+      "live_consumers": ["apps/vue-consumer/app.js#vue-input-draft"],
+      "data_workspace_consumers": [],
+      "inert_diagnostics": [],
+      "legacy_native_implementations": [],
+      "local_alternatives": [],
+      "scope": [
+        "ShlzInput: large and medium, empty/filled, focus, hover, errors, readonly and disabled, controlled string edits and SSR"
+      ],
+      "known_findings": [],
+      "limitations": [
+        "No Advanced actions or numeric coercion. IME sequences are simulated DOM events."
+      ],
+      "tests": [
+        "tools/playwright-vue/input.spec.js",
+        "tools/vue-contract-oracle.mjs",
+        "tools/vue-package-smoke.mjs"
+      ],
+      "evidence": {
+        "source-integrity": "pass: original Basic elements archive Input variants inspected",
+        "structural-contract": "pass: packed types and server rendering",
+        "runtime-browser": "pass: reactive edits, IME ordering, caret, reset and hydration",
+        "accessibility": "pass: label, error and existing descriptions, focus, disabled and readonly, active text contrast",
+        "focused-visual": "pass: 40/32px heights, hover and focus paints and invalid border",
+        "consumer-integration": "pass: native Draft form with two externally associated controls",
+        "responsive-content-stress": "pass: empty and long Cyrillic values at 320px"
+      },
+      "measured_counts": {
+        "executableShowcase": 0,
+        "liveConsumers": 1,
+        "dataWorkspace": 0,
+        "inertDiagnostics": 0,
+        "legacyNative": 0,
+        "localAlternatives": 0
+      },
+      "measurement": {
+        "date": "2026-12-27",
+        "surface": "apps/vue-consumer",
+        "method": "Three hydrated native inputs: one controlled Draft and two external fixtures, no unclassified roots.",
+        "source": "tools/playwright-vue/input.spec.js"
+      }
+    },
+    {
       "canonical_name": "Vue Icon",
       "category": "framework-adapters",
       "implementation_status": "reusable",

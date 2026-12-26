@@ -9,6 +9,8 @@ import {
 
 import { iconHref, iconViewBox, type IconName } from "@shlz/icons";
 
+export { ShlzInput, type InputProps, type InputHandle } from "./input.js";
+
 export const ShlzIcon = defineComponent({
   name: "ShlzIcon",
   inheritAttrs: false,
