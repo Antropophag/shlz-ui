@@ -168,10 +168,11 @@ export function getMonthMatrix({
 }
 
 export function getWeekdayOrder(locale: string): number[] {
-  const resolved = new Intl.Locale(locale);
-  const weekInfo = (
-    resolved as Intl.Locale & { weekInfo?: { firstDay: number } }
-  ).weekInfo;
+  const resolved = new Intl.Locale(locale) as Intl.Locale & {
+    getWeekInfo?: () => { firstDay: number };
+    weekInfo?: { firstDay: number };
+  };
+  const weekInfo = resolved.getWeekInfo?.() ?? resolved.weekInfo;
   const firstDay = weekInfo?.firstDay ?? 1;
   return Array.from(
     { length: 7 },
