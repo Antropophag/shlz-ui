@@ -76,6 +76,69 @@
       }
     },
     {
+      "canonical_name": "Vue Tag",
+      "category": "framework-adapters",
+      "implementation_status": "reusable",
+      "audit_status": "VERIFIED",
+      "authoritative_source": ["shlz-design-source/raw/svg/Tag.svg"],
+      "production_implementation": [
+        "packages/vue/src/tag.ts",
+        "packages/styles/components/tag.css"
+      ],
+      "behavior": [],
+      "docs": ["docs/components/vue.md", "docs/component-audits/vue-tag.json"],
+      "executable_fixtures": [
+        "apps/vue-consumer/tag.js#vue-tag-filled",
+        "apps/vue-consumer/tag.js#vue-tag-outlined",
+        "apps/vue-consumer/tag.js#vue-tag-long-label",
+        "apps/vue-consumer/tag.js#vue-tag-narrow"
+      ],
+      "live_consumers": ["apps/vue-consumer/tag.js#vue-tag-reactive"],
+      "data_workspace_consumers": [],
+      "inert_diagnostics": [],
+      "legacy_native_implementations": [],
+      "local_alternatives": [],
+      "scope": [
+        "ShlzTag only; filled and outlined text-only presentation",
+        "30px minimum block size with content-owned inline size",
+        "SSR/hydration, reactive slot and variant, long and narrow content"
+      ],
+      "known_findings": [],
+      "limitations": [
+        "Visible concise text is consumer-owned; rich or interactive slot content is unsupported.",
+        "Person Tag, icons, removal, selection, semantic colors, disabled states, truncation and controllers are outside this adapter.",
+        "The pointer-down PNG is horizontally cropped and the 320px section PNG clips the final Tag bottom; measured DOM/paint evidence and dedicated full-state captures remain the proof for those claims."
+      ],
+      "tests": [
+        "tools/playwright-vue/tag.spec.js",
+        "tools/vue-contract-oracle.mjs",
+        "tools/vue-package-smoke.mjs"
+      ],
+      "evidence": {
+        "source-integrity": "pass: Tag.svg directly re-inspected at SHA-256 f94bea181b7233687bab38a3c1d48bcf9b9dba235c1194356558310c49cdf1e4; source-family regression passed",
+        "structural-contract": "pass: packed types, server-safe import, SSR, four-member GREEN oracle and discriminating known-bad RED",
+        "runtime-browser": "pass: 40-test Vue run includes four focused Tag tests; walk reports zero hydration errors, zero hostile calls and three clean mount cycles",
+        "accessibility": "pass: native unfocusable spans, filtered hostile semantics and zero Tag stops among 18 keyboard stops",
+        "focused-visual": "pass: source-backed paint, 30px wide-state geometry, padding, radius and typography",
+        "consumer-integration": "pass: reactive text/variant changes and repeated conditional mount",
+        "responsive-content-stress": "pass: content-owned width and 160x56 narrow wrapping with zero section overflow at 320px"
+      },
+      "measured_counts": {
+        "executableShowcase": 0,
+        "liveConsumers": 1,
+        "dataWorkspace": 0,
+        "inertDiagnostics": 0,
+        "legacyNative": 0,
+        "localAlternatives": 0
+      },
+      "measurement": {
+        "date": "2026-12-28",
+        "surface": "apps/vue-consumer",
+        "method": "Five classified roots: one live consumer, two executable fixtures and two content-stress fixtures; no unclassified, inert diagnostic or legacy/native substitute roots.",
+        "source": "docs/component-audits/vue-tag.json"
+      }
+    },
+    {
       "canonical_name": "Vue Link",
       "category": "framework-adapters",
       "implementation_status": "reusable",

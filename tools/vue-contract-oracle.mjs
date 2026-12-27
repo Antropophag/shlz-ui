@@ -27,6 +27,7 @@ const {
   ShlzInput,
   ShlzTextarea,
   ShlzLink,
+  ShlzTag,
   ShlzRadio,
   ShlzSwitch,
 } = await import(pathToFileURL(resolvedModule));
@@ -101,6 +102,48 @@ const checkAvatar = async (member) => {
   );
   assert.ok(
     markup.includes(kind === "image" ? 'alt="Anna"' : 'aria-label="Anna"'),
+  );
+};
+const tagCases = {
+  variant: ["filled", "outlined"],
+  runtime: ["safe-attrs", "hostile-attrs"],
+};
+const checkTag = async (key, value) => {
+  assert.ok(ShlzTag && tagCases[key]?.includes(value));
+  const outlined = key === "variant" && value === "outlined";
+  const hostile = key === "runtime" && value === "hostile-attrs";
+  const props = {
+    variant: outlined ? "outlined" : "filled",
+    id: "oracle-tag",
+    class: "consumer",
+    style: "vertical-align:middle",
+    "data-probe": "safe",
+    ...(hostile
+      ? {
+          role: "button",
+          tabindex: 0,
+          onClick: () => {
+            throw new Error("hostile listener must be filtered");
+          },
+          onKeydown: () => {
+            throw new Error("hostile listener must be filtered");
+          },
+        }
+      : {}),
+  };
+  const label = outlined ? "По гарантии" : "Новый заказ";
+  const html = await renderToString(
+    createSSRApp({ render: () => h(ShlzTag, props, () => label) }),
+  );
+  assert.match(html, /^<span\b/);
+  assert.equal((html.match(new RegExp(label, "g")) ?? []).length, 1);
+  assert.ok(html.includes('id="oracle-tag"'));
+  assert.ok(html.includes('data-probe="safe"'));
+  assert.ok(html.includes("consumer"));
+  assert.equal(html.includes("shlz-tag--outlined"), outlined);
+  assert.doesNotMatch(
+    html,
+    /role=|tabindex=|onclick|onClick|onkeydown|onKeydown/,
   );
 };
 const linkModes = { anchor: "#draft", unavailable: null, blank: "   " };
@@ -259,6 +302,8 @@ if (set?.startsWith("vue-input."))
 else if (set?.startsWith("vue-textarea."))
   await checkTextarea(set.slice("vue-textarea.".length), member);
 else if (set === "vue-avatar.variant") await checkAvatar(member);
+else if (set?.startsWith("vue-tag."))
+  await checkTag(set.slice("vue-tag.".length), member);
 else if (set === "vue-link.mode") await checkLink(member);
 else if (set?.startsWith("vue-switch."))
   await checkSwitch(set.slice("vue-switch.".length), member);
@@ -276,6 +321,9 @@ else {
     for (const value of values) await checkTextarea(key, value);
   }
   for (const variant of avatarCases) await checkAvatar(variant);
+  for (const [key, values] of Object.entries(tagCases)) {
+    for (const value of values) await checkTag(key, value);
+  }
   for (const mode of Object.keys(linkModes)) await checkLink(mode);
   for (const [key, values] of Object.entries(switchCases)) {
     for (const value of values) await checkSwitch(key, value);

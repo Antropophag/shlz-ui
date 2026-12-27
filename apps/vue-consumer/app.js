@@ -3,6 +3,7 @@ import { ProfileIdentities } from "./identities.js";
 import { FormNavigation } from "./navigation.js";
 import { NotificationSettings } from "./notifications.js";
 import { DeliveryPreferences } from "./delivery.js";
+import { TagExamples } from "./tag.js";
 import {
   ShlzButton,
   ShlzCheckbox,
@@ -46,11 +47,13 @@ export function createConsumer(iconSizeProbe = false) {
         const formNavigation = ref(null);
         const notifications = ref(null);
         const preferences = ref(null);
+        const tags = ref(null);
         expose({
           identities,
           formNavigation,
           notifications,
           preferences,
+          tags,
           setDraft: (value) => {
             draft.value = value;
           },
@@ -101,6 +104,7 @@ export function createConsumer(iconSizeProbe = false) {
             [
               h("h1", "Vue form consumer"),
               h(ProfileIdentities, { ref: identities }),
+              h(TagExamples, { ref: tags }),
               h(FormNavigation, { ref: formNavigation }),
               h(ShlzIcon, {
                 ...iconProps.value,

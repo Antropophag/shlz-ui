@@ -40,13 +40,14 @@
   ],
   "browserTests": ["tools/playwright/status-identity-wave4.spec.js"],
   "visualSnapshots": [],
+  "adapterEvidence": ["docs/component-audits/vue-tag.json"],
   "evidence": {
     "source-integrity": "pass: both generic Tag source variants are mapped",
     "structural-contract": "pass: shared guard separates generic Tag from Person Tag",
     "runtime-browser": "not-applicable: generic Tag is not removable or clickable",
     "accessibility": "pass: visible text owns meaning and the root is absent from tab order",
     "focused-visual": "pass: filled and outlined computed geometry/paint are component-local",
-    "consumer-integration": "not-applicable: no live generic Tag consumer exists",
+    "consumer-integration": "not-applicable: no live non-adapter generic Tag consumer; the Vue consumer is audited separately in vue-tag.json",
     "responsive-content-stress": "pass: long label remains bounded by its narrow consumer container"
   },
   "interactionEvidence": {

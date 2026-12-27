@@ -1,6 +1,6 @@
 # Vue adapter
 
-`@shlz/vue` is an optional, private, packable workspace. It exports `ShlzAvatar`, `ShlzButton`, `ShlzCheckbox`, `ShlzIcon`, `ShlzInput`, `ShlzLink`, `ShlzRadio`, `ShlzSwitch` and `ShlzTextarea`; the remaining adapters are tracked in [issue #92](https://github.com/Antropophag/shlz-ui/issues/92). It is not published to a registry. It supports Vue >=3.5.0 <3.6.0, verified with 3.5.42. No Nuxt module, auto-import integration or independent Nuxt verification is included.
+`@shlz/vue` is an optional, private, packable workspace. It exports `ShlzAvatar`, `ShlzButton`, `ShlzCheckbox`, `ShlzIcon`, `ShlzInput`, `ShlzLink`, `ShlzRadio`, `ShlzSwitch`, `ShlzTag` and `ShlzTextarea`; the remaining adapters are tracked in [issue #92](https://github.com/Antropophag/shlz-ui/issues/92). It is not published to a registry. It supports Vue >=3.5.0 <3.6.0, verified with 3.5.42. No Nuxt module, auto-import integration or independent Nuxt verification is included.
 
 ## Consumer setup
 
@@ -87,6 +87,15 @@ The parent owns validation, reset, persistence, counter display and any announce
 ```
 
 `AvatarProps` requires one `AvatarContent`: short `text` for kind `text`, or a consumer-owned `src` for `image` or `icon`. Pass a numeric size (24, 32 by default, 40 or 64). Omit `label` beside visible identification. Blank labels are decorative; otherwise the trimmed name is on the photo's alt or the text/icon root. The span accepts class, style, id and data attributes, not interaction handlers. Supply a separate control for actions and replace content yourself on load failure. See [Avatar](avatar.md).
+
+## ShlzTag
+
+```vue
+<ShlzTag>Новый заказ</ShlzTag>
+<ShlzTag variant="outlined">По гарантии</ShlzTag>
+```
+
+Import `ShlzTag` from `@shlz/vue` and provide concise visible text through the default slot. The optional `variant` is limited to `filled` (the default) and `outlined`. The adapter renders a non-interactive `.shlz-tag` span and preserves only id, class, style and data attributes. It does not support Person Tag, rich or interactive slot content, icons, removal, selection, semantic colors, disabled states, truncation, tooltips, navigation, controllers or action events. See [Tag](tag.md).
 
 ## ShlzLink
 
