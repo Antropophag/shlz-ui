@@ -1,0 +1,44 @@
+{
+  "kind": "requirements",
+  "payload": {
+    "authorization": "pre-authorized",
+    "change": "vue-link-adapter",
+    "decisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "source",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "architecture",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "link-api",
+        "owner": "agent",
+        "status": "delegated"
+      },
+      {
+        "blocking": true,
+        "id": "ssr",
+        "owner": "agent",
+        "status": "delegated"
+      }
+    ],
+    "intent": "Issue #92 V09: native Vue Link with slot content and unavailable text",
+    "revision": 1
+  },
+  "routeDigest": "8f7e510a3689faeeb32fcbeca7e858955c80b4e3a2819c0184cc4ca6d134a265",
+  "version": 1,
+  "digest": "95b0c4a0e6cc277759d33222b0e93c8f8f6f87ae8233b64dc89d9bca85dd8c2a"
+}
