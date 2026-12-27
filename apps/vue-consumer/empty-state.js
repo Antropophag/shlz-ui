@@ -48,6 +48,7 @@ const matrix = [
   },
   {
     variant: "basic",
+    visualLabel: "  Пустая папка  ",
     visual: () => imageVisual("empty-basic"),
     title: "Ничего не найдено",
     description: "Текст",
@@ -89,6 +90,7 @@ export const EmptyStateExamples = defineComponent({
         {
           key: entry.variant,
           variant: entry.variant,
+          visualLabel: entry.visualLabel,
           headingLevel: 4,
           "data-component-audit-id": `vue-empty-state-${entry.variant}`,
           "data-empty-state-variant": entry.variant,

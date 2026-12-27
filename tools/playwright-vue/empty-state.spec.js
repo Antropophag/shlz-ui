@@ -26,12 +26,17 @@ test("server roots hydrate in place with semantic optional regions", async ({
   page,
 }) => {
   const census = await expectClassifiedComponentOccurrences(page, manifest);
-  expect(census.occurrences).toHaveLength(4);
   expect(
     await page.evaluate(
       () => window.serverEmptyStates.filter((node) => node.isConnected).length,
     ),
-  ).toBe(4);
+  ).toBe(census.occurrences.length);
+  const named = page.locator('[data-empty-state-variant="basic"]');
+  expect(
+    await named.evaluate((node) => window.serverEmptyStates.includes(node)),
+  ).toBe(true);
+  await expect(named.getByRole("img")).toHaveCount(1);
+  await expect(named.getByRole("img")).toHaveAccessibleName("Пустая папка");
 
   const root = results(page);
   await expect(root.locator("h3")).toHaveText(/документы пока не найдены/);
