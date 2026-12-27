@@ -10,7 +10,17 @@ window.serverFields = [...document.querySelectorAll("input.shlz-input")].map(
   }),
 );
 window.serverAvatars = [...document.querySelectorAll(".shlz-avatar")];
+window.serverBadges = [
+  ...document.querySelectorAll(
+    '[data-component-audit-id^="vue-badge-"].shlz-badge, [data-component-audit-id^="vue-badge-"].shlz-badge-dot',
+  ),
+];
+window.serverTags = [...document.querySelectorAll("#tag-examples .shlz-tag")];
 window.serverLinks = [...document.querySelectorAll(".shlz-link")];
+window.serverStatuses = [...document.querySelectorAll(".shlz-status")];
+window.serverRequestStatus = document.querySelector(
+  '[data-component-audit-id="vue-status-request"]',
+);
 window.serverSwitches = [
   ...document.querySelectorAll("input.shlz-switch__input"),
 ];
@@ -55,7 +65,10 @@ window.agreementForm = {
   read: consumer.readAgreement,
 };
 window.identities = consumer.identities;
+window.badges = consumer.badges;
+window.tags = consumer.tags;
 window.formNavigation = consumer.formNavigation;
+window.requestStatus = consumer.requestStatus;
 window.preferences = consumer.preferences;
 window.notificationSettings = consumer.notifications;
 window.emptyState = consumer.emptyState;

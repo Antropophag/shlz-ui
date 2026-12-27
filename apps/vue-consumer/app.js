@@ -1,8 +1,11 @@
 import { createSSRApp, defineComponent, h, ref } from "vue";
 import { ProfileIdentities } from "./identities.js";
+import { BadgeExamples } from "./badge.js";
 import { FormNavigation } from "./navigation.js";
+import { RequestStatus } from "./status.js";
 import { NotificationSettings } from "./notifications.js";
 import { DeliveryPreferences } from "./delivery.js";
+import { TagExamples } from "./tag.js";
 import { EmptyStateExamples } from "./empty-state.js";
 import {
   ShlzButton,
@@ -44,15 +47,21 @@ export function createConsumer(iconSizeProbe = false) {
           agreement.value = false;
         };
         const identities = ref(null);
+        const badges = ref(null);
         const formNavigation = ref(null);
+        const requestStatus = ref(null);
         const notifications = ref(null);
         const preferences = ref(null);
+        const tags = ref(null);
         const emptyState = ref(null);
         expose({
           identities,
+          badges,
           formNavigation,
+          requestStatus,
           notifications,
           preferences,
+          tags,
           emptyState,
           setDraft: (value) => {
             draft.value = value;
@@ -108,7 +117,10 @@ export function createConsumer(iconSizeProbe = false) {
                 "Vue form consumer",
               ),
               h(ProfileIdentities, { ref: identities }),
+              h(TagExamples, { ref: tags }),
               h(FormNavigation, { ref: formNavigation }),
+              h(RequestStatus, { ref: requestStatus }),
+              h(BadgeExamples, { ref: badges }),
               h(ShlzIcon, {
                 ...iconProps.value,
                 "data-component-audit-id": "icon-vue-search",

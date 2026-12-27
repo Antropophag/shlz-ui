@@ -1,0 +1,107 @@
+{
+  "component": "vue-badge",
+  "authoritativeSource": "shlz-design-source/raw/svg/Bage.svg",
+  "referenceSources": ["docs/components/badge.md"],
+  "implementation": [
+    "packages/vue/src/badge.ts",
+    "packages/styles/components/status-badge.css"
+  ],
+  "behavior": null,
+  "docs": "docs/components/vue.md",
+  "rootSelector": ".shlz-badge, .shlz-badge-dot",
+  "legacySelectors": [],
+  "diagnosticBoundaries": ["[inert]"],
+  "diagnosticOccurrenceCount": 0,
+  "occurrences": [
+    { "id": "vue-badge-reactive", "kind": "live-consumer" },
+    { "id": "vue-badge-contextual", "kind": "live-consumer" },
+    { "id": "vue-badge-small-blue-compact", "kind": "executable-fixture" },
+    { "id": "vue-badge-small-blue-regular", "kind": "content-stress-fixture" },
+    { "id": "vue-badge-small-invert-compact", "kind": "executable-fixture" },
+    {
+      "id": "vue-badge-small-invert-regular",
+      "kind": "content-stress-fixture"
+    },
+    { "id": "vue-badge-small-neutral-compact", "kind": "executable-fixture" },
+    {
+      "id": "vue-badge-small-neutral-regular",
+      "kind": "content-stress-fixture"
+    },
+    { "id": "vue-badge-medium-blue-compact", "kind": "executable-fixture" },
+    { "id": "vue-badge-medium-blue-regular", "kind": "content-stress-fixture" },
+    { "id": "vue-badge-medium-invert-compact", "kind": "executable-fixture" },
+    {
+      "id": "vue-badge-medium-invert-regular",
+      "kind": "content-stress-fixture"
+    },
+    { "id": "vue-badge-medium-neutral-compact", "kind": "executable-fixture" },
+    {
+      "id": "vue-badge-medium-neutral-regular",
+      "kind": "content-stress-fixture"
+    },
+    { "id": "vue-badge-dot-blue", "kind": "executable-fixture" },
+    { "id": "vue-badge-dot-neutral", "kind": "executable-fixture" }
+  ],
+  "supportedSizes": ["count-small-16", "count-medium-23", "dot-10"],
+  "supportedStates": [
+    "count-blue",
+    "count-invert",
+    "count-neutral",
+    "dot-blue",
+    "dot-neutral",
+    "named-count",
+    "contextual-count"
+  ],
+  "contentStress": ["three-character count", "320px viewport"],
+  "sourceClaims": [
+    {
+      "classification": "source-fact",
+      "claim": "Bage.svg records 16px and 23px count families, compact circular and wider count geometry, blue/inverted/neutral paints, and a distinct dot family",
+      "evidence": "shlz-design-source/raw/svg/Bage.svg"
+    },
+    {
+      "classification": "repository-decision",
+      "claim": "The adapter derives compact geometry from one trimmed Unicode code point and leaves formatting, context, interaction and announcements to the application",
+      "evidence": "openspec/changes/vue-badge-adapter/specs/adapters/vue-badge/spec.md"
+    }
+  ],
+  "browserTests": ["tools/playwright-vue/badge.spec.js"],
+  "visualSnapshots": [],
+  "evidence": {
+    "source-integrity": "pass: Bage.svg matches upstream blob d918b661d613bab4ef7e4b441e0266e8cd63cd5a; Badge source and CSS tests passed",
+    "structural-contract": "pass: packed public declarations, exports, SSR and closed-set oracle",
+    "runtime-browser": "pass: matching hydration and reactive count/dot replacement",
+    "accessibility": "pass: named and contextual counts, hidden dot and filtered interaction attributes",
+    "focused-visual": "pass: measured geometry, paints and fractional border against a native CSS probe",
+    "consumer-integration": "pass: 14 fixtures and two live consumer roots classified",
+    "responsive-content-stress": "pass: 320px layout and three-character count expansion"
+  },
+  "interactionEvidence": {
+    "types": {
+      "staticVisual": [
+        "pass: inspected compact and regular counts and both dot tones at 320px and 1440px"
+      ],
+      "realInteractionVisual": [
+        "not-applicable: Badge owns no interactive states"
+      ],
+      "runtimeBehavior": [
+        "not-applicable: Badge owns no activation or interaction behavior; its parent owns reactive presentation and context"
+      ]
+    },
+    "materialStates": [],
+    "browserTest": "tools/playwright-vue/badge.spec.js",
+    "manualStateWalk": "pass: inspected the complete 320px and desktop matrices; changed count to dot and restored count without stale label or clipping"
+  },
+  "observedCounts": {
+    "classifiedRoots": 16,
+    "liveConsumers": 2,
+    "fixtures": 14,
+    "unclassified": 0,
+    "inertDiagnostics": 0
+  },
+  "findings": [],
+  "acceptedDeviations": [],
+  "knownLimitations": [
+    "Application owns count formatting, localization, business meaning and announcement policy."
+  ]
+}

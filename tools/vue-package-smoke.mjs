@@ -46,7 +46,7 @@ try {
   writeFileSync(
     path.join(dir, "consumer.ts"),
     String.raw`import { h, ref } from 'vue';
-import { ShlzCheckbox, ShlzIcon, ShlzInput, ShlzTextarea, type CheckboxProps, type CheckboxHandle, type InputProps, type InputHandle, type TextareaProps, type TextareaHandle } from '@shlz/vue';
+import { ShlzCheckbox, ShlzIcon, ShlzInput, ShlzStatus, ShlzTextarea, type CheckboxProps, type CheckboxHandle, type InputProps, type InputHandle, type StatusHandle, type StatusPaint, type StatusProps, type TextareaProps, type TextareaHandle } from '@shlz/vue';
 import { ShlzEmptyState, type EmptyStateHandle, type EmptyStateHeadingLevel, type EmptyStateProps, type EmptyStateSlots, type EmptyStateVariant } from '@shlz/vue';
 const emptyVariants: EmptyStateVariant[] = ['fluid', 'simple', 'customize', 'basic'];
 const emptyLevels: EmptyStateHeadingLevel[] = [2, 3, 4, 5, 6];
@@ -74,6 +74,7 @@ import { ShlzRadio, type RadioProps, type RadioHandle } from '@shlz/vue';
 import { ShlzSwitch, type SwitchProps, type SwitchHandle } from '@shlz/vue';
 import { ShlzLink, type LinkProps, type LinkHandle } from '@shlz/vue';
 import { ShlzAvatar, type AvatarContent, type AvatarProps } from '@shlz/vue';
+import { ShlzTag, type TagProps, type TagVariant } from '@shlz/vue';
 type Identity = InstanceType<typeof ShlzAvatar>['$props'];
 const initials: AvatarContent = {kind:'text',text:'АП'};
 const identity: Identity = {content:initials, label:'Анна Петрова',size:24};
@@ -86,6 +87,46 @@ const ambiguous: Identity = {content:{kind:'text',text:'A',src:'avatar.svg'}}; v
 const unsupported: Identity = {content:{kind:'badge'}}; void unsupported;
 // @ts-expect-error unsupported diameter
 const wrongDiameter: Identity = {...identity,size:48}; void wrongDiameter;
+import { ShlzBadge, type BadgeProps, type BadgeSize, type BadgeCountTone, type BadgeDotTone } from '@shlz/vue';
+void ShlzBadge;
+const badgeSizes: BadgeSize[] = ['small', 'medium'];
+const badgeCountTones: BadgeCountTone[] = ['blue', 'invert', 'neutral'];
+const badgeDotTones: BadgeDotTone[] = ['blue', 'neutral'];
+const badges: BadgeProps[] = [
+  {content:'1'},
+  ...badgeSizes.flatMap(size => badgeCountTones.map(tone => ({kind:'count' as const,content:'128',size,tone}))),
+  ...badgeDotTones.map(tone => ({kind:'dot' as const,tone})),
+]; void badges;
+// @ts-expect-error count content is required
+const badgeMissingCount: BadgeProps = {kind:'count'}; void badgeMissingCount;
+// @ts-expect-error dot rejects count content
+const badgeDotContent: BadgeProps = {kind:'dot',content:'1'}; void badgeDotContent;
+// @ts-expect-error dot rejects count size
+const badgeDotSize: BadgeProps = {kind:'dot',size:'small'}; void badgeDotSize;
+// @ts-expect-error dot rejects count-only invert paint
+const badgeDotInvert: BadgeProps = {kind:'dot',tone:'invert'}; void badgeDotInvert;
+// @ts-expect-error dot rejects a count label
+const badgeDotLabel: BadgeProps = {kind:'dot',label:'Unread'}; void badgeDotLabel;
+// @ts-expect-error count rejects unsupported size
+const badgeBadSize: BadgeProps = {content:'1',size:'large'}; void badgeBadSize;
+// @ts-expect-error count rejects unsupported tone
+const badgeBadTone: BadgeProps = {content:'1',tone:'green'}; void badgeBadTone;
+type Tag = InstanceType<typeof ShlzTag>['$props'];
+const tagVariant: TagVariant = 'outlined';
+const tag: Tag = { variant: tagVariant, id: 'packed-tag', class: 'consumer', style: 'vertical-align:middle', 'data-probe': 'safe' };
+const typedTag: TagProps = tag; h(ShlzTag, typedTag, () => 'По гарантии');
+// @ts-expect-error variants are limited to the source-backed pair
+const invalidTagVariant: Tag = { variant: 'selected' }; void invalidTagVariant;
+// @ts-expect-error Tag does not own interaction actions
+const interactiveTag: Tag = { onClick: () => undefined }; void interactiveTag;
+// @ts-expect-error generic Tag has no disabled state
+const disabledTag: Tag = { disabled: true }; void disabledTag;
+// @ts-expect-error generic Tag is text only
+const iconTag: Tag = { icon: 'search' }; void iconTag;
+// @ts-expect-error generic Tag does not expose removal
+const removableTag: Tag = { removable: true }; void removableTag;
+// @ts-expect-error generic Tag does not own selection
+const modelTag: Tag = { modelValue: true }; void modelTag;
 type Destination = InstanceType<typeof ShlzLink>['$props'];
 const destination: Destination = {href:'#preferences', rel:'noopener', target:'_self', onClick: e=>e.preventDefault()};
 const typedLink: LinkProps = destination; h(ShlzLink, typedLink, ()=>'Settings');
@@ -156,6 +197,20 @@ h(ShlzIcon, search);
 const unknownIcon: IconProps = { name: 'not-an-shlz-icon', spriteUrl: '/icons.svg' }; void unknownIcon;
 // @ts-expect-error the application supplies the sprite URL
 const missingSprite: IconProps = { name: 'search' }; void missingSprite;
+type PublicStatus = InstanceType<typeof ShlzStatus>['$props'];
+const statusPaint: StatusPaint = 'bright-green';
+const status: PublicStatus = { text: 'Выполнено', paint: statusPaint };
+const typedStatus: StatusProps = status; h(ShlzStatus, typedStatus);
+h(ShlzStatus, { text: 'По умолчанию' });
+const statusRef = ref<InstanceType<typeof ShlzStatus> | null>(null);
+const statusElement: HTMLSpanElement | null | undefined = statusRef.value?.element; void statusElement;
+const inspectStatus = (handle: StatusHandle) => handle.element?.getBoundingClientRect(); void inspectStatus;
+// @ts-expect-error Status supports only the closed source-backed paint union.
+const unsupportedStatusPaint: PublicStatus = { text: 'Ошибка', paint: 'red' }; void unsupportedStatusPaint;
+// @ts-expect-error Status text is required and must be a string.
+const numericStatusText: PublicStatus = { text: 42 }; void numericStatusText;
+// @ts-expect-error Status text is required.
+const missingStatusText: PublicStatus = { paint: 'green' }; void missingStatusText;
 import { ShlzButton, type ButtonHandle, type ButtonVariant, type ButtonSize } from '@shlz/vue';
 const buttonRef = ref<InstanceType<typeof ShlzButton> | null>(null);
 const native: HTMLButtonElement | null | undefined = buttonRef.value?.element; void native;
@@ -204,7 +259,7 @@ const invalid: ButtonVariant = 'loading'; void invalid;
     String.raw`import assert from 'node:assert/strict';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
-import { ShlzButton, ShlzCheckbox, ShlzEmptyState, ShlzIcon, ShlzInput, ShlzTextarea } from '@shlz/vue';
+import { ShlzButton, ShlzCheckbox, ShlzEmptyState, ShlzIcon, ShlzInput, ShlzStatus, ShlzTextarea } from '@shlz/vue';
 const fields = () => renderToString(createSSRApp({render: () => ['first','second'].map(id => h(ShlzInput, {id,label:id,modelValue:'a&b',error:'Check', 'aria-describedby':'hint'}))}));
 const textareas = () => renderToString(createSSRApp({render: () => ['first','second'].map(id => h(ShlzTextarea, {id,label:id,modelValue:'a&b\nsecond',error:'Check', 'aria-describedby':'hint', maxlength:500}))}));
 for (const label of ['', '   ']) {
@@ -221,13 +276,51 @@ assert.equal(new Set(links).size, 2);
 for (const id of links) assert.ok(markup.includes('id="'+id+'"'));
 assert.match(markup, /value="a&amp;b"/);
 assert.match(markup, /aria-invalid="true"/);
-import { ShlzRadio, ShlzSwitch, ShlzLink, ShlzAvatar } from '@shlz/vue';
+import { ShlzRadio, ShlzSwitch, ShlzLink, ShlzAvatar, ShlzBadge, ShlzTag } from '@shlz/vue';
 const renderAvatar = (content,label) => renderToString(createSSRApp({render:()=>h(ShlzAvatar,{content,label,role:'button',tabindex:0})}));
 const marker = await renderAvatar({kind:'text',text:'A&B'},' Anna ');
 assert.match(marker,/shlz-avatar--32/); assert.match(marker,/aria-label="Anna"/); assert.match(marker,/A&amp;B/);
 assert.doesNotMatch(marker,/button|tabindex/);
 const portrait = await renderAvatar({kind:'image',src:'/photo.jpg'},'Anna');
 assert.match(portrait,/alt="Anna"/); assert.doesNotMatch(portrait,/aria-label/);
+const renderBadge = props => renderToString(createSSRApp({render:()=>h(ShlzBadge,{...props,role:'status',tabindex:0,'aria-live':'polite',onClick:()=>{}})}));
+const badgeWarnings = async props => {
+  const warnings = [];
+  const app = createSSRApp({render:()=>h(ShlzBadge,props)});
+  app.config.warnHandler = message => warnings.push(message);
+  await renderToString(app);
+  return warnings;
+};
+assert.match((await badgeWarnings({})).join(' '), /custom validator.*kind/);
+assert.match((await badgeWarnings({content:'   '})).join(' '), /custom validator.*content/);
+assert.deepEqual(await badgeWarnings({kind:'dot'}), []);
+for (const conflict of [{content:'7'}, {size:'medium'}, {label:'Unread'}, {tone:'invert'}]) {
+  const invalidDot = {kind:'dot', ...conflict};
+  assert.match((await badgeWarnings(invalidDot)).join(' '), /custom validator/);
+}
+const countBadge = await renderBadge({content:'128',size:'medium',tone:'invert',label:' 128 unread '});
+assert.match(countBadge,/^<span /); assert.match(countBadge,/shlz-badge--lg/); assert.match(countBadge,/shlz-badge--invert/); assert.match(countBadge,/aria-label="128 unread"/); assert.match(countBadge,/>128<\/span>$/);
+assert.doesNotMatch(countBadge,/role=|tabindex=|aria-live|onClick/);
+const dotBadge = await renderBadge({kind:'dot',tone:'neutral'});
+assert.match(dotBadge,/shlz-badge-dot--neutral/); assert.match(dotBadge,/aria-hidden="true"/); assert.match(dotBadge,/><\/span>$/);
+const packedBadgeVariants = ['small','medium'].flatMap(size => ['blue','invert','neutral'].flatMap(tone => ['8','128'].map(content => ({content,size,tone})))).concat([{kind:'dot',tone:'blue'},{kind:'dot',tone:'neutral'}]);
+const renderBadgeMatrix = () => renderToString(createSSRApp({render:()=>h('main',packedBadgeVariants.map(props=>h(ShlzBadge,props)))}));
+const packedBadgeMarkup = await renderBadgeMatrix();
+assert.equal(packedBadgeMarkup,await renderBadgeMatrix());
+assert.equal((packedBadgeMarkup.match(/class="shlz-badge(?: |")/g) ?? []).length,12);
+assert.equal(
+  (packedBadgeMarkup.match(/class="[^"]*\bshlz-badge-dot\b[^"]*"/g) ?? [])
+    .length,
+  2,
+);
+const renderTag = (props,label) => renderToString(createSSRApp({render:()=>h(ShlzTag,props,()=>label)}));
+const [filledTag,outlinedTag] = await Promise.all([
+  renderTag({id:'packed-tag',class:'consumer',style:'vertical-align:middle','data-probe':'safe',role:'button',tabindex:0,onClick:()=>undefined},'Новый заказ'),
+  renderTag({variant:'outlined'},'По гарантии'),
+]);
+assert.match(filledTag,/^<span /); assert.match(filledTag,/class="shlz-tag consumer"/); assert.match(filledTag,/id="packed-tag"/); assert.match(filledTag,/data-probe="safe"/);
+assert.doesNotMatch(filledTag,/role=|tabindex=|onclick|onClick/); assert.equal((filledTag.match(/Новый заказ/g) ?? []).length,1);
+assert.match(outlinedTag,/class="shlz-tag shlz-tag--outlined"/); assert.equal((outlinedTag.match(/По гарантии/g) ?? []).length,1);
 const renderLink = href => renderToString(createSSRApp({render:()=>h(ShlzLink,{href,rel:'noopener',target:'_self',tabindex:0,role:'button',disabled:true,'aria-disabled':'true'},()=> 'A & B')}));
 const [anchorMarkup,spanMarkup] = await Promise.all([renderLink('#draft'),renderLink(null)]);
 assert.doesNotMatch(anchorMarkup,/disabled|role=/);
@@ -268,6 +361,14 @@ assert.match(named, /aria-label="Search"/);
 assert.doesNotMatch(named, /aria-hidden|wrong/);
 assert.ok(named.includes('href="/icons.svg#shlz-icon-search"'));
 assert.ok(named.includes('viewBox="0 0 24 24"'));
+const statusPaints = ['blue','green','bright-green','source-blue','orange','purple','cyan','pink','neutral'];
+const statusMarkup = await renderToString(createSSRApp({render:()=>h('main',statusPaints.map(paint=>h(ShlzStatus,{text:paint === 'blue' ? '<По умолчанию>' : paint,...(paint === 'blue' ? {} : {paint}),id:'status-'+paint,class:'packed-consumer',role:'status','aria-live':'polite',tabindex:0,onClick:()=>{},'data-packed':paint})))}));
+assert.equal((statusMarkup.match(/class="shlz-status/g) ?? []).length,9);
+assert.match(statusMarkup,/&lt;По умолчанию&gt;/);
+assert.match(statusMarkup,/class="shlz-status packed-consumer"/);
+for (const paint of statusPaints.slice(1)) assert.match(statusMarkup,new RegExp('shlz-status--'+paint));
+for (const forwarded of ['id="status-blue"','data-packed="blue"']) assert.match(statusMarkup,new RegExp(forwarded));
+for (const filtered of [' role=',' aria-live=',' tabindex=',' onClick=']) assert.doesNotMatch(statusMarkup,new RegExp(filtered));
 assert.equal(typeof window, 'undefined'); assert.equal(typeof document, 'undefined');
 const render = (label, props={}) => renderToString(createSSRApp({render: () => h(ShlzButton, props, () => label)}));
 const [a,b] = await Promise.all([render('First'), render('Second', {variant:'primary',size:'sm',disabled:true,'aria-label':'Save',class:'custom'})]);
