@@ -26,6 +26,7 @@ const {
   ShlzInput,
   ShlzTextarea,
   ShlzRadio,
+  ShlzSwitch,
 } = await import(pathToFileURL(resolvedModule));
 const fieldCases = {
   type: ["text", "email", "password", "search", "tel", "url"],
@@ -77,6 +78,27 @@ const checkTextarea = async (key, value) => {
   assert.equal(/\sdisabled(?:[\s=>])/.test(html), !!props.disabled);
   assert.equal(/\sreadonly(?:[\s=>])/.test(html), !!props.readonly);
   assert.equal(html.includes('maxlength="500"'), props.maxlength === 500);
+};
+const switchCases = {
+  size: ["medium", "small"],
+  modelValue: ["true", "false"],
+  disabled: ["true", "false"],
+};
+const checkSwitch = async (key, value) => {
+  assert.ok(ShlzSwitch && switchCases[key]?.includes(value));
+  const props = {
+    label: "Alerts",
+    modelValue: false,
+    [key]: key === "size" ? value : value === "true",
+  };
+  const html = await renderToString(
+    createSSRApp({ render: () => h(ShlzSwitch, props) }),
+  );
+  assert.match(html, /<input\b[^>]*type="checkbox"/);
+  assert.match(html, /role="switch"/);
+  assert.equal(html.includes("shlz-switch__input--sm"), props.size === "small");
+  assert.equal(/\schecked(?:[\s=>])/.test(html), props.modelValue);
+  assert.equal(/\sdisabled(?:[\s=>])/.test(html), !!props.disabled);
 };
 const radioCases = {
   selection: ["matched", "other", "empty"],
@@ -188,6 +210,8 @@ if (set?.startsWith("vue-input."))
   await checkField(set.slice("vue-input.".length), member);
 else if (set?.startsWith("vue-textarea."))
   await checkTextarea(set.slice("vue-textarea.".length), member);
+else if (set?.startsWith("vue-switch."))
+  await checkSwitch(set.slice("vue-switch.".length), member);
 else if (set?.startsWith("vue-radio."))
   await checkRadio(set.slice("vue-radio.".length), member);
 else if (set?.startsWith("vue-checkbox."))
@@ -200,6 +224,9 @@ else {
   }
   for (const [key, values] of Object.entries(textareaCases)) {
     for (const value of values) await checkTextarea(key, value);
+  }
+  for (const [key, values] of Object.entries(switchCases)) {
+    for (const value of values) await checkSwitch(key, value);
   }
   for (const [key, values] of Object.entries(radioCases)) {
     for (const value of values) await checkRadio(key, value);

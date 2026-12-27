@@ -9,6 +9,9 @@ window.serverFields = [...document.querySelectorAll("input.shlz-input")].map(
     description: node.getAttribute("aria-describedby"),
   }),
 );
+window.serverSwitches = [
+  ...document.querySelectorAll("input.shlz-switch__input"),
+];
 window.serverRadios = [...document.querySelectorAll("input.shlz-radio")];
 window.serverCheckboxes = [
   ...document.querySelectorAll("input.shlz-checkbox"),
@@ -47,4 +50,5 @@ window.agreementForm = {
   read: consumer.readAgreement,
 };
 window.preferences = consumer.preferences;
+window.notificationSettings = consumer.notifications;
 window.consumerHydrated = true;

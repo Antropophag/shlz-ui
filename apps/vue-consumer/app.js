@@ -1,4 +1,5 @@
 import { createSSRApp, defineComponent, h, ref } from "vue";
+import { NotificationSettings } from "./notifications.js";
 import { DeliveryPreferences } from "./delivery.js";
 import {
   ShlzButton,
@@ -39,8 +40,10 @@ export function createConsumer(iconSizeProbe = false) {
           comment.value = "First line\nSecond line";
           agreement.value = false;
         };
+        const notifications = ref(null);
         const preferences = ref(null);
         expose({
+          notifications,
           preferences,
           setDraft: (value) => {
             draft.value = value;
@@ -399,6 +402,7 @@ export function createConsumer(iconSizeProbe = false) {
                 }),
               ),
               h(DeliveryPreferences, { ref: preferences }),
+              h(NotificationSettings, { ref: notifications }),
             ],
           );
       },
