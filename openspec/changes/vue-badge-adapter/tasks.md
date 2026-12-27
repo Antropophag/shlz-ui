@@ -16,4 +16,4 @@
 ## 4. Validation and delivery
 
 - [x] 4.1 Run focused unit/type/package/SSR/browser/accessibility/visual/source and closed-set validation, then the applicable repository checks and manual static state/content walk; inspect snapshots and record exact results, source integrity, limitations, CI, and unresolved findings.
-- [ ] 4.2 Obtain fresh independent Standards and Spec reviews, address all actionable feedback, recreate candidate-bound receipts through conformance, push the verified head, open or update the draft PR, and verify delivery while leaving merge user-owned.
+- [x] 4.2 Obtain fresh independent Standards and Spec reviews, address all actionable feedback, recreate candidate-bound receipts through conformance, push the verified head, open or update the draft PR, and verify delivery while leaving merge user-owned.
