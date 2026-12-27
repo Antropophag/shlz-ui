@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "revision": 1,
+  "route": "open-spec",
+  "intent": "Bound sprite hairline correction for #135 and preserve source geometry elsewhere",
+  "decisions": [
+    {
+      "id": "sprite",
+      "owner": "agent",
+      "blocking": true,
+      "status": "delegated",
+      "provenance": "Issue #135; user directed implementation through all planned PRs."
+    }
+  ],
+  "openSpec": { "change": "smooth-icon-diagonals", "status": "synthesized" },
+  "authorization": { "status": "pre-authorized" }
+}

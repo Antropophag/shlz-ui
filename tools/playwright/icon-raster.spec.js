@@ -3,6 +3,8 @@ import { expect, test } from "@playwright/test";
 // Rows: CSS sizes. Columns: diagonals, curves, dense detail and isolated dots.
 const names = [
   "close-remove",
+  "close",
+  "close-interface-1",
   "checkmark",
   "search",
   "settings",
@@ -87,7 +89,7 @@ for (const dpr of [1, 2]) {
                 coverage: ink / (size * dpr) ** 2,
                 partial,
               };
-              if (name === "close-remove") {
+              if (name.startsWith("close")) {
                 // Sample both sides of the upper-left diagonal, excluding
                 // the rounded end and intersection. Zero exposes the 1px staircase.
                 const center = cell / 2;
@@ -120,11 +122,13 @@ for (const dpr of [1, 2]) {
         const label = `${name} ${size}px @${dpr}x`;
         expect(coverage, label).toBeGreaterThan(0.01);
         expect(coverage, label).toBeLessThan(0.5);
-        // Partial pixels alone do not prove smooth diagonals: even the broken
-        // 16px cross has antialiased endpoints. Keep it visible in the PNG.
+        // The 16px staircase still has partial pixels at the endpoints.
         expect(partial, label).toBeGreaterThan(0);
-        if (name === "close-remove" && size * dpr > 16) {
+        if (name.startsWith("close")) {
           expect(adjacentCoverage, label).toBeGreaterThan(0);
+          if (size * dpr === 16) {
+            expect(adjacentCoverage, label).toBeLessThan(1);
+          }
         }
       }
     });
