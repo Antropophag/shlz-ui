@@ -1,0 +1,77 @@
+{
+  "kind": "route",
+  "payload": {
+    "intent": "GitHub #92 V19: add a controlled Vue Tabs adapter over the existing source-backed Tabs contract and prove selection, focus, reactive updates, SSR hydration, and teardown.",
+    "material": ["newCapability", "publicContract"],
+    "materialSignals": {
+      "deploymentSemantics": false,
+      "destructiveOrIrreversible": false,
+      "externalAutomation": false,
+      "externalEffects": false,
+      "materialAmbiguity": false,
+      "newCapability": true,
+      "permissionsOrSecurity": false,
+      "publicContract": true,
+      "publicUrlOrDomain": false,
+      "publishingOrRelease": false
+    },
+    "openSpecChange": "vue-tabs-adapter",
+    "requiredDecisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user"
+      },
+      {
+        "blocking": true,
+        "id": "source",
+        "owner": "repo"
+      },
+      {
+        "blocking": true,
+        "id": "architecture",
+        "owner": "repo"
+      },
+      {
+        "blocking": true,
+        "id": "tabs-api",
+        "owner": "agent"
+      },
+      {
+        "blocking": true,
+        "id": "controller-ownership",
+        "owner": "agent"
+      },
+      {
+        "blocking": true,
+        "id": "ssr",
+        "owner": "repo"
+      },
+      {
+        "blocking": true,
+        "id": "evidence",
+        "owner": "repo"
+      }
+    ],
+    "route": "open-spec",
+    "unknown": [],
+    "wave": {
+      "evidenceKind": null,
+      "evidenceRisk": {
+        "independentReview": true,
+        "testFirst": true
+      },
+      "executionPath": "product",
+      "expectedProductionDelta": {
+        "description": "Export ShlzTabs from @shlz/vue and exercise its controlled selection, keyboard focus, reactive items, SSR hydration, and remount lifecycle in the Vue consumer.",
+        "kind": "public-interface"
+      },
+      "heavyExecution": true,
+      "number": 19,
+      "roadmapAdvance": true,
+      "workKind": "product"
+    }
+  },
+  "version": 1,
+  "digest": "db76ccd35a0d5529e1c0d80abd6198901f0df280ab7396f3a5e89d148aa6e0f6"
+}
