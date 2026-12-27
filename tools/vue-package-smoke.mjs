@@ -57,6 +57,16 @@ const typedMultiline: TextareaProps = multiline; h(ShlzTextarea, typedMultiline)
 const focusTextarea = (handle: TextareaHandle) => handle.element?.focus(); void focusTextarea;
 import { ShlzRadio, type RadioProps, type RadioHandle } from '@shlz/vue';
 import { ShlzSwitch, type SwitchProps, type SwitchHandle } from '@shlz/vue';
+import { ShlzLink, type LinkProps, type LinkHandle } from '@shlz/vue';
+type Destination = InstanceType<typeof ShlzLink>['$props'];
+const destination: Destination = {href:'#preferences', rel:'noopener', target:'_self', onClick: e=>e.preventDefault()};
+const typedLink: LinkProps = destination; h(ShlzLink, typedLink, ()=>'Settings');
+const unavailable: Destination = {href:null}; void unavailable;
+const focusLink = (handle:LinkHandle) => handle.element?.focus(); void focusLink;
+// @ts-expect-error href is required even for unavailable content
+const missingHref: Destination = {}; void missingHref;
+// @ts-expect-error router objects are not URLs
+const routerObject: Destination = {href:{name:'settings'}}; void routerObject;
 type Setting = InstanceType<typeof ShlzSwitch>['$props'];
 const setting: Setting = {label:'Alerts',modelValue:false,size:'small','onUpdate:modelValue': next => { const enabled:boolean = next; void enabled; }};
 const typedSetting: SwitchProps = setting; h(ShlzSwitch, typedSetting);
@@ -183,7 +193,11 @@ assert.equal(new Set(links).size, 2);
 for (const id of links) assert.ok(markup.includes('id="'+id+'"'));
 assert.match(markup, /value="a&amp;b"/);
 assert.match(markup, /aria-invalid="true"/);
-import { ShlzRadio, ShlzSwitch } from '@shlz/vue';
+import { ShlzRadio, ShlzSwitch, ShlzLink } from '@shlz/vue';
+const renderLink = href => renderToString(createSSRApp({render:()=>h(ShlzLink,{href,rel:'noopener',target:'_self',tabindex:0},()=> 'A & B')}));
+const [anchorMarkup,spanMarkup] = await Promise.all([renderLink('#draft'),renderLink(null)]);
+assert.match(anchorMarkup,/^<a /); assert.match(anchorMarkup,/href="#draft"/); assert.match(anchorMarkup,/A &amp; B/);
+assert.match(spanMarkup,/^<span /); assert.match(spanMarkup,/shlz-link--disabled/); assert.doesNotMatch(spanMarkup,/href=|target=|tabindex=|rel=/);
 const renderSwitch = modelValue => renderToString(createSSRApp({render:()=>h(ShlzSwitch,{label:'Alerts',modelValue,role:'button','aria-checked':'mixed',checked:!modelValue})}));
 const [onMarkup,offMarkup] = await Promise.all([renderSwitch(true),renderSwitch(false)]);
 assert.match(onMarkup,/role="switch"/);

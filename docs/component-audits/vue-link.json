@@ -1,0 +1,84 @@
+{
+  "component": "vue-link",
+  "authoritativeSource": "shlz-design-source/raw/svg/Link.svg",
+  "referenceSources": ["docs/components/link.md"],
+  "implementation": [
+    "packages/vue/src/link.ts",
+    "packages/styles/components/link.css"
+  ],
+  "docs": "docs/components/vue.md",
+  "behavior": null,
+  "rootSelector": ".shlz-link",
+  "legacySelectors": ["a", "[role='link']"],
+  "diagnosticBoundaries": ["[inert]"],
+  "diagnosticOccurrenceCount": 0,
+  "occurrences": [
+    { "id": "vue-link-delivery", "kind": "live-consumer" },
+    { "id": "vue-link-alerts", "kind": "live-consumer" },
+    { "id": "vue-link-history", "kind": "executable-fixture" }
+  ],
+  "supportedSizes": ["16px-source"],
+  "supportedStates": [
+    "default",
+    "hover",
+    "active",
+    "focus-visible",
+    "unavailable-text"
+  ],
+  "contentStress": ["long Cyrillic destination at 320px"],
+  "sourceClaims": [
+    {
+      "classification": "source-fact",
+      "claim": "Default #253D98, hover #425BA6, pressed #162773 and disabled #7383BE",
+      "evidence": "shlz-design-source/raw/svg/Link.svg"
+    },
+    {
+      "classification": "repository-decision",
+      "claim": "Native anchors navigate and unavailable text uses a non-focusable span",
+      "evidence": "docs/components/link.md"
+    }
+  ],
+  "browserTests": ["tools/playwright-vue/link.spec.js"],
+  "visualSnapshots": [],
+  "evidence": {
+    "source-integrity": "pass: inspected original Link.svg paints; unchanged",
+    "structural-contract": "pass: packed public declarations reject missing or object href and SSR distinguishes anchor and span",
+    "runtime-browser": "pass: fragment navigation, Enter, reactive slot and href, native cancellation and stale handler removal",
+    "accessibility": "pass: native link names, Tab skips unavailable text, active contrast and visible focus",
+    "focused-visual": "pass: measured 16/21 typography and four source colors plus keyboard outline",
+    "consumer-integration": "pass: native navigation to delivery and notification preferences",
+    "responsive-content-stress": "pass: long Cyrillic destination wraps at 320px without horizontal overflow"
+  },
+  "interactionEvidence": {
+    "types": {
+      "staticVisual": ["pass: inspected 320px and 1440px navigation captures"],
+      "realInteractionVisual": [
+        "pass: real hover, pointer down and Tab produce #425BA6, #162773 and solid #253D98 focus outline"
+      ],
+      "runtimeBehavior": [
+        "pass: Enter and pointer activation, cancellation and reactive anchor replacement checked"
+      ]
+    },
+    "materialStates": [
+      "default",
+      "hover",
+      "active",
+      "focus-visible",
+      "unavailable-text"
+    ],
+    "browserTest": "tools/playwright-vue/link.spec.js",
+    "manualStateWalk": "pass: hover, press, Tab past unavailable text and Enter to notification settings at 320 and 1440px; measured 42px and 21px text heights. Space is not link activation."
+  },
+  "observedCounts": {
+    "classifiedRoots": 3,
+    "liveConsumers": 2,
+    "fixtures": 1,
+    "unclassified": 0,
+    "inertDiagnostics": 0
+  },
+  "findings": [],
+  "acceptedDeviations": [],
+  "knownLimitations": [
+    "Application owns safe URLs and non-interactive slot content. No router integration or visited-state variant."
+  ]
+}

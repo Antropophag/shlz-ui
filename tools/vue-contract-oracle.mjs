@@ -25,6 +25,7 @@ const {
   ShlzIcon,
   ShlzInput,
   ShlzTextarea,
+  ShlzLink,
   ShlzRadio,
   ShlzSwitch,
 } = await import(pathToFileURL(resolvedModule));
@@ -78,6 +79,30 @@ const checkTextarea = async (key, value) => {
   assert.equal(/\sdisabled(?:[\s=>])/.test(html), !!props.disabled);
   assert.equal(/\sreadonly(?:[\s=>])/.test(html), !!props.readonly);
   assert.equal(html.includes('maxlength="500"'), props.maxlength === 500);
+};
+const linkModes = { anchor: "#draft", unavailable: null, blank: "   " };
+const checkLink = async (mode) => {
+  assert.ok(ShlzLink && Object.hasOwn(linkModes, mode));
+  const html = await renderToString(
+    createSSRApp({
+      render: () =>
+        h(
+          ShlzLink,
+          { href: linkModes[mode], tabindex: 0, target: "_self" },
+          () => "Draft",
+        ),
+    }),
+  );
+  assert.match(html, /shlz-link/);
+  assert.match(html, />Draft</);
+  if (mode === "anchor") {
+    assert.match(html, /^<a /);
+    assert.match(html, /href="#draft"/);
+  } else {
+    assert.match(html, /^<span /);
+    assert.match(html, /shlz-link--disabled/);
+    assert.doesNotMatch(html, /href=|target=|tabindex=/);
+  }
 };
 const switchCases = {
   size: ["medium", "small"],
@@ -210,6 +235,7 @@ if (set?.startsWith("vue-input."))
   await checkField(set.slice("vue-input.".length), member);
 else if (set?.startsWith("vue-textarea."))
   await checkTextarea(set.slice("vue-textarea.".length), member);
+else if (set === "vue-link.mode") await checkLink(member);
 else if (set?.startsWith("vue-switch."))
   await checkSwitch(set.slice("vue-switch.".length), member);
 else if (set?.startsWith("vue-radio."))
@@ -225,6 +251,7 @@ else {
   for (const [key, values] of Object.entries(textareaCases)) {
     for (const value of values) await checkTextarea(key, value);
   }
+  for (const mode of Object.keys(linkModes)) await checkLink(mode);
   for (const [key, values] of Object.entries(switchCases)) {
     for (const value of values) await checkSwitch(key, value);
   }

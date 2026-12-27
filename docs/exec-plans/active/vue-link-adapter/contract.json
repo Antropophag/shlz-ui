@@ -1,0 +1,43 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "8bd2eaa6174ed32206cc9f5dda9b075f6c2fcd6cfe5cbc69f39adab490d0ece8",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "adapters/vue-link",
+        "content": "- **WHEN** the parent updates slot content and switches from a link to unavailable text and back\n- **THEN** the text stays current, unavailable content is skipped by Tab and the restored link uses only the current destination and listeners",
+        "id": "adapters/vue-link::Destination changes::Reactive availability",
+        "name": "Reactive availability",
+        "requirement": "Destination changes",
+        "requirementContent": "A null or blank destination SHALL produce `span.shlz-link.shlz-link--disabled` without focus, navigation attributes, interactive roles or event listeners. The exposed `element` SHALL follow the current root."
+      },
+      {
+        "capability": "adapters/vue-link",
+        "content": "- **WHEN** a typed consumer omits href or supplies a router object\n- **THEN** type checking rejects the usage",
+        "id": "adapters/vue-link::Native navigation::Declaration checks",
+        "name": "Declaration checks",
+        "requirement": "Native navigation",
+        "requirementContent": "`@shlz/vue` SHALL export `ShlzLink` with required `href: string | null` and default slot content. A nonblank destination SHALL render `a.shlz-link` with that href and native attributes and listeners. Consumers supply trusted destinations and meaningful non-interactive slot content."
+      },
+      {
+        "capability": "adapters/vue-link",
+        "content": "- **WHEN** a user follows an enabled link by Enter or click\n- **THEN** the browser follows the destination once unless the consumer cancels the native event",
+        "id": "adapters/vue-link::Native navigation::Keyboard and pointer activation",
+        "name": "Keyboard and pointer activation",
+        "requirement": "Native navigation",
+        "requirementContent": "`@shlz/vue` SHALL export `ShlzLink` with required `href: string | null` and default slot content. A nonblank destination SHALL render `a.shlz-link` with that href and native attributes and listeners. Consumers supply trusted destinations and meaningful non-interactive slot content."
+      },
+      {
+        "capability": "adapters/vue-link",
+        "content": "- **WHEN** an anchor and unavailable text hydrate\n- **THEN** both retain their server nodes without hydration warnings",
+        "id": "adapters/vue-link::Server rendering::Hydrate both modes",
+        "name": "Hydrate both modes",
+        "requirement": "Server rendering",
+        "requirementContent": "The adapter SHALL support SSR without DOM globals and matching-input hydration."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "49e50655f5b490452ab428566aee46ad6beb1b62d4172811c9b0d093ea6066a4"
+}
