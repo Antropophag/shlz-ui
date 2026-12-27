@@ -1,0 +1,44 @@
+{
+  "kind": "requirements",
+  "payload": {
+    "authorization": "pre-authorized",
+    "change": "vue-popover-adapter",
+    "decisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "source",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "core-contract",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "popover-api",
+        "owner": "agent",
+        "status": "delegated"
+      },
+      {
+        "blocking": true,
+        "id": "ssr-lifecycle",
+        "owner": "agent",
+        "status": "delegated"
+      }
+    ],
+    "intent": "GitHub #92 V22: controlled Vue Popover adapter over the framework-agnostic Popover controller",
+    "revision": 1
+  },
+  "routeDigest": "64a454ac9eadfa716d6eb75119e605586c1bd6634d23c3196b94ff395dcef6f8",
+  "version": 1,
+  "digest": "bd785138e8963f797f1f0409d4d6e5042d219e12defa24a5c9f64b6faa29f1cf"
+}

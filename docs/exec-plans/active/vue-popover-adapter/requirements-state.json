@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "revision": 1,
+  "intent": "GitHub #92 V22: controlled Vue Popover adapter over the framework-agnostic Popover controller",
+  "route": "open-spec",
+  "openSpec": {
+    "change": "vue-popover-adapter",
+    "status": "synthesized"
+  },
+  "authorization": {
+    "status": "pre-authorized"
+  },
+  "decisions": [
+    {
+      "blocking": true,
+      "id": "scope",
+      "owner": "user",
+      "status": "resolved",
+      "provenance": "GitHub #92 V22 delegation limits this episode to the Popover adapter and authorizes autonomous implementation after planning."
+    },
+    {
+      "blocking": true,
+      "id": "source",
+      "owner": "repo",
+      "status": "resolved",
+      "provenance": "shlz-design-source/raw/svg/Popover.svg verified directly; docs/components/popover.md separates source facts from repository decisions."
+    },
+    {
+      "blocking": true,
+      "id": "core-contract",
+      "owner": "repo",
+      "status": "resolved",
+      "provenance": "packages/behaviors/src/popover.ts, internal floating/dismissal modules, Popover CSS, audit manifest and existing consumers establish the reusable behavior seam."
+    },
+    {
+      "blocking": true,
+      "id": "popover-api",
+      "owner": "agent",
+      "status": "delegated",
+      "provenance": "The issue delegation explicitly assigns public Vue adapter API decisions to the implementation agent; the exact interface is synthesized in adapters/vue-popover."
+    },
+    {
+      "blocking": true,
+      "id": "ssr-lifecycle",
+      "owner": "agent",
+      "status": "delegated",
+      "provenance": "The issue delegates adapter API and the established Vue foundation requires server-safe import, stable hydration and browser-only controller lifecycle."
+    }
+  ]
+}

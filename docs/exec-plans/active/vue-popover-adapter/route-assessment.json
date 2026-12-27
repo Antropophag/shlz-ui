@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "intent": "GitHub #92 V22: controlled Vue Popover adapter over the framework-agnostic Popover controller",
+  "route": "open-spec",
+  "openSpecChange": "vue-popover-adapter",
+  "requiredDecisions": [
+    {
+      "id": "scope",
+      "owner": "user",
+      "blocking": true
+    },
+    {
+      "id": "source",
+      "owner": "repo",
+      "blocking": true
+    },
+    {
+      "id": "core-contract",
+      "owner": "repo",
+      "blocking": true
+    },
+    {
+      "id": "popover-api",
+      "owner": "agent",
+      "blocking": true
+    },
+    {
+      "id": "ssr-lifecycle",
+      "owner": "agent",
+      "blocking": true
+    }
+  ],
+  "materialSignals": {
+    "newCapability": true,
+    "publishingOrRelease": false,
+    "externalEffects": false,
+    "publicUrlOrDomain": false,
+    "deploymentSemantics": false,
+    "permissionsOrSecurity": false,
+    "destructiveOrIrreversible": false,
+    "externalAutomation": false,
+    "publicContract": true,
+    "materialAmbiguity": false
+  },
+  "wave": {
+    "number": 22,
+    "expectedProductionDelta": {
+      "kind": "public-interface",
+      "description": "Export a controlled ShlzPopover that reuses the core Popover controller and prove placement, dismissal, reactive ownership, SSR/hydration and teardown in the Vue consumer."
+    },
+    "evidenceRisk": {
+      "testFirst": true,
+      "independentReview": true
+    }
+  }
+}
