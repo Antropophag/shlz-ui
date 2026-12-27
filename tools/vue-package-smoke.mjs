@@ -106,6 +106,12 @@ const invalidTagVariant: Tag = { variant: 'selected' }; void invalidTagVariant;
 const interactiveTag: Tag = { onClick: () => undefined }; void interactiveTag;
 // @ts-expect-error generic Tag has no disabled state
 const disabledTag: Tag = { disabled: true }; void disabledTag;
+// @ts-expect-error generic Tag is text only
+const iconTag: Tag = { icon: 'search' }; void iconTag;
+// @ts-expect-error generic Tag does not expose removal
+const removableTag: Tag = { removable: true }; void removableTag;
+// @ts-expect-error generic Tag does not own selection
+const modelTag: Tag = { modelValue: true }; void modelTag;
 type Destination = InstanceType<typeof ShlzLink>['$props'];
 const destination: Destination = {href:'#preferences', rel:'noopener', target:'_self', onClick: e=>e.preventDefault()};
 const typedLink: LinkProps = destination; h(ShlzLink, typedLink, ()=>'Settings');

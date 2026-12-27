@@ -26,15 +26,19 @@ test("server roots hydrate as non-interactive filled and outlined tags", async (
   page,
 }) => {
   const census = await expectClassifiedComponentOccurrences(page, manifest);
-  expect(census.occurrences).toHaveLength(5);
+  await expect(
+    page.locator(
+      "#tag-examples .shlz-person-tag, #tag-examples [data-component-audit-id^='person-tag-']",
+    ),
+  ).toHaveCount(0);
   expect(
     await page.evaluate(
       () => window.serverTags.filter((node) => node.isConnected).length,
     ),
-  ).toBe(5);
+  ).toBe(census.occurrences.length);
 
   const roots = page.locator("#tag-examples .shlz-tag");
-  await expect(roots).toHaveCount(5);
+  await expect(roots).toHaveCount(manifest.occurrences.length);
   await expect(
     roots.locator("button, a, input, [role], [tabindex]"),
   ).toHaveCount(0);
@@ -134,5 +138,6 @@ test("repeated conditional mount removes roots without duplication", async ({
     await page.evaluate(() => window.tags.setMounted(true));
     await expect(reactive(page)).toHaveCount(1);
   }
-  await expect(page.locator("#tag-examples .shlz-tag")).toHaveCount(5);
+  await expectClassifiedComponentOccurrences(page, manifest);
+  await expect(page.locator("#tag-examples .shlz-person-tag")).toHaveCount(0);
 });
