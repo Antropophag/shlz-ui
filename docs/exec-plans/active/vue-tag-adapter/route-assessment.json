@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "intent": "GitHub #92 V13: typed non-interactive Vue Tag adapter for filled and outlined metadata labels",
+  "route": "open-spec",
+  "openSpecChange": "vue-tag-adapter",
+  "requiredDecisions": [
+    {
+      "id": "scope",
+      "owner": "user",
+      "blocking": true
+    },
+    {
+      "id": "source",
+      "owner": "repo",
+      "blocking": true
+    },
+    {
+      "id": "architecture",
+      "owner": "repo",
+      "blocking": true
+    },
+    {
+      "id": "tag-interface",
+      "owner": "agent",
+      "blocking": true
+    },
+    {
+      "id": "ssr-and-evidence",
+      "owner": "agent",
+      "blocking": true
+    }
+  ],
+  "materialSignals": {
+    "newCapability": true,
+    "publishingOrRelease": false,
+    "externalEffects": false,
+    "publicUrlOrDomain": false,
+    "deploymentSemantics": false,
+    "permissionsOrSecurity": false,
+    "destructiveOrIrreversible": false,
+    "externalAutomation": false,
+    "publicContract": true,
+    "materialAmbiguity": false
+  },
+  "wave": {
+    "number": 13,
+    "expectedProductionDelta": {
+      "kind": "public-interface",
+      "description": "Export ShlzTag and exercise its filled and outlined presentation-only modes in the Vue consumer."
+    },
+    "evidenceRisk": {
+      "testFirst": true,
+      "independentReview": true
+    }
+  }
+}
