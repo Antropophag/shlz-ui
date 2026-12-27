@@ -9,6 +9,11 @@ import {
 
 import { iconHref, iconViewBox, type IconName } from "@shlz/icons";
 
+export {
+  ShlzCheckbox,
+  type CheckboxProps,
+  type CheckboxHandle,
+} from "./checkbox.js";
 export { ShlzInput, type InputProps, type InputHandle } from "./input.js";
 export {
   ShlzTextarea,

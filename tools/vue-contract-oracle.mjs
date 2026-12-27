@@ -19,9 +19,8 @@ const resolvedModule = await realpath(modulePath);
 const relativeModule = path.relative(root, resolvedModule);
 if (relativeModule.startsWith("..") || path.isAbsolute(relativeModule))
   throw new Error("Oracle target symlink escapes this checkout");
-const { ShlzButton, ShlzIcon, ShlzInput, ShlzTextarea } = await import(
-  pathToFileURL(resolvedModule)
-);
+const { ShlzButton, ShlzCheckbox, ShlzIcon, ShlzInput, ShlzTextarea } =
+  await import(pathToFileURL(resolvedModule));
 const fieldCases = {
   type: ["text", "email", "password", "search", "tel", "url"],
   size: ["large", "medium"],
@@ -72,6 +71,29 @@ const checkTextarea = async (key, value) => {
   assert.equal(/\sdisabled(?:[\s=>])/.test(html), !!props.disabled);
   assert.equal(/\sreadonly(?:[\s=>])/.test(html), !!props.readonly);
   assert.equal(html.includes('maxlength="500"'), props.maxlength === 500);
+};
+const checkboxCases = {
+  size: ["large", "medium"],
+  checked: ["false", "true"],
+  disabled: ["false", "true"],
+  indeterminate: ["false", "true"],
+};
+const checkCheckbox = async (key, value) => {
+  assert.ok(ShlzCheckbox && checkboxCases[key]?.includes(value));
+  const props = { label: "Agreement", modelValue: false };
+  if (key === "size") props.size = value;
+  else if (key === "checked") props.modelValue = value === "true";
+  else props[key] = value === "true";
+  const html = await renderToString(
+    createSSRApp({ render: () => h(ShlzCheckbox, props) }),
+  );
+  assert.match(html, /^<label\b[^>]*shlz-choice/);
+  assert.match(html, /<input\b[^>]*type="checkbox"/);
+  assert.equal(html.includes("shlz-checkbox--sm"), props.size === "medium");
+  assert.equal(/\schecked(?:[\s=>])/.test(html), props.modelValue);
+  assert.equal(/\sdisabled(?:[\s=>])/.test(html), !!props.disabled);
+  assert.doesNotMatch(html, /indeterminate/);
+  assert.match(html, />Agreement<\/label>$/);
 };
 const checkIcon = async (mode) => {
   assert.ok(ShlzIcon);
@@ -137,6 +159,8 @@ if (set?.startsWith("vue-input."))
   await checkField(set.slice("vue-input.".length), member);
 else if (set?.startsWith("vue-textarea."))
   await checkTextarea(set.slice("vue-textarea.".length), member);
+else if (set?.startsWith("vue-checkbox."))
+  await checkCheckbox(set.slice("vue-checkbox.".length), member);
 else if (set === "vue-icon.mode") await checkIcon(member);
 else if (set) await check(set, member);
 else {
@@ -145,6 +169,9 @@ else {
   }
   for (const [key, values] of Object.entries(textareaCases)) {
     for (const value of values) await checkTextarea(key, value);
+  }
+  for (const [key, values] of Object.entries(checkboxCases)) {
+    for (const value of values) await checkCheckbox(key, value);
   }
   await checkIcon("decorative");
   await checkIcon("named");

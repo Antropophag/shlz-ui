@@ -23,6 +23,69 @@
   ],
   "families": [
     {
+      "canonical_name": "Vue Checkbox",
+      "category": "framework-adapters",
+      "implementation_status": "reusable",
+      "audit_status": "VERIFIED",
+      "authoritative_source": ["shlz-design-source/raw/svg/Checkbox.svg"],
+      "production_implementation": [
+        "packages/vue/src/checkbox.ts",
+        "packages/styles/components/choice.css"
+      ],
+      "behavior": [],
+      "docs": [
+        "docs/components/vue.md",
+        "docs/component-audits/vue-checkbox.json"
+      ],
+      "executable_fixtures": [
+        "apps/vue-consumer/app.js#vue-checkbox-external",
+        "apps/vue-consumer/app.js#vue-checkbox-disabled",
+        "apps/vue-consumer/app.js#vue-checkbox-choice-0",
+        "apps/vue-consumer/app.js#vue-checkbox-choice-1",
+        "apps/vue-consumer/app.js#vue-checkbox-long-label"
+      ],
+      "live_consumers": ["apps/vue-consumer/app.js#vue-checkbox-agreement"],
+      "data_workspace_consumers": [],
+      "inert_diagnostics": [],
+      "legacy_native_implementations": [],
+      "local_alternatives": [],
+      "scope": [
+        "ShlzCheckbox: controlled boolean choice, native label/keyboard/form semantics, indeterminate property and SSR"
+      ],
+      "known_findings": [],
+      "limitations": [
+        "Boolean model only; indeterminate is presentation rather than a third value. No group or validation composition."
+      ],
+      "tests": [
+        "tools/playwright-vue/checkbox.spec.js",
+        "tools/vue-contract-oracle.mjs",
+        "tools/vue-package-smoke.mjs"
+      ],
+      "evidence": {
+        "source-integrity": "pass: original Checkbox.svg sizes, marks and disabled matrix inspected without source changes",
+        "structural-contract": "pass: packed types and server rendering",
+        "runtime-browser": "pass: label and Space changes, exact events, parent updates, reset and hydration",
+        "accessibility": "pass: visible labels, native focus, mixed property and disabled semantics",
+        "focused-visual": "pass: 20/16px geometry plus real checked, mixed, focus-visible and disabled paint",
+        "consumer-integration": "pass: application-owned Agreement form state and native FormData",
+        "responsive-content-stress": "pass: long Cyrillic label at 320px"
+      },
+      "measured_counts": {
+        "executableShowcase": 0,
+        "liveConsumers": 1,
+        "dataWorkspace": 0,
+        "inertDiagnostics": 0,
+        "legacyNative": 0,
+        "localAlternatives": 0
+      },
+      "measurement": {
+        "date": "2026-12-27",
+        "surface": "apps/vue-consumer",
+        "method": "Six hydrated native checkboxes: one controlled Agreement consumer, five size/state/content fixtures, no unclassified roots.",
+        "source": "tools/playwright-vue/checkbox.spec.js"
+      }
+    },
+    {
       "canonical_name": "Vue Textarea",
       "category": "framework-adapters",
       "implementation_status": "reusable",

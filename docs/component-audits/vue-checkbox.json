@@ -1,0 +1,89 @@
+{
+  "component": "vue-checkbox",
+  "authoritativeSource": "shlz-design-source/raw/svg/Checkbox.svg",
+  "referenceSources": ["docs/components/checkbox.md"],
+  "implementation": [
+    "packages/vue/src/checkbox.ts",
+    "packages/styles/components/choice.css"
+  ],
+  "behavior": null,
+  "docs": "docs/components/vue.md",
+  "rootSelector": "input.shlz-checkbox",
+  "legacySelectors": ["input[type='checkbox']"],
+  "diagnosticBoundaries": ["[inert]"],
+  "diagnosticOccurrenceCount": 0,
+  "occurrences": [
+    { "id": "vue-checkbox-agreement", "kind": "live-consumer" },
+    { "id": "vue-checkbox-external", "kind": "executable-fixture" },
+    { "id": "vue-checkbox-disabled", "kind": "executable-fixture" },
+    { "id": "vue-checkbox-choice-0", "kind": "executable-fixture" },
+    { "id": "vue-checkbox-choice-1", "kind": "executable-fixture" },
+    { "id": "vue-checkbox-long-label", "kind": "executable-fixture" }
+  ],
+  "supportedSizes": ["large-20", "medium-16"],
+  "supportedStates": [
+    "unchecked",
+    "checked",
+    "indeterminate",
+    "focus-visible",
+    "disabled-checked"
+  ],
+  "contentStress": ["long Cyrillic label", "320px viewport"],
+  "sourceClaims": [
+    {
+      "claim": "Checkbox.svg records 20px and 16px boxes, 6px and 4px radii, checked and mixed marks, and disabled paints",
+      "classification": "source-fact",
+      "evidence": "shlz-design-source/raw/svg/Checkbox.svg"
+    },
+    {
+      "claim": "The parent owns the boolean model, reset, grouping and selection policy; the native checkbox owns label, keyboard, events and form participation",
+      "classification": "repository-decision",
+      "evidence": "openspec/changes/vue-checkbox-adapter/specs/adapters/vue-checkbox/spec.md"
+    }
+  ],
+  "browserTests": ["tools/playwright-vue/checkbox.spec.js"],
+  "visualSnapshots": [],
+  "evidence": {
+    "source-integrity": "pass: original Checkbox.svg sizes, marks and disabled state matrix inspected and remains unchanged",
+    "structural-contract": "pass: packed ESM, public TypeScript, server rendering and native label composition",
+    "runtime-browser": "pass: pointer label, Space, exact native input/change, parent replacement, reset and hydration",
+    "accessibility": "pass: visible labels, native focus, mixed property, exposed focus and disabled semantics",
+    "focused-visual": "pass: measured 20/16px geometry and real checked, mixed, focus-visible and disabled paint",
+    "consumer-integration": "pass: application-owned Agreement model, reset and native FormData with external/disabled fixtures",
+    "responsive-content-stress": "pass: 320px viewport with a long Cyrillic label"
+  },
+  "interactionEvidence": {
+    "types": {
+      "staticVisual": [
+        "pass: source-backed 20/16px geometry and 6/4px radii are asserted in the Vue consumer"
+      ],
+      "realInteractionVisual": [
+        "pass: real checked, indeterminate, Tab-driven focus-visible and disabled states assert source-backed paint"
+      ],
+      "runtimeBehavior": [
+        "pass: native label/Space toggles, exact events, form reset, disabled omission and isolated adjacent hydrated changes"
+      ]
+    },
+    "materialStates": [
+      "unchecked",
+      "checked",
+      "indeterminate",
+      "focus-visible",
+      "disabled-checked"
+    ],
+    "browserTest": "tools/playwright-vue/checkbox.spec.js",
+    "manualStateWalk": "pass: in Chromium inspected pointer label activation, pointer down, Tab focus-visible, Space toggle, indeterminate, disabled and 320px long-label surfaces"
+  },
+  "observedCounts": {
+    "classifiedRoots": 6,
+    "liveConsumers": 1,
+    "fixtures": 5,
+    "unclassified": 0,
+    "inertDiagnostics": 0
+  },
+  "findings": [],
+  "acceptedDeviations": [],
+  "knownLimitations": [
+    "Boolean model only; indeterminate is a separate DOM presentation property and never a third submitted value. No group or validation composition."
+  ]
+}

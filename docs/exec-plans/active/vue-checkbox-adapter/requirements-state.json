@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "revision": 1,
+  "intent": "Issue #92 V06: implement an optional Vue Checkbox adapter with a controlled boolean model, native label, keyboard and form semantics",
+  "route": "open-spec",
+  "decisions": [
+    {
+      "id": "scope",
+      "owner": "user",
+      "blocking": true,
+      "status": "resolved",
+      "provenance": {
+        "kind": "user-prompt",
+        "ref": "Issue #92 V06 only; implementation through a draft PR is explicitly authorized"
+      }
+    },
+    {
+      "id": "source",
+      "owner": "repo",
+      "blocking": true,
+      "status": "resolved",
+      "provenance": {
+        "kind": "repository-policy",
+        "ref": "AGENTS.md, shlz-design-source/raw/svg/Checkbox.svg and docs/components/checkbox.md"
+      }
+    },
+    {
+      "id": "architecture",
+      "owner": "repo",
+      "blocking": true,
+      "status": "resolved",
+      "provenance": {
+        "kind": "repository-policy",
+        "ref": "AGENTS.md framework-neutral core and optional Vue adapter layering"
+      }
+    },
+    {
+      "id": "checkbox-api",
+      "owner": "agent",
+      "blocking": true,
+      "status": "delegated",
+      "provenance": {
+        "kind": "user-prompt",
+        "ref": "All Vue adapter API decisions explicitly delegated; synthesized in vue-checkbox-adapter"
+      }
+    },
+    {
+      "id": "ssr",
+      "owner": "agent",
+      "blocking": true,
+      "status": "delegated",
+      "provenance": {
+        "kind": "user-prompt",
+        "ref": "Delegated API decisions plus established server-safe Vue adapter requirement"
+      }
+    }
+  ],
+  "openSpec": { "change": "vue-checkbox-adapter", "status": "synthesized" },
+  "authorization": {
+    "status": "pre-authorized",
+    "provenance": {
+      "kind": "user-prompt",
+      "ref": "Authorized implementation after OpenSpec synthesis through PR"
+    }
+  }
+}

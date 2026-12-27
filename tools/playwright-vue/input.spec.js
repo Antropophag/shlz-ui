@@ -112,6 +112,7 @@ test("one native edit, retained caret, parent replacement and form reset", async
     comment: "First line\nSecond line",
     reviewNotes: "Readonly\nnotes",
     reference: "Fixed",
+    externalAgreement: "yes",
   });
   await setDraft(page, "");
   await expect(draft).toHaveValue("");
@@ -125,6 +126,7 @@ test("one native edit, retained caret, parent replacement and form reset", async
     comment: "First line\nSecond line",
     reviewNotes: "Readonly\nnotes",
     reference: "Fixed",
+    externalAgreement: "yes",
   });
 });
 

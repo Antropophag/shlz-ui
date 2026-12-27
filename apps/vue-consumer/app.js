@@ -1,5 +1,11 @@
 import { createSSRApp, defineComponent, h, ref } from "vue";
-import { ShlzButton, ShlzIcon, ShlzInput, ShlzTextarea } from "@shlz/vue";
+import {
+  ShlzButton,
+  ShlzCheckbox,
+  ShlzIcon,
+  ShlzInput,
+  ShlzTextarea,
+} from "@shlz/vue";
 
 const spriteUrl = "/packages/icons/dist/sprite.svg";
 
@@ -22,9 +28,15 @@ export function createConsumer(iconSizeProbe = false) {
         const commentProps = ref({ maxlength: 1200 });
         const commentEdits = [];
         const notes = ref(["", ""]);
+        const agreement = ref(false);
+        const agreementCheckbox = ref(null);
+        const agreementProps = ref({ value: "accepted" });
+        const agreementEdits = [];
+        const choices = ref([false, true]);
         const resetFields = () => {
           draft.value = "Initial";
           comment.value = "First line\nSecond line";
+          agreement.value = false;
         };
         expose({
           setDraft: (value) => {
@@ -39,6 +51,17 @@ export function createConsumer(iconSizeProbe = false) {
           setCommentProps: (next) => Object.assign(commentProps.value, next),
           focusComment: () => commentTextarea.value.element.focus(),
           readComment: () => ({ value: comment.value, edits: commentEdits }),
+          setAgreement: (value) => {
+            agreement.value = value;
+          },
+          setAgreementProps: (next) =>
+            Object.assign(agreementProps.value, next),
+          focusAgreement: () => agreementCheckbox.value.element.focus(),
+          readAgreement: () => ({
+            value: agreement.value,
+            edits: agreementEdits,
+            indeterminate: agreementCheckbox.value.element.indeterminate,
+          }),
           setIconProps: (next) => Object.assign(iconProps.value, next),
           setPresentation: (next) => Object.assign(presentation.value, next),
         });
@@ -152,6 +175,29 @@ export function createConsumer(iconSizeProbe = false) {
                           commentEdits.push([event.type, event.target.value]),
                       }),
                       h("span", { id: "comment-hint" }, "Plain text only"),
+                      h(ShlzCheckbox, {
+                        ...agreementProps.value,
+                        ref: agreementCheckbox,
+                        id: "agreement",
+                        name: "agreement",
+                        label: "I accept the processing rules",
+                        "data-component-audit-id": "vue-checkbox-agreement",
+                        modelValue: agreement.value,
+                        "onUpdate:modelValue": (value) => {
+                          agreementEdits.push(["model", value]);
+                          agreement.value = value;
+                        },
+                        onInput: (event) =>
+                          agreementEdits.push([
+                            event.type,
+                            event.target.checked,
+                          ]),
+                        onChange: (event) =>
+                          agreementEdits.push([
+                            event.type,
+                            event.target.checked,
+                          ]),
+                      }),
                     ],
                   ),
                   action("External submit", {
@@ -244,6 +290,46 @@ export function createConsumer(iconSizeProbe = false) {
                   ]),
                 ],
               ),
+              h(ShlzCheckbox, {
+                label: "Externally approved",
+                id: "external-agreement",
+                name: "externalAgreement",
+                form: "action-form",
+                value: "yes",
+                modelValue: true,
+                size: "medium",
+                "data-component-audit-id": "vue-checkbox-external",
+              }),
+              h(ShlzCheckbox, {
+                label: "Unavailable agreement",
+                id: "disabled-agreement",
+                name: "disabledAgreement",
+                form: "action-form",
+                value: "yes",
+                modelValue: true,
+                disabled: true,
+                "data-component-audit-id": "vue-checkbox-disabled",
+              }),
+              ...choices.value.map((value, index) =>
+                h(ShlzCheckbox, {
+                  key: index,
+                  id: `choice-${index}`,
+                  label: "Choice",
+                  modelValue: value,
+                  indeterminate: index === 0,
+                  "data-component-audit-id": `vue-checkbox-choice-${index}`,
+                  "onUpdate:modelValue": (next) => {
+                    choices.value[index] = next;
+                  },
+                }),
+              ),
+              h(ShlzCheckbox, {
+                label:
+                  "Очень длинная подпись согласия для проверки переноса в узком окне без выхода за границы",
+                id: "long-agreement",
+                modelValue: false,
+                "data-component-audit-id": "vue-checkbox-long-label",
+              }),
               h(ShlzTextarea, {
                 label: "Review notes",
                 id: "review-notes",
