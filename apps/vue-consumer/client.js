@@ -15,6 +15,7 @@ window.serverSwitches = [
   ...document.querySelectorAll("input.shlz-switch__input"),
 ];
 window.serverRadios = [...document.querySelectorAll("input.shlz-radio")];
+window.serverSegments = [...document.querySelectorAll("fieldset.shlz-segment")];
 window.serverCheckboxes = [
   ...document.querySelectorAll("input.shlz-checkbox"),
 ].map((node) => ({ node, checked: node.checked }));
@@ -54,5 +55,6 @@ window.agreementForm = {
 window.identities = consumer.identities;
 window.formNavigation = consumer.formNavigation;
 window.preferences = consumer.preferences;
+window.reportingPeriod = consumer.reportingPeriod;
 window.notificationSettings = consumer.notifications;
 window.consumerHydrated = true;

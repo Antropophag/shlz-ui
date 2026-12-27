@@ -56,6 +56,7 @@ const multiline: Multiline = { modelValue: 'first\nsecond', label: 'Comment', na
 const typedMultiline: TextareaProps = multiline; h(ShlzTextarea, typedMultiline);
 const focusTextarea = (handle: TextareaHandle) => handle.element?.focus(); void focusTextarea;
 import { ShlzRadio, type RadioProps, type RadioHandle } from '@shlz/vue';
+import { ShlzSegment, type SegmentProps, type SegmentOption, type SegmentIcon, type SegmentSize, type SegmentHandle } from '@shlz/vue';
 import { ShlzSwitch, type SwitchProps, type SwitchHandle } from '@shlz/vue';
 import { ShlzLink, type LinkProps, type LinkHandle } from '@shlz/vue';
 import { ShlzAvatar, type AvatarContent, type AvatarProps } from '@shlz/vue';
@@ -106,6 +107,23 @@ const booleanOption: Option = { ...option, modelValue:true }; void booleanOption
 const numberOption: Option = { ...option, value:1 }; void numberOption;
 // @ts-expect-error selection is owned by the model
 const checkedOption: Option = { ...option, checked:true }; void checkedOption;
+type Segment = InstanceType<typeof ShlzSegment>['$props'];
+const segmentOptions = [{ value:'month', label:'30 days', icon:{ name:'calendar-interface', spriteUrl:'/icons.svg' } }, { value:'quarter', label:'90 days', disabled:true }] as const satisfies readonly [SegmentOption, ...SegmentOption[]];
+const segment: Segment = { label:'Reporting period', name:'period', options:segmentOptions, modelValue:'month', size:'medium', required:true, form:'report-form', 'onUpdate:modelValue': value => value.trim(), onInput:event => event.preventDefault() };
+const typedSegment: SegmentProps = segment; h(ShlzSegment, typedSegment);
+const segmentIcon: SegmentIcon = segmentOptions[0].icon; void segmentIcon;
+const segmentSize: SegmentSize = 'large'; void segmentSize;
+const focusSegment = (handle: SegmentHandle) => handle.element?.focus(); void focusSegment;
+// @ts-expect-error a non-empty option tuple is required
+const emptySegment: Segment = { ...segment, options:[] }; void emptySegment;
+// @ts-expect-error only source-backed sizes are supported
+const wrongSegmentSize: Segment = { ...segment, size:'extra-large' }; void wrongSegmentSize;
+// @ts-expect-error every option requires a value
+const missingSegmentValue: Segment = { ...segment, options:[{label:'Missing'}] }; void missingSegmentValue;
+// @ts-expect-error every option requires a visible label
+const missingSegmentLabel: Segment = { ...segment, options:[{value:'missing'}] }; void missingSegmentLabel;
+// @ts-expect-error icons require both a name and sprite URL
+const incompleteSegmentIcon: Segment = { ...segment, options:[{value:'month',label:'Month',icon:{name:'calendar-interface'}}] }; void incompleteSegmentIcon;
 type Choice = InstanceType<typeof ShlzCheckbox>['$props'];
 const choice: Choice = { modelValue: false, label: 'Agreement', name: 'agreement', value: 'yes', size: 'medium', indeterminate: true, 'onUpdate:modelValue': value => !value, onChange: event => event.preventDefault() };
 const typedChoice: CheckboxProps = choice; h(ShlzCheckbox, typedChoice);
@@ -206,7 +224,7 @@ assert.equal(new Set(links).size, 2);
 for (const id of links) assert.ok(markup.includes('id="'+id+'"'));
 assert.match(markup, /value="a&amp;b"/);
 assert.match(markup, /aria-invalid="true"/);
-import { ShlzRadio, ShlzSwitch, ShlzLink, ShlzAvatar } from '@shlz/vue';
+import { ShlzRadio, ShlzSegment, ShlzSwitch, ShlzLink, ShlzAvatar } from '@shlz/vue';
 const renderAvatar = (content,label) => renderToString(createSSRApp({render:()=>h(ShlzAvatar,{content,label,role:'button',tabindex:0})}));
 const marker = await renderAvatar({kind:'text',text:'A&B'},' Anna ');
 assert.match(marker,/shlz-avatar--32/); assert.match(marker,/aria-label="Anna"/); assert.match(marker,/A&amp;B/);
@@ -230,6 +248,17 @@ assert.equal((chosen.match(/type="radio"/g) ?? []).length, 2);
 assert.equal((chosen.match(/checked/g) ?? []).length, 1);
 assert.match(chosen, /value="phone"[^>]*checked/);
 assert.doesNotMatch(empty, /checked/);
+const segment = modelValue => renderToString(createSSRApp({render: () => h(ShlzSegment,{label:'Reporting period',name:'period',modelValue,size:'small',required:true,form:'report-form',options:[{value:'month',label:'30 days',icon:{name:'calendar-interface',spriteUrl:'/icons.svg'}},{value:'quarter',label:'90 days',disabled:true}]})}));
+const [segmentChosen,segmentEmpty] = await Promise.all([segment('month'),segment(null)]);
+assert.match(segmentChosen, /^<fieldset[^>]*shlz-segment--sm/);
+assert.equal((segmentChosen.match(/type="radio"/g) ?? []).length, 2);
+assert.equal((segmentChosen.match(/checked/g) ?? []).length, 1);
+assert.equal((segmentChosen.match(/name="period"/g) ?? []).length, 2);
+assert.equal((segmentChosen.match(/required/g) ?? []).length, 2);
+assert.equal((segmentChosen.match(/form="report-form"/g) ?? []).length, 3);
+assert.match(segmentChosen, /aria-hidden="true"/);
+assert.match(segmentChosen, /href="\/icons.svg#shlz-icon-calendar-interface"/);
+assert.doesNotMatch(segmentEmpty, /checked/);
 const checkboxes = () => renderToString(createSSRApp({render: () => ['first','second'].map((id, index) => h(ShlzCheckbox, {id,label:id,modelValue:index === 1,indeterminate:index === 0,size:index === 0 ? 'medium' : 'large'}))}));
 const checkboxMarkup = await checkboxes();
 assert.equal(checkboxMarkup, await checkboxes());

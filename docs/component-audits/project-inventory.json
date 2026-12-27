@@ -260,6 +260,72 @@
       }
     },
     {
+      "canonical_name": "Vue Segment",
+      "category": "framework-adapters",
+      "implementation_status": "reusable",
+      "audit_status": "VERIFIED",
+      "authoritative_source": ["shlz-design-source/raw/svg/Segment.svg"],
+      "production_implementation": [
+        "packages/vue/src/segment.ts",
+        "packages/styles/components/segment.css"
+      ],
+      "behavior": [],
+      "docs": [
+        "docs/components/vue.md",
+        "docs/component-audits/vue-segment.json"
+      ],
+      "executable_fixtures": [
+        "apps/vue-consumer/segment.js#vue-segment-matrix-small",
+        "apps/vue-consumer/segment.js#vue-segment-matrix-medium",
+        "apps/vue-consumer/segment.js#vue-segment-matrix-large",
+        "apps/vue-consumer/segment.js#vue-segment-content-stress"
+      ],
+      "live_consumers": [
+        "apps/vue-consumer/segment.js#vue-segment-reporting-period"
+      ],
+      "data_workspace_consumers": [],
+      "inert_diagnostics": [],
+      "legacy_native_implementations": [],
+      "local_alternatives": [],
+      "scope": [
+        "Source-backed 26px, 33px and 41px native-radio groups with text, decorative icons, controlled selection, disabled states and content stress"
+      ],
+      "known_findings": [],
+      "limitations": [
+        "Application owns option data, selected value, persistence, submission and responsive placement; tabs, navigation, multi-selection, equal-width layout and responsive overflow are excluded.",
+        "Segment.svg has no selected-disabled combination; disabled-group evidence proves native enforcement but does not promote that paint as source-backed.",
+        "The 320px unbroken label remains bounded but wraps aggressively; no readability, wrapping-policy or responsive-fallback claim is made."
+      ],
+      "tests": [
+        "tools/playwright-vue/segment.spec.js",
+        "tools/vue-contract-oracle.mjs",
+        "tools/vue-package-smoke.mjs"
+      ],
+      "evidence": {
+        "source-integrity": "pass: original Segment.svg hash 66a00e02c28f99bc44f0922256460da50babd7bb8aa664e20b4f368e6511e5e4 re-inspected with no worktree change",
+        "structural-contract": "pass: packed public types, server-safe import and SSR markup passed; the clean pre-integration Vue rerun passed 41/41 tests, including all 5/5 Vue Segment cases",
+        "runtime-browser": "pass: Chromium covered pointer, Space, Arrow, exact event cardinality, disabled activation, replacement, hydration and remount",
+        "accessibility": "pass: singular names, decorative icon semantics, keyboard focus, disabled enforcement and required validity passed",
+        "focused-visual": "pass: eleven captures inspected; measured 26/33/41px groups and real selected, focus-visible and disabled presentation",
+        "consumer-integration": "pass: five server roots survived hydration and ReportingPeriod retained one classified live-consumer root",
+        "responsive-content-stress": "pass: the 320px unbroken-label fixture stayed inside its 180px container and viewport"
+      },
+      "measured_counts": {
+        "executableShowcase": 4,
+        "liveConsumers": 1,
+        "dataWorkspace": 0,
+        "inertDiagnostics": 0,
+        "legacyNative": 0,
+        "localAlternatives": 0
+      },
+      "measurement": {
+        "date": "2026-12-28",
+        "surface": "apps/vue-consumer",
+        "method": "Five classified hydrated roots and zero unclassified roots passed the shared guard. All five focused tests passed; the manual walk confirmed stable hover/down paint and selection on release.",
+        "source": "tools/playwright-vue/segment.spec.js"
+      }
+    },
+    {
       "canonical_name": "Vue Checkbox",
       "category": "framework-adapters",
       "implementation_status": "reusable",

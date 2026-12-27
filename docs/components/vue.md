@@ -1,6 +1,6 @@
 # Vue adapter
 
-`@shlz/vue` is an optional, private, packable workspace. It exports `ShlzAvatar`, `ShlzButton`, `ShlzCheckbox`, `ShlzIcon`, `ShlzInput`, `ShlzLink`, `ShlzRadio`, `ShlzSwitch` and `ShlzTextarea`; the remaining adapters are tracked in [issue #92](https://github.com/Antropophag/shlz-ui/issues/92). It is not published to a registry. It supports Vue >=3.5.0 <3.6.0, verified with 3.5.42. No Nuxt module, auto-import integration or independent Nuxt verification is included.
+`@shlz/vue` is an optional, private, packable workspace. It exports `ShlzAvatar`, `ShlzButton`, `ShlzCheckbox`, `ShlzIcon`, `ShlzInput`, `ShlzLink`, `ShlzRadio`, `ShlzSegment`, `ShlzSwitch` and `ShlzTextarea`; the remaining adapters are tracked in [issue #92](https://github.com/Antropophag/shlz-ui/issues/92). It is not published to a registry. It supports Vue >=3.5.0 <3.6.0, verified with 3.5.42. No Nuxt module, auto-import integration or independent Nuxt verification is included.
 
 ## Consumer setup
 
@@ -145,6 +145,34 @@ const delivery = ref<string | null>(null);
 
 Use a shared nonblank name and model per group, unique string values and nonblank labels. `null` or an unmatched string clears selection. The application owns the fieldset, legend, reset and validation. Native selection publishes one string from `change`; `input` and `change` listeners receive native events. Parent changes are silent. `RadioHandle.element` exposes the input. Class and style target the label; native form attributes and listeners target the input. See [Radio](radio.md) for native grouping and keyboard behavior.
 
+## ShlzSegment
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { ShlzSegment } from "@shlz/vue";
+const period = ref<string | null>("month");
+const options = [
+  { value: "month", label: "30 days" },
+  { value: "quarter", label: "90 days" },
+] as const;
+</script>
+
+<template>
+  <ShlzSegment
+    v-model="period"
+    label="Reporting period"
+    name="period"
+    :options="options"
+    required
+  />
+</template>
+```
+
+Supply a nonblank group `label` and `name`, a readonly non-empty option tuple with unique nonblank string values and visible labels, and a controlled string-or-null model. An unmatched model renders no checked option and emits no corrective update. Sizes are `small` (26px), `medium` (33px, default) and `large` (41px). Optional decorative icons require an `@shlz/icons` name and application-owned sprite URL.
+
+The adapter owns the fieldset, visually hidden legend and adjacent radio/label structure. Same-name native radios retain pointer, Space and Arrow-key behavior, mutual exclusion, required validity and form data. The application owns option data, selected value, persistence, submission and responsive placement. Group `disabled`, per-option `disabled`, `required` and explicit `form` are supported. Native `input` and `change` bubble from the fieldset, and `SegmentHandle.element` exposes that fieldset. Tabs, navigation, commands, multi-selection, equal-width layout and responsive overflow are outside this contract. See [Segment](segment.md).
+
 ## ShlzCheckbox
 
 ```vue
@@ -206,4 +234,4 @@ Import and render with `createSSRApp` and `vue/server-renderer`; load CSS in the
 
 The small consumer in `apps/vue-consumer/` is an executable form/lifecycle example. Run `npm run generate && npm run build:packages && node apps/vue-consumer/server.mjs`, then visit localhost port 4175. This is a local development/test server, not deployment infrastructure.
 
-`npm run test:vue` verifies packed consumption, TypeScript, independent server renders, hydration DOM identity, native events/forms, reactive state, mount/unmount, source paints, sizes and narrow content. Vue occurrences have separate manifests `docs/component-audits/vue-button.json`, `docs/component-audits/vue-checkbox.json`, `docs/component-audits/vue-icon.json`, `docs/component-audits/vue-input.json`, `docs/component-audits/vue-link.json`, `docs/component-audits/vue-radio.json`, `docs/component-audits/vue-switch.json` and `docs/component-audits/vue-textarea.json` so existing Showcase census expectations remain scoped to their own surfaces. The parent Button manifest links that evidence; neither manifest certifies another component.
+`npm run test:vue` verifies packed consumption, TypeScript, independent server renders, hydration DOM identity, native events/forms, reactive state, mount/unmount, source paints, sizes and narrow content. Vue occurrences have separate manifests `docs/component-audits/vue-button.json`, `docs/component-audits/vue-checkbox.json`, `docs/component-audits/vue-icon.json`, `docs/component-audits/vue-input.json`, `docs/component-audits/vue-link.json`, `docs/component-audits/vue-radio.json`, `docs/component-audits/vue-segment.json`, `docs/component-audits/vue-switch.json` and `docs/component-audits/vue-textarea.json` so existing Showcase census expectations remain scoped to their own surfaces. One component's evidence does not certify another component.

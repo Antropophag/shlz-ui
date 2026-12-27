@@ -10,7 +10,7 @@
   "docs": "docs/components/vue.md",
   "rootSelector": "svg.shlz-icon",
   "legacySelectors": [
-    "svg",
+    "svg:not(.shlz-segment__icon)",
     "img:not(.shlz-avatar > .shlz-avatar__icon, .shlz-avatar > .shlz-avatar__image)"
   ],
   "diagnosticBoundaries": ["[inert]"],
