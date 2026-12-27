@@ -138,6 +138,19 @@ test("context ownership and long content remain static in a narrow composition",
   await expect(parent).toHaveAccessibleName("Open inbox, 7 unread messages");
   await expect(parent.locator(".shlz-badge")).toHaveCount(1);
   await expect(parent.locator(".shlz-badge")).not.toHaveAttribute("role");
+  const targetBefore = await parent.boundingBox();
+  const contextual = parent.locator(".shlz-badge");
+  const countBefore = await contextual.boundingBox();
+  await page.evaluate(() => window.badges.setInboxCount("128"));
+  await expect(parent).toHaveAccessibleName("Open inbox, 128 unread messages");
+  await expect(contextual).toHaveText("128");
+  const countAfter = await contextual.boundingBox();
+  expect(countAfter.width).toBeGreaterThan(countBefore.width);
+  expect(countAfter.height).toBe(countBefore.height);
+  expect(
+    await contextual.evaluate((node) => node.scrollWidth <= node.clientWidth),
+  ).toBe(true);
+  expect(await parent.boundingBox()).toEqual(targetBefore);
   const stressed = page.locator('[data-case="medium-neutral-regular"]');
   await expect(stressed).toHaveText("128");
   expect(

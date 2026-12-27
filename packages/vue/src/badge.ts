@@ -92,7 +92,9 @@ const BadgeImplementation = defineComponent(
       },
       content: {
         type: String,
-        validator: (value: string) => value.trim().length > 0,
+        default: "",
+        validator: (value: string, props: Record<string, unknown>) =>
+          props.kind === "dot" || value.trim().length > 0,
       },
       size: String as PropType<BadgeSize>,
       tone: String as PropType<BadgeCountTone>,

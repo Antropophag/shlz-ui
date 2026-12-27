@@ -252,6 +252,15 @@ assert.doesNotMatch(marker,/button|tabindex/);
 const portrait = await renderAvatar({kind:'image',src:'/photo.jpg'},'Anna');
 assert.match(portrait,/alt="Anna"/); assert.doesNotMatch(portrait,/aria-label/);
 const renderBadge = props => renderToString(createSSRApp({render:()=>h(ShlzBadge,{...props,role:'status',tabindex:0,'aria-live':'polite',onClick:()=>{}})}));
+const badgeWarnings = async props => {
+  const warnings = [];
+  const app = createSSRApp({render:()=>h(ShlzBadge,props)});
+  app.config.warnHandler = message => warnings.push(message);
+  await renderToString(app);
+  return warnings;
+};
+for(const props of [{}, {content:'   '}]) assert.match((await badgeWarnings(props)).join(' '), /custom validator.*content/);
+assert.deepEqual(await badgeWarnings({kind:'dot'}), []);
 const countBadge = await renderBadge({content:'128',size:'medium',tone:'invert',label:' 128 unread '});
 assert.match(countBadge,/^<span /); assert.match(countBadge,/shlz-badge--lg/); assert.match(countBadge,/shlz-badge--invert/); assert.match(countBadge,/aria-label="128 unread"/); assert.match(countBadge,/>128<\/span>$/);
 assert.doesNotMatch(countBadge,/role=|tabindex=|aria-live|onClick/);

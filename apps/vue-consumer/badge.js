@@ -14,7 +14,11 @@ export const BadgeExamples = {
       tone: "blue",
       label: "12 unread notifications",
     });
+    const inboxCount = ref("7");
     expose({
+      setInboxCount: (value) => {
+        inboxCount.value = value;
+      },
       update: (next) => {
         presentation.value = { ...next };
       },
@@ -56,18 +60,18 @@ export const BadgeExamples = {
             {
               type: "button",
               id: "badge-parent-control",
-              "aria-label": "Open inbox, 7 unread messages",
+              "aria-label": `Open inbox, ${inboxCount.value} unread messages`,
               style: {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: "0.5rem",
-                justifySelf: "start",
+                justifySelf: "stretch",
               },
             },
             [
               "Inbox",
               h(ShlzBadge, {
-                content: "7",
+                content: inboxCount.value,
                 "data-component-audit-id": "vue-badge-contextual",
               }),
             ],

@@ -98,7 +98,7 @@
     "runtime-browser": "not-applicable: Badge has no interaction or controller",
     "accessibility": "pass: count context and decorative-dot ownership are browser-checked",
     "focused-visual": "pass: size/content/paint matrix uses component-local computed assertions Rounded-control regressions additionally verify A7, A8 at the rendered HTML/paint boundary.",
-    "consumer-integration": "not-applicable: no live Badge consumer exists in the repository",
+    "consumer-integration": "not-applicable: no standalone non-adapter live Badge consumer; two Vue consumers are verified separately in vue-badge.json",
     "responsive-content-stress": "pass: one, two and three-plus digit source-supported samples retain geometry"
   },
   "interactionEvidence": {
