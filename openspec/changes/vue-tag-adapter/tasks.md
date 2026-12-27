@@ -17,4 +17,4 @@
 ## 4. Validation and delivery
 
 - [x] 4.1 Run the contract GREEN oracle, relevant packed-package/Vue/Tag source and browser regressions, strict OpenSpec checks, and repository validation with full logs saved outside Git; verify every applicable component-gate level has explicit pass or justified N/A evidence.
-- [ ] 4.2 Run independent Standards and Spec reviews in fresh context, address all actionable findings, then create conformance and delivery receipts and verify the draft PR head, CI, review threads, exact observed counts, limitations, and unresolved findings before reporting V13 complete; do not merge.
+- [x] 4.2 Run independent Standards and Spec reviews in fresh context, address all actionable findings, then create conformance and delivery receipts and verify the draft PR head, CI, review threads, exact observed counts, limitations, and unresolved findings before reporting V13 complete; do not merge.
