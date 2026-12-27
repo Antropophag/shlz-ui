@@ -14,6 +14,7 @@ export {
   type CheckboxProps,
   type CheckboxHandle,
 } from "./checkbox.js";
+export { ShlzSwitch, type SwitchProps, type SwitchHandle } from "./switch.js";
 export { ShlzRadio, type RadioProps, type RadioHandle } from "./radio.js";
 export { ShlzInput, type InputProps, type InputHandle } from "./input.js";
 export {

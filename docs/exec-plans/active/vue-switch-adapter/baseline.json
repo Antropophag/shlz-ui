@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "feature/vue-switch",
+    "commit": "fb94cf765a90c1f3d13b56636bafb758eeadc5b2",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "feature/vue-switch",
+      "headRefOid": "fb94cf765a90c1f3d13b56636bafb758eeadc5b2",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/122"
+    },
+    "repository": {
+      "checkoutDigest": "5830ed7162c59bd42d0a268285a071fdcdc875efe7727a3570633b0b41364800",
+      "digest": "0f0a2ba441338ec2e4850bb91c8195ffb4a2b9993c00857ff5b2383f0b3331ee",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/feature/vue-switch"
+  },
+  "requirementsDigest": "65921d650198ede5967853e8db4f47011f903039f39f6095b97b8346525544b6",
+  "routeDigest": "55ee8662c267f7e7124774203c6803cdef94b6864c811a293d541fb358a43f74",
+  "version": 1,
+  "digest": "00c9018ba1f2f3f7fef9662f0fa4e88cd9581bb1aff25e4cf2872ac2a1c5a5b8"
+}

@@ -9,7 +9,7 @@
   "behavior": null,
   "docs": "docs/components/vue.md",
   "rootSelector": "input.shlz-checkbox",
-  "legacySelectors": ["input[type='checkbox']"],
+  "legacySelectors": ["input[type='checkbox']:not(.shlz-switch__input)"],
   "diagnosticBoundaries": ["[inert]"],
   "diagnosticOccurrenceCount": 0,
   "occurrences": [

@@ -56,6 +56,21 @@ const multiline: Multiline = { modelValue: 'first\nsecond', label: 'Comment', na
 const typedMultiline: TextareaProps = multiline; h(ShlzTextarea, typedMultiline);
 const focusTextarea = (handle: TextareaHandle) => handle.element?.focus(); void focusTextarea;
 import { ShlzRadio, type RadioProps, type RadioHandle } from '@shlz/vue';
+import { ShlzSwitch, type SwitchProps, type SwitchHandle } from '@shlz/vue';
+type Setting = InstanceType<typeof ShlzSwitch>['$props'];
+const setting: Setting = {label:'Alerts',modelValue:false,size:'small','onUpdate:modelValue': next => { const enabled:boolean = next; void enabled; }};
+const typedSetting: SwitchProps = setting; h(ShlzSwitch, typedSetting);
+const focusSwitch = (handle: SwitchHandle) => handle.element?.focus(); void focusSwitch;
+// @ts-expect-error a boolean model is required
+const stringSetting: Setting = {...setting,modelValue:'true'}; void stringSetting;
+// @ts-expect-error mixed state is not a switch state
+const mixedSetting: Setting = {...setting,indeterminate:true}; void mixedSetting;
+// @ts-expect-error the adapter owns the role
+const conflictingRole: Setting = {...setting,role:'checkbox'}; void conflictingRole;
+// @ts-expect-error checked is controlled by the model
+const checkedSetting: Setting = {...setting,checked:true}; void checkedSetting;
+// @ts-expect-error only medium and small tracks
+const largeSetting: Setting = {...setting,size:'large'}; void largeSetting;
 type Option = InstanceType<typeof ShlzRadio>['$props'];
 const option: Option = { label:'Mail', name:'delivery', value:'mail', modelValue:null, 'onUpdate:modelValue': next => next.trim() };
 const typedOption: RadioProps = option; h(ShlzRadio, typedOption);
@@ -168,7 +183,13 @@ assert.equal(new Set(links).size, 2);
 for (const id of links) assert.ok(markup.includes('id="'+id+'"'));
 assert.match(markup, /value="a&amp;b"/);
 assert.match(markup, /aria-invalid="true"/);
-import { ShlzRadio } from '@shlz/vue';
+import { ShlzRadio, ShlzSwitch } from '@shlz/vue';
+const renderSwitch = modelValue => renderToString(createSSRApp({render:()=>h(ShlzSwitch,{label:'Alerts',modelValue,role:'button','aria-checked':'mixed',checked:!modelValue})}));
+const [onMarkup,offMarkup] = await Promise.all([renderSwitch(true),renderSwitch(false)]);
+assert.match(onMarkup,/role="switch"/);
+assert.match(onMarkup,/type="checkbox"/);
+assert.match(onMarkup,/checked/);
+assert.doesNotMatch(offMarkup,/checked|mixed/);
 const radios = modelValue => renderToString(createSSRApp({render: () => ['mail','phone'].map(value => h(ShlzRadio,{name:'delivery',modelValue,label:value,value}))}));
 const [chosen,empty] = await Promise.all([radios('phone'), radios(null)]);
 assert.equal((chosen.match(/type="radio"/g) ?? []).length, 2);

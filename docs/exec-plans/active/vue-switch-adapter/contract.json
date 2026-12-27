@@ -1,0 +1,43 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "037a2a8c43fed725f52d430510b95a438cb9f1750839ab87756548c1980d3813",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "adapters/vue-switch",
+        "content": "- **WHEN** a user clicks the label or presses Space on an enabled switch\n- **THEN** its accessible name stays stable, the application reflects the new state immediately and a subsequent parent reset restores the switch without emitting edits",
+        "id": "adapters/vue-switch::Immediate setting changes::Activate and reset",
+        "name": "Activate and reset",
+        "requirement": "Immediate setting changes",
+        "requirementContent": "The adapter SHALL publish a boolean once per native change, forward native input and change listeners and expose the input as `element`. Consumers own reset and persistence."
+      },
+      {
+        "capability": "adapters/vue-switch",
+        "content": "- **WHEN** a form containing named switches is serialized\n- **THEN** only enabled checked switches contribute their string values and disabled switches cannot be toggled by user interaction",
+        "id": "adapters/vue-switch::Immediate setting changes::Native form data",
+        "name": "Native form data",
+        "requirement": "Immediate setting changes",
+        "requirementContent": "The adapter SHALL publish a boolean once per native change, forward native input and change listeners and expose the input as `element`. Consumers own reset and persistence."
+      },
+      {
+        "capability": "adapters/vue-switch",
+        "content": "- **WHEN** adjacent on and off switches hydrate with matching props\n- **THEN** native nodes, names and states are retained without mismatches and toggling one leaves the other unchanged",
+        "id": "adapters/vue-switch::Labeled boolean switch::Server rendering and hydration",
+        "name": "Server rendering and hydration",
+        "requirement": "Labeled boolean switch",
+        "requirementContent": "`@shlz/vue` SHALL expose `ShlzSwitch` requiring a nonblank string label and boolean modelValue. It SHALL render a labeled native checkbox with switch role and checked state from the model. Supported sizes SHALL be medium (default 38×20) and small (24×14)."
+      },
+      {
+        "capability": "adapters/vue-switch",
+        "content": "- **WHEN** a caller supplies a string model, indeterminate, checked, a conflicting role or unsupported size\n- **THEN** public types reject that usage",
+        "id": "adapters/vue-switch::Labeled boolean switch::Typed usage",
+        "name": "Typed usage",
+        "requirement": "Labeled boolean switch",
+        "requirementContent": "`@shlz/vue` SHALL expose `ShlzSwitch` requiring a nonblank string label and boolean modelValue. It SHALL render a labeled native checkbox with switch role and checked state from the model. Supported sizes SHALL be medium (default 38×20) and small (24×14)."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "83df13a9c79e2d2fbcb346c80ae47909014b03faddcfbe4d6dd181de7a523108"
+}

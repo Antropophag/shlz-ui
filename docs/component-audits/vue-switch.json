@@ -1,0 +1,91 @@
+{
+  "component": "vue-switch",
+  "authoritativeSource": "shlz-design-source/raw/svg/Switch.svg",
+  "referenceSources": [
+    "docs/components/switch.md",
+    "shlz-design-source/raw/svg/UI Kit – Basic elements.zip"
+  ],
+  "implementation": [
+    "packages/vue/src/switch.ts",
+    "packages/styles/components/choice.css"
+  ],
+  "docs": "docs/components/vue.md",
+  "behavior": null,
+  "rootSelector": "input.shlz-switch__input",
+  "legacySelectors": ["[role='switch']"],
+  "diagnosticBoundaries": ["[inert]"],
+  "diagnosticOccurrenceCount": 0,
+  "occurrences": [
+    { "id": "vue-switch-alerts", "kind": "live-consumer" },
+    { "id": "vue-switch-details", "kind": "live-consumer" }
+  ],
+  "supportedSizes": ["medium", "small"],
+  "supportedStates": [
+    "off",
+    "on",
+    "focus-visible",
+    "disabled-off",
+    "disabled-on"
+  ],
+  "contentStress": ["long Cyrillic setting at 320px"],
+  "sourceClaims": [
+    {
+      "classification": "source-fact",
+      "claim": "38x20 and 24x14 tracks, #253D98 on and #D1D8DF off",
+      "evidence": "shlz-design-source/raw/svg/Switch.svg"
+    },
+    {
+      "classification": "source-fact",
+      "claim": "Switch variants include 16 and 11.2px thumbs and disabled opacity 0.4",
+      "evidence": "shlz-design-source/raw/svg/UI Kit – Basic elements.zip"
+    },
+    {
+      "classification": "repository-decision",
+      "claim": "An immediate boolean setting uses a native checkbox with switch role and a focus outline",
+      "evidence": "docs/components/switch.md"
+    }
+  ],
+  "browserTests": ["tools/playwright-vue/switch.spec.js"],
+  "visualSnapshots": [],
+  "evidence": {
+    "source-integrity": "pass: Switch.svg and original archive variants inspected; unchanged",
+    "structural-contract": "pass: packed consumer checks switch role, native type, checked state and rejected prop combinations",
+    "runtime-browser": "pass: hydration, Space and label activation, native event counts and parent reset",
+    "accessibility": "pass: stable switch names, keyboard focus, active label contrast and disabled suppression",
+    "focused-visual": "pass: both tracks, thumb travel and color, reduced motion and disabled opacity measured",
+    "consumer-integration": "pass: settings update notification preview immediately and serialize enabled checked values",
+    "responsive-content-stress": "pass: long Cyrillic setting wraps at 320px without horizontal overflow"
+  },
+  "interactionEvidence": {
+    "types": {
+      "staticVisual": ["pass: inspected 320px and 1440px settings captures"],
+      "realInteractionVisual": [
+        "pass: keyboard Tab displays blue focus outline, Space moves thumb 18/10px and changes track to #253D98"
+      ],
+      "runtimeBehavior": [
+        "pass: native change, immediate preview, locked settings, form reset and node identity checked"
+      ]
+    },
+    "materialStates": [
+      "off",
+      "on",
+      "focus-visible",
+      "disabled-off",
+      "disabled-on"
+    ],
+    "browserTest": "tools/playwright-vue/switch.spec.js",
+    "manualStateWalk": "pass: hover, pointer down and click, Tab to details, Space, Enter, locked on/off opacity 0.4 at 1440 and 320px; no page overflow"
+  },
+  "observedCounts": {
+    "classifiedRoots": 2,
+    "liveConsumers": 2,
+    "fixtures": 0,
+    "unclassified": 0,
+    "inertDiagnostics": 0
+  },
+  "findings": [],
+  "acceptedDeviations": [],
+  "knownLimitations": [
+    "Boolean only. Persistence and failures are consumer policy, not adapter behavior."
+  ]
+}
