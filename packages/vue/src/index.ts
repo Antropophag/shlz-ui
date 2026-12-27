@@ -24,6 +24,13 @@ export {
   type TextareaProps,
   type TextareaHandle,
 } from "./textarea.js";
+export {
+  ShlzFileRow,
+  type FileRowAction,
+  type FileRowHandle,
+  type FileRowProps,
+  type FileRowVisual,
+} from "./file-row.js";
 
 export const ShlzIcon = defineComponent({
   name: "ShlzIcon",

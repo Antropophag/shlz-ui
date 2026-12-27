@@ -30,7 +30,7 @@ for (const probe of [false, true]) {
         () => window.serverIcons.filter((node) => node.isConnected).length,
       ),
     ).toBe(inventory.occurrences.length);
-    const buttons = page.locator("button:has(svg)");
+    const buttons = page.locator("button.shlz-button:has(svg.shlz-icon)");
     const names = ["Add", "Add large", "Leading", "Trailing"];
     if (probe) names.unshift("Run action");
     await expect(buttons).toHaveCount(names.length);

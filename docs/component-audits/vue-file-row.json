@@ -1,0 +1,117 @@
+{
+  "component": "vue-file-row",
+  "authoritativeSource": "shlz-design-source/raw/svg/Documents.svg",
+  "referenceSources": [
+    "docs/components/file-row.md",
+    "openspec/changes/vue-file-row-adapter/specs/adapters/vue-file-row/spec.md"
+  ],
+  "implementation": [
+    "packages/vue/src/file-row.ts",
+    "packages/styles/components/file-row.css"
+  ],
+  "docs": "docs/components/vue.md",
+  "behavior": null,
+  "rootSelector": ".shlz-file-row",
+  "legacySelectors": [],
+  "diagnosticBoundaries": ["[inert]"],
+  "diagnosticOccurrenceCount": 0,
+  "occurrences": [
+    {
+      "id": "vue-file-row-consumer",
+      "kind": "live-consumer"
+    },
+    {
+      "id": "vue-file-row-readonly",
+      "kind": "executable-fixture"
+    },
+    {
+      "id": "vue-file-row-actions",
+      "kind": "executable-fixture"
+    },
+    {
+      "id": "vue-file-row-stress",
+      "kind": "content-stress-fixture"
+    }
+  ],
+  "supportedSizes": [
+    "55px-body",
+    "73px-error-composition",
+    "container-driven-width"
+  ],
+  "supportedStates": ["default", "hover", "error"],
+  "contentStress": [
+    "long-filename",
+    "no-visual",
+    "no-metadata",
+    "multiple-actions",
+    "disabled-action",
+    "narrow-container"
+  ],
+  "sourceClaims": [
+    {
+      "classification": "source-fact",
+      "claim": "Document specimens establish the 55px body, 38px visual, 12px radius and default, hover and error presentation.",
+      "evidence": "shlz-design-source/raw/svg/Documents.svg"
+    },
+    {
+      "classification": "repository-decision",
+      "claim": "The filename owns optional native navigation, independent native buttons own commands, and the row root stays inert.",
+      "evidence": "docs/components/file-row.md"
+    },
+    {
+      "classification": "repository-decision",
+      "claim": "Vue owns the markup projection while applications own file URLs, metadata and command effects.",
+      "evidence": "openspec/changes/vue-file-row-adapter/design.md"
+    }
+  ],
+  "browserTests": ["tools/playwright-vue/file-row.spec.js"],
+  "visualSnapshots": [],
+  "evidence": {
+    "source-integrity": "pass: re-inspected unchanged original Documents.svg (SHA-256 b2be2ccea150ae49fb8363eae648bede428cace071d9783ce30f15c9c338bfdb); source contains 230x55 radius-12 default/hover bodies and 38x38 visuals",
+    "structural-contract": "pass: package build, packed public type/SSR smoke and the 15-member candidate oracle passed; the symmetric known-bad target was rejected for the absent ShlzFileRow export",
+    "runtime-browser": "pass: all four File Row cases passed within the 40-test Vue integration run; after the two unrelated Icon-census failures were repaired, the affected focused integration set passed 18/18 and retained four hydrated server roots, replaced native branches, exact enabled/disabled command behavior, changing errors and remount without stale listeners",
+    "accessibility": "pass: focused browser coverage proved an inert root, native link/text/button semantics, decorative graphics, visible keyboard focus and disabled suppression",
+    "focused-visual": "pass: measured 55px body, 38px visual, 73px error composition and real hover #F4F6F9 paint; all nine state-walk captures were visually inspected",
+    "consumer-integration": "pass: the application-owned attachment flow reacted to replacement, command effects, teardown and remount in the focused browser run",
+    "responsive-content-stress": "pass: the 220px long-name fixture ellipsized at 320px, retained both actions inside the row and produced zero document overflow"
+  },
+  "interactionEvidence": {
+    "types": {
+      "staticVisual": [
+        "pass: inspected nine retained V16 captures covering default, hover, pointer-down, primary/action focus-visible, disabled action, error and narrow/long-content stress"
+      ],
+      "realInteractionVisual": [
+        "pass: real pointer hover changed the row from white to #F4F6F9; real pointer-down, primary focus-visible, action focus-visible and disabled-action captures were inspected separately"
+      ],
+      "runtimeBehavior": [
+        "pass: native Enter/Space command activation emitted once per activation, disabled activation emitted zero events, and reactive replacement/remount used current nodes and listeners"
+      ]
+    },
+    "materialStates": [
+      "row-hover",
+      "row-pointer-down",
+      "primary-focus-visible",
+      "action-focus-visible",
+      "action-disabled",
+      "error",
+      "narrow-long-content"
+    ],
+    "browserTest": "tools/playwright-vue/file-row.spec.js",
+    "manualStateWalk": "pass: inspected default, real hover, pointer-down, primary and action focus-visible, disabled action, 73px error, 320px narrow and long-content captures; JSON walk recorded one Enter event, one Space event, zero disabled events and zero hydration errors"
+  },
+  "observedCounts": {
+    "classifiedRoots": 4,
+    "liveConsumers": 1,
+    "fixtures": 2,
+    "contentStressFixtures": 1,
+    "unclassified": 0,
+    "inertDiagnostics": 0
+  },
+  "findings": [],
+  "acceptedDeviations": [],
+  "completionBoundary": "Component-level VERIFIED means the evidence declared by this manifest passed. Candidate-wide review, conformance, CI and delivery remain a separate final gate under docs/component-audits/manifest-contract.md and the approved OpenSpec change.",
+  "knownLimitations": [
+    "Applications own safe URLs, file loading, formatting and action effects.",
+    "Upload, preview, progress, fallback and whole-row activation are outside the adapter contract."
+  ]
+}

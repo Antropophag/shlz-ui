@@ -46,7 +46,7 @@ try {
   writeFileSync(
     path.join(dir, "consumer.ts"),
     String.raw`import { h, ref } from 'vue';
-import { ShlzCheckbox, ShlzIcon, ShlzInput, ShlzTextarea, type CheckboxProps, type CheckboxHandle, type InputProps, type InputHandle, type TextareaProps, type TextareaHandle } from '@shlz/vue';
+import { ShlzCheckbox, ShlzFileRow, ShlzIcon, ShlzInput, ShlzTextarea, type CheckboxProps, type CheckboxHandle, type FileRowAction, type FileRowHandle, type FileRowProps, type FileRowVisual, type InputProps, type InputHandle, type TextareaProps, type TextareaHandle } from '@shlz/vue';
 type Field = InstanceType<typeof ShlzInput>['$props'];
 const field: Field = { modelValue: 'draft', label: 'Draft', type: 'text', size: 'medium', name: 'draft', readonly: true, 'onUpdate:modelValue': value => value.trim(), onInput: event => event.preventDefault() };
 const typedField: InputProps = field; h(ShlzInput, typedField);
@@ -55,6 +55,20 @@ type Multiline = InstanceType<typeof ShlzTextarea>['$props'];
 const multiline: Multiline = { modelValue: 'first\nsecond', label: 'Comment', name: 'comment', maxlength: 500, wrap: 'soft', 'onUpdate:modelValue': value => value.trim(), onInput: event => event.preventDefault() };
 const typedMultiline: TextareaProps = multiline; h(ShlzTextarea, typedMultiline);
 const focusTextarea = (handle: TextareaHandle) => handle.element?.focus(); void focusTextarea;
+const fileVisual: FileRowVisual = {kind:'icon',name:'file-pdf',spriteUrl:'/icons.svg'};
+const fileActions: readonly FileRowAction[] = [{id:'remove',label:'Remove report.pdf',icon:{name:'trash',spriteUrl:'/icons.svg'}}];
+const fileRow: FileRowProps = {name:'report.pdf',href:'/report.pdf',meta:'PDF · 2.4 MB',visual:fileVisual,actions:fileActions,download:true};
+h(ShlzFileRow,{...fileRow,onAction:(id:string,event:MouseEvent)=>[id,event.type]});
+declare const fileRowHandle: FileRowHandle;
+fileRowHandle.element?.focus(); fileRowHandle.primary?.focus();
+// @ts-expect-error name is required
+h(ShlzFileRow,{actions:fileActions});
+// @ts-expect-error visual kinds cannot carry fields from another branch
+const contradictoryFileVisual: FileRowVisual = {kind:'image',src:'/preview.png',name:'file-pdf'}; void contradictoryFileVisual;
+// @ts-expect-error actions require an accessible label
+const unnamedFileAction: FileRowAction = {id:'remove',icon:{name:'trash',spriteUrl:'/icons.svg'}}; void unnamedFileAction;
+// @ts-expect-error upload/progress is not adapter API
+const fileEngine: FileRowProps = {name:'report.pdf',progress:10}; void fileEngine;
 import { ShlzRadio, type RadioProps, type RadioHandle } from '@shlz/vue';
 import { ShlzSwitch, type SwitchProps, type SwitchHandle } from '@shlz/vue';
 import { ShlzLink, type LinkProps, type LinkHandle } from '@shlz/vue';
@@ -189,7 +203,7 @@ const invalid: ButtonVariant = 'loading'; void invalid;
     String.raw`import assert from 'node:assert/strict';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
-import { ShlzButton, ShlzCheckbox, ShlzIcon, ShlzInput, ShlzTextarea } from '@shlz/vue';
+import { ShlzButton, ShlzCheckbox, ShlzFileRow, ShlzIcon, ShlzInput, ShlzTextarea } from '@shlz/vue';
 const fields = () => renderToString(createSSRApp({render: () => ['first','second'].map(id => h(ShlzInput, {id,label:id,modelValue:'a&b',error:'Check', 'aria-describedby':'hint'}))}));
 const textareas = () => renderToString(createSSRApp({render: () => ['first','second'].map(id => h(ShlzTextarea, {id,label:id,modelValue:'a&b\nsecond',error:'Check', 'aria-describedby':'hint', maxlength:500}))}));
 for (const label of ['', '   ']) {
@@ -244,6 +258,13 @@ assert.match(textareaMarkup, /<textarea[^>]*maxlength="500"[^>]*>a&amp;b\nsecond
 const textareaLinks = [...textareaMarkup.matchAll(/aria-describedby="hint ([^"]+)"/g)].map(match => match[1]);
 assert.equal(new Set(textareaLinks).size, 2);
 for (const id of textareaLinks) assert.ok(textareaMarkup.includes('id="'+id+'"'));
+const renderFileRow = props => renderToString(createSSRApp({render:()=>h(ShlzFileRow,props)}));
+const linkedFile = await renderFileRow({name:'report.pdf',href:'/report.pdf',target:'_blank',rel:'noopener',download:true,meta:'PDF · 2.4 MB',visual:{kind:'icon',name:'file-pdf',spriteUrl:'/icons.svg'},actions:[{id:'remove',label:'Remove report.pdf',icon:{name:'trash',spriteUrl:'/icons.svg'}}],error:'Rejected'});
+assert.match(linkedFile,/^<div[^>]*shlz-file-row/); assert.match(linkedFile,/<a[^>]*href="\/report.pdf"[^>]*target="_blank"[^>]*rel="noopener"[^>]*download/);
+assert.match(linkedFile,/title="report.pdf"/); assert.match(linkedFile,/aria-invalid="true"/); assert.match(linkedFile,/aria-describedby=/); assert.match(linkedFile,/Rejected/);
+assert.equal((linkedFile.match(/type="button"/g) ?? []).length,1); assert.match(linkedFile,/aria-label="Remove report.pdf"/); assert.match(linkedFile,/aria-hidden="true"/);
+const readonlyFile = await renderFileRow({name:'notes.txt',href:'   '});
+assert.match(readonlyFile,/shlz-file-row__title/); assert.doesNotMatch(readonlyFile,/<a\b|href=|aria-invalid|aria-describedby/);
 const image = label => renderToString(createSSRApp({render: () => h(ShlzIcon, {name:'search',spriteUrl:'/icons.svg',label,role:'button',tabindex:0,'aria-labelledby':'wrong',viewBox:'wrong'})}));
 const [hidden, named] = await Promise.all([image('  '), image(' Search ')]);
 assert.match(hidden, /aria-hidden="true"/);

@@ -45,6 +45,10 @@
       "classification": "file-and-document-row-fixture-style"
     },
     {
+      "path": "apps/vue-consumer/client.js",
+      "classification": "vue-file-row-hydration-evidence"
+    },
+    {
       "path": "docs/components/composer-rich-text-toolbar.md",
       "classification": "attachment-composition-usage-guidance"
     },
@@ -69,6 +73,14 @@
       "classification": "file-row-implementation"
     },
     {
+      "path": "packages/vue/src/file-row.ts",
+      "classification": "vue-file-row-adapter"
+    },
+    {
+      "path": "tools/playwright-vue/file-row.spec.js",
+      "classification": "vue-file-row-browser-evidence"
+    },
+    {
       "path": "tools/playwright/attachment-composition.spec.js",
       "classification": "attachment-composition-test-evidence"
     },
@@ -87,6 +99,14 @@
     {
       "path": "tools/tests/fixtures/attachment-composition-oracle.mjs",
       "classification": "attachment-composition-test-evidence"
+    },
+    {
+      "path": "tools/vue-contract-oracle.mjs",
+      "classification": "vue-file-row-contract-evidence"
+    },
+    {
+      "path": "tools/vue-package-smoke.mjs",
+      "classification": "vue-file-row-package-evidence"
     }
   ],
   "terminologyCensus": {
@@ -97,9 +117,9 @@
       "tools/playwright/upload-document-compositions-wave11.spec.js",
       "tools/playwright/rounded-control-alignment.spec.js"
     ],
-    "primitiveDependencyPathCount": 15,
+    "primitiveDependencyPathCount": 20,
     "unrelatedTerminologyPathCount": 89,
-    "totalPathCount": 107,
+    "totalPathCount": 110,
     "classification": "generic upload, document, drag/drop, and attachment terminology outside the audit evidence and primitive dependency ledgers is unrelated to a higher-level runtime composition; the contrast matrix helper adds one unrelated DOM document reference, and tools/at/{contracts,runtime,settings,workflows}.mjs plus tools/tests/screen-reader-settings.test.mjs add five test-only terminology paths; rounded-control alignment is test-only audit evidence, and its pixel/DOM helper adds one unrelated document terminology path; compact attachment composition adds scoped File Row styles, usage guidance and executable evidence, without introducing a higher-level runtime family; Table transfer adds DOM document references in table-cells.js, wave3.js, table-cells.spec.js and table-contract-oracle.mjs; these are table-only terminology, not upload/document compositions. The PR 91 table-review-oracle.mjs adds one table-only DOM document reference; the Vue Textarea adapter adds one unrelated document-global/form reference without introducing an upload or document composition."
   },
   "supportedSizes": ["source-sheets-only"],

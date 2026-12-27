@@ -25,7 +25,10 @@ window.serverTextareas = [...document.querySelectorAll("textarea")].map(
     description: node.getAttribute("aria-describedby"),
   }),
 );
-window.serverIcons = [...document.querySelectorAll("svg.shlz-icon")];
+window.serverFileRows = [...document.querySelectorAll(".shlz-file-row")];
+window.serverIcons = [
+  ...document.querySelectorAll("svg.shlz-icon:not(.shlz-file-row *)"),
+];
 window.serverButton = document.querySelector("#reactive-button");
 const app = createConsumer(
   new globalThis.URL(window.location.href).searchParams.has("iconSizeProbe"),
@@ -54,5 +57,6 @@ window.agreementForm = {
 window.identities = consumer.identities;
 window.formNavigation = consumer.formNavigation;
 window.preferences = consumer.preferences;
+window.fileRows = consumer.fileRows;
 window.notificationSettings = consumer.notifications;
 window.consumerHydrated = true;
