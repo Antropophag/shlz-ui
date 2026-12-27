@@ -8,6 +8,10 @@ export const NotificationSettings = defineComponent({
     const locked = ref(false);
     const control = ref(null);
     const edits = [];
+    function preview() {
+      if (!alerts.value) return "Уведомления выключены";
+      return details.value ? "Заказ готов к выдаче" : "Новое уведомление";
+    }
     expose({
       focus: () => control.value.element.focus(),
       lock: (value) => {
@@ -55,15 +59,7 @@ export const NotificationSettings = defineComponent({
               details.value = next;
             },
           }),
-          h(
-            "output",
-            { id: "notification-preview" },
-            alerts.value
-              ? details.value
-                ? "Заказ готов к выдаче"
-                : "Новое уведомление"
-              : "Уведомления выключены",
-          ),
+          h("output", { id: "notification-preview" }, preview()),
         ],
       );
   },

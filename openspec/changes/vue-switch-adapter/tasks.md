@@ -10,4 +10,4 @@
 
 ## 3. Verification
 
-- [ ] 3.1 Run regressions, review independently, address findings and confirm conformance and delivery.
+- [x] 3.1 Run regressions, review independently, address findings and confirm conformance and delivery.
