@@ -71,7 +71,7 @@ test("the complete matrix retains server roots and source geometry", async ({
             const probe = document.createElement("span");
             probe.style.border = "1.5px solid";
             node.after(probe);
-            const width = getComputedStyle(probe).borderTopWidth;
+            const width = window.getComputedStyle(probe).borderTopWidth;
             probe.remove();
             return width;
           });
