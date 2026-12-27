@@ -21,6 +21,7 @@ if (relativeModule.startsWith("..") || path.isAbsolute(relativeModule))
   throw new Error("Oracle target symlink escapes this checkout");
 const {
   ShlzAvatar,
+  ShlzBadge,
   ShlzButton,
   ShlzCheckbox,
   ShlzIcon,
@@ -29,8 +30,64 @@ const {
   ShlzLink,
   ShlzTag,
   ShlzRadio,
+  ShlzStatus,
   ShlzSwitch,
 } = await import(pathToFileURL(resolvedModule));
+const badgeCases = {
+  count: ["small", "medium"].flatMap((size) =>
+    ["blue", "invert", "neutral"].flatMap((tone) =>
+      ["compact", "regular"].map((shape) => `${size}:${tone}:${shape}`),
+    ),
+  ),
+  dot: ["blue", "neutral"],
+};
+const checkBadge = async (mode, member) => {
+  assert.ok(ShlzBadge && badgeCases[mode]?.includes(member));
+  const props =
+    mode === "dot"
+      ? { kind: "dot", tone: member }
+      : (() => {
+          const [size, tone, shape] = member.split(":");
+          return {
+            content: shape === "compact" ? "8" : "128",
+            size,
+            tone,
+            label: shape === "regular" ? "128 unread" : undefined,
+          };
+        })();
+  const html = await renderToString(
+    createSSRApp({
+      render: () =>
+        h(ShlzBadge, {
+          ...props,
+          role: "status",
+          tabindex: 0,
+          "aria-live": "polite",
+          onClick: () => {},
+        }),
+    }),
+  );
+  assert.match(html, /^<span\b/);
+  assert.doesNotMatch(html, /role=|tabindex=|aria-live/);
+  if (mode === "dot") {
+    assert.match(html, /shlz-badge-dot/);
+    assert.equal(
+      html.includes("shlz-badge-dot--neutral"),
+      member === "neutral",
+    );
+    assert.match(html, /aria-hidden="true"/);
+    assert.match(html, /><\/span>$/);
+  } else {
+    const [size, tone, shape] = member.split(":");
+    assert.match(html, /shlz-badge/);
+    assert.equal(html.includes("shlz-badge--lg"), size === "medium");
+    assert.equal(html.includes("shlz-badge--invert"), tone === "invert");
+    assert.equal(html.includes("shlz-badge--neutral"), tone === "neutral");
+    assert.equal(html.includes("shlz-badge--single"), shape === "compact");
+    assert.equal(html.includes('aria-label="128 unread"'), shape === "regular");
+    assert.match(html, shape === "compact" ? />8<\/span>$/ : />128<\/span>$/);
+  }
+};
 const fieldCases = {
   type: ["text", "email", "password", "search", "tel", "url"],
   size: ["large", "medium"],
@@ -257,6 +314,46 @@ const checkIcon = async (mode) => {
   assert.equal(html.includes('role="img"'), named);
   assert.equal(html.includes('aria-label="Search"'), named);
 };
+const statusCases = new Set([
+  "blue",
+  "green",
+  "bright-green",
+  "source-blue",
+  "orange",
+  "purple",
+  "cyan",
+  "pink",
+  "neutral",
+]);
+const checkStatus = async (paint) => {
+  assert.ok(ShlzStatus && statusCases.has(paint));
+  const html = await renderToString(
+    createSSRApp({
+      render: () =>
+        h(ShlzStatus, {
+          text: paint === "blue" ? "<По умолчанию>" : paint,
+          ...(paint === "blue" ? {} : { paint }),
+          id: `status-${paint}`,
+          class: "oracle-consumer",
+          role: "status",
+          "aria-live": "polite",
+          tabindex: 0,
+          onClick: () => {},
+          "data-oracle": paint,
+        }),
+    }),
+  );
+  assert.match(html, /^<span\b/);
+  assert.match(
+    html,
+    /class="shlz-status(?: shlz-status--[^ ]+)? oracle-consumer"/,
+  );
+  assert.equal(html.includes(`shlz-status--${paint}`), paint !== "blue");
+  assert.ok(html.includes(`id="status-${paint}"`));
+  assert.ok(html.includes(`data-oracle="${paint}"`));
+  assert.doesNotMatch(html, / role=| aria-live=| tabindex=| onClick=/);
+  if (paint === "blue") assert.match(html, /&lt;По умолчанию&gt;/);
+};
 const render = (props = {}) =>
   renderToString(
     createSSRApp({ render: () => h(ShlzButton, props, () => "Action") }),
@@ -297,7 +394,9 @@ const check = async (setId, value) => {
   if (setId === "vue-button.iconOnly")
     assert.equal(html.includes("shlz-button--icon"), value === "true");
 };
-if (set?.startsWith("vue-input."))
+if (set?.startsWith("vue-badge."))
+  await checkBadge(set.slice("vue-badge.".length), member);
+else if (set?.startsWith("vue-input."))
   await checkField(set.slice("vue-input.".length), member);
 else if (set?.startsWith("vue-textarea."))
   await checkTextarea(set.slice("vue-textarea.".length), member);
@@ -312,8 +411,12 @@ else if (set?.startsWith("vue-radio."))
 else if (set?.startsWith("vue-checkbox."))
   await checkCheckbox(set.slice("vue-checkbox.".length), member);
 else if (set === "vue-icon.mode") await checkIcon(member);
+else if (set === "vue-status.paint") await checkStatus(member);
 else if (set) await check(set, member);
 else {
+  for (const [mode, members] of Object.entries(badgeCases)) {
+    for (const badgeMember of members) await checkBadge(mode, badgeMember);
+  }
   for (const [key, values] of Object.entries(fieldCases)) {
     for (const value of values) await checkField(key, value);
   }
@@ -336,6 +439,7 @@ else {
   }
   await checkIcon("decorative");
   await checkIcon("named");
+  for (const paint of statusCases) await checkStatus(paint);
   for (const [id, values] of Object.entries({
     variant: ["neutral", "primary", "text"],
     size: ["md", "sm", "xs"],

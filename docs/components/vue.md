@@ -1,6 +1,6 @@
 # Vue adapter
 
-`@shlz/vue` is an optional, private, packable workspace. It exports `ShlzAvatar`, `ShlzButton`, `ShlzCheckbox`, `ShlzIcon`, `ShlzInput`, `ShlzLink`, `ShlzRadio`, `ShlzSwitch`, `ShlzTag` and `ShlzTextarea`; the remaining adapters are tracked in [issue #92](https://github.com/Antropophag/shlz-ui/issues/92). It is not published to a registry. It supports Vue >=3.5.0 <3.6.0, verified with 3.5.42. No Nuxt module, auto-import integration or independent Nuxt verification is included.
+`@shlz/vue` is an optional, private, packable workspace. It exports `ShlzAvatar`, `ShlzBadge`, `ShlzButton`, `ShlzCheckbox`, `ShlzIcon`, `ShlzInput`, `ShlzLink`, `ShlzRadio`, `ShlzStatus`, `ShlzSwitch`, `ShlzTag` and `ShlzTextarea`; the remaining unimplemented adapters are tracked in [issue #92](https://github.com/Antropophag/shlz-ui/issues/92). It is not published to a registry. It supports Vue >=3.5.0 <3.6.0, verified with 3.5.42. No Nuxt module, auto-import integration or independent Nuxt verification is included.
 
 ## Consumer setup
 
@@ -87,6 +87,20 @@ The parent owns validation, reset, persistence, counter display and any announce
 ```
 
 `AvatarProps` requires one `AvatarContent`: short `text` for kind `text`, or a consumer-owned `src` for `image` or `icon`. Pass a numeric size (24, 32 by default, 40 or 64). Omit `label` beside visible identification. Blank labels are decorative; otherwise the trimmed name is on the photo's alt or the text/icon root. The span accepts class, style, id and data attributes, not interaction handlers. Supply a separate control for actions and replace content yourself on load failure. See [Avatar](avatar.md).
+
+## ShlzBadge
+
+```vue
+<ShlzBadge content="8" />
+<ShlzBadge content="128" size="medium" tone="invert" label="128 unread" />
+<ShlzBadge kind="dot" tone="neutral" />
+```
+
+`ShlzBadge` is a static count-or-dot adapter. Count mode requires nonblank string `content`, accepts `small` (16px, default) or `medium` (23px), and accepts `blue` (default), `invert` or `neutral`. One trimmed Unicode code point uses compact geometry; longer content uses the source minimum width and may expand. Dot mode uses fixed 10px geometry and accepts only `blue` (default) or `neutral`.
+
+A nonblank count `label` replaces its accessible text with a trimmed `aria-label`. Otherwise the visible count participates in its parent composition. Dots are always empty and `aria-hidden`; adjacent application text owns their meaning. The root accepts class, style, id and data attributes, but filters listeners, roles, focus and live-region attributes. Compose it inside a native control when interaction is needed.
+
+The application owns count formatting, localization, caps, business meaning and announcements. The adapter provides no actions, animation, live region, formatter or Status mapping. See [Badge](badge.md).
 
 ## ShlzTag
 
@@ -209,10 +223,16 @@ Native attributes (`name`, `value`, `form`, `aria-*`, `data-*`, etc.), consumer 
 
 A component ref exposes `element` after mount. Type the ref as `ButtonHandle | null`; `handle?.element?.focus()` accesses the native button. The ref becomes null when the component is removed. No other imperative component API is promised.
 
+## Status
+
+Import `ShlzStatus` from `@shlz/vue` and provide required application-owned `text`. The optional `paint` is one of `blue` (default), `green`, `bright-green`, `source-blue`, `orange`, `purple`, `cyan`, `pink` or `neutral`. Paint names are presentation families, not business states; the application owns domain vocabulary, localization, mapping, transitions and any surrounding live announcement. `StatusHandle.element` exposes the native span for focus-independent inspection.
+
+The adapter renders one non-interactive `.shlz-status` span and forwards only `id`, `class`, `style` and `data-*` attributes. It does not forward roles, live-region attributes, keyboard focus or event listeners. Long text remains complete and nowrap under the existing 30px pill contract, so narrow owners must supply their own containment strategy. See [Status](status.md) for the framework-neutral contract.
+
 ## SSR and evidence
 
 Import and render with `createSSRApp` and `vue/server-renderer`; load CSS in the application browser entry. Use matching server/client props and slot content for hydration. Button and Icon render without browser globals and generate no IDs.
 
 The small consumer in `apps/vue-consumer/` is an executable form/lifecycle example. Run `npm run generate && npm run build:packages && node apps/vue-consumer/server.mjs`, then visit localhost port 4175. This is a local development/test server, not deployment infrastructure.
 
-`npm run test:vue` verifies packed consumption, TypeScript, independent server renders, hydration DOM identity, native events/forms, reactive state, mount/unmount, source paints, sizes and narrow content. Vue occurrences have separate manifests `docs/component-audits/vue-button.json`, `docs/component-audits/vue-checkbox.json`, `docs/component-audits/vue-icon.json`, `docs/component-audits/vue-input.json`, `docs/component-audits/vue-link.json`, `docs/component-audits/vue-radio.json`, `docs/component-audits/vue-switch.json` and `docs/component-audits/vue-textarea.json` so existing Showcase census expectations remain scoped to their own surfaces. The parent Button manifest links that evidence; neither manifest certifies another component.
+`npm run test:vue` verifies packed consumption, TypeScript, independent server renders, hydration DOM identity, native events/forms, reactive state, mount/unmount, source paints, sizes and narrow content. Vue occurrences have separate manifests `docs/component-audits/vue-avatar.json`, `docs/component-audits/vue-badge.json`, `docs/component-audits/vue-button.json`, `docs/component-audits/vue-checkbox.json`, `docs/component-audits/vue-icon.json`, `docs/component-audits/vue-input.json`, `docs/component-audits/vue-link.json`, `docs/component-audits/vue-radio.json`, `docs/component-audits/vue-status.json`, `docs/component-audits/vue-switch.json`, `docs/component-audits/vue-tag.json` and `docs/component-audits/vue-textarea.json` so existing Showcase census expectations remain scoped to their own surfaces. Parent component manifests link applicable evidence; no manifest certifies another component.

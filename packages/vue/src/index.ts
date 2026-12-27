@@ -15,7 +15,20 @@ export {
   type CheckboxHandle,
 } from "./checkbox.js";
 export { ShlzAvatar, type AvatarContent, type AvatarProps } from "./avatar.js";
+export {
+  ShlzBadge,
+  type BadgeProps,
+  type BadgeSize,
+  type BadgeCountTone,
+  type BadgeDotTone,
+} from "./badge.js";
 export { ShlzLink, type LinkProps, type LinkHandle } from "./link.js";
+export {
+  ShlzStatus,
+  type StatusHandle,
+  type StatusPaint,
+  type StatusProps,
+} from "./status.js";
 export { ShlzTag, type TagProps, type TagVariant } from "./tag.js";
 export { ShlzSwitch, type SwitchProps, type SwitchHandle } from "./switch.js";
 export { ShlzRadio, type RadioProps, type RadioHandle } from "./radio.js";
