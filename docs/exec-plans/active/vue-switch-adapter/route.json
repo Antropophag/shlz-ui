@@ -1,0 +1,67 @@
+{
+  "kind": "route",
+  "payload": {
+    "intent": "Issue #92 V08: controlled Vue Switch for immediate settings",
+    "material": ["newCapability", "publicContract"],
+    "materialSignals": {
+      "deploymentSemantics": false,
+      "destructiveOrIrreversible": false,
+      "externalAutomation": false,
+      "externalEffects": false,
+      "materialAmbiguity": false,
+      "newCapability": true,
+      "permissionsOrSecurity": false,
+      "publicContract": true,
+      "publicUrlOrDomain": false,
+      "publishingOrRelease": false
+    },
+    "openSpecChange": "vue-switch-adapter",
+    "requiredDecisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user"
+      },
+      {
+        "blocking": true,
+        "id": "source",
+        "owner": "repo"
+      },
+      {
+        "blocking": true,
+        "id": "architecture",
+        "owner": "repo"
+      },
+      {
+        "blocking": true,
+        "id": "switch-api",
+        "owner": "agent"
+      },
+      {
+        "blocking": true,
+        "id": "ssr",
+        "owner": "agent"
+      }
+    ],
+    "route": "open-spec",
+    "unknown": [],
+    "wave": {
+      "evidenceKind": null,
+      "evidenceRisk": {
+        "independentReview": true,
+        "testFirst": true
+      },
+      "executionPath": "product",
+      "expectedProductionDelta": {
+        "description": "Export ShlzSwitch with native switch semantics and demonstrate an immediate boolean preference in the Vue consumer.",
+        "kind": "public-interface"
+      },
+      "heavyExecution": true,
+      "number": 8,
+      "roadmapAdvance": true,
+      "workKind": "product"
+    }
+  },
+  "version": 1,
+  "digest": "55ee8662c267f7e7124774203c6803cdef94b6864c811a293d541fb358a43f74"
+}
