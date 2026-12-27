@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "feature/vue-night-V06",
+    "commit": "e09d48a6a78fee4bf6bb725d90409b37e14fd636",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "feature/vue-night-V06",
+      "headRefOid": "e09d48a6a78fee4bf6bb725d90409b37e14fd636",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/120"
+    },
+    "repository": {
+      "checkoutDigest": "1d238313cefe2421ab3c39d593d175bf4aeaec05e898cd047bbe488ab6a41cfa",
+      "digest": "d7d77e5d5b48f89f2ffbbc165df941f728295287f3db2674519fbb38f750abb6",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/feature/vue-night-V06"
+  },
+  "requirementsDigest": "a3ccf369730caf27acd3b1dac89e3d896ca7d2d289b489bb0a1f6032a991a0c6",
+  "routeDigest": "3de2a204bf5b97a7a16e65561b8a34858897b4c57643edc892ee648dfe7fb1da",
+  "version": 1,
+  "digest": "35f1d8fdf63603e4c26952e9c57559d5a2a123a2ff8fcbd8f112f3683398e421"
+}

@@ -46,7 +46,7 @@ try {
   writeFileSync(
     path.join(dir, "consumer.ts"),
     String.raw`import { h, ref } from 'vue';
-import { ShlzIcon, ShlzInput, ShlzTextarea, type InputProps, type InputHandle, type TextareaProps, type TextareaHandle } from '@shlz/vue';
+import { ShlzCheckbox, ShlzIcon, ShlzInput, ShlzTextarea, type CheckboxProps, type CheckboxHandle, type InputProps, type InputHandle, type TextareaProps, type TextareaHandle } from '@shlz/vue';
 type Field = InstanceType<typeof ShlzInput>['$props'];
 const field: Field = { modelValue: 'draft', label: 'Draft', type: 'text', size: 'medium', name: 'draft', readonly: true, 'onUpdate:modelValue': value => value.trim(), onInput: event => event.preventDefault() };
 const typedField: InputProps = field; h(ShlzInput, typedField);
@@ -55,6 +55,18 @@ type Multiline = InstanceType<typeof ShlzTextarea>['$props'];
 const multiline: Multiline = { modelValue: 'first\nsecond', label: 'Comment', name: 'comment', maxlength: 500, wrap: 'soft', 'onUpdate:modelValue': value => value.trim(), onInput: event => event.preventDefault() };
 const typedMultiline: TextareaProps = multiline; h(ShlzTextarea, typedMultiline);
 const focusTextarea = (handle: TextareaHandle) => handle.element?.focus(); void focusTextarea;
+type Choice = InstanceType<typeof ShlzCheckbox>['$props'];
+const choice: Choice = { modelValue: false, label: 'Agreement', name: 'agreement', value: 'yes', size: 'medium', indeterminate: true, 'onUpdate:modelValue': value => !value, onChange: event => event.preventDefault() };
+const typedChoice: CheckboxProps = choice; h(ShlzCheckbox, typedChoice);
+const focusCheckbox = (handle: CheckboxHandle) => handle.element?.focus(); void focusCheckbox;
+// @ts-expect-error a visible label is required
+const choiceNoLabel: Choice = { modelValue: false }; void choiceNoLabel;
+// @ts-expect-error only boolean models
+const choiceString: Choice = { ...choice, modelValue: 'yes' }; void choiceString;
+// @ts-expect-error Checkbox owns its native type
+const choiceType: Choice = { ...choice, type: 'checkbox' }; void choiceType;
+// @ts-expect-error unsupported size
+const choiceSize: Choice = { ...choice, size: 'small' }; void choiceSize;
 // @ts-expect-error a visible label is required
 const multilineNoLabel: Multiline = { modelValue: '' }; void multilineNoLabel;
 // @ts-expect-error only string values
@@ -126,7 +138,7 @@ const invalid: ButtonVariant = 'loading'; void invalid;
     String.raw`import assert from 'node:assert/strict';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
-import { ShlzButton, ShlzIcon, ShlzInput, ShlzTextarea } from '@shlz/vue';
+import { ShlzButton, ShlzCheckbox, ShlzIcon, ShlzInput, ShlzTextarea } from '@shlz/vue';
 const fields = () => renderToString(createSSRApp({render: () => ['first','second'].map(id => h(ShlzInput, {id,label:id,modelValue:'a&b',error:'Check', 'aria-describedby':'hint'}))}));
 const textareas = () => renderToString(createSSRApp({render: () => ['first','second'].map(id => h(ShlzTextarea, {id,label:id,modelValue:'a&b\nsecond',error:'Check', 'aria-describedby':'hint', maxlength:500}))}));
 for (const label of ['', '   ']) {
@@ -143,6 +155,13 @@ assert.equal(new Set(links).size, 2);
 for (const id of links) assert.ok(markup.includes('id="'+id+'"'));
 assert.match(markup, /value="a&amp;b"/);
 assert.match(markup, /aria-invalid="true"/);
+const checkboxes = () => renderToString(createSSRApp({render: () => ['first','second'].map((id, index) => h(ShlzCheckbox, {id,label:id,modelValue:index === 1,indeterminate:index === 0,size:index === 0 ? 'medium' : 'large'}))}));
+const checkboxMarkup = await checkboxes();
+assert.equal(checkboxMarkup, await checkboxes());
+assert.equal((checkboxMarkup.match(/type="checkbox"/g) ?? []).length, 2);
+assert.equal((checkboxMarkup.match(/checked/g) ?? []).length, 1);
+assert.match(checkboxMarkup, /shlz-checkbox--sm/);
+assert.doesNotMatch(checkboxMarkup, /indeterminate/);
 const textareaMarkup = await textareas();
 assert.equal(textareaMarkup, await textareas());
 assert.equal((textareaMarkup.match(/<textarea/g) ?? []).length, 2);

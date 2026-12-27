@@ -12,7 +12,7 @@
   "behavior": null,
   "docs": "docs/components/vue.md",
   "rootSelector": "input.shlz-input",
-  "legacySelectors": ["input"],
+  "legacySelectors": ["input.shlz-input"],
   "diagnosticBoundaries": ["[inert]"],
   "diagnosticOccurrenceCount": 0,
   "occurrences": [

@@ -2,11 +2,16 @@ import "@shlz/styles/shlz.css";
 import "@fontsource/golos-text/400.css";
 import { createConsumer } from "./app.js";
 
-window.serverFields = [...document.querySelectorAll("input")].map((node) => ({
-  node,
-  label: node.getAttribute("aria-labelledby"),
-  description: node.getAttribute("aria-describedby"),
-}));
+window.serverFields = [...document.querySelectorAll("input.shlz-input")].map(
+  (node) => ({
+    node,
+    label: node.getAttribute("aria-labelledby"),
+    description: node.getAttribute("aria-describedby"),
+  }),
+);
+window.serverCheckboxes = [
+  ...document.querySelectorAll("input.shlz-checkbox"),
+].map((node) => ({ node, checked: node.checked }));
 window.serverTextareas = [...document.querySelectorAll("textarea")].map(
   (node) => ({
     node,
@@ -33,5 +38,11 @@ window.commentForm = {
   configure: consumer.setCommentProps,
   focus: consumer.focusComment,
   read: consumer.readComment,
+};
+window.agreementForm = {
+  set: consumer.setAgreement,
+  configure: consumer.setAgreementProps,
+  focus: consumer.focusAgreement,
+  read: consumer.readAgreement,
 };
 window.consumerHydrated = true;

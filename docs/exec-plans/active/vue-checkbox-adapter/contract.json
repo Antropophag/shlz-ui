@@ -1,0 +1,75 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "61de7c35f06f517c895d306719a96678319c817d2a12095b078b2845044a086b",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "adapters/vue-checkbox",
+        "content": "- **WHEN** the parent clears or restores the boolean model\n- **THEN** native checked state changes without input, change or model feedback and the native input node remains stable",
+        "id": "adapters/vue-checkbox::Controlled checked model::Parent replacement",
+        "name": "Parent replacement",
+        "requirement": "Controlled checked model",
+        "requirementContent": "The adapter SHALL set native checked state from `modelValue`, emit `update:modelValue` once from each native change, forward native input and change listeners once, and reflect parent updates without synthetic events."
+      },
+      {
+        "capability": "adapters/vue-checkbox",
+        "content": "- **WHEN** a user toggles the checkbox through its label or Space key\n- **THEN** the boolean model updates once per change and native input and change listeners receive their original events once",
+        "id": "adapters/vue-checkbox::Controlled checked model::Pointer and keyboard changes",
+        "name": "Pointer and keyboard changes",
+        "requirement": "Controlled checked model",
+        "requirementContent": "The adapter SHALL set native checked state from `modelValue`, emit `update:modelValue` once from each native change, forward native input and change listeners once, and reflect parent updates without synthetic events."
+      },
+      {
+        "capability": "adapters/vue-checkbox",
+        "content": "- **WHEN** named enabled, disabled and externally associated checkboxes are submitted and the consumer resets its model\n- **THEN** only enabled checked controls contribute their configured string value and reset restores the application-owned boolean without a spurious edit",
+        "id": "adapters/vue-checkbox::Native form and mixed presentation::Form participation and reset",
+        "name": "Form participation and reset",
+        "requirement": "Native form and mixed presentation",
+        "requirementContent": "The adapter SHALL forward native form attributes, expose the checkbox as `element`, and set the native `indeterminate` property from a separate boolean prop. The application SHALL own value mapping, reset, grouping, validation and parent/child aggregation."
+      },
+      {
+        "capability": "adapters/vue-checkbox",
+        "content": "- **WHEN** the parent sets or clears `indeterminate`\n- **THEN** the native property and mixed visual state update without changing checked, emitting a model value or creating a third submitted value",
+        "id": "adapters/vue-checkbox::Native form and mixed presentation::Indeterminate updates",
+        "name": "Indeterminate updates",
+        "requirement": "Native form and mixed presentation",
+        "requirementContent": "The adapter SHALL forward native form attributes, expose the checkbox as `element`, and set the native `indeterminate` property from a separate boolean prop. The application SHALL own value mapping, reset, grouping, validation and parent/child aggregation."
+      },
+      {
+        "capability": "adapters/vue-checkbox",
+        "content": "- **WHEN** two server-rendered checkboxes hydrate with different checked values and one becomes indeterminate\n- **THEN** both native nodes are retained, their labels remain distinct, and changing one checkbox does not change the other",
+        "id": "adapters/vue-checkbox::Server-safe checkbox instances::Hydrate adjacent checkboxes",
+        "name": "Hydrate adjacent checkboxes",
+        "requirement": "Server-safe checkbox instances",
+        "requirementContent": "The adapter SHALL import and render without DOM globals and hydrate matching checkbox markup without replacing native controls or leaking state between instances."
+      },
+      {
+        "capability": "adapters/vue-checkbox",
+        "content": "- **WHEN** a long Cyrillic label is shown at a 320px viewport\n- **THEN** the choice stays within the viewport and real unchecked, checked, indeterminate, focus-visible and disabled states retain documented native paint and semantics",
+        "id": "adapters/vue-checkbox::Source-backed interaction and content stress::Real states and long label",
+        "name": "Real states and long label",
+        "requirement": "Source-backed interaction and content stress",
+        "requirementContent": "The adapter SHALL reuse existing Checkbox styles and remain usable with long labels in a narrow consumer viewport."
+      },
+      {
+        "capability": "adapters/vue-checkbox",
+        "content": "- **WHEN** a user activates the visible label of an enabled large or medium checkbox\n- **THEN** the associated native checkbox toggles with the corresponding 20px or 16px source-backed class and retains its accessible name",
+        "id": "adapters/vue-checkbox::Typed boolean choice::Label activation and size",
+        "name": "Label activation and size",
+        "requirement": "Typed boolean choice",
+        "requirementContent": "`@shlz/vue` SHALL export `ShlzCheckbox` requiring a boolean `modelValue` and a visible nonblank string `label`. The adapter SHALL render the documented native Checkbox composition and SHALL support only the source-backed large and medium sizes."
+      },
+      {
+        "capability": "adapters/vue-checkbox",
+        "content": "- **WHEN** a typed consumer omits the label, supplies a non-boolean model, requests another size or supplies a checkbox type prop\n- **THEN** type checking rejects the usage",
+        "id": "adapters/vue-checkbox::Typed boolean choice::Packed type checking",
+        "name": "Packed type checking",
+        "requirement": "Typed boolean choice",
+        "requirementContent": "`@shlz/vue` SHALL export `ShlzCheckbox` requiring a boolean `modelValue` and a visible nonblank string `label`. The adapter SHALL render the documented native Checkbox composition and SHALL support only the source-backed large and medium sizes."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "d6e246bb19a0ff3ea366dc19df9b2a69ae4860a9dc95fc85bc2d27bd52ef6030"
+}
