@@ -92,6 +92,6 @@
     "Visible concise text is consumer-owned; rich or interactive slot content is unsupported.",
     "Person Tag, icons, removal, selection, semantic colors, disabled states, truncation and controllers are outside this adapter.",
     "The pointer-down PNG is horizontally cropped and the 320px section PNG clips the final Tag bottom; measured DOM/paint evidence and dedicated full-state captures remain the proof for those claims.",
-    "The captured repository unit run still fails two shared manifest/roadmap checks; final integrated validation, CI and review-thread state remain parent-owned."
+    "After inventory integration all 288 unit and 46 Vue tests passed. CI, review threads and delivery are tracked separately on PR #127."
   ]
 }
