@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "intent": "Issue #92 V05: implement a Vue Textarea adapter with controlled multiline editing, long-content coverage and model updates",
+  "route": "open-spec",
+  "openSpecChange": "vue-textarea-adapter",
+  "requiredDecisions": [
+    { "id": "scope", "owner": "user", "blocking": true },
+    { "id": "source", "owner": "repo", "blocking": true },
+    { "id": "architecture", "owner": "repo", "blocking": true },
+    { "id": "textarea-api", "owner": "agent", "blocking": true },
+    { "id": "ssr", "owner": "agent", "blocking": true }
+  ],
+  "materialSignals": {
+    "newCapability": true,
+    "publishingOrRelease": false,
+    "externalEffects": false,
+    "publicUrlOrDomain": false,
+    "deploymentSemantics": false,
+    "permissionsOrSecurity": false,
+    "destructiveOrIrreversible": false,
+    "externalAutomation": false,
+    "publicContract": true,
+    "materialAmbiguity": false
+  }
+}

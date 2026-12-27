@@ -45,12 +45,24 @@ try {
   );
   writeFileSync(
     path.join(dir, "consumer.ts"),
-    `import { h, ref } from 'vue';
-import { ShlzIcon, ShlzInput, type InputProps, type InputHandle } from '@shlz/vue';
+    String.raw`import { h, ref } from 'vue';
+import { ShlzIcon, ShlzInput, ShlzTextarea, type InputProps, type InputHandle, type TextareaProps, type TextareaHandle } from '@shlz/vue';
 type Field = InstanceType<typeof ShlzInput>['$props'];
 const field: Field = { modelValue: 'draft', label: 'Draft', type: 'text', size: 'medium', name: 'draft', readonly: true, 'onUpdate:modelValue': value => value.trim(), onInput: event => event.preventDefault() };
 const typedField: InputProps = field; h(ShlzInput, typedField);
 const focusInput = (handle: InputHandle) => handle.element?.focus(); void focusInput;
+type Multiline = InstanceType<typeof ShlzTextarea>['$props'];
+const multiline: Multiline = { modelValue: 'first\nsecond', label: 'Comment', name: 'comment', maxlength: 500, wrap: 'soft', 'onUpdate:modelValue': value => value.trim(), onInput: event => event.preventDefault() };
+const typedMultiline: TextareaProps = multiline; h(ShlzTextarea, typedMultiline);
+const focusTextarea = (handle: TextareaHandle) => handle.element?.focus(); void focusTextarea;
+// @ts-expect-error a visible label is required
+const multilineNoLabel: Multiline = { modelValue: '' }; void multilineNoLabel;
+// @ts-expect-error only string values
+const multilineNumeric: Multiline = { ...multiline, modelValue: 1 }; void multilineNumeric;
+// @ts-expect-error textarea has one source-backed shell
+const multilineSize: Multiline = { ...multiline, size: 'medium' }; void multilineSize;
+// @ts-expect-error input-only type is not a textarea attribute
+const multilineType: Multiline = { ...multiline, type: 'text' }; void multilineType;
 // @ts-expect-error a visible label is required
 const noLabel: Field = { modelValue: '' }; void noLabel;
 // @ts-expect-error only string values
@@ -114,8 +126,9 @@ const invalid: ButtonVariant = 'loading'; void invalid;
     String.raw`import assert from 'node:assert/strict';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
-import { ShlzButton, ShlzIcon, ShlzInput } from '@shlz/vue';
+import { ShlzButton, ShlzIcon, ShlzInput, ShlzTextarea } from '@shlz/vue';
 const fields = () => renderToString(createSSRApp({render: () => ['first','second'].map(id => h(ShlzInput, {id,label:id,modelValue:'a&b',error:'Check', 'aria-describedby':'hint'}))}));
+const textareas = () => renderToString(createSSRApp({render: () => ['first','second'].map(id => h(ShlzTextarea, {id,label:id,modelValue:'a&b\nsecond',error:'Check', 'aria-describedby':'hint', maxlength:500}))}));
 for (const label of ['', '   ']) {
   const warnings = [];
   const app = createSSRApp({render: () => h(ShlzInput, {label, modelValue:''})});
@@ -130,6 +143,13 @@ assert.equal(new Set(links).size, 2);
 for (const id of links) assert.ok(markup.includes('id="'+id+'"'));
 assert.match(markup, /value="a&amp;b"/);
 assert.match(markup, /aria-invalid="true"/);
+const textareaMarkup = await textareas();
+assert.equal(textareaMarkup, await textareas());
+assert.equal((textareaMarkup.match(/<textarea/g) ?? []).length, 2);
+assert.match(textareaMarkup, /<textarea[^>]*maxlength="500"[^>]*>a&amp;b\nsecond<\/textarea>/);
+const textareaLinks = [...textareaMarkup.matchAll(/aria-describedby="hint ([^"]+)"/g)].map(match => match[1]);
+assert.equal(new Set(textareaLinks).size, 2);
+for (const id of textareaLinks) assert.ok(textareaMarkup.includes('id="'+id+'"'));
 const image = label => renderToString(createSSRApp({render: () => h(ShlzIcon, {name:'search',spriteUrl:'/icons.svg',label,role:'button',tabindex:0,'aria-labelledby':'wrong',viewBox:'wrong'})}));
 const [hidden, named] = await Promise.all([image('  '), image(' Search ')]);
 assert.match(hidden, /aria-hidden="true"/);

@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "feature/vue-textarea",
+    "commit": "8ed6977e645977ad211c77a1e9078e41c0d2079c",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "feature/vue-textarea",
+      "headRefOid": "8ed6977e645977ad211c77a1e9078e41c0d2079c",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/119"
+    },
+    "repository": {
+      "checkoutDigest": "da2638636ae885ccafc914b34af569200c24d1627ed36e0423ede60dd7c35f51",
+      "digest": "61281da348c392c72c7423bb162e99ff09edb9ebe37b5c1d3985906a958a03ef",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/feature/vue-textarea"
+  },
+  "requirementsDigest": "c1242370f5051dbfb9c5d4ecdf440313e84c3097fecbc37d4da59017a704e38d",
+  "routeDigest": "74de78c29cf3d57640c26626857bb42788e0f1b021f4d208eb4cb2b1213f73a6",
+  "version": 1,
+  "digest": "1cbae19d9eebcf9153968ee1b2ef46e15ac580473956817ed67530786965fccd"
+}

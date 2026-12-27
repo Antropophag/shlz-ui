@@ -1,0 +1,91 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "e50815b17f3f947cf1ce13a053607c7bb74b4160ca4eae576ce1cf1680aff040",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "adapters/vue-textarea",
+        "content": "- **WHEN** an error appears and is later cleared\n- **THEN** the visible label remains the accessible name, the error is appended to existing description references only while present, and clearing removes only adapter-owned invalid state and error reference",
+        "id": "adapters/vue-textarea::Application-owned form, constraints and errors::Description changes",
+        "name": "Description changes",
+        "requirement": "Application-owned form, constraints and errors",
+        "requirementContent": "The adapter SHALL forward native form and constraint attributes to the textarea, expose the textarea as `element`, and render nonblank `error` text as a linked description with `aria-invalid=true`. The application SHALL own validation, reset, counters and persistence."
+      },
+      {
+        "capability": "adapters/vue-textarea",
+        "content": "- **WHEN** named enabled, readonly and disabled textareas are submitted with `maxlength`\n- **THEN** enabled and readonly values participate in FormData, disabled values do not, and native maxlength constrains user editing without creating a library-owned counter",
+        "id": "adapters/vue-textarea::Application-owned form, constraints and errors::Native form participation",
+        "name": "Native form participation",
+        "requirement": "Application-owned form, constraints and errors",
+        "requirementContent": "The adapter SHALL forward native form and constraint attributes to the textarea, expose the textarea as `element`, and render nonblank `error` text as a linked description with `aria-invalid=true`. The application SHALL own validation, reset, counters and persistence."
+      },
+      {
+        "capability": "adapters/vue-textarea",
+        "content": "- **WHEN** the consumer handles form reset by restoring its initial multiline model\n- **THEN** the displayed and submitted values match that model without a spurious edit",
+        "id": "adapters/vue-textarea::Application-owned form, constraints and errors::Reset policy",
+        "name": "Reset policy",
+        "requirement": "Application-owned form, constraints and errors",
+        "requirementContent": "The adapter SHALL forward native form and constraint attributes to the textarea, expose the textarea as `element`, and render nonblank `error` text as a linked description with `aria-invalid=true`. The application SHALL own validation, reset, counters and persistence."
+      },
+      {
+        "capability": "adapters/vue-textarea",
+        "content": "- **WHEN** two server-rendered textareas with errors hydrate with identical props\n- **THEN** their references remain distinct and stable, explicit textarea IDs are preserved and editing one textarea does not change the other",
+        "id": "adapters/vue-textarea::Server-safe textarea instances::Hydrate adjacent textareas",
+        "name": "Hydrate adjacent textareas",
+        "requirement": "Server-safe textarea instances",
+        "requirementContent": "The adapter SHALL import and render without DOM globals and hydrate matching textareas without replacing native controls or changing label and error associations."
+      },
+      {
+        "capability": "adapters/vue-textarea",
+        "content": "- **WHEN** long Cyrillic and Latin multiline content is shown at a 320px viewport\n- **THEN** the field stays within the viewport, text wraps, and real hover, focus, invalid, readonly and disabled states retain the documented native paint and semantics",
+        "id": "adapters/vue-textarea::Source-backed long-content presentation::Long narrow content",
+        "name": "Long narrow content",
+        "requirement": "Source-backed long-content presentation",
+        "requirementContent": "The adapter SHALL reuse the existing source-backed Textarea styles and SHALL remain within a narrow consumer viewport while displaying multiline and very long content."
+      },
+      {
+        "capability": "adapters/vue-textarea",
+        "content": "- **WHEN** a user clicks the visible label of an enabled textarea\n- **THEN** the associated native textarea receives focus and retains its accessible label after multiline text entry",
+        "id": "adapters/vue-textarea::Typed multiline field::Focus by label",
+        "name": "Focus by label",
+        "requirement": "Typed multiline field",
+        "requirementContent": "`@shlz/vue` SHALL export `ShlzTextarea` requiring a string `modelValue` and a visible nonblank string `label`. The adapter SHALL render the documented native Textarea composition and SHALL accept native textarea attributes without introducing size, counter or auto-grow modes."
+      },
+      {
+        "capability": "adapters/vue-textarea",
+        "content": "- **WHEN** a typed consumer omits the label, supplies a numeric model, requests a size or supplies an input-only type\n- **THEN** type checking rejects the usage",
+        "id": "adapters/vue-textarea::Typed multiline field::Packed type checking",
+        "name": "Packed type checking",
+        "requirement": "Typed multiline field",
+        "requirementContent": "`@shlz/vue` SHALL export `ShlzTextarea` requiring a string `modelValue` and a visible nonblank string `label`. The adapter SHALL render the documented native Textarea composition and SHALL accept native textarea attributes without introducing size, counter or auto-grow modes."
+      },
+      {
+        "capability": "adapters/vue-textarea",
+        "content": "- **WHEN** a user enters multiline text through an IME\n- **THEN** intermediate composing events reach native listeners without publishing partial model values and the committed string reaches the model once",
+        "id": "adapters/vue-textarea::Vue multiline editing contract::Composition",
+        "name": "Composition",
+        "requirement": "Vue multiline editing contract",
+        "requirementContent": "The adapter SHALL emit `update:modelValue` with the native string on committed edits, forward native `input` and `change` listeners once per corresponding event, preserve newline content and reflect parent updates without emitting in response."
+      },
+      {
+        "capability": "adapters/vue-textarea",
+        "content": "- **WHEN** a user enters multiple lines and commits by leaving the field\n- **THEN** each input event updates the model once, the native change listener receives the original change event and the model preserves newline characters",
+        "id": "adapters/vue-textarea::Vue multiline editing contract::Multiline edit and change",
+        "name": "Multiline edit and change",
+        "requirement": "Vue multiline editing contract",
+        "requirementContent": "The adapter SHALL emit `update:modelValue` with the native string on committed edits, forward native `input` and `change` listeners once per corresponding event, preserve newline content and reflect parent updates without emitting in response."
+      },
+      {
+        "capability": "adapters/vue-textarea",
+        "content": "- **WHEN** the parent clears or replaces the model with long multiline content\n- **THEN** the displayed value changes without synthetic input, change or model feedback and the native textarea node remains stable",
+        "id": "adapters/vue-textarea::Vue multiline editing contract::Parent replacement",
+        "name": "Parent replacement",
+        "requirement": "Vue multiline editing contract",
+        "requirementContent": "The adapter SHALL emit `update:modelValue` with the native string on committed edits, forward native `input` and `change` listeners once per corresponding event, preserve newline content and reflect parent updates without emitting in response."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "bc5789095ba14ec529e6cb6581427711650419abc634ab548aae469dde75252a"
+}

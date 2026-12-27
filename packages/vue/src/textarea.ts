@@ -1,0 +1,86 @@
+import {
+  defineComponent,
+  h,
+  mergeProps,
+  ref,
+  useId,
+  type TextareaHTMLAttributes,
+  type VNodeProps,
+} from "vue";
+
+import { controlledTextEditing } from "./text-editing.js";
+
+export type TextareaProps = Omit<
+  TextareaHTMLAttributes,
+  "value" | "aria-label" | "aria-labelledby" | "aria-invalid"
+> & {
+  label: string;
+  modelValue: string;
+  error?: string;
+  "onUpdate:modelValue"?: (value: string) => void;
+};
+
+export interface TextareaHandle {
+  readonly element: HTMLTextAreaElement | null;
+}
+
+const TextareaImplementation = defineComponent({
+  name: "ShlzTextarea",
+  inheritAttrs: false,
+  props: {
+    label: {
+      type: String,
+      required: true,
+      validator: (value: string) => value.trim().length > 0,
+    },
+    modelValue: { type: String, required: true },
+    error: String,
+  },
+  emits: { "update:modelValue": (value: string) => typeof value === "string" },
+  setup(props, { attrs, emit, expose }) {
+    const element = ref<HTMLTextAreaElement | null>(null);
+    expose({ element });
+    const id = useId();
+    const labelId = `${id}-label`;
+    const errorId = `${id}-error`;
+    const editing = controlledTextEditing<HTMLTextAreaElement>((value) =>
+      emit("update:modelValue", value),
+    );
+    return () => {
+      const { class: className, style, ...native } = attrs;
+      const error = props.error?.trim();
+      const description = [native["aria-describedby"], error && errorId]
+        .filter(Boolean)
+        .join(" ");
+      const textarea = h(
+        "textarea",
+        mergeProps(editing.listeners, native, {
+          ref: element,
+          class: "shlz-textarea",
+          value: editing.displayValue(props.modelValue, element.value),
+          "aria-label": undefined,
+          "aria-labelledby": labelId,
+          "aria-invalid": error ? "true" : undefined,
+          "aria-describedby": description || undefined,
+        }),
+      );
+      return h(
+        "label",
+        { class: ["shlz-field", "shlz-field--textarea", className], style },
+        [
+          h("span", { class: "shlz-field__label", id: labelId }, props.label),
+          h("span", { class: "shlz-field__control" }, [textarea]),
+          error &&
+            h("span", { class: "shlz-field__secondary" }, [
+              h("span", { class: "shlz-field__message", id: errorId }, error),
+            ]),
+        ],
+      );
+    };
+  },
+});
+
+export const ShlzTextarea = TextareaImplementation as unknown as new () => Omit<
+  InstanceType<typeof TextareaImplementation>,
+  "$props"
+> & { $props: TextareaProps & VNodeProps } & TextareaHandle;

@@ -23,6 +23,68 @@
   ],
   "families": [
     {
+      "canonical_name": "Vue Textarea",
+      "category": "framework-adapters",
+      "implementation_status": "reusable",
+      "audit_status": "VERIFIED",
+      "authoritative_source": ["shlz-design-source/raw/svg/Textarea.svg"],
+      "production_implementation": [
+        "packages/vue/src/textarea.ts",
+        "packages/styles/components/field.css"
+      ],
+      "behavior": [],
+      "docs": [
+        "docs/components/vue.md",
+        "docs/component-audits/vue-textarea.json"
+      ],
+      "executable_fixtures": [
+        "apps/vue-consumer/app.js#vue-textarea-review-notes",
+        "apps/vue-consumer/app.js#vue-textarea-archived-notes",
+        "apps/vue-consumer/app.js#vue-textarea-note-0",
+        "apps/vue-consumer/app.js#vue-textarea-note-1"
+      ],
+      "live_consumers": ["apps/vue-consumer/app.js#vue-textarea-comment"],
+      "data_workspace_consumers": [],
+      "inert_diagnostics": [],
+      "legacy_native_implementations": [],
+      "local_alternatives": [],
+      "scope": [
+        "ShlzTextarea: controlled multiline string edits, native form/error semantics, long content and SSR"
+      ],
+      "known_findings": [],
+      "limitations": [
+        "No library-owned counter, auto-grow, rich text or resize contract. IME sequences are simulated DOM events."
+      ],
+      "tests": [
+        "tools/playwright-vue/textarea.spec.js",
+        "tools/vue-contract-oracle.mjs",
+        "tools/vue-package-smoke.mjs"
+      ],
+      "evidence": {
+        "source-integrity": "pass: original Textarea.svg state, filled and counter matrix inspected without source changes",
+        "structural-contract": "pass: packed types and server rendering",
+        "runtime-browser": "pass: multiline edits, IME ordering, selection, parent replacement, reset and hydration",
+        "accessibility": "pass: visible labels, error and existing descriptions, focus, maxlength, disabled and readonly semantics",
+        "focused-visual": "pass: 58px source shell plus real hover, focus and invalid paint",
+        "consumer-integration": "pass: application-owned Comment form state and native FormData",
+        "responsive-content-stress": "pass: long Cyrillic and Latin multiline content at 320px"
+      },
+      "measured_counts": {
+        "executableShowcase": 0,
+        "liveConsumers": 1,
+        "dataWorkspace": 0,
+        "inertDiagnostics": 0,
+        "legacyNative": 0,
+        "localAlternatives": 0
+      },
+      "measurement": {
+        "date": "2026-12-27",
+        "surface": "apps/vue-consumer",
+        "method": "Five hydrated native textareas: one controlled Comment consumer, two external state fixtures and two adjacent error fixtures, no unclassified roots.",
+        "source": "tools/playwright-vue/textarea.spec.js"
+      }
+    },
+    {
       "canonical_name": "Vue Input",
       "category": "framework-adapters",
       "implementation_status": "reusable",
