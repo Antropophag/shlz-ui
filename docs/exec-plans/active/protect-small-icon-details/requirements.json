@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "revision": 1,
+  "intent": "Apply #135 size guidance and measured sprite exceptions for dense detail",
+  "route": "open-spec",
+  "decisions": [
+    {
+      "id": "sprite",
+      "owner": "agent",
+      "blocking": true,
+      "status": "delegated",
+      "provenance": "Issue #135 PR 3; user requested execution through all PRs."
+    }
+  ],
+  "openSpec": {
+    "change": "protect-small-icon-details",
+    "status": "synthesized"
+  },
+  "authorization": { "status": "pre-authorized" }
+}
