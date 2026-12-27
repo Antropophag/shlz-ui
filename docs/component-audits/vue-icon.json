@@ -8,9 +8,9 @@
   "implementation": ["packages/vue/src/index.ts"],
   "behavior": null,
   "docs": "docs/components/vue.md",
-  "rootSelector": "svg.shlz-icon",
+  "rootSelector": "svg.shlz-icon:not(.shlz-pagination .shlz-pagination__icon)",
   "legacySelectors": [
-    "svg",
+    "svg:not(.shlz-pagination .shlz-pagination__icon)",
     "img:not(.shlz-avatar > .shlz-avatar__icon, .shlz-avatar > .shlz-avatar__image)"
   ],
   "diagnosticBoundaries": ["[inert]"],

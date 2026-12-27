@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "feature/vue-pagination",
+    "commit": "51d8214a59457531e2330c727e46141c93c3cf81",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "feature/vue-pagination",
+      "headRefOid": "51d8214a59457531e2330c727e46141c93c3cf81",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/132"
+    },
+    "repository": {
+      "checkoutDigest": "f7c617c3f65d84d1c1ff58888a0d7aed6db2261cd54e6a5a9f081f66d909a297",
+      "digest": "1c19e7faeeb2af4338785170df37be2667a6df9878cbf4d51263f2aec2bb47f8",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/feature/vue-pagination"
+  },
+  "requirementsDigest": "9e0d73c8dadd3fee7cd797d947ec49b690695bb5cb5006668877b814df898302",
+  "routeDigest": "689c317276d99f070eb416357ef686302785e6445a2111de7b6fe6061680a360",
+  "version": 1,
+  "digest": "141b3a46b8400ec70b5f90b72b8b3a12a1048330a6463749cfee630a0ad9ce21"
+}

@@ -1,0 +1,101 @@
+{
+  "component": "vue-pagination",
+  "authoritativeSource": "shlz-design-source/raw/svg/Pagination.svg",
+  "referenceSources": [
+    "docs/components/pagination-source.md",
+    "docs/components/pagination.md",
+    "openspec/changes/vue-pagination-adapter/specs/adapters/vue-pagination/spec.md"
+  ],
+  "implementation": [
+    "packages/vue/src/pagination.ts",
+    "packages/styles/components/pagination.css"
+  ],
+  "docs": "docs/components/vue.md",
+  "behavior": null,
+  "rootSelector": "nav.shlz-pagination[data-component-audit-id='vue-pagination-consumer']",
+  "legacySelectors": [
+    "nav.shlz-pagination:not([data-component-audit-id='vue-pagination-consumer'])"
+  ],
+  "diagnosticBoundaries": ["[inert]"],
+  "diagnosticOccurrenceCount": 0,
+  "occurrences": [{ "id": "vue-pagination-consumer", "kind": "live-consumer" }],
+  "supportedSizes": ["40px-source"],
+  "supportedStates": [
+    "default",
+    "hover",
+    "active",
+    "focus-visible",
+    "current",
+    "ellipsis",
+    "disabled-direction"
+  ],
+  "contentStress": [
+    "application-owned first/middle/last windows wrapping at 240px"
+  ],
+  "sourceClaims": [
+    {
+      "classification": "source-fact",
+      "claim": "Pagination.svg contains 20 exported 40x40 Pagination Btn variants for directions, numbers and ellipses.",
+      "evidence": "shlz-design-source/raw/svg/Pagination.svg"
+    },
+    {
+      "classification": "repository-decision",
+      "claim": "A named nav and list use native destination links, exactly one aria-current page, hidden ellipses and non-link unavailable directions.",
+      "evidence": "docs/components/pagination.md"
+    },
+    {
+      "classification": "repository-decision",
+      "claim": "The Vue adapter observes navigation without owning or cancelling it and accepts an already-formed application-owned window.",
+      "evidence": "openspec/changes/vue-pagination-adapter/design.md"
+    }
+  ],
+  "browserTests": ["tools/playwright-vue/pagination.spec.js"],
+  "visualSnapshots": [],
+  "evidence": {
+    "source-integrity": "pass: Pagination.svg was re-attested read-only as the authority for the 20 exported 40x40 Pagination Btn variants; disabled arrows use #EEF0F4 and current/pressed items use #DFE2F0",
+    "structural-contract": "pass: packed package smoke passed, and the focused oracle passed every declared Pagination window, direction, value and item member while rejecting the known-bad adapter",
+    "runtime-browser": "pass: the final focused rerun passed native navigation observation, deliberate interception, reactive first/middle/last replacement and repeated unmount/remount without duplicate listeners; the adjacent Icon and Link occurrence guards also passed with the nested Pagination roots present",
+    "accessibility": "pass: the final focused rerun passed the named landmark, exactly one aria-current page, native Tab and Enter activation, and non-link disabled boundaries",
+    "focused-visual": "pass: inspected component-cropped captures show current, ellipsis, disabled, pointer-down and focus-visible states; the walk measured every rendered item at 40x40 and the focused spec expectation now matches the source-backed #EEF0F4 disabled color",
+    "consumer-integration": "pass: the hydrated application-owned Vue consumer passed first/middle/last replacement, navigation observation/interception and remount coverage",
+    "responsive-content-stress": "pass: the inspected 1440px and 320px captures and walk metrics show the fixed 240px consumer wrapping 9 whole 40x40 items into two rows with scrollWidth equal to width"
+  },
+  "interactionEvidence": {
+    "types": {
+      "staticVisual": [
+        "pass: inspected first, middle and last component captures at 1440px and 320px show current, ellipsis and disabled-direction presentation"
+      ],
+      "realInteractionVisual": [
+        "pass: inspected real pointer-hover, pointer-down and keyboard-focus captures; hover retained the white source background, press used the current/pressed fill and focus-visible showed the 2px primary outline"
+      ],
+      "runtimeBehavior": [
+        "pass: focused browser execution covered native Enter and clicks, modifier observation, deliberate cancellation, reactive boundaries and remount teardown"
+      ]
+    },
+    "materialStates": [
+      "default",
+      "hover",
+      "active",
+      "focus-visible",
+      "current",
+      "ellipsis",
+      "disabled-direction"
+    ],
+    "browserTest": "tools/playwright-vue/pagination.spec.js",
+    "manualStateWalk": "pass: inspected middle/default, pointer hover/down, Tab focus-visible, Enter navigation, first/last disabled boundaries, and 240px wrapping at 1440px and 320px; Space did not activate the native link as expected"
+  },
+  "observedCounts": {
+    "classifiedRoots": 1,
+    "liveConsumers": 1,
+    "fixtures": 0,
+    "unclassified": 0,
+    "inertDiagnostics": 0
+  },
+  "findings": [],
+  "acceptedDeviations": [],
+  "knownLimitations": [
+    "Application owns safe URLs, page totals, current-page validity, window generation, router interception and data loading.",
+    "Unsupported: automatic collapse, compact/large sizes, buttons, page-size controls, loading/error state and unknown totals.",
+    "The existing source-backed default text contrast finding is unchanged by this adapter."
+  ]
+}

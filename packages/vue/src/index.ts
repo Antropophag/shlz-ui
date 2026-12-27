@@ -24,6 +24,15 @@ export {
   type TextareaProps,
   type TextareaHandle,
 } from "./textarea.js";
+export {
+  ShlzPagination,
+  type PaginationDirection,
+  type PaginationHandle,
+  type PaginationItem,
+  type PaginationNavigate,
+  type PaginationPageValue,
+  type PaginationProps,
+} from "./pagination.js";
 
 export const ShlzIcon = defineComponent({
   name: "ShlzIcon",

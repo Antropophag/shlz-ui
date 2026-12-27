@@ -25,7 +25,16 @@ window.serverTextareas = [...document.querySelectorAll("textarea")].map(
     description: node.getAttribute("aria-describedby"),
   }),
 );
-window.serverIcons = [...document.querySelectorAll("svg.shlz-icon")];
+window.serverPaginations = [
+  ...document.querySelectorAll(
+    "nav.shlz-pagination[data-component-audit-id='vue-pagination-consumer']",
+  ),
+];
+window.serverIcons = [
+  ...document.querySelectorAll(
+    "svg.shlz-icon:not(.shlz-pagination .shlz-pagination__icon)",
+  ),
+];
 window.serverButton = document.querySelector("#reactive-button");
 const app = createConsumer(
   new globalThis.URL(window.location.href).searchParams.has("iconSizeProbe"),
@@ -54,5 +63,6 @@ window.agreementForm = {
 window.identities = consumer.identities;
 window.formNavigation = consumer.formNavigation;
 window.preferences = consumer.preferences;
+window.paginationConsumer = consumer.paginationConsumer;
 window.notificationSettings = consumer.notifications;
 window.consumerHydrated = true;

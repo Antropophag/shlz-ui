@@ -55,6 +55,29 @@ type Multiline = InstanceType<typeof ShlzTextarea>['$props'];
 const multiline: Multiline = { modelValue: 'first\nsecond', label: 'Comment', name: 'comment', maxlength: 500, wrap: 'soft', 'onUpdate:modelValue': value => value.trim(), onInput: event => event.preventDefault() };
 const typedMultiline: TextareaProps = multiline; h(ShlzTextarea, typedMultiline);
 const focusTextarea = (handle: TextareaHandle) => handle.element?.focus(); void focusTextarea;
+import { ShlzPagination, type PaginationDirection, type PaginationHandle, type PaginationItem, type PaginationNavigate, type PaginationPageValue, type PaginationProps } from '@shlz/vue';
+const paginationValue: PaginationPageValue = 'last'; void paginationValue;
+const paginationItems = [{kind:'page',value:1,href:'/results?page=1'},{kind:'ellipsis',key:'tail'},{kind:'page',value:'last',href:'/results?page=last',label:'Last page'}] as const satisfies readonly PaginationItem[];
+const paginationProps = {label:'Result pages',spriteUrl:'/icons.svg',current:1,items:paginationItems,previous:{href:null,unavailableLabel:'Previous unavailable'},next:{href:'/results?page=last',label:'Next page'}} satisfies PaginationProps;
+h(ShlzPagination, paginationProps);
+const focusPagination = (handle: PaginationHandle) => handle.element?.focus(); void focusPagination;
+const observePagination = (payload: PaginationNavigate) => { payload.event.preventDefault(); if (payload.kind === 'page') String(payload.value); }; void observePagination;
+// @ts-expect-error totals and window generation are application-owned
+const paginationTotals: PaginationProps = {...paginationProps,totalPages:42}; void paginationTotals;
+// @ts-expect-error a landmark label is required
+const paginationNoLabel: PaginationProps = {...paginationProps,label:undefined}; void paginationNoLabel;
+// @ts-expect-error the application supplies the sprite URL
+const paginationNoSprite: PaginationProps = {...paginationProps,spriteUrl:undefined}; void paginationNoSprite;
+// @ts-expect-error a page destination is required
+const paginationMissingHref: PaginationItem = {kind:'page',value:2}; void paginationMissingHref;
+// @ts-expect-error an ellipsis needs a stable key
+const paginationMissingKey: PaginationItem = {kind:'ellipsis'}; void paginationMissingKey;
+// @ts-expect-error ellipses have no destination
+const paginationEllipsisHref: PaginationItem = {kind:'ellipsis',key:'tail',href:'/results'}; void paginationEllipsisHref;
+// @ts-expect-error unavailable directions cannot carry destinations
+const paginationUnavailableHref: PaginationDirection = {href:null,unavailableLabel:'Unavailable',label:'Previous'}; void paginationUnavailableHref;
+// @ts-expect-error available directions require an accessible label
+const paginationMissingLabel: PaginationDirection = {href:'/results?page=2'}; void paginationMissingLabel;
 import { ShlzRadio, type RadioProps, type RadioHandle } from '@shlz/vue';
 import { ShlzSwitch, type SwitchProps, type SwitchHandle } from '@shlz/vue';
 import { ShlzLink, type LinkProps, type LinkHandle } from '@shlz/vue';
@@ -189,9 +212,10 @@ const invalid: ButtonVariant = 'loading'; void invalid;
     String.raw`import assert from 'node:assert/strict';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
-import { ShlzButton, ShlzCheckbox, ShlzIcon, ShlzInput, ShlzTextarea } from '@shlz/vue';
+import { ShlzButton, ShlzCheckbox, ShlzIcon, ShlzInput, ShlzPagination, ShlzTextarea } from '@shlz/vue';
 const fields = () => renderToString(createSSRApp({render: () => ['first','second'].map(id => h(ShlzInput, {id,label:id,modelValue:'a&b',error:'Check', 'aria-describedby':'hint'}))}));
 const textareas = () => renderToString(createSSRApp({render: () => ['first','second'].map(id => h(ShlzTextarea, {id,label:id,modelValue:'a&b\nsecond',error:'Check', 'aria-describedby':'hint', maxlength:500}))}));
+const pagination = () => renderToString(createSSRApp({render: () => h(ShlzPagination,{label:'Result pages',spriteUrl:'/icons.svg',current:1,items:[{kind:'page',value:1,href:'/results?page=1'},{kind:'ellipsis',key:'tail'},{kind:'page',value:2,href:'/results?page=2'}],previous:{href:null,unavailableLabel:'Previous unavailable'},next:{href:'/results?page=2',label:'Next page'}})}));
 for (const label of ['', '   ']) {
   const warnings = [];
   const app = createSSRApp({render: () => h(ShlzInput, {label, modelValue:''})});
@@ -244,6 +268,14 @@ assert.match(textareaMarkup, /<textarea[^>]*maxlength="500"[^>]*>a&amp;b\nsecond
 const textareaLinks = [...textareaMarkup.matchAll(/aria-describedby="hint ([^"]+)"/g)].map(match => match[1]);
 assert.equal(new Set(textareaLinks).size, 2);
 for (const id of textareaLinks) assert.ok(textareaMarkup.includes('id="'+id+'"'));
+const paginationMarkup = await pagination();
+assert.match(paginationMarkup,/^<nav[^>]*shlz-pagination/);
+assert.match(paginationMarkup,/aria-label="Result pages"/);
+assert.equal((paginationMarkup.match(/aria-current="page"/g) ?? []).length,1);
+assert.equal((paginationMarkup.match(/<a\b/g) ?? []).length,3);
+assert.match(paginationMarkup,/aria-disabled="true"/);
+assert.match(paginationMarkup,/shlz-pagination__item--ellipsis/);
+assert.match(paginationMarkup,/icons\.svg#shlz-icon-arrow-(left|right)-md/);
 const image = label => renderToString(createSSRApp({render: () => h(ShlzIcon, {name:'search',spriteUrl:'/icons.svg',label,role:'button',tabindex:0,'aria-labelledby':'wrong',viewBox:'wrong'})}));
 const [hidden, named] = await Promise.all([image('  '), image(' Search ')]);
 assert.match(hidden, /aria-hidden="true"/);
