@@ -1,0 +1,70 @@
+{
+  "kind": "route",
+  "payload": {
+    "intent": "Issue #92 V06: implement an optional Vue Checkbox adapter with a controlled boolean model, native label, keyboard and form semantics",
+    "material": [
+      "newCapability",
+      "publicContract"
+    ],
+    "materialSignals": {
+      "deploymentSemantics": false,
+      "destructiveOrIrreversible": false,
+      "externalAutomation": false,
+      "externalEffects": false,
+      "materialAmbiguity": false,
+      "newCapability": true,
+      "permissionsOrSecurity": false,
+      "publicContract": true,
+      "publicUrlOrDomain": false,
+      "publishingOrRelease": false
+    },
+    "openSpecChange": "vue-checkbox-adapter",
+    "requiredDecisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user"
+      },
+      {
+        "blocking": true,
+        "id": "source",
+        "owner": "repo"
+      },
+      {
+        "blocking": true,
+        "id": "architecture",
+        "owner": "repo"
+      },
+      {
+        "blocking": true,
+        "id": "checkbox-api",
+        "owner": "agent"
+      },
+      {
+        "blocking": true,
+        "id": "ssr",
+        "owner": "agent"
+      }
+    ],
+    "route": "open-spec",
+    "unknown": [],
+    "wave": {
+      "evidenceKind": null,
+      "evidenceRisk": {
+        "independentReview": true,
+        "testFirst": true
+      },
+      "executionPath": "product",
+      "expectedProductionDelta": {
+        "description": "Add the typed ShlzCheckbox Vue adapter and one application-owned checked/form consumer while preserving the framework-neutral native Checkbox primitive.",
+        "kind": "public-interface"
+      },
+      "heavyExecution": true,
+      "number": 6,
+      "roadmapAdvance": true,
+      "workKind": "product"
+    }
+  },
+  "version": 1,
+  "digest": "3de2a204bf5b97a7a16e65561b8a34858897b4c57643edc892ee648dfe7fb1da"
+}

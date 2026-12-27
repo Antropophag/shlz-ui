@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "intent": "Issue #92 V06: implement an optional Vue Checkbox adapter with a controlled boolean model, native label, keyboard and form semantics",
+  "route": "open-spec",
+  "openSpecChange": "vue-checkbox-adapter",
+  "requiredDecisions": [
+    { "id": "scope", "owner": "user", "blocking": true },
+    { "id": "source", "owner": "repo", "blocking": true },
+    { "id": "architecture", "owner": "repo", "blocking": true },
+    { "id": "checkbox-api", "owner": "agent", "blocking": true },
+    { "id": "ssr", "owner": "agent", "blocking": true }
+  ],
+  "materialSignals": {
+    "newCapability": true,
+    "publishingOrRelease": false,
+    "externalEffects": false,
+    "publicUrlOrDomain": false,
+    "deploymentSemantics": false,
+    "permissionsOrSecurity": false,
+    "destructiveOrIrreversible": false,
+    "externalAutomation": false,
+    "publicContract": true,
+    "materialAmbiguity": false
+  },
+  "wave": {
+    "number": 6,
+    "expectedProductionDelta": {
+      "kind": "public-interface",
+      "description": "Add the typed ShlzCheckbox Vue adapter and one application-owned checked/form consumer while preserving the framework-neutral native Checkbox primitive."
+    },
+    "evidenceRisk": { "testFirst": true, "independentReview": true }
+  }
+}
