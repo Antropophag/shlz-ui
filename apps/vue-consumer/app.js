@@ -5,6 +5,7 @@ import { FormNavigation } from "./navigation.js";
 import { RequestStatus } from "./status.js";
 import { NotificationSettings } from "./notifications.js";
 import { DeliveryPreferences } from "./delivery.js";
+import { TagExamples } from "./tag.js";
 import {
   ShlzButton,
   ShlzCheckbox,
@@ -50,6 +51,7 @@ export function createConsumer(iconSizeProbe = false) {
         const requestStatus = ref(null);
         const notifications = ref(null);
         const preferences = ref(null);
+        const tags = ref(null);
         expose({
           identities,
           badges,
@@ -57,6 +59,7 @@ export function createConsumer(iconSizeProbe = false) {
           requestStatus,
           notifications,
           preferences,
+          tags,
           setDraft: (value) => {
             draft.value = value;
           },
@@ -107,6 +110,7 @@ export function createConsumer(iconSizeProbe = false) {
             [
               h("h1", "Vue form consumer"),
               h(ProfileIdentities, { ref: identities }),
+              h(TagExamples, { ref: tags }),
               h(FormNavigation, { ref: formNavigation }),
               h(RequestStatus, { ref: requestStatus }),
               h(BadgeExamples, { ref: badges }),

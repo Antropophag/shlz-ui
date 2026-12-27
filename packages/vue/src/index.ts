@@ -29,6 +29,7 @@ export {
   type StatusPaint,
   type StatusProps,
 } from "./status.js";
+export { ShlzTag, type TagProps, type TagVariant } from "./tag.js";
 export { ShlzSwitch, type SwitchProps, type SwitchHandle } from "./switch.js";
 export { ShlzRadio, type RadioProps, type RadioHandle } from "./radio.js";
 export { ShlzInput, type InputProps, type InputHandle } from "./input.js";

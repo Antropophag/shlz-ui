@@ -59,6 +59,7 @@ import { ShlzRadio, type RadioProps, type RadioHandle } from '@shlz/vue';
 import { ShlzSwitch, type SwitchProps, type SwitchHandle } from '@shlz/vue';
 import { ShlzLink, type LinkProps, type LinkHandle } from '@shlz/vue';
 import { ShlzAvatar, type AvatarContent, type AvatarProps } from '@shlz/vue';
+import { ShlzTag, type TagProps, type TagVariant } from '@shlz/vue';
 type Identity = InstanceType<typeof ShlzAvatar>['$props'];
 const initials: AvatarContent = {kind:'text',text:'АП'};
 const identity: Identity = {content:initials, label:'Анна Петрова',size:24};
@@ -95,6 +96,22 @@ const badgeDotLabel: BadgeProps = {kind:'dot',label:'Unread'}; void badgeDotLabe
 const badgeBadSize: BadgeProps = {content:'1',size:'large'}; void badgeBadSize;
 // @ts-expect-error count rejects unsupported tone
 const badgeBadTone: BadgeProps = {content:'1',tone:'green'}; void badgeBadTone;
+type Tag = InstanceType<typeof ShlzTag>['$props'];
+const tagVariant: TagVariant = 'outlined';
+const tag: Tag = { variant: tagVariant, id: 'packed-tag', class: 'consumer', style: 'vertical-align:middle', 'data-probe': 'safe' };
+const typedTag: TagProps = tag; h(ShlzTag, typedTag, () => 'По гарантии');
+// @ts-expect-error variants are limited to the source-backed pair
+const invalidTagVariant: Tag = { variant: 'selected' }; void invalidTagVariant;
+// @ts-expect-error Tag does not own interaction actions
+const interactiveTag: Tag = { onClick: () => undefined }; void interactiveTag;
+// @ts-expect-error generic Tag has no disabled state
+const disabledTag: Tag = { disabled: true }; void disabledTag;
+// @ts-expect-error generic Tag is text only
+const iconTag: Tag = { icon: 'search' }; void iconTag;
+// @ts-expect-error generic Tag does not expose removal
+const removableTag: Tag = { removable: true }; void removableTag;
+// @ts-expect-error generic Tag does not own selection
+const modelTag: Tag = { modelValue: true }; void modelTag;
 type Destination = InstanceType<typeof ShlzLink>['$props'];
 const destination: Destination = {href:'#preferences', rel:'noopener', target:'_self', onClick: e=>e.preventDefault()};
 const typedLink: LinkProps = destination; h(ShlzLink, typedLink, ()=>'Settings');
@@ -244,7 +261,7 @@ assert.equal(new Set(links).size, 2);
 for (const id of links) assert.ok(markup.includes('id="'+id+'"'));
 assert.match(markup, /value="a&amp;b"/);
 assert.match(markup, /aria-invalid="true"/);
-import { ShlzRadio, ShlzSwitch, ShlzLink, ShlzAvatar, ShlzBadge } from '@shlz/vue';
+import { ShlzRadio, ShlzSwitch, ShlzLink, ShlzAvatar, ShlzBadge, ShlzTag } from '@shlz/vue';
 const renderAvatar = (content,label) => renderToString(createSSRApp({render:()=>h(ShlzAvatar,{content,label,role:'button',tabindex:0})}));
 const marker = await renderAvatar({kind:'text',text:'A&B'},' Anna ');
 assert.match(marker,/shlz-avatar--32/); assert.match(marker,/aria-label="Anna"/); assert.match(marker,/A&amp;B/);
@@ -281,6 +298,14 @@ assert.equal(
     .length,
   2,
 );
+const renderTag = (props,label) => renderToString(createSSRApp({render:()=>h(ShlzTag,props,()=>label)}));
+const [filledTag,outlinedTag] = await Promise.all([
+  renderTag({id:'packed-tag',class:'consumer',style:'vertical-align:middle','data-probe':'safe',role:'button',tabindex:0,onClick:()=>undefined},'Новый заказ'),
+  renderTag({variant:'outlined'},'По гарантии'),
+]);
+assert.match(filledTag,/^<span /); assert.match(filledTag,/class="shlz-tag consumer"/); assert.match(filledTag,/id="packed-tag"/); assert.match(filledTag,/data-probe="safe"/);
+assert.doesNotMatch(filledTag,/role=|tabindex=|onclick|onClick/); assert.equal((filledTag.match(/Новый заказ/g) ?? []).length,1);
+assert.match(outlinedTag,/class="shlz-tag shlz-tag--outlined"/); assert.equal((outlinedTag.match(/По гарантии/g) ?? []).length,1);
 const renderLink = href => renderToString(createSSRApp({render:()=>h(ShlzLink,{href,rel:'noopener',target:'_self',tabindex:0,role:'button',disabled:true,'aria-disabled':'true'},()=> 'A & B')}));
 const [anchorMarkup,spanMarkup] = await Promise.all([renderLink('#draft'),renderLink(null)]);
 assert.doesNotMatch(anchorMarkup,/disabled|role=/);
