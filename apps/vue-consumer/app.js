@@ -1,5 +1,6 @@
 import { createSSRApp, defineComponent, h, ref } from "vue";
 import { ProfileIdentities } from "./identities.js";
+import { BadgeExamples } from "./badge.js";
 import { FormNavigation } from "./navigation.js";
 import { RequestStatus } from "./status.js";
 import { NotificationSettings } from "./notifications.js";
@@ -44,12 +45,14 @@ export function createConsumer(iconSizeProbe = false) {
           agreement.value = false;
         };
         const identities = ref(null);
+        const badges = ref(null);
         const formNavigation = ref(null);
         const requestStatus = ref(null);
         const notifications = ref(null);
         const preferences = ref(null);
         expose({
           identities,
+          badges,
           formNavigation,
           requestStatus,
           notifications,
@@ -106,6 +109,7 @@ export function createConsumer(iconSizeProbe = false) {
               h(ProfileIdentities, { ref: identities }),
               h(FormNavigation, { ref: formNavigation }),
               h(RequestStatus, { ref: requestStatus }),
+              h(BadgeExamples, { ref: badges }),
               h(ShlzIcon, {
                 ...iconProps.value,
                 "data-component-audit-id": "icon-vue-search",
