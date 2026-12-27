@@ -103,9 +103,15 @@ test("source-backed geometry, paint and content width survive narrow stress", as
   await expect(filled).toHaveCSS("border-color", "rgba(0, 0, 0, 0)");
   await expect(outlined).toHaveCSS("background-color", "rgb(255, 255, 255)");
   await expect(outlined).toHaveCSS("border-color", "rgb(209, 216, 223)");
-  expect((await filled.boundingBox()).width).not.toBe(
-    (await outlined.boundingBox()).width,
-  );
+  const tag = reactive(page);
+  await configure(page, { label: "Заказ" });
+  await expect(tag).toHaveText("Заказ");
+  const shortBox = await tag.boundingBox();
+  await configure(page, { label: "Заказ передан в производство" });
+  await expect(tag).toHaveText("Заказ передан в производство");
+  const longBox = await tag.boundingBox();
+  expect(longBox.width).toBeGreaterThan(shortBox.width);
+  expect(longBox.height).toBe(shortBox.height);
 
   await page.setViewportSize({ width: 320, height: 800 });
   const narrow = page.locator('[data-component-audit-id="vue-tag-narrow"]');
