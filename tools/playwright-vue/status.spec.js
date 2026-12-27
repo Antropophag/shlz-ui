@@ -73,7 +73,9 @@ test("reactive text and paint replacement retain the root and filter unsupported
       () => window.requestStatus.element() === window.serverRequestStatus,
     ),
   ).toBe(true);
-  await expect(root).toHaveText("На согласовании");
+  await expect(root).toHaveText(
+    "На согласовании у руководителя отдела материально-технического снабжения",
+  );
   await expect(root).toHaveClass(
     "shlz-status shlz-status--orange consumer-status",
   );

@@ -17,7 +17,7 @@ export const RequestStatus = defineComponent({
   name: "RequestStatus",
   setup(_, { expose }) {
     const presentation = ref({
-      text: "На согласовании",
+      text: "На согласовании у руководителя отдела материально-технического снабжения",
       paint: "orange",
     });
     const status = ref(null);

@@ -16,5 +16,5 @@
 
 ## 4. Validation and delivery
 
-- [ ] 4.1 Run focused tests plus the repository validation ladder, inspect focused snapshot changes, and perform the manual static/content state walk; save exact commands, results, limitations, and source integrity in the validation/conformance evidence.
+- [x] 4.1 Run focused tests plus the repository validation ladder, inspect focused snapshot changes, and perform the manual static/content state walk; save exact commands, results, limitations, and source integrity in the validation/conformance evidence.
 - [ ] 4.2 Obtain fresh independent Standards and Spec reviews, resolve actionable findings, then verify conformance, draft PR state, remote head, required CI, review threads, and delivery receipts before reporting component-specific completion; leave merge user-owned.
