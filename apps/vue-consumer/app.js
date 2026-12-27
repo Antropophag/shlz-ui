@@ -1,4 +1,5 @@
 import { createSSRApp, defineComponent, h, ref } from "vue";
+import { FormNavigation } from "./navigation.js";
 import { NotificationSettings } from "./notifications.js";
 import { DeliveryPreferences } from "./delivery.js";
 import {
@@ -40,9 +41,11 @@ export function createConsumer(iconSizeProbe = false) {
           comment.value = "First line\nSecond line";
           agreement.value = false;
         };
+        const formNavigation = ref(null);
         const notifications = ref(null);
         const preferences = ref(null);
         expose({
+          formNavigation,
           notifications,
           preferences,
           setDraft: (value) => {
@@ -94,6 +97,7 @@ export function createConsumer(iconSizeProbe = false) {
             },
             [
               h("h1", "Vue form consumer"),
+              h(FormNavigation, { ref: formNavigation }),
               h(ShlzIcon, {
                 ...iconProps.value,
                 "data-component-audit-id": "icon-vue-search",

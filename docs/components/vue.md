@@ -1,6 +1,6 @@
 # Vue adapter
 
-`@shlz/vue` is an optional, private, packable workspace. It exports `ShlzButton`, `ShlzCheckbox`, `ShlzIcon`, `ShlzInput`, `ShlzRadio`, `ShlzSwitch` and `ShlzTextarea`; the remaining adapters are tracked in [issue #92](https://github.com/Antropophag/shlz-ui/issues/92). It is not published to a registry. It supports Vue >=3.5.0 <3.6.0, verified with 3.5.42. No Nuxt module, auto-import integration or independent Nuxt verification is included.
+`@shlz/vue` is an optional, private, packable workspace. It exports `ShlzButton`, `ShlzCheckbox`, `ShlzIcon`, `ShlzInput`, `ShlzLink`, `ShlzRadio`, `ShlzSwitch` and `ShlzTextarea`; the remaining adapters are tracked in [issue #92](https://github.com/Antropophag/shlz-ui/issues/92). It is not published to a registry. It supports Vue >=3.5.0 <3.6.0, verified with 3.5.42. No Nuxt module, auto-import integration or independent Nuxt verification is included.
 
 ## Consumer setup
 
@@ -73,6 +73,15 @@ const comment = ref("First line\nSecond line");
 `ShlzTextarea` requires a nonblank visible `label` and controlled string `v-model`. It forwards native textarea attributes and listeners, preserves newline content, defers model publication during IME composition and reflects parent replacements without synthetic edits. Class and style target the wrapping field; `id`, `name`, `form`, `maxlength`, `readonly`, `disabled`, `required`, `autocomplete`, `rows`, `wrap`, `aria-*`, data attributes and listeners target the native textarea. A `TextareaHandle` exposes that native `element`.
 
 The parent owns validation, reset, persistence, counter display and any announcements. No size variants, auto-grow, rich text or resize behavior are promised. A nonblank `error` appends a stable description without replacing existing `aria-describedby` references. Matching SSR props preserve native nodes and distinct generated label/error IDs. See [Textarea](textarea.md) for the framework-neutral source-backed composition.
+
+## ShlzLink
+
+```vue
+<ShlzLink href="#preferences">Настройки доставки</ShlzLink>
+<ShlzLink :href="null">История заказов недоступна</ShlzLink>
+```
+
+Import `ShlzLink` from `@shlz/vue`. Provide a trusted destination and meaningful, non-interactive default slot content. Native anchor attributes and listeners pass through; the adapter owns the role and availability. Cancel a click in application code if needed. No router integration or URL sanitization is provided. A null or blank `href` renders non-interactive text retaining only id, class, style and data attributes. `LinkHandle.element` follows the current anchor or span. See [Link](link.md).
 
 ## ShlzSwitch
 
@@ -183,4 +192,4 @@ Import and render with `createSSRApp` and `vue/server-renderer`; load CSS in the
 
 The small consumer in `apps/vue-consumer/` is an executable form/lifecycle example. Run `npm run generate && npm run build:packages && node apps/vue-consumer/server.mjs`, then visit localhost port 4175. This is a local development/test server, not deployment infrastructure.
 
-`npm run test:vue` verifies packed consumption, TypeScript, independent server renders, hydration DOM identity, native events/forms, reactive state, mount/unmount, source paints, sizes and narrow content. Vue occurrences have separate manifests `docs/component-audits/vue-button.json`, `docs/component-audits/vue-checkbox.json`, `docs/component-audits/vue-icon.json`, `docs/component-audits/vue-input.json`, `docs/component-audits/vue-radio.json`, `docs/component-audits/vue-switch.json` and `docs/component-audits/vue-textarea.json` so existing Showcase census expectations remain scoped to their own surfaces. The parent Button manifest links that evidence; neither manifest certifies another component.
+`npm run test:vue` verifies packed consumption, TypeScript, independent server renders, hydration DOM identity, native events/forms, reactive state, mount/unmount, source paints, sizes and narrow content. Vue occurrences have separate manifests `docs/component-audits/vue-button.json`, `docs/component-audits/vue-checkbox.json`, `docs/component-audits/vue-icon.json`, `docs/component-audits/vue-input.json`, `docs/component-audits/vue-link.json`, `docs/component-audits/vue-radio.json`, `docs/component-audits/vue-switch.json` and `docs/component-audits/vue-textarea.json` so existing Showcase census expectations remain scoped to their own surfaces. The parent Button manifest links that evidence; neither manifest certifies another component.

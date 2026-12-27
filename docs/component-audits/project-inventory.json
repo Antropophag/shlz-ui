@@ -23,6 +23,65 @@
   ],
   "families": [
     {
+      "canonical_name": "Vue Link",
+      "category": "framework-adapters",
+      "implementation_status": "reusable",
+      "audit_status": "VERIFIED",
+      "authoritative_source": ["shlz-design-source/raw/svg/Link.svg"],
+      "production_implementation": [
+        "packages/vue/src/link.ts",
+        "packages/styles/components/link.css"
+      ],
+      "behavior": [],
+      "docs": ["docs/components/vue.md", "docs/component-audits/vue-link.json"],
+      "executable_fixtures": [
+        "apps/vue-consumer/navigation.js#vue-link-history"
+      ],
+      "live_consumers": [
+        "apps/vue-consumer/navigation.js#vue-link-delivery",
+        "apps/vue-consumer/navigation.js#vue-link-alerts"
+      ],
+      "data_workspace_consumers": [],
+      "inert_diagnostics": [],
+      "legacy_native_implementations": [],
+      "local_alternatives": [],
+      "scope": [
+        "16/21 native anchor, hover, pressed, focus-visible and unavailable text, reactive slot and long labels"
+      ],
+      "known_findings": [],
+      "limitations": [
+        "Consumer owns safe URLs, non-interactive content and optional click interception."
+      ],
+      "tests": [
+        "tools/playwright-vue/link.spec.js",
+        "tools/vue-contract-oracle.mjs",
+        "tools/vue-package-smoke.mjs"
+      ],
+      "evidence": {
+        "source-integrity": "pass: Link.svg colors inspected",
+        "structural-contract": "pass: declarations and SSR",
+        "runtime-browser": "pass: native click, Enter, cancellation, changing availability and hydration",
+        "accessibility": "pass: native link, focus, contrast and Tab order",
+        "focused-visual": "pass: 16/21 typography and interaction colors",
+        "consumer-integration": "pass: real fragment navigation between form sections",
+        "responsive-content-stress": "pass: two-line label at 320px"
+      },
+      "measured_counts": {
+        "executableShowcase": 0,
+        "liveConsumers": 2,
+        "dataWorkspace": 0,
+        "inertDiagnostics": 0,
+        "legacyNative": 0,
+        "localAlternatives": 0
+      },
+      "measurement": {
+        "date": "2026-12-27",
+        "surface": "apps/vue-consumer",
+        "method": "Two hydrated anchors and one unavailable text fixture, no unclassified roots.",
+        "source": "tools/playwright-vue/link.spec.js"
+      }
+    },
+    {
       "canonical_name": "Vue Switch",
       "category": "framework-adapters",
       "implementation_status": "reusable",

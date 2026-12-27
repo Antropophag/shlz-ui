@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "feature/vue-link",
+    "commit": "a19d122b15ea7d888ae4042770ab1982a0497ea4",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "feature/vue-link",
+      "headRefOid": "a19d122b15ea7d888ae4042770ab1982a0497ea4",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/123"
+    },
+    "repository": {
+      "checkoutDigest": "e6705a19e11d95e734680f1b72ff4d5485558c0ee7c9f947bed16dc4b28a1c63",
+      "digest": "ebbb728c7e7a8d1ec4a3efee1d5b8e0caefc41661019334bd7a9466abeef0daa",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/feature/vue-link"
+  },
+  "requirementsDigest": "95b0c4a0e6cc277759d33222b0e93c8f8f6f87ae8233b64dc89d9bca85dd8c2a",
+  "routeDigest": "8f7e510a3689faeeb32fcbeca7e858955c80b4e3a2819c0184cc4ca6d134a265",
+  "version": 1,
+  "digest": "ce39ff22a9c7ddf8d0005e659266043c1b1961bfa0529d58727349aabf071714"
+}
