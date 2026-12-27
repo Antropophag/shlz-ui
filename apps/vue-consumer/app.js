@@ -1,4 +1,5 @@
 import { createSSRApp, defineComponent, h, ref } from "vue";
+import { DeliveryPreferences } from "./delivery.js";
 import {
   ShlzButton,
   ShlzCheckbox,
@@ -38,7 +39,9 @@ export function createConsumer(iconSizeProbe = false) {
           comment.value = "First line\nSecond line";
           agreement.value = false;
         };
+        const preferences = ref(null);
         expose({
+          preferences,
           setDraft: (value) => {
             draft.value = value;
           },
@@ -395,6 +398,7 @@ export function createConsumer(iconSizeProbe = false) {
                   },
                 }),
               ),
+              h(DeliveryPreferences, { ref: preferences }),
             ],
           );
       },

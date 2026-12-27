@@ -55,6 +55,19 @@ type Multiline = InstanceType<typeof ShlzTextarea>['$props'];
 const multiline: Multiline = { modelValue: 'first\nsecond', label: 'Comment', name: 'comment', maxlength: 500, wrap: 'soft', 'onUpdate:modelValue': value => value.trim(), onInput: event => event.preventDefault() };
 const typedMultiline: TextareaProps = multiline; h(ShlzTextarea, typedMultiline);
 const focusTextarea = (handle: TextareaHandle) => handle.element?.focus(); void focusTextarea;
+import { ShlzRadio, type RadioProps, type RadioHandle } from '@shlz/vue';
+type Option = InstanceType<typeof ShlzRadio>['$props'];
+const option: Option = { label:'Mail', name:'delivery', value:'mail', modelValue:null, 'onUpdate:modelValue': next => next.trim() };
+const typedOption: RadioProps = option; h(ShlzRadio, typedOption);
+const focusRadio = (handle: RadioHandle) => handle.element?.focus(); void focusRadio;
+// @ts-expect-error a native group name is required
+const anonymous: Option = { label:'Mail', value:'mail', modelValue:null }; void anonymous;
+// @ts-expect-error models are strings or null
+const booleanOption: Option = { ...option, modelValue:true }; void booleanOption;
+// @ts-expect-error option values are strings
+const numberOption: Option = { ...option, value:1 }; void numberOption;
+// @ts-expect-error selection is owned by the model
+const checkedOption: Option = { ...option, checked:true }; void checkedOption;
 type Choice = InstanceType<typeof ShlzCheckbox>['$props'];
 const choice: Choice = { modelValue: false, label: 'Agreement', name: 'agreement', value: 'yes', size: 'medium', indeterminate: true, 'onUpdate:modelValue': value => !value, onChange: event => event.preventDefault() };
 const typedChoice: CheckboxProps = choice; h(ShlzCheckbox, typedChoice);
@@ -155,6 +168,13 @@ assert.equal(new Set(links).size, 2);
 for (const id of links) assert.ok(markup.includes('id="'+id+'"'));
 assert.match(markup, /value="a&amp;b"/);
 assert.match(markup, /aria-invalid="true"/);
+import { ShlzRadio } from '@shlz/vue';
+const radios = modelValue => renderToString(createSSRApp({render: () => ['mail','phone'].map(value => h(ShlzRadio,{name:'delivery',modelValue,label:value,value}))}));
+const [chosen,empty] = await Promise.all([radios('phone'), radios(null)]);
+assert.equal((chosen.match(/type="radio"/g) ?? []).length, 2);
+assert.equal((chosen.match(/checked/g) ?? []).length, 1);
+assert.match(chosen, /value="phone"[^>]*checked/);
+assert.doesNotMatch(empty, /checked/);
 const checkboxes = () => renderToString(createSSRApp({render: () => ['first','second'].map((id, index) => h(ShlzCheckbox, {id,label:id,modelValue:index === 1,indeterminate:index === 0,size:index === 0 ? 'medium' : 'large'}))}));
 const checkboxMarkup = await checkboxes();
 assert.equal(checkboxMarkup, await checkboxes());

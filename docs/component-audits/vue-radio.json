@@ -1,0 +1,86 @@
+{
+  "component": "vue-radio",
+  "authoritativeSource": "shlz-design-source/raw/svg/Radio.svg",
+  "referenceSources": ["docs/components/radio.md"],
+  "implementation": [
+    "packages/vue/src/radio.ts",
+    "packages/styles/components/choice.css"
+  ],
+  "docs": "docs/components/vue.md",
+  "behavior": null,
+  "rootSelector": "input.shlz-radio",
+  "legacySelectors": ["input[type='radio']", "[role='radio']"],
+  "diagnosticBoundaries": ["[inert]"],
+  "diagnosticOccurrenceCount": 0,
+  "occurrences": [
+    { "id": "vue-radio-delivery-mail", "kind": "live-consumer" },
+    { "id": "vue-radio-delivery-courier", "kind": "live-consumer" },
+    { "id": "vue-radio-delivery-pickup", "kind": "live-consumer" },
+    { "id": "vue-radio-backup-mail", "kind": "executable-fixture" },
+    { "id": "vue-radio-backup-pickup", "kind": "executable-fixture" }
+  ],
+  "supportedSizes": ["20px"],
+  "supportedStates": [
+    "unselected",
+    "selected",
+    "focus-visible",
+    "disabled",
+    "selected-disabled"
+  ],
+  "contentStress": ["long Cyrillic option at 320px"],
+  "sourceClaims": [
+    {
+      "classification": "source-fact",
+      "claim": "18.5px ring, 1.5px stroke, 5px radius dot, selected #253D98 and disabled selected #7383BE",
+      "evidence": "shlz-design-source/raw/svg/Radio.svg"
+    },
+    {
+      "classification": "repository-decision",
+      "claim": "Native grouping with consumer-owned model and keyboard focus outline",
+      "evidence": "docs/components/radio.md"
+    }
+  ],
+  "browserTests": ["tools/playwright-vue/radio.spec.js"],
+  "visualSnapshots": [],
+  "evidence": {
+    "source-integrity": "pass: original Radio.svg rings and dots inspected; unchanged",
+    "structural-contract": "pass: packed public types and server output for a matching and null model",
+    "runtime-browser": "pass: native exclusivity, label activation, arrows, Space and exact native and model updates",
+    "accessibility": "pass: visible legends and option labels, handle focus and active text contrast",
+    "focused-visual": "pass: measured 20px control and 10px dot with disabled and selected paints",
+    "consumer-integration": "pass: delivery choice updates application output and FormData; reset restores both groups",
+    "responsive-content-stress": "pass: long Cyrillic option wraps at 320px with no horizontal overflow"
+  },
+  "interactionEvidence": {
+    "types": {
+      "staticVisual": ["pass: inspected 320px and 1440px application captures"],
+      "realInteractionVisual": [
+        "pass: clicked option exposes blue ring and dot; arrow activation shows a blue focus outline"
+      ],
+      "runtimeBehavior": [
+        "pass: checked peers, event sequence, parent replacement and native form data tested"
+      ]
+    },
+    "materialStates": [
+      "unselected",
+      "selected",
+      "focus-visible",
+      "disabled",
+      "selected-disabled"
+    ],
+    "browserTest": "tools/playwright-vue/radio.spec.js",
+    "manualStateWalk": "pass: pointer hover/down, Tab and Shift+Tab, ArrowRight skipped courier, Space retained selection, disabled selected paint #7383BE, 320 and 1440px widths without overflow. Enter is not a radio selection key."
+  },
+  "observedCounts": {
+    "classifiedRoots": 5,
+    "liveConsumers": 3,
+    "fixtures": 2,
+    "unclassified": 0,
+    "inertDiagnostics": 0
+  },
+  "findings": [],
+  "acceptedDeviations": [],
+  "knownLimitations": [
+    "String options and string or null model only. The caller supplies distinct values, consistent names, legend and reset policy."
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "feature/vue-radio",
+    "commit": "f33e7a6d552d8152a13951591af700c9d8da70af",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "feature/vue-radio",
+      "headRefOid": "f33e7a6d552d8152a13951591af700c9d8da70af",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/121"
+    },
+    "repository": {
+      "checkoutDigest": "51dac65522496c96ed506713eff5668ca2974462380442d0ab786b43571e3934",
+      "digest": "410360caf56d917c625c31bc8731b2d007d04aa29d44443ca9b69fb7693d0c94",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/feature/vue-radio"
+  },
+  "requirementsDigest": "587ba50f0f31c9d16cdf7a91c8cbbc47ebbb3d13209280d51088ba060701f567",
+  "routeDigest": "7c3e1e7821a40e061f7ffe37256dc36b246ad6f5e53af9e06775ab0e737a2449",
+  "version": 1,
+  "digest": "14cff985539fdb45c17bdd6a403444e6be7379dd441d818b7eeed6c517e93a18"
+}

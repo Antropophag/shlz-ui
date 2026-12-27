@@ -1,6 +1,6 @@
 # Vue adapter
 
-`@shlz/vue` is an optional, private, packable workspace. It exports `ShlzButton`, `ShlzCheckbox`, `ShlzIcon`, `ShlzInput` and `ShlzTextarea`; the remaining adapters are tracked in [issue #92](https://github.com/Antropophag/shlz-ui/issues/92). It is not published to a registry. It supports Vue >=3.5.0 <3.6.0, verified with 3.5.42. No Nuxt module, auto-import integration or independent Nuxt verification is included.
+`@shlz/vue` is an optional, private, packable workspace. It exports `ShlzButton`, `ShlzCheckbox`, `ShlzIcon`, `ShlzInput`, `ShlzRadio` and `ShlzTextarea`; the remaining adapters are tracked in [issue #92](https://github.com/Antropophag/shlz-ui/issues/92). It is not published to a registry. It supports Vue >=3.5.0 <3.6.0, verified with 3.5.42. No Nuxt module, auto-import integration or independent Nuxt verification is included.
 
 ## Consumer setup
 
@@ -74,6 +74,31 @@ const comment = ref("First line\nSecond line");
 
 The parent owns validation, reset, persistence, counter display and any announcements. No size variants, auto-grow, rich text or resize behavior are promised. A nonblank `error` appends a stable description without replacing existing `aria-describedby` references. Matching SSR props preserve native nodes and distinct generated label/error IDs. See [Textarea](textarea.md) for the framework-neutral source-backed composition.
 
+## ShlzRadio
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { ShlzRadio } from "@shlz/vue";
+const delivery = ref<string | null>(null);
+</script>
+
+<template>
+  <fieldset class="shlz-scope">
+    <legend>Delivery</legend>
+    <ShlzRadio v-model="delivery" name="delivery" value="mail" label="Mail" />
+    <ShlzRadio
+      v-model="delivery"
+      name="delivery"
+      value="pickup"
+      label="Pickup"
+    />
+  </fieldset>
+</template>
+```
+
+Use a shared nonblank name and model per group, unique string values and nonblank labels. `null` or an unmatched string clears selection. The application owns the fieldset, legend, reset and validation. Native selection publishes one string from `change`; `input` and `change` listeners receive native events. Parent changes are silent. `RadioHandle.element` exposes the input. Class and style target the label; native form attributes and listeners target the input. See [Radio](radio.md) for native grouping and keyboard behavior.
+
 ## ShlzCheckbox
 
 ```vue
@@ -135,4 +160,4 @@ Import and render with `createSSRApp` and `vue/server-renderer`; load CSS in the
 
 The small consumer in `apps/vue-consumer/` is an executable form/lifecycle example. Run `npm run generate && npm run build:packages && node apps/vue-consumer/server.mjs`, then visit localhost port 4175. This is a local development/test server, not deployment infrastructure.
 
-`npm run test:vue` verifies packed consumption, TypeScript, independent server renders, hydration DOM identity, native events/forms, reactive state, mount/unmount, source paints, sizes and narrow content. Vue occurrences have separate manifests `docs/component-audits/vue-button.json`, `docs/component-audits/vue-checkbox.json`, `docs/component-audits/vue-icon.json`, `docs/component-audits/vue-input.json` and `docs/component-audits/vue-textarea.json` so existing Showcase census expectations remain scoped to their own surfaces. The parent Button manifest links that evidence; neither manifest certifies another component.
+`npm run test:vue` verifies packed consumption, TypeScript, independent server renders, hydration DOM identity, native events/forms, reactive state, mount/unmount, source paints, sizes and narrow content. Vue occurrences have separate manifests `docs/component-audits/vue-button.json`, `docs/component-audits/vue-checkbox.json`, `docs/component-audits/vue-icon.json`, `docs/component-audits/vue-input.json`, `docs/component-audits/vue-radio.json` and `docs/component-audits/vue-textarea.json` so existing Showcase census expectations remain scoped to their own surfaces. The parent Button manifest links that evidence; neither manifest certifies another component.
