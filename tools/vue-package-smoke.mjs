@@ -15,18 +15,20 @@ try {
   run(["run", "build:packages"]);
   const tarballs = path.join(dir, "tarballs");
   mkdirSync(tarballs);
-  const targets = ["tokens", "styles", "icons", "vue"].map((name) => {
-    const packed = JSON.parse(
-      run(
-        ["pack", "--json", "--pack-destination", tarballs],
-        path.join(root, "packages", name),
-      ),
-    );
-    return path.join(
-      tarballs,
-      (Array.isArray(packed) ? packed[0] : Object.values(packed)[0]).filename,
-    );
-  });
+  const targets = ["tokens", "styles", "icons", "behaviors", "vue"].map(
+    (name) => {
+      const packed = JSON.parse(
+        run(
+          ["pack", "--json", "--pack-destination", tarballs],
+          path.join(root, "packages", name),
+        ),
+      );
+      return path.join(
+        tarballs,
+        (Array.isArray(packed) ? packed[0] : Object.values(packed)[0]).filename,
+      );
+    },
+  );
   writeFileSync(
     path.join(dir, "package.json"),
     JSON.stringify({ private: true, type: "module" }),
@@ -166,6 +168,36 @@ h(ShlzButton, { variant, size, disabled: false, type: 'submit' }, () => 'Save');
 const focus = (handle: ButtonHandle) => handle.element?.focus(); void focus;
 // @ts-expect-error unsupported mode
 const invalid: ButtonVariant = 'loading'; void invalid;
+import { ShlzPopover, type PopoverHandle, type PopoverPlacement, type PopoverProps, type PopoverTriggerAttrs } from '@shlz/vue';
+const placements: PopoverPlacement[] = ['top','top-start','top-end','right','right-start','right-end','bottom','bottom-start','bottom-end','left','left-start','left-end'];
+const triggerAttrs: PopoverTriggerAttrs = { class:'shlz-button', 'aria-label':'Actions', onClick:()=>undefined };
+const popoverProps: PopoverProps = { modelValue:false, placement:placements[0], offset:0, triggerAttrs, role:'region', 'aria-label':'Actions panel', 'onUpdate:modelValue': expanded=>void expanded };
+const popoverHandle = ref<PopoverHandle | null>(null);
+h(ShlzPopover, {...popoverProps, ref:popoverHandle}, {trigger:({expanded}: {expanded: boolean})=>expanded?'Open':'Closed',default:({close}: {close: () => void})=>h('button',{onClick:close},()=> 'Close')});
+popoverHandle.value?.trigger?.focus(); popoverHandle.value?.panel?.getAttribute('role');
+// @ts-expect-error modelValue is required
+h(ShlzPopover, {});
+// @ts-expect-error modelValue is boolean
+h(ShlzPopover, {modelValue:'open'});
+// @ts-expect-error placement is the closed twelve-member union
+h(ShlzPopover, {modelValue:false,placement:'center'});
+const ownedType: PopoverTriggerAttrs = {
+  // @ts-expect-error the adapter owns the native button type
+  type:'submit',
+};
+const ownedExpanded: PopoverTriggerAttrs = {
+  // @ts-expect-error the adapter owns expanded state
+  'aria-expanded':'true',
+};
+const ownedControls: PopoverTriggerAttrs = {
+  // @ts-expect-error the adapter owns association
+  'aria-controls':'other-panel',
+};
+const ownedMarker: PopoverTriggerAttrs = {
+  // @ts-expect-error the adapter owns controller marker attributes
+  'data-shlz-popover-trigger':'other-panel',
+};
+void [ownedType, ownedExpanded, ownedControls, ownedMarker];
 `,
   );
   run(
@@ -189,7 +221,7 @@ const invalid: ButtonVariant = 'loading'; void invalid;
     String.raw`import assert from 'node:assert/strict';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
-import { ShlzButton, ShlzCheckbox, ShlzIcon, ShlzInput, ShlzTextarea } from '@shlz/vue';
+import { ShlzButton, ShlzCheckbox, ShlzIcon, ShlzInput, ShlzPopover, ShlzTextarea } from '@shlz/vue';
 const fields = () => renderToString(createSSRApp({render: () => ['first','second'].map(id => h(ShlzInput, {id,label:id,modelValue:'a&b',error:'Check', 'aria-describedby':'hint'}))}));
 const textareas = () => renderToString(createSSRApp({render: () => ['first','second'].map(id => h(ShlzTextarea, {id,label:id,modelValue:'a&b\nsecond',error:'Check', 'aria-describedby':'hint', maxlength:500}))}));
 for (const label of ['', '   ']) {
@@ -258,6 +290,13 @@ const render = (label, props={}) => renderToString(createSSRApp({render: () => h
 const [a,b] = await Promise.all([render('First'), render('Second', {variant:'primary',size:'sm',disabled:true,'aria-label':'Save',class:'custom'})]);
 assert.match(a, /type="button"/); assert.match(a, />First<\/button>/); assert.ok(!a.includes('Second'));
 assert.match(b, /disabled/); assert.match(b, /shlz-button--primary/); assert.match(b, /shlz-button--sm/); assert.match(b, /custom/); assert.match(b, /aria-label="Save"/); assert.ok(!b.includes('First'));
+for (const modelValue of [false,true]) {
+  const popover = await renderToString(createSSRApp({render:()=>h(ShlzPopover,{modelValue,panelId:'ssr-'+modelValue,role:'region'},{trigger:({expanded})=>'Expanded: '+expanded,default:({close})=>h('button',{onClick:close},'Close')})}));
+  assert.match(popover,new RegExp('aria-controls="ssr-'+modelValue+'"'));
+  assert.match(popover,new RegExp('aria-expanded="'+modelValue+'"'));
+  assert.match(popover,new RegExp('id="ssr-'+modelValue+'"'));
+  assert.equal(popover.includes(' hidden'),!modelValue);
+}
 console.log('Packed Vue consumer: types, server-safe import, SSR and isolated requests passed');
 `,
   );

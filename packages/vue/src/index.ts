@@ -24,6 +24,14 @@ export {
   type TextareaProps,
   type TextareaHandle,
 } from "./textarea.js";
+export {
+  ShlzPopover,
+  type PopoverHandle,
+  type PopoverPlacement,
+  type PopoverProps,
+  type PopoverSlots,
+  type PopoverTriggerAttrs,
+} from "./popover.js";
 
 export const ShlzIcon = defineComponent({
   name: "ShlzIcon",

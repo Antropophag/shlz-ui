@@ -323,6 +323,82 @@
       }
     },
     {
+      "canonical_name": "Vue Popover",
+      "category": "framework-adapters",
+      "implementation_status": "reusable",
+      "audit_status": "VERIFIED",
+      "authoritative_source": ["shlz-design-source/raw/svg/Popover.svg"],
+      "production_implementation": [
+        "packages/vue/src/popover.ts",
+        "packages/behaviors/src/popover.ts",
+        "packages/styles/components/popover.css"
+      ],
+      "behavior": ["packages/behaviors/src/popover.ts"],
+      "docs": [
+        "docs/components/vue.md",
+        "docs/components/popover.md",
+        "docs/component-audits/vue-popover.json"
+      ],
+      "executable_fixtures": [
+        "apps/vue-consumer/popover.js#vue-popover-placement-top",
+        "apps/vue-consumer/popover.js#vue-popover-placement-top-start",
+        "apps/vue-consumer/popover.js#vue-popover-placement-top-end",
+        "apps/vue-consumer/popover.js#vue-popover-placement-right",
+        "apps/vue-consumer/popover.js#vue-popover-placement-right-start",
+        "apps/vue-consumer/popover.js#vue-popover-placement-right-end",
+        "apps/vue-consumer/popover.js#vue-popover-placement-bottom",
+        "apps/vue-consumer/popover.js#vue-popover-placement-bottom-start",
+        "apps/vue-consumer/popover.js#vue-popover-placement-bottom-end",
+        "apps/vue-consumer/popover.js#vue-popover-placement-left",
+        "apps/vue-consumer/popover.js#vue-popover-placement-left-start",
+        "apps/vue-consumer/popover.js#vue-popover-placement-left-end",
+        "apps/vue-consumer/popover.js#vue-popover-edge-stress",
+        "apps/vue-consumer/popover.js#vue-popover-lifecycle-fixture"
+      ],
+      "live_consumers": [
+        "apps/vue-consumer/popover.js#vue-popover-booking-consumer"
+      ],
+      "data_workspace_consumers": [],
+      "inert_diagnostics": [],
+      "legacy_native_implementations": [],
+      "local_alternatives": [],
+      "scope": [
+        "Controlled native-trigger Popover with twelve placements, shared behavior, SSR/hydration and teardown"
+      ],
+      "known_findings": [],
+      "limitations": [
+        "Non-modal only; consumer owns durable state, panel semantics, focus entry and persistence. No teleport, focus trap, nested-tree coordination or Tooltip semantics."
+      ],
+      "tests": [
+        "tools/playwright-vue/popover.spec.js",
+        "tools/vue-contract-oracle.mjs",
+        "tools/vue-package-smoke.mjs"
+      ],
+      "evidence": {
+        "source-integrity": "pass: raw Popover.svg re-attested",
+        "structural-contract": "pass: all 12 oracle members accepted the candidate and rejected the known-bad adapter; package plus SSR checks passed",
+        "runtime-browser": "pass: 8 of 8 focused Vue Popover tests passed",
+        "accessibility": "pass: native association, keyboard activation, disabled suppression and dismissal focus policy passed",
+        "focused-visual": "pass: settled pointer, Enter and Space surfaces plus source-backed paint and geometry were inspected",
+        "consumer-integration": "pass: booking consumer completed the exact accepted six-edit open/close sequence",
+        "responsive-content-stress": "pass: 320px edge and scroll geometry stayed bounded and lifecycle remount retained one isolated interaction path"
+      },
+      "measured_counts": {
+        "executableShowcase": 0,
+        "liveConsumers": 1,
+        "dataWorkspace": 0,
+        "inertDiagnostics": 0,
+        "legacyNative": 0,
+        "localAlternatives": 0
+      },
+      "measurement": {
+        "date": "2026-12-28",
+        "surface": "apps/vue-consumer",
+        "method": "15 classified roots observed by the passing guard: 1 live consumer, 12 placement fixtures, 1 edge/content-stress fixture and 1 lifecycle fixture; zero unclassified roots.",
+        "source": "docs/component-audits/vue-popover.json"
+      }
+    },
+    {
       "canonical_name": "Vue Textarea",
       "category": "framework-adapters",
       "implementation_status": "reusable",

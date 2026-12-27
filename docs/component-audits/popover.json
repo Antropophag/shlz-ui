@@ -3,9 +3,14 @@
   "authoritativeSource": "shlz-design-source/raw/svg/Popover.svg",
   "referenceSources": [
     "docs/components/popover.md",
-    "docs/adr/0006-floating-positioning-engine.md"
+    "docs/adr/0006-floating-positioning-engine.md",
+    "docs/components/vue.md",
+    "docs/component-audits/vue-popover.json"
   ],
-  "implementation": ["packages/styles/components/popover.css"],
+  "implementation": [
+    "packages/styles/components/popover.css",
+    "packages/vue/src/popover.ts"
+  ],
   "behavior": "packages/behaviors/src/popover.ts",
   "docs": "docs/components/popover.md",
   "rootSelector": "[data-component-audit-id^='popover-']",
@@ -78,7 +83,8 @@
   "browserTests": [
     "tools/playwright/interaction-evidence-wave6.spec.js",
     "tools/playwright/popover.spec.js",
-    "tools/playwright/overlay.spec.js"
+    "tools/playwright/overlay.spec.js",
+    "tools/playwright-vue/popover.spec.js"
   ],
   "visualSnapshots": [
     "tools/playwright/popover.spec.js-snapshots/popover-bottom-chromium-linux.png",
@@ -119,6 +125,7 @@
   "acceptedDeviations": [],
   "findings": [],
   "knownLimitations": [
-    "focus entry is consumer-owned; focus trap, portals and nested popover trees are unsupported"
+    "focus entry is consumer-owned; focus trap, portals and nested popover trees are unsupported",
+    "Vue adapter evidence is tracked independently in docs/component-audits/vue-popover.json and remains pending until its focused checks execute"
   ]
 }

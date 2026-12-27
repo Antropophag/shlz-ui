@@ -27,6 +27,7 @@ window.serverTextareas = [...document.querySelectorAll("textarea")].map(
 );
 window.serverIcons = [...document.querySelectorAll("svg.shlz-icon")];
 window.serverButton = document.querySelector("#reactive-button");
+window.serverPopovers = [...document.querySelectorAll("[data-shlz-popover]")];
 const app = createConsumer(
   new globalThis.URL(window.location.href).searchParams.has("iconSizeProbe"),
 );
@@ -54,5 +55,6 @@ window.agreementForm = {
 window.identities = consumer.identities;
 window.formNavigation = consumer.formNavigation;
 window.preferences = consumer.preferences;
+window.popoverExperience = consumer.popoverExperience;
 window.notificationSettings = consumer.notifications;
 window.consumerHydrated = true;

@@ -1,0 +1,115 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "59958c79285db23fec48aa7613f523f819bf1c294015a6224961032f6af9d683",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "adapters/vue-popover",
+        "content": "- **WHEN** an open panel is dismissed by Escape, outside pointer, a marked close control, or the scoped `close` command\n- **THEN** one `false` update is emitted, the accepted state closes the panel, and focus restoration follows the dismissal policy",
+        "id": "adapters/vue-popover::Application-owned open state::Dismiss through each supported path",
+        "name": "Dismiss through each supported path",
+        "requirement": "Application-owned open state",
+        "requirementContent": "The parent SHALL own open state through `modelValue`. Native trigger activation, Escape, outside pointer dismissal, a descendant `data-shlz-popover-close` control, and the panel slot `close` command SHALL emit `update:modelValue` exactly once when they request a changed state. The adapter SHALL reconcile the DOM with the resulting prop and SHALL restore trigger focus for Escape and explicit close, but not for outside pointer dismissal. Opening SHALL leave focus on the trigger."
+      },
+      {
+        "capability": "adapters/vue-popover",
+        "content": "- **WHEN** multiple Vue Popovers are open and Escape is pressed repeatedly\n- **THEN** only the most recently active open panel requests closure first and earlier open panels retain independent parent-owned state",
+        "id": "adapters/vue-popover::Application-owned open state::Multiple Popovers",
+        "name": "Multiple Popovers",
+        "requirement": "Application-owned open state",
+        "requirementContent": "The parent SHALL own open state through `modelValue`. Native trigger activation, Escape, outside pointer dismissal, a descendant `data-shlz-popover-close` control, and the panel slot `close` command SHALL emit `update:modelValue` exactly once when they request a changed state. The adapter SHALL reconcile the DOM with the resulting prop and SHALL restore trigger focus for Escape and explicit close, but not for outside pointer dismissal. Opening SHALL leave focus on the trigger."
+      },
+      {
+        "capability": "adapters/vue-popover",
+        "content": "- **WHEN** the closed trigger is activated and the parent accepts the emitted `true`\n- **THEN** the panel opens, positions from the trigger, leaves focus unchanged, and exposes expanded state through the trigger slot and native attribute",
+        "id": "adapters/vue-popover::Application-owned open state::Open and accept",
+        "name": "Open and accept",
+        "requirement": "Application-owned open state",
+        "requirementContent": "The parent SHALL own open state through `modelValue`. Native trigger activation, Escape, outside pointer dismissal, a descendant `data-shlz-popover-close` control, and the panel slot `close` command SHALL emit `update:modelValue` exactly once when they request a changed state. The adapter SHALL reconcile the DOM with the resulting prop and SHALL restore trigger focus for Escape and explicit close, but not for outside pointer dismissal. Opening SHALL leave focus on the trigger."
+      },
+      {
+        "capability": "adapters/vue-popover",
+        "content": "- **WHEN** an interaction requests a changed state but the parent leaves `modelValue` unchanged\n- **THEN** the adapter restores the DOM to the parent-owned state without an event loop or duplicate update",
+        "id": "adapters/vue-popover::Application-owned open state::Parent rejects a request",
+        "name": "Parent rejects a request",
+        "requirement": "Application-owned open state",
+        "requirementContent": "The parent SHALL own open state through `modelValue`. Native trigger activation, Escape, outside pointer dismissal, a descendant `data-shlz-popover-close` control, and the panel slot `close` command SHALL emit `update:modelValue` exactly once when they request a changed state. The adapter SHALL reconcile the DOM with the resulting prop and SHALL restore trigger focus for Escape and explicit close, but not for outside pointer dismissal. Opening SHALL leave focus on the trigger."
+      },
+      {
+        "capability": "adapters/vue-popover",
+        "content": "- **WHEN** a packed consumer imports the public types and supplies each supported placement, panel attributes, native trigger attributes, scoped slots, and a model update listener\n- **THEN** TypeScript accepts the usage and exposes button and panel elements through `PopoverHandle`",
+        "id": "adapters/vue-popover::Controlled public interface::Packed type checking",
+        "name": "Packed type checking",
+        "requirement": "Controlled public interface",
+        "requirementContent": "`@shlz/vue` SHALL export `ShlzPopover`, `PopoverProps`, `PopoverPlacement`, `PopoverTriggerAttrs`, and `PopoverHandle`. `PopoverProps` SHALL require boolean `modelValue`, accept `onUpdate:modelValue`, optional `placement`, `offset`, `disabled`, `arrow`, `panelId`, and `triggerAttrs`, and accept native panel attributes. The default placement SHALL be `bottom`, the default offset SHALL be 8, and the twelve supported placements SHALL be the four sides with start, center, and end alignments. Invalid runtime placement or negative/non-finite offset SHALL use those defaults. The default trigger slot SHALL receive `{ expanded }`; the default panel slot SHALL receive `{ close }`. The handle SHALL expose the current native trigger and panel elements without exposing the controller."
+      },
+      {
+        "capability": "adapters/vue-popover",
+        "content": "- **WHEN** the parent changes `modelValue`, placement, offset, disabled state, trigger content, panel attributes, or panel content\n- **THEN** the same trigger and panel reflect the current supported contract, open panels reposition after layout changes, and prop synchronization emits no synthetic model edit",
+        "id": "adapters/vue-popover::Controlled public interface::Reactive inputs and content",
+        "name": "Reactive inputs and content",
+        "requirement": "Controlled public interface",
+        "requirementContent": "`@shlz/vue` SHALL export `ShlzPopover`, `PopoverProps`, `PopoverPlacement`, `PopoverTriggerAttrs`, and `PopoverHandle`. `PopoverProps` SHALL require boolean `modelValue`, accept `onUpdate:modelValue`, optional `placement`, `offset`, `disabled`, `arrow`, `panelId`, and `triggerAttrs`, and accept native panel attributes. The default placement SHALL be `bottom`, the default offset SHALL be 8, and the twelve supported placements SHALL be the four sides with start, center, and end alignments. Invalid runtime placement or negative/non-finite offset SHALL use those defaults. The default trigger slot SHALL receive `{ expanded }`; the default panel slot SHALL receive `{ close }`. The handle SHALL expose the current native trigger and panel elements without exposing the controller."
+      },
+      {
+        "capability": "adapters/vue-popover",
+        "content": "- **WHEN** a packed consumer supplies a missing model, a non-boolean model, an unsupported placement, or attempts to override controller-owned trigger type, expanded state, controls association, or marker attributes through `triggerAttrs`\n- **THEN** the public types reject the usage",
+        "id": "adapters/vue-popover::Controlled public interface::Reject owned or unsupported inputs",
+        "name": "Reject owned or unsupported inputs",
+        "requirement": "Controlled public interface",
+        "requirementContent": "`@shlz/vue` SHALL export `ShlzPopover`, `PopoverProps`, `PopoverPlacement`, `PopoverTriggerAttrs`, and `PopoverHandle`. `PopoverProps` SHALL require boolean `modelValue`, accept `onUpdate:modelValue`, optional `placement`, `offset`, `disabled`, `arrow`, `panelId`, and `triggerAttrs`, and accept native panel attributes. The default placement SHALL be `bottom`, the default offset SHALL be 8, and the twelve supported placements SHALL be the four sides with start, center, and end alignments. Invalid runtime placement or negative/non-finite offset SHALL use those defaults. The default trigger slot SHALL receive `{ expanded }`; the default panel slot SHALL receive `{ close }`. The handle SHALL expose the current native trigger and panel elements without exposing the controller."
+      },
+      {
+        "capability": "adapters/vue-popover",
+        "content": "- **WHEN** a consumer renders meaningful trigger content and panel controls with an optional role, accessible name, header/body helpers, arrow, and close control\n- **THEN** the native button controls that panel, panel content keeps its native semantics and document order, and the arrow is decorative",
+        "id": "adapters/vue-popover::Native non-modal composition::Consumer supplies semantics and content",
+        "name": "Consumer supplies semantics and content",
+        "requirement": "Native non-modal composition",
+        "requirementContent": "The adapter SHALL render one native `button type=\"button\"` and one associated Popover panel. It SHALL own the trigger's `aria-expanded`, `aria-controls`, Popover marker, placement, offset, and disabled state; merge the remaining supported `triggerAttrs` onto the button; apply fallthrough attributes to the panel; and preserve consumer-owned panel semantics. The adapter SHALL not imply a dialog role, move focus on open, trap focus, teleport the panel, or relocate it in the document."
+      },
+      {
+        "capability": "adapters/vue-popover",
+        "content": "- **WHEN** the native trigger is disabled and the consumer activates it by pointer or keyboard\n- **THEN** the panel remains closed and no model update is emitted",
+        "id": "adapters/vue-popover::Native non-modal composition::Disabled trigger",
+        "name": "Disabled trigger",
+        "requirement": "Native non-modal composition",
+        "requirementContent": "The adapter SHALL render one native `button type=\"button\"` and one associated Popover panel. It SHALL own the trigger's `aria-expanded`, `aria-controls`, Popover marker, placement, offset, and disabled state; merge the remaining supported `triggerAttrs` onto the button; apply fallthrough attributes to the panel; and preserve consumer-owned panel semantics. The adapter SHALL not imply a dialog role, move focus on open, trap focus, teleport the panel, or relocate it in the document."
+      },
+      {
+        "capability": "adapters/vue-popover",
+        "content": "- **WHEN** the consumer opts into the existing fluid body helper and reactively changes long interactive content in a narrow viewport\n- **THEN** the panel remains usable, repositions without remounting, and does not change the default 236 by 90 source shell contract",
+        "id": "adapters/vue-popover::Positioning and visual contract::Fluid interactive content",
+        "name": "Fluid interactive content",
+        "requirement": "Positioning and visual contract",
+        "requirementContent": "The open adapter SHALL preserve the existing Popover surface and arrow classes and use the framework-neutral positioning contract for preferred placement, offset, flip, shift, scrolling anchors, resize/layout updates, and final `data-placement`. It SHALL not create new visual values or reinterpret Tooltip as a Popover variant."
+      },
+      {
+        "capability": "adapters/vue-popover",
+        "content": "- **WHEN** each preferred side/alignment is opened, including near a viewport edge and inside a scrolling container\n- **THEN** the surface uses the source-backed paint and dimensions, remains within the clipping boundary, follows its trigger, and reports the final placement for the arrow",
+        "id": "adapters/vue-popover::Positioning and visual contract::Placement matrix and collision",
+        "name": "Placement matrix and collision",
+        "requirement": "Positioning and visual contract",
+        "requirementContent": "The open adapter SHALL preserve the existing Popover surface and arrow classes and use the framework-neutral positioning contract for preferred placement, offset, flip, shift, scrolling anchors, resize/layout updates, and final `data-placement`. It SHALL not create new visual values or reinterpret Tooltip as a Popover variant."
+      },
+      {
+        "capability": "adapters/vue-popover",
+        "content": "- **WHEN** matching closed or open props are server-rendered and hydrated\n- **THEN** the native trigger and panel nodes are retained without hydration warnings, association remains stable, and the mounted controller reconciles to the declared state",
+        "id": "adapters/vue-popover::Server-safe lifecycle::Closed and open hydration",
+        "name": "Closed and open hydration",
+        "requirement": "Server-safe lifecycle",
+        "requirementContent": "The adapter SHALL import and render without browser globals, produce stable trigger-to-panel association during server rendering and hydration, attach browser behavior only after mount, and destroy all controller, positioning, dismissal, and observation work on unmount. An explicit `panelId` SHALL be preserved; otherwise the adapter SHALL generate a hydration-stable identifier."
+      },
+      {
+        "capability": "adapters/vue-popover",
+        "content": "- **WHEN** the consumer repeatedly mounts, opens, closes, and unmounts the adapter\n- **THEN** later pointer, keyboard, resize, scroll, and layout activity reaches no destroyed instance and remounting produces exactly one active interaction path",
+        "id": "adapters/vue-popover::Server-safe lifecycle::Repeated mount and unmount",
+        "name": "Repeated mount and unmount",
+        "requirement": "Server-safe lifecycle",
+        "requirementContent": "The adapter SHALL import and render without browser globals, produce stable trigger-to-panel association during server rendering and hydration, attach browser behavior only after mount, and destroy all controller, positioning, dismissal, and observation work on unmount. An explicit `panelId` SHALL be preserved; otherwise the adapter SHALL generate a hydration-stable identifier."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "27dac275d07751011df0fc6e21bd7cf580e2ac4dc54d3548d2f12bd4c025a930"
+}

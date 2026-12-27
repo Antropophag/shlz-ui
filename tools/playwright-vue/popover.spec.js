@@ -1,0 +1,212 @@
+import { test, expect } from "@playwright/test";
+import { collectHydrationErrors } from "./hydration.js";
+import {
+  readComponentAuditManifest,
+  expectClassifiedComponentOccurrences,
+} from "../playwright/component-audit.js";
+import { textContrastEvidence } from "../playwright/text-contrast.js";
+
+const manifest = await readComponentAuditManifest(
+  new globalThis.URL(
+    "../../docs/component-audits/vue-popover.json",
+    import.meta.url,
+  ),
+);
+const api = (page, method, value) =>
+  page.evaluate(
+    ([name, argument]) => window.popoverExperience[name](argument),
+    [method, value],
+  );
+const read = (page) => page.evaluate(() => window.popoverExperience.read());
+
+test.beforeEach(async ({ page }) => {
+  const errors = collectHydrationErrors(page);
+  await page.goto("/");
+  await page.waitForFunction(() => window.consumerHydrated);
+  expect(errors).toEqual([]);
+});
+
+test("retains SSR nodes and classifies every Vue Popover occurrence", async ({
+  page,
+}) => {
+  const expectedRootCount = manifest.occurrences.length;
+  const census = await expectClassifiedComponentOccurrences(page, manifest);
+  expect(census.occurrences).toHaveLength(expectedRootCount);
+  expect(
+    await page.evaluate(
+      () => window.serverPopovers.filter((node) => node.isConnected).length,
+    ),
+  ).toBe(expectedRootCount);
+  const trigger = page.getByRole("button", { name: "Действия с заказом" });
+  await expect(trigger).toHaveAttribute("aria-controls", "booking-popover");
+  await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  await expect(page.locator("#booking-popover")).toBeHidden();
+});
+
+test("accepts and rejects controlled requests without duplicate edits", async ({
+  page,
+}) => {
+  const trigger = page.getByRole("button", { name: "Действия с заказом" });
+  const panel = page.locator("#booking-popover");
+  await trigger.click();
+  await expect(panel).toBeVisible();
+  await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  expect((await read(page)).edits).toEqual([true]);
+
+  await api(page, "setOpen", false);
+  await expect(panel).toBeHidden();
+  expect((await read(page)).edits).toEqual([true]);
+
+  await api(page, "setAcceptRequests", false);
+  await trigger.click();
+  await expect(panel).toBeHidden();
+  await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  expect((await read(page)).edits).toEqual([true, true]);
+});
+
+test("reacts to content, placement, offset and disabled props", async ({
+  page,
+}) => {
+  const trigger = page.getByRole("button", { name: "Действия с заказом" });
+  await api(page, "setNote", "Обновлённое очень длинное содержимое заказа");
+  await page.evaluate(() =>
+    window.popoverExperience.setPlacement("top-end", 16),
+  );
+  await expect(page.locator("#booking-summary")).toHaveText(/Обновлённое/);
+  await expect(trigger).toHaveAttribute(
+    "data-shlz-popover-placement",
+    "top-end",
+  );
+  await expect(trigger).toHaveAttribute("data-shlz-popover-offset", "16");
+  await api(page, "setDisabled", true);
+  await expect(trigger).toBeDisabled();
+  await trigger.press("Space");
+  expect((await read(page)).edits).toEqual([]);
+});
+
+test("dismisses once and follows the focus restoration policy", async ({
+  page,
+}) => {
+  const trigger = page.getByRole("button", { name: "Действия с заказом" });
+  const panel = page.locator("#booking-popover");
+  await trigger.click();
+  await panel.getByRole("button", { name: "Готово" }).click();
+  await expect(panel).toBeHidden();
+  await expect(trigger).toBeFocused();
+  await trigger.click();
+  await page.keyboard.press("Escape");
+  await expect(panel).toBeHidden();
+  await expect(trigger).toBeFocused();
+  await trigger.click();
+  await page.locator("h1").click();
+  await expect(panel).toBeHidden();
+  await expect(trigger).not.toBeFocused();
+  expect((await read(page)).edits).toEqual([
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+  ]);
+});
+
+test("closes only the latest open Popover on each Escape", async ({ page }) => {
+  const top = page.locator('button[aria-controls="vue-popover-top"]');
+  const bottom = page.locator('button[aria-controls="vue-popover-bottom"]');
+  await api(page, "setMatrixOpen", ["top", "bottom"]);
+  await expect(page.locator("#vue-popover-top")).toBeVisible();
+  await expect(page.locator("#vue-popover-bottom")).toBeVisible();
+  await expect(top).toHaveAttribute("aria-expanded", "true");
+  await expect(bottom).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#vue-popover-bottom")).toBeHidden();
+  await expect(page.locator("#vue-popover-top")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#vue-popover-top")).toBeHidden();
+});
+
+test("covers every preferred placement with real open positioning", async ({
+  page,
+}) => {
+  for (const preferred of [
+    "top",
+    "top-start",
+    "top-end",
+    "right",
+    "right-start",
+    "right-end",
+    "bottom",
+    "bottom-start",
+    "bottom-end",
+    "left",
+    "left-start",
+    "left-end",
+  ]) {
+    await page.getByRole("button", { name: preferred, exact: true }).click();
+    const panel = page.locator(`#vue-popover-${preferred}`);
+    await expect(panel).toBeVisible();
+    await expect(panel).toHaveAttribute(
+      "data-placement",
+      /^(top|right|bottom|left)(-(start|end))?$/,
+    );
+    const box = await panel.boundingBox();
+    const viewport = page.viewportSize();
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.y).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(viewport.width);
+    expect(box.y + box.height).toBeLessThanOrEqual(viewport.height);
+    await page.keyboard.press("Escape");
+  }
+});
+
+test("preserves source paint and remains usable at a narrow edge", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  const trigger = page.getByRole("button", { name: "Край и прокрутка" });
+  await trigger.click();
+  const panel = page.locator("#vue-popover-edge");
+  await expect(panel).toBeVisible();
+  await expect(panel).toHaveAttribute(
+    "data-placement",
+    /^(top|right|bottom|left)(-(start|end))?$/,
+  );
+  await expect(panel).toHaveCSS("border-radius", "12px");
+  await expect(panel).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(panel).toHaveCSS("width", "236px");
+  expect((await textContrastEvidence(panel)).ratio).toBeGreaterThanOrEqual(4.5);
+  const box = await panel.boundingBox();
+  expect(box.x).toBeGreaterThanOrEqual(0);
+  expect(box.x + box.width).toBeLessThanOrEqual(320);
+  await page.locator("#vue-popover-edge-scroll").evaluate((node) => {
+    node.scrollLeft = node.scrollWidth;
+    node.scrollTop = node.scrollHeight;
+  });
+  await expect(panel).toBeVisible();
+  await expect
+    .poll(async () => {
+      const scrolledBox = await panel.boundingBox();
+      return (
+        scrolledBox !== null &&
+        scrolledBox.x >= 0 &&
+        scrolledBox.x + scrolledBox.width <= 320
+      );
+    })
+    .toBe(true);
+});
+
+test("destroys conditional instances and remounts one interaction path", async ({
+  page,
+}) => {
+  const trigger = page.getByRole("button", { name: "Условный Popover" });
+  await trigger.click();
+  await expect(page.locator("#vue-popover-lifecycle")).toBeVisible();
+  await api(page, "toggleMount");
+  await page.keyboard.press("Escape");
+  await api(page, "toggleMount");
+  const remounted = page.getByRole("button", { name: "Условный Popover" });
+  await remounted.click();
+  await expect(page.locator("#vue-popover-lifecycle")).toBeVisible();
+  expect((await read(page)).lifecycleOpen).toBe(true);
+});

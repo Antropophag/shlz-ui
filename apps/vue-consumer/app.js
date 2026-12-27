@@ -3,6 +3,7 @@ import { ProfileIdentities } from "./identities.js";
 import { FormNavigation } from "./navigation.js";
 import { NotificationSettings } from "./notifications.js";
 import { DeliveryPreferences } from "./delivery.js";
+import { PopoverExperience } from "./popover.js";
 import {
   ShlzButton,
   ShlzCheckbox,
@@ -46,11 +47,13 @@ export function createConsumer(iconSizeProbe = false) {
         const formNavigation = ref(null);
         const notifications = ref(null);
         const preferences = ref(null);
+        const popoverExperience = ref(null);
         expose({
           identities,
           formNavigation,
           notifications,
           preferences,
+          popoverExperience,
           setDraft: (value) => {
             draft.value = value;
           },
@@ -410,6 +413,7 @@ export function createConsumer(iconSizeProbe = false) {
                 }),
               ),
               h(DeliveryPreferences, { ref: preferences }),
+              h(PopoverExperience, { ref: popoverExperience }),
               h(NotificationSettings, { ref: notifications }),
             ],
           );
