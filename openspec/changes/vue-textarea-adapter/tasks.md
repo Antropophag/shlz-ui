@@ -11,4 +11,4 @@
 
 ## 3. Verification
 
-- [ ] 3.1 Run focused and repository validation, independent Standards and Spec reviews, conformance, CI and delivery for the open draft PR.
+- [x] 3.1 Run focused and repository validation, independent Standards and Spec reviews, conformance, CI and delivery for the open draft PR.
