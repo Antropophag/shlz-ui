@@ -1,0 +1,70 @@
+{
+  "kind": "route",
+  "payload": {
+    "intent": "Issue #92 V11: typed Vue Status for source-backed text and paint families",
+    "material": [
+      "newCapability",
+      "publicContract"
+    ],
+    "materialSignals": {
+      "deploymentSemantics": false,
+      "destructiveOrIrreversible": false,
+      "externalAutomation": false,
+      "externalEffects": false,
+      "materialAmbiguity": false,
+      "newCapability": true,
+      "permissionsOrSecurity": false,
+      "publicContract": true,
+      "publicUrlOrDomain": false,
+      "publishingOrRelease": false
+    },
+    "openSpecChange": "vue-status-adapter",
+    "requiredDecisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user"
+      },
+      {
+        "blocking": true,
+        "id": "source",
+        "owner": "repo"
+      },
+      {
+        "blocking": true,
+        "id": "architecture",
+        "owner": "repo"
+      },
+      {
+        "blocking": true,
+        "id": "status-interface",
+        "owner": "agent"
+      },
+      {
+        "blocking": true,
+        "id": "evidence",
+        "owner": "agent"
+      }
+    ],
+    "route": "open-spec",
+    "unknown": [],
+    "wave": {
+      "evidenceKind": null,
+      "evidenceRisk": {
+        "independentReview": true,
+        "testFirst": true
+      },
+      "executionPath": "product",
+      "expectedProductionDelta": {
+        "description": "Export ShlzStatus and exercise all nine paint families, reactive text and long-content composition in the Vue consumer.",
+        "kind": "public-interface"
+      },
+      "heavyExecution": true,
+      "number": 11,
+      "roadmapAdvance": true,
+      "workKind": "product"
+    }
+  },
+  "version": 1,
+  "digest": "4d682b515005e796d530fb658b0203f87ff8e746a7dcbb5712c3fa334fcd3f40"
+}
