@@ -2,4 +2,4 @@
 "@shlz/icons": patch
 ---
 
-Restore antialiasing on small close, check and arrow diagonals in the SVG sprite. Standalone source SVGs are unchanged.
+Restore antialiasing for SVG sprite consumers rendering small close, check and arrow diagonals. Standalone source SVGs are unchanged.

@@ -126,6 +126,9 @@ for (const dpr of [1, 2]) {
         expect(partial, label).toBeGreaterThan(0);
         if (name.startsWith("close")) {
           expect(adjacentCoverage, label).toBeGreaterThan(0);
+          if (size * dpr === 16) {
+            expect(adjacentCoverage, label).toBeLessThan(1);
+          }
         }
       }
     });
