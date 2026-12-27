@@ -29,6 +29,7 @@ const {
   ShlzLink,
   ShlzRadio,
   ShlzSwitch,
+  ShlzTabs,
 } = await import(pathToFileURL(resolvedModule));
 const fieldCases = {
   type: ["text", "email", "password", "search", "tel", "url"],
@@ -80,6 +81,109 @@ const checkTextarea = async (key, value) => {
   assert.equal(/\sdisabled(?:[\s=>])/.test(html), !!props.disabled);
   assert.equal(/\sreadonly(?:[\s=>])/.test(html), !!props.readonly);
   assert.equal(html.includes('maxlength="500"'), props.maxlength === 500);
+};
+const tabsCases = {
+  variant: ["underline", "pill", "boxed"],
+  selection: ["first", "second"],
+  disabled: ["false", "true"],
+  identity: ["ascii", "punctuation", "cyrillic"],
+  invalid: [
+    "empty",
+    "blank-id",
+    "duplicate-id",
+    "blank-label",
+    "all-disabled",
+    "missing-selection",
+  ],
+};
+const checkTabs = async (key, value) => {
+  assert.ok(ShlzTabs && tabsCases[key]?.includes(value));
+  if (key === "invalid") {
+    const invalid = {
+      empty: { items: [], modelValue: "none", message: "at least one item" },
+      "blank-id": {
+        items: [{ id: "", label: "Blank id" }],
+        modelValue: "",
+        message: "nonblank id",
+      },
+      "duplicate-id": {
+        items: [
+          { id: "same", label: "One" },
+          { id: "same", label: "Two" },
+        ],
+        modelValue: "same",
+        message: "duplicated",
+      },
+      "blank-label": {
+        items: [{ id: "blank", label: " " }],
+        modelValue: "blank",
+        message: "nonblank label",
+      },
+      "all-disabled": {
+        items: [{ id: "off", label: "Off", disabled: true }],
+        modelValue: "off",
+        message: "enabled item",
+      },
+      "missing-selection": {
+        items: [{ id: "one", label: "One" }],
+        modelValue: "missing",
+        message: "modelValue",
+      },
+    }[value];
+    await assert.rejects(
+      renderToString(
+        createSSRApp({
+          render: () =>
+            h(ShlzTabs, {
+              items: invalid.items,
+              modelValue: invalid.modelValue,
+              ariaLabel: "Invalid probe",
+            }),
+        }),
+      ),
+      (error) =>
+        error instanceof TypeError && error.message.includes(invalid.message),
+    );
+    return;
+  }
+  const identities = {
+    ascii: "first",
+    punctuation: "punctuation:/%",
+    cyrillic: "кириллица",
+  };
+  const firstId = key === "identity" ? identities[value] : "first";
+  const secondDisabled = key === "disabled" && value === "true";
+  const items = [
+    { id: firstId, label: "First & primary" },
+    { id: "second", label: "Second", disabled: secondDisabled },
+  ];
+  const modelValue =
+    key === "selection" && value === "second" ? "second" : firstId;
+  const variant = key === "variant" ? value : "underline";
+  const renderTabs = () =>
+    renderToString(
+      createSSRApp({
+        render: () =>
+          h(
+            ShlzTabs,
+            { items, modelValue, ariaLabel: "Order sections", variant },
+            {
+              tab: ({ item }) => h("strong", item.label),
+              default: ({ item }) => h("p", `Panel ${item.label}`),
+            },
+          ),
+      }),
+    );
+  const html = await renderTabs();
+  assert.equal(html, await renderTabs());
+  assert.match(html, /^<div\b[^>]*shlz-tabs/);
+  assert.match(html, /role="tablist"/);
+  assert.equal((html.match(/role="tab"/g) ?? []).length, 2);
+  assert.equal((html.match(/role="tabpanel"/g) ?? []).length, 2);
+  assert.equal((html.match(/aria-selected="true"/g) ?? []).length, 1);
+  assert.equal(html.includes(`shlz-tabs--${variant}`), variant !== "underline");
+  assert.equal(/\sdisabled(?:[\s=>])/.test(html), secondDisabled);
+  assert.doesNotMatch(html, /TabsController|data-shlz-tabs/);
 };
 const avatarCases = ["text", "image", "icon"].flatMap((kind) =>
   [24, 32, 40, 64].map((size) => `${kind}-${size}`),
@@ -258,6 +362,8 @@ if (set?.startsWith("vue-input."))
   await checkField(set.slice("vue-input.".length), member);
 else if (set?.startsWith("vue-textarea."))
   await checkTextarea(set.slice("vue-textarea.".length), member);
+else if (set?.startsWith("vue-tabs."))
+  await checkTabs(set.slice("vue-tabs.".length), member);
 else if (set === "vue-avatar.variant") await checkAvatar(member);
 else if (set === "vue-link.mode") await checkLink(member);
 else if (set?.startsWith("vue-switch."))
@@ -274,6 +380,9 @@ else {
   }
   for (const [key, values] of Object.entries(textareaCases)) {
     for (const value of values) await checkTextarea(key, value);
+  }
+  for (const [key, values] of Object.entries(tabsCases)) {
+    for (const value of values) await checkTabs(key, value);
   }
   for (const variant of avatarCases) await checkAvatar(variant);
   for (const mode of Object.keys(linkModes)) await checkLink(mode);

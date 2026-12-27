@@ -10,6 +10,7 @@ window.serverFields = [...document.querySelectorAll("input.shlz-input")].map(
   }),
 );
 window.serverAvatars = [...document.querySelectorAll(".shlz-avatar")];
+window.serverTabs = [...document.querySelectorAll(".shlz-tabs")];
 window.serverLinks = [...document.querySelectorAll(".shlz-link")];
 window.serverSwitches = [
   ...document.querySelectorAll("input.shlz-switch__input"),
@@ -52,6 +53,7 @@ window.agreementForm = {
   read: consumer.readAgreement,
 };
 window.identities = consumer.identities;
+window.tabs = consumer.tabs;
 window.formNavigation = consumer.formNavigation;
 window.preferences = consumer.preferences;
 window.notificationSettings = consumer.notifications;

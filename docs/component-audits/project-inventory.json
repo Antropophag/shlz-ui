@@ -62,7 +62,7 @@
       },
       "measured_counts": {
         "executableShowcase": 0,
-        "liveConsumers": 1,
+        "liveConsumers": 0,
         "dataWorkspace": 0,
         "inertDiagnostics": 0,
         "legacyNative": 0,
@@ -74,6 +74,66 @@
         "method": "Twelve named fixtures and one decorative profile, no unclassified roots.",
         "source": "tools/playwright-vue/avatar.spec.js"
       }
+    },
+    {
+      "canonical_name": "Vue Tabs",
+      "category": "framework-adapters",
+      "implementation_status": "reusable",
+      "audit_status": "VERIFIED",
+      "authoritative_source": ["shlz-design-source/raw/svg/Tabs.svg"],
+      "production_implementation": [
+        "packages/vue/src/tabs.ts",
+        "packages/styles/components/tabs.css"
+      ],
+      "behavior": ["packages/vue/src/tabs.ts"],
+      "docs": ["docs/components/vue.md", "docs/component-audits/vue-tabs.json"],
+      "executable_fixtures": [
+        "apps/vue-consumer/tabs.js#vue-tabs-underline",
+        "apps/vue-consumer/tabs.js#vue-tabs-pill",
+        "apps/vue-consumer/tabs.js#vue-tabs-boxed-stress"
+      ],
+      "live_consumers": ["apps/vue-consumer/tabs.js#vue-tabs-order"],
+      "data_workspace_consumers": [],
+      "inert_diagnostics": [],
+      "legacy_native_implementations": [],
+      "local_alternatives": [],
+      "scope": [
+        "Controlled underline, pill and boxed tabs with native button semantics, scoped panels, SSR and automatic horizontal activation"
+      ],
+      "known_findings": [],
+      "limitations": [
+        "Overflow, wrapping, routing, persistence, asynchronous data and lazy panel mounting remain consumer-owned.",
+        "The captured 320px fixture visibly overflows/clips its tab row under the consumer-owned overflow policy."
+      ],
+      "tests": [
+        "tools/playwright-vue/tabs.spec.js",
+        "tools/vue-contract-oracle.mjs",
+        "tools/vue-package-smoke.mjs"
+      ],
+      "evidence": {
+        "source-integrity": "pass: original Tabs.svg was re-inspected read-only; it contains four 61px underline variants, four 40px pill variants, and six 39px boxed Select/State variants; the adapter adds no style values",
+        "structural-contract": "pass: captured packed consumer reports types, server-safe import, deterministic SSR, invalid-input rejection, and isolated requests passing",
+        "runtime-browser": "pass: the pre-integration Vue suite passed 43/43 tests, including seven Tabs cases for pointer, keyboard, reactive replacement, and remount behavior; the strengthened focused Tabs rerun then passed 7/7",
+        "accessibility": "pass: captured browser evidence verifies naming, unique scoped relationships, native disabled buttons, roving focus, and accessible custom labels",
+        "focused-visual": "pass: the strengthened focused Tabs rerun passed 7/7 and verified 61px, 40px, and 39px geometry plus exact selected, real-hover, disabled, and focus-visible paint",
+        "consumer-integration": "pass: live controlled order consumer retained its hydrated root and remounted with one response per interaction",
+        "responsive-content-stress": "pass with limitation: the 272px root stays within a 320px viewport while its 429px tab row visibly clips/overflows; selection and relationships remain correct"
+      },
+      "measured_counts": {
+        "executableShowcase": 3,
+        "liveConsumers": 1,
+        "dataWorkspace": 0,
+        "inertDiagnostics": 0,
+        "legacyNative": 0,
+        "localAlternatives": 0
+      },
+      "measurement": {
+        "date": "2026-12-28",
+        "surface": "apps/vue-consumer",
+        "method": "Captured runtime census found four classified roots: one live controlled consumer and three executable fixtures, with no unclassified, diagnostic, legacy, or local alternatives.",
+        "source": "tools/playwright-vue/tabs.spec.js"
+      },
+      "delivery_boundary": "Component-specific VERIFIED evidence is complete; final change conformance, review, CI, and delivery are evaluated separately and do not alter this component audit verdict."
     },
     {
       "canonical_name": "Vue Link",
