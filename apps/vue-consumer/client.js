@@ -16,6 +16,10 @@ window.serverBadges = [
   ),
 ];
 window.serverLinks = [...document.querySelectorAll(".shlz-link")];
+window.serverStatuses = [...document.querySelectorAll(".shlz-status")];
+window.serverRequestStatus = document.querySelector(
+  '[data-component-audit-id="vue-status-request"]',
+);
 window.serverSwitches = [
   ...document.querySelectorAll("input.shlz-switch__input"),
 ];
@@ -59,6 +63,7 @@ window.agreementForm = {
 window.identities = consumer.identities;
 window.badges = consumer.badges;
 window.formNavigation = consumer.formNavigation;
+window.requestStatus = consumer.requestStatus;
 window.preferences = consumer.preferences;
 window.notificationSettings = consumer.notifications;
 window.consumerHydrated = true;

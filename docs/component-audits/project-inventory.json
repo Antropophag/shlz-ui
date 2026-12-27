@@ -83,6 +83,63 @@
       }
     },
     {
+      "canonical_name": "Vue Status",
+      "category": "framework-adapters",
+      "implementation_status": "reusable",
+      "audit_status": "VERIFIED",
+      "authoritative_source": ["shlz-design-source/raw/svg/Status.svg"],
+      "production_implementation": [
+        "packages/vue/src/status.ts",
+        "packages/styles/components/status-badge.css"
+      ],
+      "behavior": [],
+      "docs": [
+        "docs/components/vue.md",
+        "docs/component-audits/vue-status.json"
+      ],
+      "executable_fixtures": ["apps/vue-consumer/status.js#status-matrix"],
+      "live_consumers": ["apps/vue-consumer/status.js#request-status"],
+      "data_workspace_consumers": [],
+      "inert_diagnostics": [],
+      "legacy_native_implementations": [],
+      "local_alternatives": [],
+      "scope": [
+        "Nine source-backed paint families, default blue, reactive text/paint, static semantics, SSR and long labels"
+      ],
+      "known_findings": [],
+      "limitations": [
+        "Consumer owns business meaning, localization, paint mapping, transitions, announcements and narrow containment."
+      ],
+      "tests": [
+        "tools/playwright-vue/status.spec.js",
+        "tools/vue-contract-oracle.mjs",
+        "tools/vue-package-smoke.mjs"
+      ],
+      "evidence": {
+        "source-integrity": "pass: integration unit run retained Status source-paint and approved foreground assertions",
+        "structural-contract": "pass: packed declarations, server-safe import and SSR",
+        "runtime-browser": "pass: ten server roots survived hydration and reactive replacement",
+        "accessibility": "pass: plain span semantics, complete text, filtered live-role attributes and nine-paint contrast",
+        "focused-visual": "pass: nine paint families and 30px geometry in Chromium",
+        "consumer-integration": "pass: application-owned request status retained its root and reflected current props",
+        "responsive-content-stress": "pass: complete long label remained scroll-contained at 320px"
+      },
+      "measured_counts": {
+        "executableShowcase": 9,
+        "liveConsumers": 1,
+        "dataWorkspace": 0,
+        "inertDiagnostics": 0,
+        "legacyNative": 0,
+        "localAlternatives": 0
+      },
+      "measurement": {
+        "date": "2026-12-27",
+        "surface": "apps/vue-consumer",
+        "method": "Nine paint fixtures and one application-owned request status verified by packed, focused Chromium, and completed manual static/content inspection.",
+        "source": "docs/component-audits/vue-status.json"
+      }
+    },
+    {
       "canonical_name": "Vue Avatar",
       "category": "framework-adapters",
       "implementation_status": "reusable",

@@ -2,6 +2,7 @@ import { createSSRApp, defineComponent, h, ref } from "vue";
 import { ProfileIdentities } from "./identities.js";
 import { BadgeExamples } from "./badge.js";
 import { FormNavigation } from "./navigation.js";
+import { RequestStatus } from "./status.js";
 import { NotificationSettings } from "./notifications.js";
 import { DeliveryPreferences } from "./delivery.js";
 import {
@@ -46,12 +47,14 @@ export function createConsumer(iconSizeProbe = false) {
         const identities = ref(null);
         const badges = ref(null);
         const formNavigation = ref(null);
+        const requestStatus = ref(null);
         const notifications = ref(null);
         const preferences = ref(null);
         expose({
           identities,
           badges,
           formNavigation,
+          requestStatus,
           notifications,
           preferences,
           setDraft: (value) => {
@@ -105,6 +108,7 @@ export function createConsumer(iconSizeProbe = false) {
               h("h1", "Vue form consumer"),
               h(ProfileIdentities, { ref: identities }),
               h(FormNavigation, { ref: formNavigation }),
+              h(RequestStatus, { ref: requestStatus }),
               h(BadgeExamples, { ref: badges }),
               h(ShlzIcon, {
                 ...iconProps.value,

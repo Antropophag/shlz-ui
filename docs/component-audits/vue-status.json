@@ -1,0 +1,90 @@
+{
+  "component": "vue-status",
+  "authoritativeSource": "shlz-design-source/raw/svg/Status.svg",
+  "referenceSources": ["docs/components/status.md"],
+  "implementation": [
+    "packages/vue/src/status.ts",
+    "packages/styles/components/status-badge.css"
+  ],
+  "docs": "docs/components/vue.md",
+  "behavior": null,
+  "rootSelector": "[data-component-audit-id^='vue-status-']",
+  "legacySelectors": [],
+  "diagnosticBoundaries": ["[inert]"],
+  "diagnosticOccurrenceCount": 0,
+  "occurrences": [
+    { "id": "vue-status-request", "kind": "live-consumer" },
+    { "id": "vue-status-blue", "kind": "executable-fixture" },
+    { "id": "vue-status-green", "kind": "executable-fixture" },
+    { "id": "vue-status-bright-green", "kind": "executable-fixture" },
+    { "id": "vue-status-source-blue", "kind": "executable-fixture" },
+    { "id": "vue-status-orange", "kind": "executable-fixture" },
+    { "id": "vue-status-purple", "kind": "executable-fixture" },
+    { "id": "vue-status-cyan", "kind": "executable-fixture" },
+    { "id": "vue-status-pink", "kind": "executable-fixture" },
+    { "id": "vue-status-neutral", "kind": "executable-fixture" }
+  ],
+  "supportedSizes": ["30"],
+  "supportedStates": [
+    "blue",
+    "green",
+    "bright-green",
+    "source-blue",
+    "orange",
+    "purple",
+    "cyan",
+    "pink",
+    "neutral"
+  ],
+  "contentStress": ["long Cyrillic label in a 240px scroll container at 320px"],
+  "sourceClaims": [
+    {
+      "classification": "source-fact",
+      "claim": "Status.svg establishes 30px pill geometry and observed paint pairs",
+      "evidence": "shlz-design-source/raw/svg/Status.svg"
+    },
+    {
+      "classification": "derived-pattern",
+      "claim": "Repeated source paint pairs form nine reusable presentation families without universal business meanings",
+      "evidence": "docs/components/status.md"
+    },
+    {
+      "classification": "repository-decision",
+      "claim": "Visible consumer text owns meaning and Status has no implicit role, live announcement or interaction",
+      "evidence": "openspec/changes/vue-status-adapter/specs/adapters/vue-status/spec.md"
+    }
+  ],
+  "browserTests": ["tools/playwright-vue/status.spec.js"],
+  "visualSnapshots": [],
+  "evidence": {
+    "source-integrity": "pass: the integration unit run retained the literal Status source-paint and approved foreground assertions",
+    "structural-contract": "pass: the packed package run accepted the public types and server-safe Status render while rejecting unsupported inputs",
+    "runtime-browser": "pass: Chromium retained all ten server roots through hydration and reactive text/paint replacement",
+    "accessibility": "pass: Chromium verified plain unfocusable span semantics, complete visible text, filtered live-role attributes and at least 4.5:1 text contrast for all nine paints",
+    "focused-visual": "pass: Chromium verified all nine paint classes, 30px height, typography, nowrap and pill radius",
+    "consumer-integration": "pass: the application-owned request Status retained root identity and reflected current text and paint",
+    "responsive-content-stress": "pass: at 320px Chromium preserved the complete long Cyrillic label and contained horizontal overflow in the consumer-owned scroller"
+  },
+  "interactionEvidence": {
+    "types": {
+      "staticVisual": [
+        "pass: inspected nine paints and long-label composition in Chromium at 320px and 1440px; measured geometry and contrast in browser tests"
+      ],
+      "realInteractionVisual": [
+        "not-applicable: Status owns no hover, focus, active or disabled interaction state"
+      ],
+      "runtimeBehavior": [
+        "not-applicable: Status exposes no action, event, navigation or controller behavior; parent rendering owns prop replacement"
+      ]
+    },
+    "materialStates": [],
+    "browserTest": "tools/playwright-vue/status.spec.js",
+    "manualStateWalk": "pass: switched the orange request to long neutral text, inspected the narrow scroll container and confirmed document widths 320 and 1440px. No interactive states."
+  },
+  "findings": [],
+  "acceptedDeviations": [],
+  "knownLimitations": [
+    "Applications own domain vocabulary, localization, status-to-paint mapping, transitions and live announcements.",
+    "Long nowrap labels may exceed narrow owners; the consumer must provide an appropriate composition such as horizontal scrolling."
+  ]
+}
