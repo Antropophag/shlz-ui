@@ -101,7 +101,7 @@
         "not-applicable: Avatar owns no interactive states"
       ],
       "runtimeBehavior": [
-        "pass: parent replaces representation without retaining stale labels"
+        "not-applicable: Avatar owns no activation or interaction behavior; its parent controls content"
       ]
     },
     "materialStates": [],
