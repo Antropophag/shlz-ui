@@ -200,10 +200,16 @@ Native attributes (`name`, `value`, `form`, `aria-*`, `data-*`, etc.), consumer 
 
 A component ref exposes `element` after mount. Type the ref as `ButtonHandle | null`; `handle?.element?.focus()` accesses the native button. The ref becomes null when the component is removed. No other imperative component API is promised.
 
+## Status
+
+Import `ShlzStatus` from `@shlz/vue` and provide required application-owned `text`. The optional `paint` is one of `blue` (default), `green`, `bright-green`, `source-blue`, `orange`, `purple`, `cyan`, `pink` or `neutral`. Paint names are presentation families, not business states; the application owns domain vocabulary, localization, mapping, transitions and any surrounding live announcement. `StatusHandle.element` exposes the native span for focus-independent inspection.
+
+The adapter renders one non-interactive `.shlz-status` span and forwards only `id`, `class`, `style` and `data-*` attributes. It does not forward roles, live-region attributes, keyboard focus or event listeners. Long text remains complete and nowrap under the existing 30px pill contract, so narrow owners must supply their own containment strategy. See [Status](status.md) for the framework-neutral contract.
+
 ## SSR and evidence
 
 Import and render with `createSSRApp` and `vue/server-renderer`; load CSS in the application browser entry. Use matching server/client props and slot content for hydration. Button and Icon render without browser globals and generate no IDs.
 
 The small consumer in `apps/vue-consumer/` is an executable form/lifecycle example. Run `npm run generate && npm run build:packages && node apps/vue-consumer/server.mjs`, then visit localhost port 4175. This is a local development/test server, not deployment infrastructure.
 
-`npm run test:vue` verifies packed consumption, TypeScript, independent server renders, hydration DOM identity, native events/forms, reactive state, mount/unmount, source paints, sizes and narrow content. Vue occurrences have separate manifests `docs/component-audits/vue-button.json`, `docs/component-audits/vue-checkbox.json`, `docs/component-audits/vue-icon.json`, `docs/component-audits/vue-input.json`, `docs/component-audits/vue-link.json`, `docs/component-audits/vue-radio.json`, `docs/component-audits/vue-switch.json` and `docs/component-audits/vue-textarea.json` so existing Showcase census expectations remain scoped to their own surfaces. The parent Button manifest links that evidence; neither manifest certifies another component.
+`npm run test:vue` verifies packed consumption, TypeScript, independent server renders, hydration DOM identity, native events/forms, reactive state, mount/unmount, source paints, sizes and narrow content. Vue occurrences have separate manifests `docs/component-audits/vue-button.json`, `docs/component-audits/vue-checkbox.json`, `docs/component-audits/vue-icon.json`, `docs/component-audits/vue-input.json`, `docs/component-audits/vue-link.json`, `docs/component-audits/vue-radio.json`, `docs/component-audits/vue-status.json`, `docs/component-audits/vue-switch.json` and `docs/component-audits/vue-textarea.json` so existing Showcase census expectations remain scoped to their own surfaces. Parent component manifests link applicable evidence; no manifest certifies another component.

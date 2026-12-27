@@ -2,10 +2,7 @@
   "kind": "route",
   "payload": {
     "intent": "Issue #92 V11: typed Vue Status for source-backed text and paint families",
-    "material": [
-      "newCapability",
-      "publicContract"
-    ],
+    "material": ["newCapability", "publicContract"],
     "materialSignals": {
       "deploymentSemantics": false,
       "destructiveOrIrreversible": false,

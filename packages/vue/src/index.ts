@@ -16,6 +16,12 @@ export {
 } from "./checkbox.js";
 export { ShlzAvatar, type AvatarContent, type AvatarProps } from "./avatar.js";
 export { ShlzLink, type LinkProps, type LinkHandle } from "./link.js";
+export {
+  ShlzStatus,
+  type StatusHandle,
+  type StatusPaint,
+  type StatusProps,
+} from "./status.js";
 export { ShlzSwitch, type SwitchProps, type SwitchHandle } from "./switch.js";
 export { ShlzRadio, type RadioProps, type RadioHandle } from "./radio.js";
 export { ShlzInput, type InputProps, type InputHandle } from "./input.js";
