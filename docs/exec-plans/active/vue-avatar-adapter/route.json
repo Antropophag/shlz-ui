@@ -1,0 +1,67 @@
+{
+  "kind": "route",
+  "payload": {
+    "intent": "Issue #92 V10: typed Vue Avatar for single text, image or icon representation",
+    "material": ["newCapability", "publicContract"],
+    "materialSignals": {
+      "deploymentSemantics": false,
+      "destructiveOrIrreversible": false,
+      "externalAutomation": false,
+      "externalEffects": false,
+      "materialAmbiguity": false,
+      "newCapability": true,
+      "permissionsOrSecurity": false,
+      "publicContract": true,
+      "publicUrlOrDomain": false,
+      "publishingOrRelease": false
+    },
+    "openSpecChange": "vue-avatar-adapter",
+    "requiredDecisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user"
+      },
+      {
+        "blocking": true,
+        "id": "source",
+        "owner": "repo"
+      },
+      {
+        "blocking": true,
+        "id": "architecture",
+        "owner": "repo"
+      },
+      {
+        "blocking": true,
+        "id": "avatar-api",
+        "owner": "agent"
+      },
+      {
+        "blocking": true,
+        "id": "ssr",
+        "owner": "agent"
+      }
+    ],
+    "route": "open-spec",
+    "unknown": [],
+    "wave": {
+      "evidenceKind": null,
+      "evidenceRisk": {
+        "independentReview": true,
+        "testFirst": true
+      },
+      "executionPath": "product",
+      "expectedProductionDelta": {
+        "description": "Export ShlzAvatar and exercise four sizes and three content modes in the Vue consumer.",
+        "kind": "public-interface"
+      },
+      "heavyExecution": true,
+      "number": 10,
+      "roadmapAdvance": true,
+      "workKind": "product"
+    }
+  },
+  "version": 1,
+  "digest": "6d25582e9192246fc692a42bd8ca2ba95217805ac7cd4bf00b535944260c3639"
+}

@@ -9,6 +9,7 @@ window.serverFields = [...document.querySelectorAll("input.shlz-input")].map(
     description: node.getAttribute("aria-describedby"),
   }),
 );
+window.serverAvatars = [...document.querySelectorAll(".shlz-avatar")];
 window.serverLinks = [...document.querySelectorAll(".shlz-link")];
 window.serverSwitches = [
   ...document.querySelectorAll("input.shlz-switch__input"),
@@ -50,6 +51,7 @@ window.agreementForm = {
   focus: consumer.focusAgreement,
   read: consumer.readAgreement,
 };
+window.identities = consumer.identities;
 window.formNavigation = consumer.formNavigation;
 window.preferences = consumer.preferences;
 window.notificationSettings = consumer.notifications;

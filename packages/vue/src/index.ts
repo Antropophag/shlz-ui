@@ -14,6 +14,7 @@ export {
   type CheckboxProps,
   type CheckboxHandle,
 } from "./checkbox.js";
+export { ShlzAvatar, type AvatarContent, type AvatarProps } from "./avatar.js";
 export { ShlzLink, type LinkProps, type LinkHandle } from "./link.js";
 export { ShlzSwitch, type SwitchProps, type SwitchHandle } from "./switch.js";
 export { ShlzRadio, type RadioProps, type RadioHandle } from "./radio.js";

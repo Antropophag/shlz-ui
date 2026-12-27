@@ -1,0 +1,44 @@
+{
+  "kind": "requirements",
+  "payload": {
+    "authorization": "pre-authorized",
+    "change": "vue-avatar-adapter",
+    "decisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "source",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "architecture",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "avatar-api",
+        "owner": "agent",
+        "status": "delegated"
+      },
+      {
+        "blocking": true,
+        "id": "ssr",
+        "owner": "agent",
+        "status": "delegated"
+      }
+    ],
+    "intent": "Issue #92 V10: typed Vue Avatar for single text, image or icon representation",
+    "revision": 1
+  },
+  "routeDigest": "6d25582e9192246fc692a42bd8ca2ba95217805ac7cd4bf00b535944260c3639",
+  "version": 1,
+  "digest": "831be29f392a4e077856e3ce5bf93943e4f46d6297088adcf5b7833ae76dda67"
+}

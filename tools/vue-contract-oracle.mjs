@@ -20,6 +20,7 @@ const relativeModule = path.relative(root, resolvedModule);
 if (relativeModule.startsWith("..") || path.isAbsolute(relativeModule))
   throw new Error("Oracle target symlink escapes this checkout");
 const {
+  ShlzAvatar,
   ShlzButton,
   ShlzCheckbox,
   ShlzIcon,
@@ -79,6 +80,28 @@ const checkTextarea = async (key, value) => {
   assert.equal(/\sdisabled(?:[\s=>])/.test(html), !!props.disabled);
   assert.equal(/\sreadonly(?:[\s=>])/.test(html), !!props.readonly);
   assert.equal(html.includes('maxlength="500"'), props.maxlength === 500);
+};
+const avatarCases = ["text", "image", "icon"].flatMap((kind) =>
+  [24, 32, 40, 64].map((size) => `${kind}-${size}`),
+);
+const checkAvatar = async (member) => {
+  assert.ok(ShlzAvatar && avatarCases.includes(member));
+  const [kind, size] = member.split("-");
+  const content =
+    kind === "text" ? { kind, text: "AB" } : { kind, src: "/avatar.svg" };
+  const markup = await renderToString(
+    createSSRApp({
+      render: () =>
+        h(ShlzAvatar, { content, size: Number(size), label: "Anna" }),
+    }),
+  );
+  assert.ok(markup.includes(`shlz-avatar--${size}`));
+  assert.ok(
+    markup.includes(kind === "text" ? ">AB</span>" : `shlz-avatar__${kind}`),
+  );
+  assert.ok(
+    markup.includes(kind === "image" ? 'alt="Anna"' : 'aria-label="Anna"'),
+  );
 };
 const linkModes = { anchor: "#draft", unavailable: null, blank: "   " };
 const checkLink = async (mode) => {
@@ -235,6 +258,7 @@ if (set?.startsWith("vue-input."))
   await checkField(set.slice("vue-input.".length), member);
 else if (set?.startsWith("vue-textarea."))
   await checkTextarea(set.slice("vue-textarea.".length), member);
+else if (set === "vue-avatar.variant") await checkAvatar(member);
 else if (set === "vue-link.mode") await checkLink(member);
 else if (set?.startsWith("vue-switch."))
   await checkSwitch(set.slice("vue-switch.".length), member);
@@ -251,6 +275,7 @@ else {
   for (const [key, values] of Object.entries(textareaCases)) {
     for (const value of values) await checkTextarea(key, value);
   }
+  for (const variant of avatarCases) await checkAvatar(variant);
   for (const mode of Object.keys(linkModes)) await checkLink(mode);
   for (const [key, values] of Object.entries(switchCases)) {
     for (const value of values) await checkSwitch(key, value);

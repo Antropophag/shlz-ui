@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "feature/vue-avatar",
+    "commit": "8f2b1a2fbba04438d75a8e04838ba4411a35d0ae",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "feature/vue-avatar",
+      "headRefOid": "8f2b1a2fbba04438d75a8e04838ba4411a35d0ae",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/124"
+    },
+    "repository": {
+      "checkoutDigest": "82e5c629797e0c035b208fa0ab843c76e4c8aab183e858107c86c6addab2720c",
+      "digest": "f7c8522aeb5807a358dd8063cc4f7ee627c2f576270ad3af3594ccb97c6fffee",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/feature/vue-avatar"
+  },
+  "requirementsDigest": "831be29f392a4e077856e3ce5bf93943e4f46d6297088adcf5b7833ae76dda67",
+  "routeDigest": "6d25582e9192246fc692a42bd8ca2ba95217805ac7cd4bf00b535944260c3639",
+  "version": 1,
+  "digest": "3405f51caf848fb2ce7a86df93262800c39e8835cfabcf1f021b657897d63eda"
+}

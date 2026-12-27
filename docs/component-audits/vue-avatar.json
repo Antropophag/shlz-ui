@@ -1,0 +1,123 @@
+{
+  "component": "vue-avatar",
+  "authoritativeSource": "shlz-design-source/raw/svg/Avatar.svg",
+  "referenceSources": ["docs/components/avatar.md"],
+  "implementation": [
+    "packages/vue/src/avatar.ts",
+    "packages/styles/components/avatar.css"
+  ],
+  "docs": "docs/components/vue.md",
+  "behavior": null,
+  "rootSelector": ".shlz-avatar",
+  "legacySelectors": ["img"],
+  "diagnosticBoundaries": ["[inert]"],
+  "diagnosticOccurrenceCount": 0,
+  "occurrences": [
+    {
+      "id": "vue-avatar-profile",
+      "kind": "live-consumer"
+    },
+    {
+      "id": "vue-avatar-text-24",
+      "kind": "executable-fixture"
+    },
+    {
+      "id": "vue-avatar-text-32",
+      "kind": "executable-fixture"
+    },
+    {
+      "id": "vue-avatar-text-40",
+      "kind": "executable-fixture"
+    },
+    {
+      "id": "vue-avatar-text-64",
+      "kind": "executable-fixture"
+    },
+    {
+      "id": "vue-avatar-image-24",
+      "kind": "executable-fixture"
+    },
+    {
+      "id": "vue-avatar-image-32",
+      "kind": "executable-fixture"
+    },
+    {
+      "id": "vue-avatar-image-40",
+      "kind": "executable-fixture"
+    },
+    {
+      "id": "vue-avatar-image-64",
+      "kind": "executable-fixture"
+    },
+    {
+      "id": "vue-avatar-icon-24",
+      "kind": "executable-fixture"
+    },
+    {
+      "id": "vue-avatar-icon-32",
+      "kind": "executable-fixture"
+    },
+    {
+      "id": "vue-avatar-icon-40",
+      "kind": "executable-fixture"
+    },
+    {
+      "id": "vue-avatar-icon-64",
+      "kind": "executable-fixture"
+    }
+  ],
+  "supportedSizes": ["24", "32", "40", "64"],
+  "supportedStates": ["text", "image", "icon", "named", "decorative"],
+  "contentStress": ["long Cyrillic recipient at 320px"],
+  "sourceClaims": [
+    {
+      "classification": "source-fact",
+      "claim": "Circular 24/32/40/64 variants, text #DFE2F0 and icon #BFBFBF backgrounds",
+      "evidence": "shlz-design-source/raw/svg/Avatar.svg"
+    },
+    {
+      "classification": "repository-decision",
+      "claim": "Parent controls content, fallback and optional accessible name",
+      "evidence": "docs/components/vue.md"
+    }
+  ],
+  "browserTests": ["tools/playwright-vue/avatar.spec.js"],
+  "visualSnapshots": [],
+  "evidence": {
+    "source-integrity": "pass: inspected original Avatar.svg geometry and backgrounds",
+    "structural-contract": "pass: packed public declarations reject contradictory content and SSR escapes text",
+    "runtime-browser": "pass: all twelve roots retained and reactive profile switches kind, size and naming",
+    "accessibility": "pass: named image roles, decorative suppression and Tab order",
+    "focused-visual": "pass: measured diameter, radius, typography, backgrounds, crop and icon centering",
+    "consumer-integration": "pass: recipient identity beside full name",
+    "responsive-content-stress": "pass: long Cyrillic name wraps at 320px with stable diameter"
+  },
+  "interactionEvidence": {
+    "types": {
+      "staticVisual": [
+        "pass: inspected 320px and 1440px captures of all twelve variants"
+      ],
+      "realInteractionVisual": [
+        "not-applicable: Avatar owns no interactive states"
+      ],
+      "runtimeBehavior": [
+        "not-applicable: Avatar owns no activation or interaction behavior; its parent controls content"
+      ]
+    },
+    "materialStates": [],
+    "browserTest": "tools/playwright-vue/avatar.spec.js",
+    "manualStateWalk": "pass: Tab bypasses markers and focuses the link at 320 and 1440px. Document width matches viewport."
+  },
+  "observedCounts": {
+    "classifiedRoots": 13,
+    "liveConsumers": 1,
+    "fixtures": 12,
+    "unclassified": 0,
+    "inertDiagnostics": 0
+  },
+  "findings": [],
+  "acceptedDeviations": [],
+  "knownLimitations": [
+    "Application owns safe URLs, short initials and image fallback."
+  ]
+}

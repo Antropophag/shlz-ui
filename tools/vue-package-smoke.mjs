@@ -58,6 +58,19 @@ const focusTextarea = (handle: TextareaHandle) => handle.element?.focus(); void 
 import { ShlzRadio, type RadioProps, type RadioHandle } from '@shlz/vue';
 import { ShlzSwitch, type SwitchProps, type SwitchHandle } from '@shlz/vue';
 import { ShlzLink, type LinkProps, type LinkHandle } from '@shlz/vue';
+import { ShlzAvatar, type AvatarContent, type AvatarProps } from '@shlz/vue';
+type Identity = InstanceType<typeof ShlzAvatar>['$props'];
+const initials: AvatarContent = {kind:'text',text:'АП'};
+const identity: Identity = {content:initials, label:'Анна Петрова',size:24};
+const typedIdentity: AvatarProps = identity; h(ShlzAvatar, typedIdentity);
+// @ts-expect-error images require src
+const missingSource: Identity = {content:{kind:'image'}}; void missingSource;
+// @ts-expect-error only one representation at a time
+const ambiguous: Identity = {content:{kind:'text',text:'A',src:'avatar.svg'}}; void ambiguous;
+// @ts-expect-error no badge representation
+const unsupported: Identity = {content:{kind:'badge'}}; void unsupported;
+// @ts-expect-error unsupported diameter
+const wrongDiameter: Identity = {...identity,size:48}; void wrongDiameter;
 type Destination = InstanceType<typeof ShlzLink>['$props'];
 const destination: Destination = {href:'#preferences', rel:'noopener', target:'_self', onClick: e=>e.preventDefault()};
 const typedLink: LinkProps = destination; h(ShlzLink, typedLink, ()=>'Settings');
@@ -193,7 +206,13 @@ assert.equal(new Set(links).size, 2);
 for (const id of links) assert.ok(markup.includes('id="'+id+'"'));
 assert.match(markup, /value="a&amp;b"/);
 assert.match(markup, /aria-invalid="true"/);
-import { ShlzRadio, ShlzSwitch, ShlzLink } from '@shlz/vue';
+import { ShlzRadio, ShlzSwitch, ShlzLink, ShlzAvatar } from '@shlz/vue';
+const renderAvatar = (content,label) => renderToString(createSSRApp({render:()=>h(ShlzAvatar,{content,label,role:'button',tabindex:0})}));
+const marker = await renderAvatar({kind:'text',text:'A&B'},' Anna ');
+assert.match(marker,/shlz-avatar--32/); assert.match(marker,/aria-label="Anna"/); assert.match(marker,/A&amp;B/);
+assert.doesNotMatch(marker,/button|tabindex/);
+const portrait = await renderAvatar({kind:'image',src:'/photo.jpg'},'Anna');
+assert.match(portrait,/alt="Anna"/); assert.doesNotMatch(portrait,/aria-label/);
 const renderLink = href => renderToString(createSSRApp({render:()=>h(ShlzLink,{href,rel:'noopener',target:'_self',tabindex:0,role:'button',disabled:true,'aria-disabled':'true'},()=> 'A & B')}));
 const [anchorMarkup,spanMarkup] = await Promise.all([renderLink('#draft'),renderLink(null)]);
 assert.doesNotMatch(anchorMarkup,/disabled|role=/);
