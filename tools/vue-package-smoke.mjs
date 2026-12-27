@@ -15,18 +15,20 @@ try {
   run(["run", "build:packages"]);
   const tarballs = path.join(dir, "tarballs");
   mkdirSync(tarballs);
-  const targets = ["tokens", "styles", "icons", "vue"].map((name) => {
-    const packed = JSON.parse(
-      run(
-        ["pack", "--json", "--pack-destination", tarballs],
-        path.join(root, "packages", name),
-      ),
-    );
-    return path.join(
-      tarballs,
-      (Array.isArray(packed) ? packed[0] : Object.values(packed)[0]).filename,
-    );
-  });
+  const targets = ["tokens", "styles", "icons", "behaviors", "vue"].map(
+    (name) => {
+      const packed = JSON.parse(
+        run(
+          ["pack", "--json", "--pack-destination", tarballs],
+          path.join(root, "packages", name),
+        ),
+      );
+      return path.join(
+        tarballs,
+        (Array.isArray(packed) ? packed[0] : Object.values(packed)[0]).filename,
+      );
+    },
+  );
   writeFileSync(
     path.join(dir, "package.json"),
     JSON.stringify({ private: true, type: "module" }),
@@ -56,6 +58,7 @@ const multiline: Multiline = { modelValue: 'first\nsecond', label: 'Comment', na
 const typedMultiline: TextareaProps = multiline; h(ShlzTextarea, typedMultiline);
 const focusTextarea = (handle: TextareaHandle) => handle.element?.focus(); void focusTextarea;
 import { ShlzRadio, type RadioProps, type RadioHandle } from '@shlz/vue';
+import { ShlzTooltip, type TooltipPlacement, type TooltipProps } from '@shlz/vue';
 import { ShlzSwitch, type SwitchProps, type SwitchHandle } from '@shlz/vue';
 import { ShlzLink, type LinkProps, type LinkHandle } from '@shlz/vue';
 import { ShlzAvatar, type AvatarContent, type AvatarProps } from '@shlz/vue';
@@ -106,6 +109,16 @@ const booleanOption: Option = { ...option, modelValue:true }; void booleanOption
 const numberOption: Option = { ...option, value:1 }; void numberOption;
 // @ts-expect-error selection is owned by the model
 const checkedOption: Option = { ...option, checked:true }; void checkedOption;
+const tooltipPlacement: TooltipPlacement = 'bottom-start';
+const tooltipProps: TooltipProps = { content:'Сохранить изменения', placement:tooltipPlacement, openDelay:400, closeDelay:100, offset:8, multiline:false };
+h(ShlzTooltip, tooltipProps, { default: () => h('button', 'Native') });
+h(ShlzTooltip, { content:'SHLZ trigger' }, { default: () => h(ShlzButton, () => 'Save') });
+// @ts-expect-error content is required
+h(ShlzTooltip, {}, { default: () => h('button', 'Missing content') });
+// @ts-expect-error content is plain text
+h(ShlzTooltip, { content:h('strong', 'Rich') }, { default: () => h('button', 'Rich content') });
+// @ts-expect-error placement is a closed set
+h(ShlzTooltip, { content:'Wrong placement', placement:'center' }, { default: () => h('button', 'Wrong placement') });
 type Choice = InstanceType<typeof ShlzCheckbox>['$props'];
 const choice: Choice = { modelValue: false, label: 'Agreement', name: 'agreement', value: 'yes', size: 'medium', indeterminate: true, 'onUpdate:modelValue': value => !value, onChange: event => event.preventDefault() };
 const typedChoice: CheckboxProps = choice; h(ShlzCheckbox, typedChoice);
@@ -206,7 +219,7 @@ assert.equal(new Set(links).size, 2);
 for (const id of links) assert.ok(markup.includes('id="'+id+'"'));
 assert.match(markup, /value="a&amp;b"/);
 assert.match(markup, /aria-invalid="true"/);
-import { ShlzRadio, ShlzSwitch, ShlzLink, ShlzAvatar } from '@shlz/vue';
+import { ShlzRadio, ShlzSwitch, ShlzLink, ShlzAvatar, ShlzTooltip } from '@shlz/vue';
 const renderAvatar = (content,label) => renderToString(createSSRApp({render:()=>h(ShlzAvatar,{content,label,role:'button',tabindex:0})}));
 const marker = await renderAvatar({kind:'text',text:'A&B'},' Anna ');
 assert.match(marker,/shlz-avatar--32/); assert.match(marker,/aria-label="Anna"/); assert.match(marker,/A&amp;B/);
@@ -230,6 +243,19 @@ assert.equal((chosen.match(/type="radio"/g) ?? []).length, 2);
 assert.equal((chosen.match(/checked/g) ?? []).length, 1);
 assert.match(chosen, /value="phone"[^>]*checked/);
 assert.doesNotMatch(empty, /checked/);
+const renderTooltip = () => renderToString(createSSRApp({render:()=>h(ShlzTooltip,{content:'A & B',placement:'bottom-start',openDelay:25,closeDelay:10,offset:12,multiline:true},{default:()=>h(ShlzButton,()=> 'Save')})}));
+const firstTooltip = await renderTooltip();
+const secondTooltip = await renderTooltip();
+assert.equal(firstTooltip, secondTooltip);
+assert.match(firstTooltip, /data-shlz-tooltip-trigger="shlz-tooltip-/);
+assert.match(firstTooltip, /data-shlz-tooltip-placement="bottom-start"/);
+assert.match(firstTooltip, /data-shlz-tooltip-open-delay="25"/);
+assert.match(firstTooltip, /data-shlz-tooltip-close-delay="10"/);
+assert.match(firstTooltip, /data-shlz-tooltip-offset="12"/);
+assert.match(firstTooltip, /role="tooltip"/);
+assert.match(firstTooltip, /shlz-tooltip--multiline/);
+assert.match(firstTooltip, /A &amp; B/);
+assert.match(firstTooltip, /shlz-tooltip__arrow/);
 const checkboxes = () => renderToString(createSSRApp({render: () => ['first','second'].map((id, index) => h(ShlzCheckbox, {id,label:id,modelValue:index === 1,indeterminate:index === 0,size:index === 0 ? 'medium' : 'large'}))}));
 const checkboxMarkup = await checkboxes();
 assert.equal(checkboxMarkup, await checkboxes());

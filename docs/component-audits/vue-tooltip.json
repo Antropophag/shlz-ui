@@ -1,0 +1,102 @@
+{
+  "component": "vue-tooltip",
+  "authoritativeSource": "shlz-design-source/raw/svg/Tooltip.svg",
+  "referenceSources": ["docs/components/tooltip.md"],
+  "implementation": [
+    "packages/vue/src/tooltip.ts",
+    "packages/styles/components/tooltip.css"
+  ],
+  "docs": "docs/components/vue.md",
+  "behavior": "packages/behaviors/src/tooltip.ts",
+  "rootSelector": ".shlz-tooltip[data-component-audit-id^='vue-tooltip-']",
+  "legacySelectors": [".shlz-tooltip", "[title]"],
+  "diagnosticBoundaries": ["[inert]"],
+  "diagnosticOccurrenceCount": 0,
+  "occurrences": [
+    { "id": "vue-tooltip-save", "kind": "live-consumer" },
+    { "id": "vue-tooltip-native", "kind": "executable-fixture" }
+  ],
+  "supportedSizes": [
+    "100px fixed source-backed inline size",
+    "37px minimum source-backed block size"
+  ],
+  "supportedStates": [
+    "hidden",
+    "pending-open",
+    "focus-open",
+    "hover-open",
+    "pending-close",
+    "Escape-closed",
+    "multiline",
+    "twelve placements"
+  ],
+  "contentStress": [
+    "long Cyrillic multiline description at 320px",
+    "viewport-edge top-end and right-end positioning"
+  ],
+  "sourceClaims": [
+    {
+      "classification": "source-fact",
+      "claim": "Tooltip.svg contains eight 100x37 dark surfaces with 8px text inset and a decorative caret",
+      "evidence": "shlz-design-source/raw/svg/Tooltip.svg"
+    },
+    {
+      "classification": "repository-decision",
+      "claim": "The framework-neutral controller owns focus, hover, Escape, positioning, description linkage and teardown",
+      "evidence": "docs/components/tooltip.md"
+    },
+    {
+      "classification": "repository-decision",
+      "claim": "The Vue adapter accepts one attribute-forwarding trigger root and application-owned plain text content",
+      "evidence": "openspec/changes/vue-tooltip-adapter/specs/adapters/vue-tooltip/spec.md"
+    }
+  ],
+  "browserTests": ["tools/playwright-vue/tooltip.spec.js"],
+  "visualSnapshots": [],
+  "componentEvidenceStatus": "VERIFIED",
+  "evidence": {
+    "source-integrity": "pass: Tooltip.svg SHA-256 dd46298b3f80605a71369e51d3cb71e721958ec4bb13cb66f6a85dd084b22594; direct re-attestation found eight 100x37, radius-8, #0B1623 surfaces",
+    "structural-contract": "pass: packed Vue consumer types, server-safe import, SSR and isolated requests passed; the symmetric oracle accepted 12/12 candidate placements and rejected 12/12 known-bad placements",
+    "runtime-browser": "pass: the captured 42-test Vue suite passed 42/42 before integration, including all 6 Vue Tooltip tests",
+    "accessibility": "pass: focused browser coverage preserved native button semantics and pre-existing descriptions, exercised focus, Escape/reopen and active ownership, and the real open text contrast guard passed",
+    "focused-visual": "pass: six fresh captures were inspected for keyboard-open, Escape-closed, pointer-gap, native active owner, multiline narrow and reactive open states; open paint measured #0B1623 on white text, 8px radius/padding, 15px/400 type and an 8x8 arrow",
+    "consumer-integration": "pass: the hydrated live ShlzButton consumer and native fixture retained their server nodes without reported hydration errors and application activation remained single-dispatch",
+    "responsive-content-stress": "pass: inspected 320px captures keep the long Cyrillic multiline top-end surface in bounds and place the reactive right-end/20px-offset 100px surface at x=185, fully within the 320px viewport"
+  },
+  "interactionEvidence": {
+    "types": {
+      "staticVisual": [
+        "pass: six captured and inspected states at 320px and 1440px"
+      ],
+      "realInteractionVisual": [
+        "pass: real keyboard focus and pointer interaction opened the surface before source-backed paint and geometry measurements"
+      ],
+      "runtimeBehavior": [
+        "pass: all 6 focused browser tests passed for focus/hover delays, gap bridge, Escape ownership, reactive inputs and teardown"
+      ]
+    },
+    "materialStates": [
+      "focus-open",
+      "hover-open",
+      "Escape-closed",
+      "multiline-edge-shift"
+    ],
+    "browserTest": "tools/playwright-vue/tooltip.spec.js",
+    "manualStateWalk": "captured walk inspected: keyboard open, Escape closed, pointer gap, active native owner, narrow multiline and reactive open; conditional unmount is automated browser evidence rather than a captured walk state"
+  },
+  "observedCounts": {
+    "classifiedRoots": 2,
+    "liveConsumers": 1,
+    "fixtures": 1,
+    "unclassified": 0,
+    "inertDiagnostics": 0
+  },
+  "findings": [],
+  "acceptedDeviations": [],
+  "deliveryGate": "Component-specific evidence supports this VERIFIED proposal. Final delivery remains a separate candidate-bound contract, validation, independent Standards/Spec review, conformance, CI/review-thread, and delivery-receipt decision under docs/component-audits/manifest-contract.md and docs/validation-workflow.md.",
+  "knownLimitations": [
+    "Tooltip content is plain, non-interactive text; Popover owns interactive floating content.",
+    "The trigger slot must resolve to one HTML root and Vue components must forward adapter-owned attributes.",
+    "Touch-only activation, controlled open state, directives, teleport and imperative handles are unsupported."
+  ]
+}

@@ -260,6 +260,66 @@
       }
     },
     {
+      "canonical_name": "Vue Tooltip",
+      "category": "framework-adapters",
+      "implementation_status": "reusable",
+      "audit_status": "VERIFIED",
+      "authoritative_source": ["shlz-design-source/raw/svg/Tooltip.svg"],
+      "production_implementation": [
+        "packages/vue/src/tooltip.ts",
+        "packages/behaviors/src/tooltip.ts",
+        "packages/styles/components/tooltip.css"
+      ],
+      "behavior": ["packages/behaviors/src/tooltip.ts"],
+      "docs": [
+        "docs/components/vue.md",
+        "docs/component-audits/vue-tooltip.json"
+      ],
+      "executable_fixtures": [
+        "apps/vue-consumer/tooltip.js#vue-tooltip-native"
+      ],
+      "live_consumers": ["apps/vue-consumer/tooltip.js#vue-tooltip-save"],
+      "data_workspace_consumers": [],
+      "inert_diagnostics": [],
+      "legacy_native_implementations": [],
+      "local_alternatives": [],
+      "scope": [
+        "Twelve placements, focus and hover delays, pointer-gap bridge, Escape ownership, reactive plain-text content and configuration, SSR hydration and teardown"
+      ],
+      "known_findings": [],
+      "limitations": [
+        "One native or single-root attribute-forwarding trigger; plain non-interactive text only; no directive, teleport, controlled-open state or touch-only activation."
+      ],
+      "tests": [
+        "tools/playwright-vue/tooltip.spec.js",
+        "tools/vue-contract-oracle.mjs",
+        "tools/vue-package-smoke.mjs"
+      ],
+      "evidence": {
+        "source-integrity": "Tooltip.svg SHA-256 dd46298b3f80605a71369e51d3cb71e721958ec4bb13cb66f6a85dd084b22594; eight 100x37 radius-8 #0B1623 surfaces re-attested",
+        "structural-contract": "packed types, server-safe import, SSR and isolated requests passed; candidate oracle 12/12 accepted and known-bad 12/12 rejected",
+        "runtime-browser": "The captured 42-test Vue suite passed 42/42 before integration, including all 6 Vue Tooltip tests",
+        "accessibility": "native semantics, description preservation, focus, Escape/reopen, active ownership and real-open contrast passed",
+        "focused-visual": "Six fresh 320px/1440px interaction captures inspected; source-backed paint, typography, radius, padding, caret, Escape-closed state and viewport positioning passed",
+        "consumer-integration": "hydrated live ShlzButton consumer and native fixture retained server nodes without hydration errors",
+        "responsive-content-stress": "Long Cyrillic multiline top-end stayed in bounds; reactive right-end/20px offset placed the 100px surface at x=185 within the 320px viewport"
+      },
+      "measured_counts": {
+        "executableShowcase": 0,
+        "liveConsumers": 1,
+        "dataWorkspace": 0,
+        "inertDiagnostics": 0,
+        "legacyNative": 0,
+        "localAlternatives": 0
+      },
+      "measurement": {
+        "date": "2026-12-28",
+        "surface": "apps/vue-consumer",
+        "method": "One live SHLZ Button trigger and one native executable fixture classified; 2 roots observed with zero unclassified or inert diagnostic occurrences.",
+        "source": "docs/component-audits/vue-tooltip.json"
+      }
+    },
+    {
       "canonical_name": "Vue Checkbox",
       "category": "framework-adapters",
       "implementation_status": "reusable",

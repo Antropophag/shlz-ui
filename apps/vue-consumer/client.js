@@ -27,6 +27,11 @@ window.serverTextareas = [...document.querySelectorAll("textarea")].map(
 );
 window.serverIcons = [...document.querySelectorAll("svg.shlz-icon")];
 window.serverButton = document.querySelector("#reactive-button");
+window.serverTooltipTriggers = [
+  ...document.querySelectorAll(
+    ".shlz-tooltip[data-component-audit-id^='vue-tooltip-']",
+  ),
+].map((surface) => ({ surface, trigger: surface.previousElementSibling }));
 const app = createConsumer(
   new globalThis.URL(window.location.href).searchParams.has("iconSizeProbe"),
 );
@@ -54,5 +59,6 @@ window.agreementForm = {
 window.identities = consumer.identities;
 window.formNavigation = consumer.formNavigation;
 window.preferences = consumer.preferences;
+window.tooltipConsumer = consumer.tooltipConsumer;
 window.notificationSettings = consumer.notifications;
 window.consumerHydrated = true;

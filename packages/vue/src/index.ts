@@ -18,6 +18,11 @@ export { ShlzAvatar, type AvatarContent, type AvatarProps } from "./avatar.js";
 export { ShlzLink, type LinkProps, type LinkHandle } from "./link.js";
 export { ShlzSwitch, type SwitchProps, type SwitchHandle } from "./switch.js";
 export { ShlzRadio, type RadioProps, type RadioHandle } from "./radio.js";
+export {
+  ShlzTooltip,
+  type TooltipPlacement,
+  type TooltipProps,
+} from "./tooltip.js";
 export { ShlzInput, type InputProps, type InputHandle } from "./input.js";
 export {
   ShlzTextarea,

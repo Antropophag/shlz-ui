@@ -29,6 +29,7 @@ const {
   ShlzLink,
   ShlzRadio,
   ShlzSwitch,
+  ShlzTooltip,
 } = await import(pathToFileURL(resolvedModule));
 const fieldCases = {
   type: ["text", "email", "password", "search", "tel", "url"],
@@ -152,6 +153,37 @@ const radioCases = {
   selection: ["matched", "other", "empty"],
   disabled: ["true", "false"],
 };
+const tooltipPlacements = [
+  "top",
+  "top-start",
+  "top-end",
+  "right",
+  "right-start",
+  "right-end",
+  "bottom",
+  "bottom-start",
+  "bottom-end",
+  "left",
+  "left-start",
+  "left-end",
+];
+const checkTooltip = async (placement) => {
+  assert.ok(ShlzTooltip && tooltipPlacements.includes(placement));
+  const html = await renderToString(
+    createSSRApp({
+      render: () =>
+        h(
+          ShlzTooltip,
+          { content: "Save", placement },
+          { default: () => h("button", { type: "button" }, "Trigger") },
+        ),
+    }),
+  );
+  assert.match(html, /^<!--[[]--><button\b/);
+  assert.match(html, new RegExp(`data-shlz-tooltip-placement="${placement}"`));
+  assert.match(html, /<span[^>]*role="tooltip"[^>]*hidden/);
+  assert.match(html, /shlz-tooltip__arrow/);
+};
 const checkRadio = async (key, value) => {
   assert.ok(ShlzRadio && radioCases[key]?.includes(value));
   const selection = { matched: "mail", other: "pickup", empty: null };
@@ -264,6 +296,7 @@ else if (set?.startsWith("vue-switch."))
   await checkSwitch(set.slice("vue-switch.".length), member);
 else if (set?.startsWith("vue-radio."))
   await checkRadio(set.slice("vue-radio.".length), member);
+else if (set === "vue-tooltip.placement") await checkTooltip(member);
 else if (set?.startsWith("vue-checkbox."))
   await checkCheckbox(set.slice("vue-checkbox.".length), member);
 else if (set === "vue-icon.mode") await checkIcon(member);
@@ -283,6 +316,7 @@ else {
   for (const [key, values] of Object.entries(radioCases)) {
     for (const value of values) await checkRadio(key, value);
   }
+  for (const placement of tooltipPlacements) await checkTooltip(placement);
   for (const [key, values] of Object.entries(checkboxCases)) {
     for (const value of values) await checkCheckbox(key, value);
   }

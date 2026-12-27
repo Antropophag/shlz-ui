@@ -3,6 +3,7 @@ import { ProfileIdentities } from "./identities.js";
 import { FormNavigation } from "./navigation.js";
 import { NotificationSettings } from "./notifications.js";
 import { DeliveryPreferences } from "./delivery.js";
+import { TooltipConsumer } from "./tooltip.js";
 import {
   ShlzButton,
   ShlzCheckbox,
@@ -46,11 +47,13 @@ export function createConsumer(iconSizeProbe = false) {
         const formNavigation = ref(null);
         const notifications = ref(null);
         const preferences = ref(null);
+        const tooltipConsumer = ref(null);
         expose({
           identities,
           formNavigation,
           notifications,
           preferences,
+          tooltipConsumer,
           setDraft: (value) => {
             draft.value = value;
           },
@@ -410,6 +413,7 @@ export function createConsumer(iconSizeProbe = false) {
                 }),
               ),
               h(DeliveryPreferences, { ref: preferences }),
+              h(TooltipConsumer, { ref: tooltipConsumer }),
               h(NotificationSettings, { ref: notifications }),
             ],
           );

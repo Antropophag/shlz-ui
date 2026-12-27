@@ -1,10 +1,10 @@
 # Vue adapter
 
-`@shlz/vue` is an optional, private, packable workspace. It exports `ShlzAvatar`, `ShlzButton`, `ShlzCheckbox`, `ShlzIcon`, `ShlzInput`, `ShlzLink`, `ShlzRadio`, `ShlzSwitch` and `ShlzTextarea`; the remaining adapters are tracked in [issue #92](https://github.com/Antropophag/shlz-ui/issues/92). It is not published to a registry. It supports Vue >=3.5.0 <3.6.0, verified with 3.5.42. No Nuxt module, auto-import integration or independent Nuxt verification is included.
+`@shlz/vue` is an optional, private, packable workspace. It exports `ShlzAvatar`, `ShlzButton`, `ShlzCheckbox`, `ShlzIcon`, `ShlzInput`, `ShlzLink`, `ShlzRadio`, `ShlzSwitch`, `ShlzTextarea` and `ShlzTooltip`; the remaining adapters are tracked in [issue #92](https://github.com/Antropophag/shlz-ui/issues/92). It is not published to a registry. It supports Vue >=3.5.0 <3.6.0, verified with 3.5.42. No Nuxt module, auto-import integration or independent Nuxt verification is included.
 
 ## Consumer setup
 
-Install the packed `@shlz/vue`, `@shlz/icons`, `@shlz/styles` and its `@shlz/tokens` dependency with compatible Vue. The adapter exports ESM JavaScript and declarations; no consumer SFC compilation of library files is necessary.
+Install the packed `@shlz/vue`, its `@shlz/behaviors` and `@shlz/icons` dependencies, `@shlz/styles` and its `@shlz/tokens` dependency with compatible Vue. The adapter exports ESM JavaScript and declarations; no consumer SFC compilation of library files is necessary.
 
 ```vue
 <script setup lang="ts">
@@ -145,6 +145,28 @@ const delivery = ref<string | null>(null);
 
 Use a shared nonblank name and model per group, unique string values and nonblank labels. `null` or an unmatched string clears selection. The application owns the fieldset, legend, reset and validation. Native selection publishes one string from `change`; `input` and `change` listeners receive native events. Parent changes are silent. `RadioHandle.element` exposes the input. Class and style target the label; native form attributes and listeners target the input. See [Radio](radio.md) for native grouping and keyboard behavior.
 
+## ShlzTooltip
+
+```vue
+<script setup lang="ts">
+import { ShlzButton, ShlzTooltip } from "@shlz/vue";
+</script>
+
+<template>
+  <ShlzTooltip content="Сохранить изменения" placement="bottom-start">
+    <ShlzButton>Сохранить</ShlzButton>
+  </ShlzTooltip>
+</template>
+```
+
+`content` is required, nonblank plain text owned by the application. The default slot must resolve to exactly one native element or one Vue component with a single native root that forwards attributes. The adapter preserves that trigger's element type, content, attributes, listeners and native semantics; missing, text-only, fragmented or multiple trigger roots are unsupported and warn in development.
+
+`placement` accepts `top`, `top-start`, `top-end`, `right`, `right-start`, `right-end`, `bottom`, `bottom-start`, `bottom-end`, `left`, `left-start` and `left-end`; the default is `top`. `openDelay`, `closeDelay` and `offset` are finite non-negative numbers defaulting to 400ms, 100ms and 8px. `multiline` defaults to false. The adapter renders a sibling, non-focusable `role="tooltip"` surface with one decorative arrow and delegates focus, hover, pointer-gap, Escape, description linkage, positioning and teardown to `@shlz/behaviors`.
+
+The application owns reactive content and configuration. Existing `aria-describedby` IDs remain consumer-owned; the controller adds its generated ID only while open. Tooltip text cannot contain controls or arbitrary HTML. There is no directive, teleport, controlled-open state, imperative handle, application event, touch-only activation or rich interactive content; use Popover for interactive floating content. Plain HTML/PHP consumers continue to use the framework-neutral Tooltip markup and controller unchanged.
+
+Server rendering uses Vue's stable application-local ID and does not access browser globals. Hydrate with matching props and slot content so Vue retains the trigger and hidden surface nodes; the controller attaches after mount and is destroyed before unmount or incompatible trigger-root replacement.
+
 ## ShlzCheckbox
 
 ```vue
@@ -202,8 +224,8 @@ A component ref exposes `element` after mount. Type the ref as `ButtonHandle | n
 
 ## SSR and evidence
 
-Import and render with `createSSRApp` and `vue/server-renderer`; load CSS in the application browser entry. Use matching server/client props and slot content for hydration. Button and Icon render without browser globals and generate no IDs.
+Import and render with `createSSRApp` and `vue/server-renderer`; load CSS in the application browser entry. Use matching server/client props and slot content for hydration. Button and Icon render without browser globals and generate no IDs. Tooltip also renders without browser globals and uses Vue's stable ID facility to retain its trigger/surface relationship through matching hydration.
 
 The small consumer in `apps/vue-consumer/` is an executable form/lifecycle example. Run `npm run generate && npm run build:packages && node apps/vue-consumer/server.mjs`, then visit localhost port 4175. This is a local development/test server, not deployment infrastructure.
 
-`npm run test:vue` verifies packed consumption, TypeScript, independent server renders, hydration DOM identity, native events/forms, reactive state, mount/unmount, source paints, sizes and narrow content. Vue occurrences have separate manifests `docs/component-audits/vue-button.json`, `docs/component-audits/vue-checkbox.json`, `docs/component-audits/vue-icon.json`, `docs/component-audits/vue-input.json`, `docs/component-audits/vue-link.json`, `docs/component-audits/vue-radio.json`, `docs/component-audits/vue-switch.json` and `docs/component-audits/vue-textarea.json` so existing Showcase census expectations remain scoped to their own surfaces. The parent Button manifest links that evidence; neither manifest certifies another component.
+`npm run test:vue` verifies packed consumption, TypeScript, independent server renders, hydration DOM identity, native events/forms, reactive state, mount/unmount, source paints, sizes and narrow content. Vue occurrences have separate manifests `docs/component-audits/vue-button.json`, `docs/component-audits/vue-checkbox.json`, `docs/component-audits/vue-icon.json`, `docs/component-audits/vue-input.json`, `docs/component-audits/vue-link.json`, `docs/component-audits/vue-radio.json`, `docs/component-audits/vue-switch.json`, `docs/component-audits/vue-textarea.json` and `docs/component-audits/vue-tooltip.json` so existing Showcase census expectations remain scoped to their own surfaces. No Vue manifest certifies the framework-neutral component or another Vue adapter.
