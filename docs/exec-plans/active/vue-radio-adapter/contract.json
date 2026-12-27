@@ -1,0 +1,51 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "f80987440ce0ef89d933c3f775549b812be25418f2d33f82ec4b5e053dc094c6",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "adapters/vue-radio",
+        "content": "- **WHEN** a label, Space or arrow key selects an enabled option\n- **THEN** the browser excludes peers, skips disabled options during arrow navigation and delivers native events and the selected string once without changing other groups",
+        "id": "adapters/vue-radio::Selection ownership::Keyboard and pointer",
+        "name": "Keyboard and pointer",
+        "requirement": "Selection ownership",
+        "requirementContent": "The adapter SHALL check an option exactly when its value matches the model, publish one `update:modelValue` on native selection and preserve native input and change listeners."
+      },
+      {
+        "capability": "adapters/vue-radio",
+        "content": "- **WHEN** the parent changes the model, resets it or supplies null\n- **THEN** selection follows silently and null clears all options",
+        "id": "adapters/vue-radio::Selection ownership::Parent replacement",
+        "name": "Parent replacement",
+        "requirement": "Selection ownership",
+        "requirementContent": "The adapter SHALL check an option exactly when its value matches the model, publish one `update:modelValue` on native selection and preserve native input and change listeners."
+      },
+      {
+        "capability": "adapters/vue-radio",
+        "content": "- **WHEN** groups with different names and overlapping option values hydrate\n- **THEN** each retains its own selection and labels without hydration warnings",
+        "id": "adapters/vue-radio::Server-safe rendering::Adjacent groups",
+        "name": "Adjacent groups",
+        "requirement": "Server-safe rendering",
+        "requirementContent": "Matching props SHALL preserve selection and native nodes through hydration without DOM globals at import or server render time."
+      },
+      {
+        "capability": "adapters/vue-radio",
+        "content": "- **WHEN** a form is serialized\n- **THEN** only the selected enabled option contributes its name and value; disabled or unselected options contribute nothing",
+        "id": "adapters/vue-radio::Typed native option::Form participation",
+        "name": "Form participation",
+        "requirement": "Typed native option",
+        "requirementContent": "`@shlz/vue` SHALL expose `ShlzRadio` with required string `label`, `name`, `value` and required string or null `modelValue`. Consumers provide nonblank labels, one shared nonblank name and unique option values inside a fieldset with a legend. The adapter SHALL render a wrapping choice label and native radio, forward native attributes and expose the input as `element`."
+      },
+      {
+        "capability": "adapters/vue-radio",
+        "content": "- **WHEN** a caller omits the name or supplies a boolean model, numeric option or checked override\n- **THEN** the public types reject that usage",
+        "id": "adapters/vue-radio::Typed native option::Typed consumption",
+        "name": "Typed consumption",
+        "requirement": "Typed native option",
+        "requirementContent": "`@shlz/vue` SHALL expose `ShlzRadio` with required string `label`, `name`, `value` and required string or null `modelValue`. Consumers provide nonblank labels, one shared nonblank name and unique option values inside a fieldset with a legend. The adapter SHALL render a wrapping choice label and native radio, forward native attributes and expose the input as `element`."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "591a14f06134cc2ffcb109a1cf51f518aa5a62057e78a6d7ab31c22c8f466d2d"
+}

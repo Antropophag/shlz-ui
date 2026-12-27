@@ -12,7 +12,7 @@
   "behavior": null,
   "docs": "docs/components/vue.md",
   "rootSelector": "input.shlz-input",
-  "legacySelectors": ["input:not(.shlz-checkbox)"],
+  "legacySelectors": ["input:not(.shlz-checkbox, .shlz-radio)"],
   "diagnosticBoundaries": ["[inert]"],
   "diagnosticOccurrenceCount": 0,
   "occurrences": [
