@@ -45,14 +45,14 @@ try {
   );
   writeFileSync(
     path.join(dir, "consumer.ts"),
-    `import { h, ref } from 'vue';
+    String.raw`import { h, ref } from 'vue';
 import { ShlzIcon, ShlzInput, ShlzTextarea, type InputProps, type InputHandle, type TextareaProps, type TextareaHandle } from '@shlz/vue';
 type Field = InstanceType<typeof ShlzInput>['$props'];
 const field: Field = { modelValue: 'draft', label: 'Draft', type: 'text', size: 'medium', name: 'draft', readonly: true, 'onUpdate:modelValue': value => value.trim(), onInput: event => event.preventDefault() };
 const typedField: InputProps = field; h(ShlzInput, typedField);
 const focusInput = (handle: InputHandle) => handle.element?.focus(); void focusInput;
 type Multiline = InstanceType<typeof ShlzTextarea>['$props'];
-const multiline: Multiline = { modelValue: 'first\\nsecond', label: 'Comment', name: 'comment', maxlength: 500, wrap: 'soft', 'onUpdate:modelValue': value => value.trim(), onInput: event => event.preventDefault() };
+const multiline: Multiline = { modelValue: 'first\nsecond', label: 'Comment', name: 'comment', maxlength: 500, wrap: 'soft', 'onUpdate:modelValue': value => value.trim(), onInput: event => event.preventDefault() };
 const typedMultiline: TextareaProps = multiline; h(ShlzTextarea, typedMultiline);
 const focusTextarea = (handle: TextareaHandle) => handle.element?.focus(); void focusTextarea;
 // @ts-expect-error a visible label is required

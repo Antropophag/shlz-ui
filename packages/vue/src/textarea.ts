@@ -4,7 +4,6 @@ import {
   mergeProps,
   ref,
   useId,
-  type PropType,
   type TextareaHTMLAttributes,
   type VNodeProps,
 } from "vue";
