@@ -4,6 +4,7 @@ import {
   readComponentAuditManifest,
   expectClassifiedComponentOccurrences,
 } from "../playwright/component-audit.js";
+import { textContrastEvidence } from "../playwright/text-contrast.js";
 
 const manifest = await readComponentAuditManifest(
   new globalThis.URL(
@@ -125,6 +126,12 @@ test("real source-backed states and long label fit a narrow viewport", async ({
   await expect(checkbox).toHaveCSS("width", "20px");
   await expect(checkbox).toHaveCSS("height", "20px");
   await expect(checkbox).toHaveCSS("border-radius", "6px");
+  await expect(checkbox).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(checkbox).toHaveCSS("border-top-color", "rgb(209, 216, 223)");
+  const labelContrast = await textContrastEvidence(
+    page.getByText("I accept the processing rules", { exact: true }),
+  );
+  expect(labelContrast.ratio).toBeGreaterThanOrEqual(4.5);
   await checkbox.hover();
   await page.locator("#comment").focus();
   await page.keyboard.press("Tab");
@@ -132,6 +139,10 @@ test("real source-backed states and long label fit a narrow viewport", async ({
   expect(
     await checkbox.evaluate((node) => node.matches(":focus-visible")),
   ).toBe(true);
+  await expect(checkbox).toHaveCSS("outline-color", "rgb(37, 61, 152)");
+  await expect(checkbox).toHaveCSS("outline-style", "solid");
+  await expect(checkbox).toHaveCSS("outline-width", "1px");
+  await expect(checkbox).toHaveCSS("outline-offset", "2px");
   await checkbox.press("Space");
   await expect(checkbox).toBeChecked();
   await expect(checkbox).toHaveCSS("background-color", "rgb(37, 61, 152)");
