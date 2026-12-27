@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "revision": 1,
+  "intent": "Issue #92 V07: Vue Radio native groups with a controlled string or null model",
+  "route": "open-spec",
+  "openSpec": {
+    "change": "vue-radio-adapter",
+    "status": "synthesized"
+  },
+  "authorization": {
+    "status": "pre-authorized"
+  },
+  "decisions": [
+    {
+      "blocking": true,
+      "id": "scope",
+      "owner": "user",
+      "status": "resolved"
+    },
+    {
+      "blocking": true,
+      "id": "source",
+      "owner": "repo",
+      "status": "resolved"
+    },
+    {
+      "blocking": true,
+      "id": "architecture",
+      "owner": "repo",
+      "status": "resolved"
+    },
+    {
+      "blocking": true,
+      "id": "radio-api",
+      "owner": "agent",
+      "status": "delegated"
+    },
+    {
+      "blocking": true,
+      "id": "ssr",
+      "owner": "agent",
+      "status": "delegated"
+    }
+  ]
+}
