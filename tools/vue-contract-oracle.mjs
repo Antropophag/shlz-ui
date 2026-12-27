@@ -215,7 +215,7 @@ const checkIcon = async (mode) => {
   assert.equal(html.includes('role="img"'), named);
   assert.equal(html.includes('aria-label="Search"'), named);
 };
-const statusCases = [
+const statusCases = new Set([
   "blue",
   "green",
   "bright-green",
@@ -225,9 +225,9 @@ const statusCases = [
   "cyan",
   "pink",
   "neutral",
-];
+]);
 const checkStatus = async (paint) => {
-  assert.ok(ShlzStatus && statusCases.includes(paint));
+  assert.ok(ShlzStatus && statusCases.has(paint));
   const html = await renderToString(
     createSSRApp({
       render: () =>
