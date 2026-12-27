@@ -1,0 +1,50 @@
+{
+  "kind": "requirements",
+  "payload": {
+    "authorization": "pre-authorized",
+    "change": "vue-file-row-adapter",
+    "decisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "source",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "architecture",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "file-row-api",
+        "owner": "agent",
+        "status": "delegated"
+      },
+      {
+        "blocking": true,
+        "id": "command-ownership",
+        "owner": "agent",
+        "status": "delegated"
+      },
+      {
+        "blocking": true,
+        "id": "ssr",
+        "owner": "agent",
+        "status": "delegated"
+      }
+    ],
+    "intent": "Issue #92 V16: typed Vue File Row for file content, native primary navigation, and application-owned commands",
+    "revision": 1
+  },
+  "routeDigest": "b6aacd044a69301ce68dada687526683e473782958feb9ee145122bc02319d19",
+  "version": 1,
+  "digest": "217e03ef17547b97a90a82baa058c61300daac29e3ffa2261817b12fb08cc713"
+}
