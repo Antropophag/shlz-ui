@@ -1,0 +1,51 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "daf80c916150dcb897f9863c8547e7a0cb60f541bef7cba40be191fe1a984247",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "adapters/vue-avatar",
+        "content": "- **WHEN** no nonblank label is supplied beside visible identifying text\n- **THEN** the marker is decorative, with empty image alt or a hidden text or icon root",
+        "id": "adapters/vue-avatar::Accessible identity::Decorative content",
+        "name": "Decorative content",
+        "requirement": "Accessible identity",
+        "requirementContent": "The adapter SHALL use a trimmed optional label to convey identity once and SHALL not create an interactive root."
+      },
+      {
+        "capability": "adapters/vue-avatar",
+        "content": "- **WHEN** a nonblank label is supplied\n- **THEN** an image carries that alt text, or the text or icon root exposes a named image role with no secondary accessible image",
+        "id": "adapters/vue-avatar::Accessible identity::Named content",
+        "name": "Named content",
+        "requirement": "Accessible identity",
+        "requirementContent": "The adapter SHALL use a trimmed optional label to convey identity once and SHALL not create an interactive root."
+      },
+      {
+        "capability": "adapters/vue-avatar",
+        "content": "- **WHEN** the twelve size and kind combinations hydrate\n- **THEN** the server roots are retained without hydration warnings",
+        "id": "adapters/vue-avatar::Stable SSR::Hydrate the matrix",
+        "name": "Hydrate the matrix",
+        "requirement": "Stable SSR",
+        "requirementContent": "The adapter SHALL support rendering without browser globals and hydration with matching props."
+      },
+      {
+        "capability": "adapters/vue-avatar",
+        "content": "- **WHEN** the parent changes kind or size\n- **THEN** exactly one current representation fills the correct circular root, with cover cropping for images and a centered icon at 62.5 percent of the diameter",
+        "id": "adapters/vue-avatar::Typed representation::Replace content",
+        "name": "Replace content",
+        "requirement": "Typed representation",
+        "requirementContent": "`@shlz/vue` SHALL export `ShlzAvatar` accepting required `content` of kind `text` with short text, `image` with src, or `icon` with src. The numeric size SHALL be 24, 32 (default), 40 or 64. The consumer owns content, URLs and fallback decisions."
+      },
+      {
+        "capability": "adapters/vue-avatar",
+        "content": "- **WHEN** a caller supplies a missing source for an image, contradictory text and src, an unsupported kind or size 48\n- **THEN** the packed public types reject the usage",
+        "id": "adapters/vue-avatar::Typed representation::Type checking",
+        "name": "Type checking",
+        "requirement": "Typed representation",
+        "requirementContent": "`@shlz/vue` SHALL export `ShlzAvatar` accepting required `content` of kind `text` with short text, `image` with src, or `icon` with src. The numeric size SHALL be 24, 32 (default), 40 or 64. The consumer owns content, URLs and fallback decisions."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "932353b5f7249ade84fa6b13c0949e2cf2328c514d958e4dfbd34f07d2ae5156"
+}

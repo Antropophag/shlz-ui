@@ -1,4 +1,5 @@
 import { createSSRApp, defineComponent, h, ref } from "vue";
+import { ProfileIdentities } from "./identities.js";
 import { FormNavigation } from "./navigation.js";
 import { NotificationSettings } from "./notifications.js";
 import { DeliveryPreferences } from "./delivery.js";
@@ -41,10 +42,12 @@ export function createConsumer(iconSizeProbe = false) {
           comment.value = "First line\nSecond line";
           agreement.value = false;
         };
+        const identities = ref(null);
         const formNavigation = ref(null);
         const notifications = ref(null);
         const preferences = ref(null);
         expose({
+          identities,
           formNavigation,
           notifications,
           preferences,
@@ -97,6 +100,7 @@ export function createConsumer(iconSizeProbe = false) {
             },
             [
               h("h1", "Vue form consumer"),
+              h(ProfileIdentities, { ref: identities }),
               h(FormNavigation, { ref: formNavigation }),
               h(ShlzIcon, {
                 ...iconProps.value,

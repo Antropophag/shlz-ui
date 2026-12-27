@@ -1,6 +1,6 @@
 # Vue adapter
 
-`@shlz/vue` is an optional, private, packable workspace. It exports `ShlzButton`, `ShlzCheckbox`, `ShlzIcon`, `ShlzInput`, `ShlzLink`, `ShlzRadio`, `ShlzSwitch` and `ShlzTextarea`; the remaining adapters are tracked in [issue #92](https://github.com/Antropophag/shlz-ui/issues/92). It is not published to a registry. It supports Vue >=3.5.0 <3.6.0, verified with 3.5.42. No Nuxt module, auto-import integration or independent Nuxt verification is included.
+`@shlz/vue` is an optional, private, packable workspace. It exports `ShlzAvatar`, `ShlzButton`, `ShlzCheckbox`, `ShlzIcon`, `ShlzInput`, `ShlzLink`, `ShlzRadio`, `ShlzSwitch` and `ShlzTextarea`; the remaining adapters are tracked in [issue #92](https://github.com/Antropophag/shlz-ui/issues/92). It is not published to a registry. It supports Vue >=3.5.0 <3.6.0, verified with 3.5.42. No Nuxt module, auto-import integration or independent Nuxt verification is included.
 
 ## Consumer setup
 
@@ -73,6 +73,20 @@ const comment = ref("First line\nSecond line");
 `ShlzTextarea` requires a nonblank visible `label` and controlled string `v-model`. It forwards native textarea attributes and listeners, preserves newline content, defers model publication during IME composition and reflects parent replacements without synthetic edits. Class and style target the wrapping field; `id`, `name`, `form`, `maxlength`, `readonly`, `disabled`, `required`, `autocomplete`, `rows`, `wrap`, `aria-*`, data attributes and listeners target the native textarea. A `TextareaHandle` exposes that native `element`.
 
 The parent owns validation, reset, persistence, counter display and any announcements. No size variants, auto-grow, rich text or resize behavior are promised. A nonblank `error` appends a stable description without replacing existing `aria-describedby` references. Matching SSR props preserve native nodes and distinct generated label/error IDs. See [Textarea](textarea.md) for the framework-neutral source-backed composition.
+
+## ShlzAvatar
+
+```vue
+<ShlzAvatar :content="{ kind: 'text', text: 'АП' }" />
+Анна Петрова
+<ShlzAvatar
+  :size="40"
+  :content="{ kind: 'image', src: photoUrl }"
+  label="Анна Петрова"
+/>
+```
+
+`AvatarProps` requires one `AvatarContent`: short `text` for kind `text`, or a consumer-owned `src` for `image` or `icon`. Pass a numeric size (24, 32 by default, 40 or 64). Omit `label` beside visible identification. Blank labels are decorative; otherwise the trimmed name is on the photo's alt or the text/icon root. The span accepts class, style, id and data attributes, not interaction handlers. Supply a separate control for actions and replace content yourself on load failure. See [Avatar](avatar.md).
 
 ## ShlzLink
 
