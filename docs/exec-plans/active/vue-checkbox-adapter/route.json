@@ -2,10 +2,7 @@
   "kind": "route",
   "payload": {
     "intent": "Issue #92 V06: implement an optional Vue Checkbox adapter with a controlled boolean model, native label, keyboard and form semantics",
-    "material": [
-      "newCapability",
-      "publicContract"
-    ],
+    "material": ["newCapability", "publicContract"],
     "materialSignals": {
       "deploymentSemantics": false,
       "destructiveOrIrreversible": false,
