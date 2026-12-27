@@ -24,6 +24,14 @@ export {
   type TextareaProps,
   type TextareaHandle,
 } from "./textarea.js";
+export {
+  ShlzEmptyState,
+  type EmptyStateHandle,
+  type EmptyStateHeadingLevel,
+  type EmptyStateProps,
+  type EmptyStateSlots,
+  type EmptyStateVariant,
+} from "./empty-state.js";
 
 export const ShlzIcon = defineComponent({
   name: "ShlzIcon",
