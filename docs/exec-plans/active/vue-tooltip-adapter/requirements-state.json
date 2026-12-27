@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "revision": 1,
+  "intent": "Issue #92 V21: Vue Tooltip adapter over the framework-agnostic controller",
+  "route": "open-spec",
+  "openSpec": { "change": "vue-tooltip-adapter", "status": "synthesized" },
+  "authorization": { "status": "pre-authorized" },
+  "decisions": [
+    {
+      "blocking": true,
+      "id": "scope",
+      "owner": "user",
+      "status": "resolved",
+      "provenance": "Issue #92 V21 and the current planning delegation limit the result to one Tooltip adapter and its component gate."
+    },
+    {
+      "blocking": true,
+      "id": "source",
+      "owner": "repo",
+      "status": "resolved",
+      "provenance": "shlz-design-source/raw/svg/Tooltip.svg and docs/components/tooltip.md establish visual facts and distinguish repository interaction decisions."
+    },
+    {
+      "blocking": true,
+      "id": "architecture",
+      "owner": "repo",
+      "status": "resolved",
+      "provenance": "AGENTS.md and docs/architecture.md require Vue to remain an optional adapter over framework-neutral styles and behaviors."
+    },
+    {
+      "blocking": true,
+      "id": "tooltip-api",
+      "owner": "agent",
+      "status": "delegated",
+      "provenance": "The issue delegates public adapter interfaces; the OpenSpec defines content, placement, timing, offset, multiline and a single trigger slot."
+    },
+    {
+      "blocking": true,
+      "id": "ssr-lifecycle",
+      "owner": "agent",
+      "status": "delegated",
+      "provenance": "The issue delegates adapter decisions and V00 requires base SSR compatibility; the OpenSpec binds stable hydration and controller cleanup."
+    }
+  ]
+}

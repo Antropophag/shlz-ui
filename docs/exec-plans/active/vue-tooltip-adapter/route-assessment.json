@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "intent": "Issue #92 V21: Vue Tooltip adapter over the framework-agnostic controller",
+  "route": "open-spec",
+  "openSpecChange": "vue-tooltip-adapter",
+  "requiredDecisions": [
+    { "id": "scope", "owner": "user", "blocking": true },
+    { "id": "source", "owner": "repo", "blocking": true },
+    { "id": "architecture", "owner": "repo", "blocking": true },
+    { "id": "tooltip-api", "owner": "agent", "blocking": true },
+    { "id": "ssr-lifecycle", "owner": "agent", "blocking": true }
+  ],
+  "materialSignals": {
+    "newCapability": true,
+    "publishingOrRelease": false,
+    "externalEffects": false,
+    "publicUrlOrDomain": false,
+    "deploymentSemantics": false,
+    "permissionsOrSecurity": false,
+    "destructiveOrIrreversible": false,
+    "externalAutomation": false,
+    "publicContract": true,
+    "materialAmbiguity": false
+  },
+  "wave": {
+    "number": 21,
+    "expectedProductionDelta": {
+      "kind": "public-interface",
+      "description": "Export ShlzTooltip, compose one trigger with a source-backed tooltip surface, and attach the existing controller only in the browser."
+    },
+    "evidenceRisk": { "testFirst": true, "independentReview": true }
+  }
+}
