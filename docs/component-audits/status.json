@@ -84,6 +84,7 @@
   "visualSnapshots": [
     "tools/playwright/status-empty-contrast.spec.js-snapshots/status-accessible-paints-chromium-linux.png"
   ],
+  "adapterEvidence": ["docs/component-audits/vue-status.json"],
   "evidence": {
     "source-integrity": "pass: raw Status.svg geometry and paint families are asserted without semantic renaming",
     "structural-contract": "pass: shared guard classifies every executable and live Status root",

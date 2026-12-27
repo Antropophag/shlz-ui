@@ -1,6 +1,7 @@
 import { createSSRApp, defineComponent, h, ref } from "vue";
 import { ProfileIdentities } from "./identities.js";
 import { FormNavigation } from "./navigation.js";
+import { RequestStatus } from "./status.js";
 import { NotificationSettings } from "./notifications.js";
 import { DeliveryPreferences } from "./delivery.js";
 import {
@@ -44,11 +45,13 @@ export function createConsumer(iconSizeProbe = false) {
         };
         const identities = ref(null);
         const formNavigation = ref(null);
+        const requestStatus = ref(null);
         const notifications = ref(null);
         const preferences = ref(null);
         expose({
           identities,
           formNavigation,
+          requestStatus,
           notifications,
           preferences,
           setDraft: (value) => {
@@ -102,6 +105,7 @@ export function createConsumer(iconSizeProbe = false) {
               h("h1", "Vue form consumer"),
               h(ProfileIdentities, { ref: identities }),
               h(FormNavigation, { ref: formNavigation }),
+              h(RequestStatus, { ref: requestStatus }),
               h(ShlzIcon, {
                 ...iconProps.value,
                 "data-component-audit-id": "icon-vue-search",

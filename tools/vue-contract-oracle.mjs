@@ -28,6 +28,7 @@ const {
   ShlzTextarea,
   ShlzLink,
   ShlzRadio,
+  ShlzStatus,
   ShlzSwitch,
 } = await import(pathToFileURL(resolvedModule));
 const fieldCases = {
@@ -214,6 +215,46 @@ const checkIcon = async (mode) => {
   assert.equal(html.includes('role="img"'), named);
   assert.equal(html.includes('aria-label="Search"'), named);
 };
+const statusCases = new Set([
+  "blue",
+  "green",
+  "bright-green",
+  "source-blue",
+  "orange",
+  "purple",
+  "cyan",
+  "pink",
+  "neutral",
+]);
+const checkStatus = async (paint) => {
+  assert.ok(ShlzStatus && statusCases.has(paint));
+  const html = await renderToString(
+    createSSRApp({
+      render: () =>
+        h(ShlzStatus, {
+          text: paint === "blue" ? "<По умолчанию>" : paint,
+          ...(paint === "blue" ? {} : { paint }),
+          id: `status-${paint}`,
+          class: "oracle-consumer",
+          role: "status",
+          "aria-live": "polite",
+          tabindex: 0,
+          onClick: () => {},
+          "data-oracle": paint,
+        }),
+    }),
+  );
+  assert.match(html, /^<span\b/);
+  assert.match(
+    html,
+    /class="shlz-status(?: shlz-status--[^ ]+)? oracle-consumer"/,
+  );
+  assert.equal(html.includes(`shlz-status--${paint}`), paint !== "blue");
+  assert.ok(html.includes(`id="status-${paint}"`));
+  assert.ok(html.includes(`data-oracle="${paint}"`));
+  assert.doesNotMatch(html, / role=| aria-live=| tabindex=| onClick=/);
+  if (paint === "blue") assert.match(html, /&lt;По умолчанию&gt;/);
+};
 const render = (props = {}) =>
   renderToString(
     createSSRApp({ render: () => h(ShlzButton, props, () => "Action") }),
@@ -267,6 +308,7 @@ else if (set?.startsWith("vue-radio."))
 else if (set?.startsWith("vue-checkbox."))
   await checkCheckbox(set.slice("vue-checkbox.".length), member);
 else if (set === "vue-icon.mode") await checkIcon(member);
+else if (set === "vue-status.paint") await checkStatus(member);
 else if (set) await check(set, member);
 else {
   for (const [key, values] of Object.entries(fieldCases)) {
@@ -288,6 +330,7 @@ else {
   }
   await checkIcon("decorative");
   await checkIcon("named");
+  for (const paint of statusCases) await checkStatus(paint);
   for (const [id, values] of Object.entries({
     variant: ["neutral", "primary", "text"],
     size: ["md", "sm", "xs"],

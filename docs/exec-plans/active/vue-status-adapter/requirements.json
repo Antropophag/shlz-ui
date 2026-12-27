@@ -1,0 +1,44 @@
+{
+  "kind": "requirements",
+  "payload": {
+    "authorization": "pre-authorized",
+    "change": "vue-status-adapter",
+    "decisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "source",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "architecture",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "status-interface",
+        "owner": "agent",
+        "status": "delegated"
+      },
+      {
+        "blocking": true,
+        "id": "evidence",
+        "owner": "agent",
+        "status": "delegated"
+      }
+    ],
+    "intent": "Issue #92 V11: typed Vue Status for source-backed text and paint families",
+    "revision": 1
+  },
+  "routeDigest": "4d682b515005e796d530fb658b0203f87ff8e746a7dcbb5712c3fa334fcd3f40",
+  "version": 1,
+  "digest": "8e7dfa58c29f047e7809452ee9b38f5ca682023b9debb549f45afd952be3baa2"
+}

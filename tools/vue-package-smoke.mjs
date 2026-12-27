@@ -46,7 +46,7 @@ try {
   writeFileSync(
     path.join(dir, "consumer.ts"),
     String.raw`import { h, ref } from 'vue';
-import { ShlzCheckbox, ShlzIcon, ShlzInput, ShlzTextarea, type CheckboxProps, type CheckboxHandle, type InputProps, type InputHandle, type TextareaProps, type TextareaHandle } from '@shlz/vue';
+import { ShlzCheckbox, ShlzIcon, ShlzInput, ShlzStatus, ShlzTextarea, type CheckboxProps, type CheckboxHandle, type InputProps, type InputHandle, type StatusHandle, type StatusPaint, type StatusProps, type TextareaProps, type TextareaHandle } from '@shlz/vue';
 type Field = InstanceType<typeof ShlzInput>['$props'];
 const field: Field = { modelValue: 'draft', label: 'Draft', type: 'text', size: 'medium', name: 'draft', readonly: true, 'onUpdate:modelValue': value => value.trim(), onInput: event => event.preventDefault() };
 const typedField: InputProps = field; h(ShlzInput, typedField);
@@ -141,6 +141,20 @@ h(ShlzIcon, search);
 const unknownIcon: IconProps = { name: 'not-an-shlz-icon', spriteUrl: '/icons.svg' }; void unknownIcon;
 // @ts-expect-error the application supplies the sprite URL
 const missingSprite: IconProps = { name: 'search' }; void missingSprite;
+type PublicStatus = InstanceType<typeof ShlzStatus>['$props'];
+const statusPaint: StatusPaint = 'bright-green';
+const status: PublicStatus = { text: 'Выполнено', paint: statusPaint };
+const typedStatus: StatusProps = status; h(ShlzStatus, typedStatus);
+h(ShlzStatus, { text: 'По умолчанию' });
+const statusRef = ref<InstanceType<typeof ShlzStatus> | null>(null);
+const statusElement: HTMLSpanElement | null | undefined = statusRef.value?.element; void statusElement;
+const inspectStatus = (handle: StatusHandle) => handle.element?.getBoundingClientRect(); void inspectStatus;
+// @ts-expect-error Status supports only the closed source-backed paint union.
+const unsupportedStatusPaint: PublicStatus = { text: 'Ошибка', paint: 'red' }; void unsupportedStatusPaint;
+// @ts-expect-error Status text is required and must be a string.
+const numericStatusText: PublicStatus = { text: 42 }; void numericStatusText;
+// @ts-expect-error Status text is required.
+const missingStatusText: PublicStatus = { paint: 'green' }; void missingStatusText;
 import { ShlzButton, type ButtonHandle, type ButtonVariant, type ButtonSize } from '@shlz/vue';
 const buttonRef = ref<InstanceType<typeof ShlzButton> | null>(null);
 const native: HTMLButtonElement | null | undefined = buttonRef.value?.element; void native;
@@ -189,7 +203,7 @@ const invalid: ButtonVariant = 'loading'; void invalid;
     String.raw`import assert from 'node:assert/strict';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
-import { ShlzButton, ShlzCheckbox, ShlzIcon, ShlzInput, ShlzTextarea } from '@shlz/vue';
+import { ShlzButton, ShlzCheckbox, ShlzIcon, ShlzInput, ShlzStatus, ShlzTextarea } from '@shlz/vue';
 const fields = () => renderToString(createSSRApp({render: () => ['first','second'].map(id => h(ShlzInput, {id,label:id,modelValue:'a&b',error:'Check', 'aria-describedby':'hint'}))}));
 const textareas = () => renderToString(createSSRApp({render: () => ['first','second'].map(id => h(ShlzTextarea, {id,label:id,modelValue:'a&b\nsecond',error:'Check', 'aria-describedby':'hint', maxlength:500}))}));
 for (const label of ['', '   ']) {
@@ -253,6 +267,14 @@ assert.match(named, /aria-label="Search"/);
 assert.doesNotMatch(named, /aria-hidden|wrong/);
 assert.ok(named.includes('href="/icons.svg#shlz-icon-search"'));
 assert.ok(named.includes('viewBox="0 0 24 24"'));
+const statusPaints = ['blue','green','bright-green','source-blue','orange','purple','cyan','pink','neutral'];
+const statusMarkup = await renderToString(createSSRApp({render:()=>h('main',statusPaints.map(paint=>h(ShlzStatus,{text:paint === 'blue' ? '<По умолчанию>' : paint,...(paint === 'blue' ? {} : {paint}),id:'status-'+paint,class:'packed-consumer',role:'status','aria-live':'polite',tabindex:0,onClick:()=>{},'data-packed':paint})))}));
+assert.equal((statusMarkup.match(/class="shlz-status/g) ?? []).length,9);
+assert.match(statusMarkup,/&lt;По умолчанию&gt;/);
+assert.match(statusMarkup,/class="shlz-status packed-consumer"/);
+for (const paint of statusPaints.slice(1)) assert.match(statusMarkup,new RegExp('shlz-status--'+paint));
+for (const forwarded of ['id="status-blue"','data-packed="blue"']) assert.match(statusMarkup,new RegExp(forwarded));
+for (const filtered of [' role=',' aria-live=',' tabindex=',' onClick=']) assert.doesNotMatch(statusMarkup,new RegExp(filtered));
 assert.equal(typeof window, 'undefined'); assert.equal(typeof document, 'undefined');
 const render = (label, props={}) => renderToString(createSSRApp({render: () => h(ShlzButton, props, () => label)}));
 const [a,b] = await Promise.all([render('First'), render('Second', {variant:'primary',size:'sm',disabled:true,'aria-label':'Save',class:'custom'})]);
