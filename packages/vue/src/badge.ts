@@ -64,7 +64,7 @@ const BadgeImplementation = defineComponent(
       )
         ? (props.tone as BadgeCountTone)
         : "blue";
-      const label = props.label?.trim();
+      const label = typeof props.label === "string" ? props.label.trim() : "";
       return h(
         "span",
         {
@@ -89,15 +89,30 @@ const BadgeImplementation = defineComponent(
       kind: {
         type: String as PropType<RuntimeBadgeProps["kind"]>,
         default: "count",
+        validator: (kind: string, props: Record<string, unknown>) => {
+          if (kind === "count") return typeof props.content === "string";
+          return (
+            kind === "dot" &&
+            props.content === undefined &&
+            props.size === undefined &&
+            props.label === undefined &&
+            props.tone !== "invert"
+          );
+        },
       },
       content: {
         type: String,
-        default: "",
-        validator: (value: string, props: Record<string, unknown>) =>
-          props.kind === "dot" || value.trim().length > 0,
+        validator: (value: string) => value.trim().length > 0,
       },
-      size: String as PropType<BadgeSize>,
-      tone: String as PropType<BadgeCountTone>,
+      size: {
+        type: String as PropType<BadgeSize>,
+        validator: (size: string) => size === "small" || size === "medium",
+      },
+      tone: {
+        type: String as PropType<BadgeCountTone>,
+        validator: (tone: string) =>
+          ["invert", "neutral", "blue"].includes(tone),
+      },
       label: String,
     },
   },

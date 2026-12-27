@@ -259,8 +259,13 @@ const badgeWarnings = async props => {
   await renderToString(app);
   return warnings;
 };
-for(const props of [{}, {content:'   '}]) assert.match((await badgeWarnings(props)).join(' '), /custom validator.*content/);
+assert.match((await badgeWarnings({})).join(' '), /custom validator.*kind/);
+assert.match((await badgeWarnings({content:'   '})).join(' '), /custom validator.*content/);
 assert.deepEqual(await badgeWarnings({kind:'dot'}), []);
+for (const conflict of [{content:'7'}, {size:'medium'}, {label:'Unread'}, {tone:'invert'}]) {
+  const invalidDot = {kind:'dot', ...conflict};
+  assert.match((await badgeWarnings(invalidDot)).join(' '), /custom validator/);
+}
 const countBadge = await renderBadge({content:'128',size:'medium',tone:'invert',label:' 128 unread '});
 assert.match(countBadge,/^<span /); assert.match(countBadge,/shlz-badge--lg/); assert.match(countBadge,/shlz-badge--invert/); assert.match(countBadge,/aria-label="128 unread"/); assert.match(countBadge,/>128<\/span>$/);
 assert.doesNotMatch(countBadge,/role=|tabindex=|aria-live|onClick/);
