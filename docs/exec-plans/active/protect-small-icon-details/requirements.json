@@ -12,6 +12,9 @@
       "provenance": "Issue #135 PR 3; user requested execution through all PRs."
     }
   ],
-  "openSpec": { "change": "protect-small-icon-details", "status": "synthesized" },
+  "openSpec": {
+    "change": "protect-small-icon-details",
+    "status": "synthesized"
+  },
   "authorization": { "status": "pre-authorized" }
 }

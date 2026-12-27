@@ -9,6 +9,14 @@ const names = [
   "search",
   "settings",
   "six-dot-grid",
+  "drag-handle",
+  "chevron-up",
+  "chevron-down",
+  "link",
+  "link-interface-3",
+  "edit",
+  "calendar-interface",
+  "paperclip",
 ];
 const sizes = [16, 20, 24];
 
@@ -124,6 +132,19 @@ for (const dpr of [1, 2]) {
         expect(coverage, label).toBeLessThan(0.5);
         // The 16px staircase still has partial pixels at the endpoints.
         expect(partial, label).toBeGreaterThan(0);
+        if (size * dpr === 16) {
+          // Equivalent fully painted pixels: ~14 for both chevron arms
+          // (hairline regression: <10), ~8.5 for six dots (WebKit: >18).
+          const ink = coverage * size ** 2;
+          if (name.startsWith("chevron-")) {
+            expect(ink, label).toBeGreaterThan(12);
+            expect(partial, label).toBeGreaterThan(24);
+          }
+          if (name === "six-dot-grid" || name === "drag-handle") {
+            expect(ink, label).toBeGreaterThan(6);
+            expect(ink, label).toBeLessThan(12);
+          }
+        }
         if (name.startsWith("close")) {
           expect(adjacentCoverage, label).toBeGreaterThan(0);
           if (size * dpr === 16) {

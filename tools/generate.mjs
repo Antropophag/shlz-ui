@@ -108,10 +108,17 @@ for (const alias of compatibilityAliases) {
 }
 const symbols = [];
 // At 16px / DPR 1 the authored 1.5 × 16/24 lands exactly on the
-// single-pixel hairline path in Chromium and Firefox (#135). The smallest
-// tested offset restores diagonal coverage without moving path coordinates.
+// single-pixel hairline path (#135). The smallest tested offset restores
+// diagonal coverage and prevents double-weight dots in WebKit.
 // Scope by source variant so aliases match and standalone SVGs stay verbatim.
-const diagonalVariants = new Set([
+const hairlineVariants = new Set([
+  "chevron-up",
+  "chevron-down",
+  "edit",
+  "link",
+  "link-interface-3",
+  "six-dot-grid",
+  "drag-handle",
   "close-remove",
   "close-interface-1",
   "checkmark",
@@ -151,7 +158,7 @@ const symbolFromSvg = (name, { svg, name: variant }) => {
     })
     .join("");
   let body = svg.match(/<svg[^>]*>([\s\S]*?)<\/svg>/)?.[1] ?? "";
-  if (diagonalVariants.has(variant)) {
+  if (hairlineVariants.has(variant)) {
     body = body.replaceAll('stroke-width="1.5"', 'stroke-width="1.501"');
   }
   const prefix = `shlz-icon-${name}-`;
