@@ -8,11 +8,11 @@ export const FormNavigation = defineComponent({
       label: "Настройки доставки и резервного способа получения заказа",
       cancel: false,
     });
-    const active = ref(null);
+    const linkHandle = ref(null);
     const clicks = [];
     expose({
       configure: (next) => Object.assign(destination.value, next),
-      read: () => ({ clicks, tag: active.value.element.tagName }),
+      read: () => ({ clicks, tag: linkHandle.value.element.tagName }),
     });
     return () => {
       const { href, label, cancel } = destination.value;
@@ -27,14 +27,14 @@ export const FormNavigation = defineComponent({
             ShlzLink,
             {
               href,
-              ref: active,
+              ref: linkHandle,
               target: "_self",
               rel: "bookmark",
               tabindex: 0,
               "data-component-audit-id": "vue-link-delivery",
-              onClick: (e) => {
+              onClick: (clickEvent) => {
                 clicks.push(href);
-                if (cancel) e.preventDefault();
+                if (cancel) clickEvent.preventDefault();
               },
             },
             () => label,

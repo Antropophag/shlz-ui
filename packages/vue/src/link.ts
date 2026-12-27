@@ -35,6 +35,7 @@ const LinkImplementation = defineComponent({
             href: props.href,
             class: ["shlz-link", attrs.class],
             role: undefined,
+            disabled: undefined,
             "aria-disabled": undefined,
           },
           content,
