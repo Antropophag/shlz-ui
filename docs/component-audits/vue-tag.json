@@ -55,7 +55,7 @@
   "evidence": {
     "source-integrity": "pass: Tag.svg was directly re-inspected at SHA-256 f94bea181b7233687bab38a3c1d48bcf9b9dba235c1194356558310c49cdf1e4; the captured unit regression also passed generic Tag/Person Tag source-family separation",
     "structural-contract": "pass: captured packed-package smoke passed types, server-safe import and SSR; the current closed oracle matrix passed all four GREEN members and rejected the known-bad adapter",
-    "runtime-browser": "pass: the captured 40-test Vue run includes the four focused Tag tests; the manual walk reports zero hydration errors, current reactive content/classes, zero hostile calls and three clean mount cycles",
+    "runtime-browser": "pass: the integrated 46-test Vue run includes the four focused Tag tests; the manual walk reports zero hydration errors, current reactive content/classes, zero hostile calls and three clean mount cycles",
     "accessibility": "pass: focused browser evidence verifies native unfocusable spans with no role, tabindex, action descendants or forwarded handlers; the walk observed zero Tag stops among 18 keyboard stops",
     "focused-visual": "pass: focused assertions and the inspected captures verify filled/outlined paint, 30px wide-state geometry, padding, radius and typography; the pointer-down crop is partial and is not used as sole proof",
     "consumer-integration": "pass: the reactive consumer updates text and variant and survives three mount cycles without duplicate roots",

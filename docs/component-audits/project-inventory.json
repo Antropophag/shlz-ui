@@ -234,7 +234,7 @@
       "evidence": {
         "source-integrity": "pass: Tag.svg directly re-inspected at SHA-256 f94bea181b7233687bab38a3c1d48bcf9b9dba235c1194356558310c49cdf1e4; source-family regression passed",
         "structural-contract": "pass: packed types, server-safe import, SSR, four-member GREEN oracle and discriminating known-bad RED",
-        "runtime-browser": "pass: 40-test Vue run includes four focused Tag tests; walk reports zero hydration errors, zero hostile calls and three clean mount cycles",
+        "runtime-browser": "pass: integrated 46-test Vue run includes four focused Tag tests; walk reports zero hydration errors, zero hostile calls and three clean mount cycles",
         "accessibility": "pass: native unfocusable spans, filtered hostile semantics and zero Tag stops among 18 keyboard stops",
         "focused-visual": "pass: source-backed paint, 30px wide-state geometry, padding, radius and typography",
         "consumer-integration": "pass: reactive text/variant changes and repeated conditional mount",
