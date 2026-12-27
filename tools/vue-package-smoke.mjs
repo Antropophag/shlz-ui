@@ -71,6 +71,30 @@ const ambiguous: Identity = {content:{kind:'text',text:'A',src:'avatar.svg'}}; v
 const unsupported: Identity = {content:{kind:'badge'}}; void unsupported;
 // @ts-expect-error unsupported diameter
 const wrongDiameter: Identity = {...identity,size:48}; void wrongDiameter;
+import { ShlzBadge, type BadgeProps, type BadgeSize, type BadgeCountTone, type BadgeDotTone } from '@shlz/vue';
+void ShlzBadge;
+const badgeSizes: BadgeSize[] = ['small', 'medium'];
+const badgeCountTones: BadgeCountTone[] = ['blue', 'invert', 'neutral'];
+const badgeDotTones: BadgeDotTone[] = ['blue', 'neutral'];
+const badges: BadgeProps[] = [
+  {content:'1'},
+  ...badgeSizes.flatMap(size => badgeCountTones.map(tone => ({kind:'count' as const,content:'128',size,tone}))),
+  ...badgeDotTones.map(tone => ({kind:'dot' as const,tone})),
+]; void badges;
+// @ts-expect-error count content is required
+const badgeMissingCount: BadgeProps = {kind:'count'}; void badgeMissingCount;
+// @ts-expect-error dot rejects count content
+const badgeDotContent: BadgeProps = {kind:'dot',content:'1'}; void badgeDotContent;
+// @ts-expect-error dot rejects count size
+const badgeDotSize: BadgeProps = {kind:'dot',size:'small'}; void badgeDotSize;
+// @ts-expect-error dot rejects count-only invert paint
+const badgeDotInvert: BadgeProps = {kind:'dot',tone:'invert'}; void badgeDotInvert;
+// @ts-expect-error dot rejects a count label
+const badgeDotLabel: BadgeProps = {kind:'dot',label:'Unread'}; void badgeDotLabel;
+// @ts-expect-error count rejects unsupported size
+const badgeBadSize: BadgeProps = {content:'1',size:'large'}; void badgeBadSize;
+// @ts-expect-error count rejects unsupported tone
+const badgeBadTone: BadgeProps = {content:'1',tone:'green'}; void badgeBadTone;
 type Destination = InstanceType<typeof ShlzLink>['$props'];
 const destination: Destination = {href:'#preferences', rel:'noopener', target:'_self', onClick: e=>e.preventDefault()};
 const typedLink: LinkProps = destination; h(ShlzLink, typedLink, ()=>'Settings');
@@ -206,13 +230,29 @@ assert.equal(new Set(links).size, 2);
 for (const id of links) assert.ok(markup.includes('id="'+id+'"'));
 assert.match(markup, /value="a&amp;b"/);
 assert.match(markup, /aria-invalid="true"/);
-import { ShlzRadio, ShlzSwitch, ShlzLink, ShlzAvatar } from '@shlz/vue';
+import { ShlzRadio, ShlzSwitch, ShlzLink, ShlzAvatar, ShlzBadge } from '@shlz/vue';
 const renderAvatar = (content,label) => renderToString(createSSRApp({render:()=>h(ShlzAvatar,{content,label,role:'button',tabindex:0})}));
 const marker = await renderAvatar({kind:'text',text:'A&B'},' Anna ');
 assert.match(marker,/shlz-avatar--32/); assert.match(marker,/aria-label="Anna"/); assert.match(marker,/A&amp;B/);
 assert.doesNotMatch(marker,/button|tabindex/);
 const portrait = await renderAvatar({kind:'image',src:'/photo.jpg'},'Anna');
 assert.match(portrait,/alt="Anna"/); assert.doesNotMatch(portrait,/aria-label/);
+const renderBadge = props => renderToString(createSSRApp({render:()=>h(ShlzBadge,{...props,role:'status',tabindex:0,'aria-live':'polite',onClick:()=>{}})}));
+const countBadge = await renderBadge({content:'128',size:'medium',tone:'invert',label:' 128 unread '});
+assert.match(countBadge,/^<span /); assert.match(countBadge,/shlz-badge--lg/); assert.match(countBadge,/shlz-badge--invert/); assert.match(countBadge,/aria-label="128 unread"/); assert.match(countBadge,/>128<\/span>$/);
+assert.doesNotMatch(countBadge,/role=|tabindex=|aria-live|onClick/);
+const dotBadge = await renderBadge({kind:'dot',tone:'neutral'});
+assert.match(dotBadge,/shlz-badge-dot--neutral/); assert.match(dotBadge,/aria-hidden="true"/); assert.match(dotBadge,/><\/span>$/);
+const packedBadgeVariants = ['small','medium'].flatMap(size => ['blue','invert','neutral'].flatMap(tone => ['8','128'].map(content => ({content,size,tone})))).concat([{kind:'dot',tone:'blue'},{kind:'dot',tone:'neutral'}]);
+const renderBadgeMatrix = () => renderToString(createSSRApp({render:()=>h('main',packedBadgeVariants.map(props=>h(ShlzBadge,props)))}));
+const packedBadgeMarkup = await renderBadgeMatrix();
+assert.equal(packedBadgeMarkup,await renderBadgeMatrix());
+assert.equal((packedBadgeMarkup.match(/class="shlz-badge(?: |")/g) ?? []).length,12);
+assert.equal(
+  (packedBadgeMarkup.match(/class="[^"]*\bshlz-badge-dot\b[^"]*"/g) ?? [])
+    .length,
+  2,
+);
 const renderLink = href => renderToString(createSSRApp({render:()=>h(ShlzLink,{href,rel:'noopener',target:'_self',tabindex:0,role:'button',disabled:true,'aria-disabled':'true'},()=> 'A & B')}));
 const [anchorMarkup,spanMarkup] = await Promise.all([renderLink('#draft'),renderLink(null)]);
 assert.doesNotMatch(anchorMarkup,/disabled|role=/);

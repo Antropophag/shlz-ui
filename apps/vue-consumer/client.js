@@ -10,6 +10,11 @@ window.serverFields = [...document.querySelectorAll("input.shlz-input")].map(
   }),
 );
 window.serverAvatars = [...document.querySelectorAll(".shlz-avatar")];
+window.serverBadges = [
+  ...document.querySelectorAll(
+    '[data-component-audit-id^="vue-badge-"].shlz-badge, [data-component-audit-id^="vue-badge-"].shlz-badge-dot',
+  ),
+];
 window.serverLinks = [...document.querySelectorAll(".shlz-link")];
 window.serverSwitches = [
   ...document.querySelectorAll("input.shlz-switch__input"),
@@ -52,6 +57,7 @@ window.agreementForm = {
   read: consumer.readAgreement,
 };
 window.identities = consumer.identities;
+window.badges = consumer.badges;
 window.formNavigation = consumer.formNavigation;
 window.preferences = consumer.preferences;
 window.notificationSettings = consumer.notifications;

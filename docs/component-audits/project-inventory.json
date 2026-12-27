@@ -23,6 +23,66 @@
   ],
   "families": [
     {
+      "canonical_name": "Vue Badge",
+      "category": "framework-adapters",
+      "implementation_status": "reusable",
+      "audit_status": "VERIFIED",
+      "authoritative_source": ["shlz-design-source/raw/svg/Bage.svg"],
+      "production_implementation": [
+        "packages/vue/src/badge.ts",
+        "packages/styles/components/status-badge.css"
+      ],
+      "behavior": [],
+      "docs": [
+        "docs/components/vue.md",
+        "docs/component-audits/vue-badge.json"
+      ],
+      "executable_fixtures": ["apps/vue-consumer/badge.js#badge-matrix"],
+      "live_consumers": [
+        "apps/vue-consumer/badge.js#badge-live-composition",
+        "apps/vue-consumer/badge.js#badge-parent-control"
+      ],
+      "data_workspace_consumers": [],
+      "inert_diagnostics": [],
+      "legacy_native_implementations": [],
+      "local_alternatives": [],
+      "scope": [
+        "small/medium count in blue/invert/neutral compact and regular forms; blue/neutral dots; named and contextual counts"
+      ],
+      "known_findings": [],
+      "limitations": [
+        "Application owns count formatting, localization, business meaning and announcements."
+      ],
+      "tests": [
+        "tools/playwright-vue/badge.spec.js",
+        "tools/vue-contract-oracle.mjs",
+        "tools/vue-package-smoke.mjs"
+      ],
+      "evidence": {
+        "source-integrity": "pass: source and token assertions, Bage.svg blob verified",
+        "structural-contract": "pass: packed declarations and SSR",
+        "runtime-browser": "pass: reactive count/dot updates and hydration",
+        "accessibility": "pass: named and contextual counts, decorative dots",
+        "focused-visual": "pass: painted count and dot geometries",
+        "consumer-integration": "pass: two live consumer roots",
+        "responsive-content-stress": "pass: narrow and three-character counts"
+      },
+      "measured_counts": {
+        "executableShowcase": 14,
+        "liveConsumers": 2,
+        "dataWorkspace": 0,
+        "inertDiagnostics": 0,
+        "legacyNative": 0,
+        "localAlternatives": 0
+      },
+      "measurement": {
+        "date": "2026-12-27",
+        "surface": "apps/vue-consumer",
+        "method": "Sixteen classified hydrated roots; no unclassified occurrences.",
+        "source": "docs/component-audits/vue-badge.json"
+      }
+    },
+    {
       "canonical_name": "Vue Avatar",
       "category": "framework-adapters",
       "implementation_status": "reusable",

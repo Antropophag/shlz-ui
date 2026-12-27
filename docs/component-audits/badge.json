@@ -3,6 +3,7 @@
   "authoritativeSource": "shlz-design-source/raw/svg/Bage.svg",
   "referenceSources": [
     "docs/components/badge.md",
+    "docs/component-audits/vue-badge.json",
     "docs/component-audits/rounded-control-alignment.md"
   ],
   "implementation": ["packages/styles/components/status-badge.css"],
