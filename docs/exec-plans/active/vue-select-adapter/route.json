@@ -2,10 +2,7 @@
   "kind": "route",
   "payload": {
     "intent": "GitHub #92 V25: Vue Select adapter over the framework-agnostic Select controller and merged V24 contract",
-    "material": [
-      "newCapability",
-      "publicContract"
-    ],
+    "material": ["newCapability", "publicContract"],
     "materialSignals": {
       "deploymentSemantics": false,
       "destructiveOrIrreversible": false,
