@@ -1,3 +1,8 @@
+window.deliveryRoots = [
+  ...document.querySelectorAll(
+    "#delivery-review dialog, #delivery-review [data-shlz-popover]",
+  ),
+];
 import "@shlz/styles/shlz.css";
 import "@fontsource/golos-text/400.css";
 import "./tabs.css";

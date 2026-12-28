@@ -2,9 +2,7 @@
   "kind": "route",
   "payload": {
     "intent": "Issue #92 V32: Vue nested order overlays with Escape ownership, focus return and removal",
-    "material": [
-      "newCapability"
-    ],
+    "material": ["newCapability"],
     "materialSignals": {
       "deploymentSemantics": false,
       "destructiveOrIrreversible": false,

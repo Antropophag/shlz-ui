@@ -7,10 +7,14 @@
   "docs": "docs/components/vue.md",
   "rootSelector": "[data-component-audit-id^='button-vue-']",
   "legacySelectors": [
-    ".shlz-button:not([data-component-audit-id^='vue-dropdown-menu-'] > button.shlz-dropdown__trigger, [data-shlz-tooltip-trigger], button[data-shlz-popover-trigger]:has(+ [data-shlz-popover][data-component-audit-id^='vue-popover-']), [data-shlz-popover][data-component-audit-id^='vue-popover-'] > .shlz-popover__body > button[data-vue-popover-done])"
+    ".shlz-button:not([data-component-audit-id^='vue-dropdown-menu-'] > button.shlz-dropdown__trigger, [data-shlz-tooltip-trigger], button[data-shlz-popover-trigger]:has(+ [data-shlz-popover][data-component-audit-id^='vue-popover-']), [data-shlz-popover][data-component-audit-id^='vue-popover-'] > .shlz-popover__body > button[data-vue-popover-done]:not([data-component-audit-id]))"
   ],
   "diagnosticBoundaries": ["[inert]"],
   "occurrences": [
+    { "id": "button-vue-delivery-start", "kind": "live-consumer" },
+    { "id": "button-vue-delivery-review", "kind": "live-consumer" },
+    { "id": "button-vue-delivery-apply", "kind": "live-consumer" },
+
     { "id": "button-vue-request-toggle", "kind": "live-consumer" },
     { "id": "button-vue-request-refresh", "kind": "live-consumer" },
     { "id": "button-vue-request-submit", "kind": "live-consumer" },
@@ -140,8 +144,8 @@
     "Icon-only xs is rejected by TypeScript; untyped JavaScript inputs use sm (32px)."
   ],
   "observedCounts": {
-    "buttons": 39,
-    "classifiedRoots": 20,
+    "buttons": 42,
+    "classifiedRoots": 23,
     "unclassified": 0,
     "inertDiagnostics": 0,
     "iconChildren": 4

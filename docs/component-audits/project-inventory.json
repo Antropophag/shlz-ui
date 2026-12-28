@@ -1142,7 +1142,10 @@
       "executable_fixtures": [
         "apps/vue-consumer/modal.js#vue-modal-terms-stress"
       ],
-      "live_consumers": ["apps/vue-consumer/modal.js#vue-modal-order-consumer"],
+      "live_consumers": [
+        "apps/vue-consumer/modal.js#vue-modal-order-consumer",
+        "apps/vue-consumer/delivery-review.js#vue-modal-delivery"
+      ],
       "data_workspace_consumers": [],
       "inert_diagnostics": [],
       "legacy_native_implementations": [],
@@ -1205,7 +1208,8 @@
         "apps/vue-consumer/drawer.js#vue-drawer-terms-stress"
       ],
       "live_consumers": [
-        "apps/vue-consumer/drawer.js#vue-drawer-order-consumer"
+        "apps/vue-consumer/drawer.js#vue-drawer-order-consumer",
+        "apps/vue-consumer/delivery-review.js#vue-drawer-delivery"
       ],
       "data_workspace_consumers": [],
       "inert_diagnostics": [],
@@ -1409,7 +1413,8 @@
         "apps/vue-consumer/popover.js#vue-popover-lifecycle-fixture"
       ],
       "live_consumers": [
-        "apps/vue-consumer/popover.js#vue-popover-booking-consumer"
+        "apps/vue-consumer/popover.js#vue-popover-booking-consumer",
+        "apps/vue-consumer/delivery-review.js#vue-popover-delivery"
       ],
       "data_workspace_consumers": [],
       "inert_diagnostics": [],
@@ -1722,6 +1727,9 @@
       ],
       "live_consumers": [
         "apps/vue-consumer/app.js#button-vue-consumer",
+        "apps/vue-consumer/delivery-review.js#button-vue-delivery-start",
+        "apps/vue-consumer/delivery-review.js#button-vue-delivery-review",
+        "apps/vue-consumer/delivery-review.js#button-vue-delivery-apply",
         "apps/vue-consumer/request-form.js#button-vue-request-toggle",
         "apps/vue-consumer/request-form.js#button-vue-request-refresh",
         "apps/vue-consumer/request-form.js#button-vue-request-submit",
