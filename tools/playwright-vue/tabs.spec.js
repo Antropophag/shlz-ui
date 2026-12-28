@@ -208,7 +208,7 @@ test("three variants retain source geometry and real interaction paint", async (
   for (const [auditId, height, paint] of variants) {
     const root = page.locator(`[data-component-audit-id="${auditId}"]`);
     const selected = root.getByRole("tab", { selected: true });
-    const inactive = root.getByRole("tab", { name: "Сводка" });
+    const inactive = root.getByRole("tab", { selected: false }).first();
     const disabled = root.getByRole("tab", { name: "Архив" });
     const box = await selected.boundingBox();
     expect(box.height).toBe(height);
@@ -220,18 +220,27 @@ test("three variants retain source geometry and real interaction paint", async (
     expect((await textContrastEvidence(selected)).ratio).toBeGreaterThanOrEqual(
       4.5,
     );
-    if ((await inactive.getAttribute("aria-selected")) === "true") {
-      await root.getByRole("tab", { name: "Доставка" }).hover();
-    } else {
-      await inactive.hover();
+    await page.mouse.move(0, 0);
+    await expect(inactive).toBeEnabled();
+    await expect(inactive).toHaveCSS("color", "rgb(11, 22, 35)");
+    await expect(inactive).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    if (auditId === "vue-tabs-underline") {
+      await expect(selected).toHaveCSS(
+        "border-bottom-color",
+        "rgb(37, 61, 152)",
+      );
+      await expect(inactive).toHaveCSS(
+        "border-bottom-color",
+        "rgba(0, 0, 0, 0)",
+      );
     }
-    const hovered =
-      (await inactive.getAttribute("aria-selected")) === "true"
-        ? root.getByRole("tab", { name: "Доставка" })
-        : inactive;
-    await expect(hovered).toHaveCSS("color", paint.hoverColor);
-    await expect(hovered).toHaveCSS("background-color", paint.hoverBackground);
-    expect((await textContrastEvidence(hovered)).ratio).toBeGreaterThanOrEqual(
+    await inactive.hover();
+    await expect(inactive).toHaveCSS("color", paint.hoverColor);
+    await expect(inactive).toHaveCSS("background-color", paint.hoverBackground);
+    if (auditId === "vue-tabs-pill") {
+      await expect(inactive).toHaveCSS("border-color", "rgb(209, 216, 223)");
+    }
+    expect((await textContrastEvidence(inactive)).ratio).toBeGreaterThanOrEqual(
       4.5,
     );
     await expect(disabled).toHaveCSS("color", "rgb(209, 216, 223)");
@@ -240,12 +249,13 @@ test("three variants retain source geometry and real interaction paint", async (
       paint.disabledBackground,
     );
     await expect(disabled).toHaveCSS("cursor", "not-allowed");
+    await selected.press("ArrowRight");
+    const focused = root.locator('[role="tab"]:focus-visible');
+    await expect(focused).toBeEnabled();
+    await expect(focused).toHaveCSS("outline-style", "solid");
+    await expect(focused).toHaveCSS("outline-width", "2px");
+    await expect(focused).toHaveCSS("outline-color", "rgb(37, 61, 152)");
   }
-  const focused = page
-    .locator('[data-component-audit-id="vue-tabs-boxed-stress"]')
-    .getByRole("tab", { name: "Сводка" });
-  await focused.focus();
-  await expect(focused).toHaveCSS("outline-style", "solid");
 });
 
 test("custom labels stay accessibly named and long content survives 320px", async ({

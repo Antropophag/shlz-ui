@@ -62,7 +62,7 @@
         "structural-contract": "pass: captured packed consumer reports types, server-safe import, deterministic SSR, invalid-input rejection, and isolated requests passing",
         "runtime-browser": "pass: the integrated Vue suite passed 66/66 tests including seven Tabs cases; five framework-neutral Tabs checks passed",
         "accessibility": "pass: captured browser evidence verifies naming, unique scoped relationships, native disabled buttons, roving focus, and accessible custom labels",
-        "focused-visual": "pass: the strengthened focused Tabs rerun passed 7/7 and verified 61px, 40px, and 39px geometry plus exact selected, real-hover, disabled, and focus-visible paint",
+        "focused-visual": "pass: the strengthened focused Tabs rerun passed 7/7 and verified 61px, 40px, and 39px geometry plus selected, inactive, real-hover, disabled and ArrowRight focus-visible paint for all three variants",
         "consumer-integration": "pass: live controlled order consumer retained its hydrated root and remounted with one response per interaction",
         "responsive-content-stress": "pass: the consumer scrolls the tab list locally. The 272px root ends at x=296 on a 320px viewport. Home/End reach both ends without page overflow at 100% and 200% root text"
       },

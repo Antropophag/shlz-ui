@@ -122,17 +122,11 @@ const TabsImplementation = defineComponent({
       );
       if (current < 0) return;
       event.preventDefault();
-      const destination =
-        event.key === "Home"
-          ? enabled[0]
-          : event.key === "End"
-            ? enabled.at(-1)
-            : enabled[
-                (current +
-                  (event.key === "ArrowRight" ? 1 : -1) +
-                  enabled.length) %
-                  enabled.length
-              ];
+      const step = event.key === "ArrowRight" ? 1 : -1;
+      let index = (current + step + enabled.length) % enabled.length;
+      if (event.key === "Home") index = 0;
+      if (event.key === "End") index = enabled.length - 1;
+      const destination = enabled[index];
       if (!destination) return;
       const destinationId = `${instanceId}-tab-${identityToken(destination.id)}`;
       const root = element.value;
