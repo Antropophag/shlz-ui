@@ -80,7 +80,7 @@
       "narrow-layout"
     ],
     "browserTest": "tools/playwright-vue/person-tag.spec.js",
-    "manualStateWalk": "pass: Chromium at 1440 and 320px; 160px stress command grew from 16 to 24px, portrait stayed 24px, label 88/304px. Pointer and Space removed twice across restoration; keyboard outline rgb(37,61,152)."
+    "manualStateWalk": "pass: Chromium at 1440 and 320px; 160px stress command grew from 16 to 24px, portrait stayed 24px, label 88/304px. Hover and pointer-down, then pointer, Space and Enter across restores produced exactly three removals. Tab and Shift+Tab showed a 2px rgb(37,61,152) outline. Clicking the disabled command (opacity 0.4) left the count at three."
   },
   "observedCounts": {
     "classifiedRoots": 3,

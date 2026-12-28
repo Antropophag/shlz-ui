@@ -227,7 +227,8 @@ test("narrow Person Tag keeps a full native target beside a truncated name", asy
   await expect(label).toHaveCSS("text-overflow", "ellipsis");
   expect(await label.evaluate((n) => n.scrollWidth > n.clientWidth)).toBe(true);
   expect(await root.evaluate((n) => n.scrollWidth <= n.clientWidth)).toBe(true);
+  await label.click();
   await page.keyboard.press("Tab");
-  await button.focus();
-  await expect(button).toHaveCSS("outline-width", "2px");
+  await expect(button).toBeFocused();
+  await expect(button).toHaveCSS("outline", "rgb(37, 61, 152) solid 2px");
 });
