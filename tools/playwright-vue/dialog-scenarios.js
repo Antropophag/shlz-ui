@@ -73,6 +73,11 @@ export async function registerDialogScenarios({
           retained: true,
         },
         { id: `${idPrefix}terms-dialog`, open: false, retained: true },
+        {
+          id: expect.stringMatching(new RegExp(`^shlz-${kind}-`)),
+          open: false,
+          retained: true,
+        },
       ]);
       await check(page, initial, { open: initial, events: [] });
       expect(await review(page).getAttribute("aria-modal")).toBeNull();

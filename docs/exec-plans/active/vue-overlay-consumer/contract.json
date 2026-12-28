@@ -1,0 +1,27 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "48e539d07445699ec3149c49e57727eb95653796d9e41e4886b9f04029a1bbe4",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "consumers/vue-overlays",
+        "content": "- **WHEN** users apply from the open terms panel on a narrow screen\n- **THEN** the confirmation subtree is removed, the drawer shows the choice with focus on its action and reopening creates a fresh closed panel without stale Escape handling",
+        "id": "consumers/vue-overlays::Delivery confirmation overlays::Apply and reopen",
+        "name": "Apply and reopen",
+        "requirement": "Delivery confirmation overlays",
+        "requirementContent": "The Vue consumer SHALL compose existing Drawer, Modal, Popover and Button adapters without a new overlay manager."
+      },
+      {
+        "capability": "consumers/vue-overlays",
+        "content": "- **WHEN** keyboard users open the delivery drawer, confirmation and terms after hydration\n- **THEN** the closed server roots are retained and each Escape dismisses only the innermost layer and returns focus to its trigger",
+        "id": "consumers/vue-overlays::Delivery confirmation overlays::Escape ownership",
+        "name": "Escape ownership",
+        "requirement": "Delivery confirmation overlays",
+        "requirementContent": "The Vue consumer SHALL compose existing Drawer, Modal, Popover and Button adapters without a new overlay manager."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "b1d9b3c438147fc5a2933356f997574e2001e3ebc100eaefd8176ce00ca7ef77"
+}

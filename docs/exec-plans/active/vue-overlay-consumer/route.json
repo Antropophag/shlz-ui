@@ -1,0 +1,72 @@
+{
+  "kind": "route",
+  "payload": {
+    "intent": "Issue #92 V32: Vue nested order overlays with Escape ownership, focus return and removal",
+    "material": ["newCapability"],
+    "materialSignals": {
+      "deploymentSemantics": false,
+      "destructiveOrIrreversible": false,
+      "externalAutomation": false,
+      "externalEffects": false,
+      "materialAmbiguity": false,
+      "newCapability": true,
+      "permissionsOrSecurity": false,
+      "publicContract": false,
+      "publicUrlOrDomain": false,
+      "publishingOrRelease": false
+    },
+    "openSpecChange": "vue-overlay-consumer",
+    "requiredDecisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user"
+      },
+      {
+        "blocking": true,
+        "id": "source",
+        "owner": "repo"
+      },
+      {
+        "blocking": true,
+        "id": "architecture",
+        "owner": "repo"
+      },
+      {
+        "blocking": true,
+        "id": "overlay-composition",
+        "owner": "agent"
+      },
+      {
+        "blocking": true,
+        "id": "focus-ownership",
+        "owner": "agent"
+      },
+      {
+        "blocking": true,
+        "id": "ssr",
+        "owner": "agent"
+      }
+    ],
+    "route": "open-spec",
+    "unknown": [],
+    "wave": {
+      "evidenceKind": null,
+      "evidenceRisk": {
+        "independentReview": true,
+        "testFirst": true
+      },
+      "executionPath": "product",
+      "expectedProductionDelta": {
+        "description": "Issue #92 V32: Vue nested order overlays with Escape ownership, focus return and removal",
+        "kind": "consumer"
+      },
+      "heavyExecution": true,
+      "number": 32,
+      "roadmapAdvance": true,
+      "workKind": "product"
+    }
+  },
+  "version": 1,
+  "digest": "b8df47047c28a8b850d633cc67e6a05189261b6c6ff110f1856be97c46df8944"
+}

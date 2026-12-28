@@ -18,6 +18,8 @@
   "diagnosticBoundaries": ["[inert]"],
   "diagnosticOccurrenceCount": 0,
   "occurrences": [
+    { "id": "vue-drawer-delivery", "kind": "live-consumer" },
+
     {
       "id": "vue-drawer-order-consumer",
       "kind": "live-consumer"

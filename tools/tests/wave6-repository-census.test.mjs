@@ -28,6 +28,7 @@ const classifiedFiles = new Set([
   "apps/showcase/src/wave3.js",
   "apps/showcase/src/planner-schedule-showcase.js",
   "apps/vue-consumer/client.js",
+  "apps/vue-consumer/delivery-review.js",
   "apps/vue-consumer/popover.js",
   "packages/behaviors/src/calendar.ts",
   "packages/behaviors/src/date-picker.ts",

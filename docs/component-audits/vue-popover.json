@@ -17,6 +17,8 @@
   "diagnosticBoundaries": ["[inert]"],
   "diagnosticOccurrenceCount": 0,
   "occurrences": [
+    { "id": "vue-popover-delivery", "kind": "live-consumer" },
+
     { "id": "vue-popover-booking-consumer", "kind": "live-consumer" },
     { "id": "vue-popover-placement-top", "kind": "executable-fixture" },
     {

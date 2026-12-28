@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "feature/vue-overlay-consumer",
+    "commit": "1ec4075f21ea82d980bbddf3ba383d8e5befabf5",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "feature/vue-overlay-consumer",
+      "headRefOid": "1ec4075f21ea82d980bbddf3ba383d8e5befabf5",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/156"
+    },
+    "repository": {
+      "checkoutDigest": "a90943cee8d35f56bd5097d300d291337f0bdc9c4501618f44ab975bf7f5afb0",
+      "digest": "fe6971510b609144a1ff5e5ecdaa23558f4d3f30d1653a5f2d6d3efc822df960",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/feature/vue-overlay-consumer"
+  },
+  "requirementsDigest": "3ea2657ea55b5f12d4a7033378527bc4d7d4c4b9c8b6594b1668f7c19a118fda",
+  "routeDigest": "b8df47047c28a8b850d633cc67e6a05189261b6c6ff110f1856be97c46df8944",
+  "version": 1,
+  "digest": "f28cbbeb0763905dcc7772c27e1f5f5d3b9769b0829ede2d7569570df53d131b"
+}
