@@ -1,0 +1,32 @@
+{
+  "kind": "requirements",
+  "payload": {
+    "authorization": "pre-authorized",
+    "change": "vue-select-contract",
+    "decisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "core-contract",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "selection-api",
+        "owner": "agent",
+        "status": "delegated"
+      }
+    ],
+    "intent": "GitHub #92 V24: decide and probe controlled Vue selection, option replacement and event feedback with the existing SelectController; no V25 adapter",
+    "revision": 1
+  },
+  "routeDigest": "6c5fb03517abf8733b11caa10a15a8bec39e354be74e8b0542ee75dbcc329f2e",
+  "version": 1,
+  "digest": "86878887f11db4b277f59c079326a282f306d4af9ae7b39793c63ce41d6eb60e"
+}
