@@ -28,6 +28,11 @@
   ],
   "sourceClaims": [
     {
+      "classification": "repository-decision",
+      "claim": "The reviewed sprite-only width correction affects 24 symbols including aliases, not normalized paths or standalone files.",
+      "evidence": "docs/icon-raster-audit.md"
+    },
+    {
       "classification": "source-fact",
       "claim": "The Basic Elements corpus has 133 source SVGs; Icons.svg contributes 125 exhaustively dispositioned candidates over 302 unique primitives, including two distinct calendar glyphs.",
       "evidence": "packages/icons/normalized/icons-sheet-analysis.json"
@@ -55,7 +60,7 @@
     "accessibility": "not-applicable: the icon package supplies geometry and paint but no semantic meaning; accessible names and decorative treatment remain consumer-level claims",
     "focused-visual": "pass: a focused twelve-icon snapshot covers original/new, currentColor, preserved-paint, collision, state-family, file-type, uncertain, and both-calendar topologies",
     "consumer-integration": "pass: Showcase exposes a direct searchable #icons destination and plain HTML consumes both calendars plus a preserved-paint sheet icon through published assets",
-    "responsive-content-stress": "not-applicable: intrinsic icon geometry is viewport-independent"
+    "responsive-content-stress": "pass: icon-slots.spec.js checks Notification, Table and Dropdown at 375 and 1440px with fractional font size; icon-raster.spec.js samples 16/20/24px at five device scales"
   },
   "findings": [],
   "artifactSizeDeltaBytes": {
@@ -67,6 +72,7 @@
   },
   "limitations": [
     "Consumer-specific accessible names remain the consumer contract.",
+    "Raster evidence uses emulated pixel ratios. Standalone source SVGs do not receive the sprite adjustment. See docs/icon-raster-audit.md.",
     "Most recovered Icons.svg semantic labels have medium confidence and remain identified by source IDs and confidence metadata."
   ]
 }

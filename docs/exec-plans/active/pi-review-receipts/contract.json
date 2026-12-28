@@ -1,0 +1,43 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "347ea2d6d25e8f841ff02c039efd8cddeadf7363663e83970988cc611db6b765",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "harness/review-sources",
+        "content": "- **WHEN** either or both passing axes originate in Codex JSONL with distinct IDs\n- **THEN** the review remains valid without relabeling",
+        "id": "harness/review-sources::Supported review sources::Compatibility",
+        "name": "Compatibility",
+        "requirement": "Supported review sources",
+        "requirementContent": "The harness SHALL accept only `pi-jsonl` and `codex-exec-jsonl` on each axis, preserving the supplied source and runtime ID. Each ID SHALL be a nonempty string without surrounding whitespace. The caller supplies the ID from the runtime, not a local label."
+      },
+      {
+        "capability": "harness/review-sources",
+        "content": "- **WHEN** an axis has an unknown or missing source, malformed identity, or reuses the other ID even under a different source\n- **THEN** the harness rejects the review",
+        "id": "harness/review-sources::Supported review sources::Invalid provenance",
+        "name": "Invalid provenance",
+        "requirement": "Supported review sources",
+        "requirementContent": "The harness SHALL accept only `pi-jsonl` and `codex-exec-jsonl` on each axis, preserving the supplied source and runtime ID. Each ID SHALL be a nonempty string without surrounding whitespace. The caller supplies the ID from the runtime, not a local label."
+      },
+      {
+        "capability": "harness/review-sources",
+        "content": "- **WHEN** independent Pi sessions pass Standards and Spec on the requested candidate and contract\n- **THEN** the review receipt preserves both Pi sources and IDs",
+        "id": "harness/review-sources::Supported review sources::Pi reports",
+        "name": "Pi reports",
+        "requirement": "Supported review sources",
+        "requirementContent": "The harness SHALL accept only `pi-jsonl` and `codex-exec-jsonl` on each axis, preserving the supplied source and runtime ID. Each ID SHALL be a nonempty string without surrounding whitespace. The caller supplies the ID from the runtime, not a local label."
+      },
+      {
+        "capability": "harness/review-sources",
+        "content": "- **WHEN** an axis is absent, did not pass, or names another candidate or contract\n- **THEN** the harness rejects the review regardless of source",
+        "id": "harness/review-sources::Supported review sources::Stale or incomplete review",
+        "name": "Stale or incomplete review",
+        "requirement": "Supported review sources",
+        "requirementContent": "The harness SHALL accept only `pi-jsonl` and `codex-exec-jsonl` on each axis, preserving the supplied source and runtime ID. Each ID SHALL be a nonempty string without surrounding whitespace. The caller supplies the ID from the runtime, not a local label."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "b3db477711c6b5a0f9de4ba2d91b6aa2f8570c212d29c088ebfeed7b330503de"
+}

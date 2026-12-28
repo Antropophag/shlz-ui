@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "intent": "Issue #92 V11: typed Vue Status for source-backed text and paint families",
+  "route": "open-spec",
+  "openSpecChange": "vue-status-adapter",
+  "requiredDecisions": [
+    { "id": "scope", "owner": "user", "blocking": true },
+    { "id": "source", "owner": "repo", "blocking": true },
+    { "id": "architecture", "owner": "repo", "blocking": true },
+    { "id": "status-interface", "owner": "agent", "blocking": true },
+    { "id": "evidence", "owner": "agent", "blocking": true }
+  ],
+  "materialSignals": {
+    "newCapability": true,
+    "publishingOrRelease": false,
+    "externalEffects": false,
+    "publicUrlOrDomain": false,
+    "deploymentSemantics": false,
+    "permissionsOrSecurity": false,
+    "destructiveOrIrreversible": false,
+    "externalAutomation": false,
+    "publicContract": true,
+    "materialAmbiguity": false
+  },
+  "wave": {
+    "number": 11,
+    "expectedProductionDelta": {
+      "kind": "public-interface",
+      "description": "Export ShlzStatus and exercise all nine paint families, reactive text and long-content composition in the Vue consumer."
+    },
+    "evidenceRisk": {
+      "testFirst": true,
+      "independentReview": true
+    }
+  }
+}

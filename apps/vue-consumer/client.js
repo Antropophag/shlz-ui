@@ -10,7 +10,17 @@ window.serverFields = [...document.querySelectorAll("input.shlz-input")].map(
   }),
 );
 window.serverAvatars = [...document.querySelectorAll(".shlz-avatar")];
+window.serverBadges = [
+  ...document.querySelectorAll(
+    '[data-component-audit-id^="vue-badge-"].shlz-badge, [data-component-audit-id^="vue-badge-"].shlz-badge-dot',
+  ),
+];
+window.serverTags = [...document.querySelectorAll("#tag-examples .shlz-tag")];
 window.serverLinks = [...document.querySelectorAll(".shlz-link")];
+window.serverStatuses = [...document.querySelectorAll(".shlz-status")];
+window.serverRequestStatus = document.querySelector(
+  '[data-component-audit-id="vue-status-request"]',
+);
 window.serverSwitches = [
   ...document.querySelectorAll("input.shlz-switch__input"),
 ];
@@ -26,8 +36,16 @@ window.serverTextareas = [...document.querySelectorAll("textarea")].map(
     description: node.getAttribute("aria-describedby"),
   }),
 );
-window.serverIcons = [...document.querySelectorAll("svg.shlz-icon")];
+window.serverFileRows = [...document.querySelectorAll(".shlz-file-row")];
+window.serverIcons = [
+  ...document.querySelectorAll(
+    "svg.shlz-icon:not(.shlz-file-row__visual > svg.shlz-icon, .shlz-file-row__action > svg.shlz-icon)",
+  ),
+];
 window.serverButton = document.querySelector("#reactive-button");
+window.serverEmptyStates = [
+  ...document.querySelectorAll("[data-component-audit-id^='vue-empty-state-']"),
+];
 const app = createConsumer(
   new globalThis.URL(window.location.href).searchParams.has("iconSizeProbe"),
 );
@@ -53,8 +71,13 @@ window.agreementForm = {
   read: consumer.readAgreement,
 };
 window.identities = consumer.identities;
+window.badges = consumer.badges;
+window.tags = consumer.tags;
 window.formNavigation = consumer.formNavigation;
+window.requestStatus = consumer.requestStatus;
 window.preferences = consumer.preferences;
+window.fileRows = consumer.fileRows;
 window.reportingPeriod = consumer.reportingPeriod;
 window.notificationSettings = consumer.notifications;
+window.emptyState = consumer.emptyState;
 window.consumerHydrated = true;

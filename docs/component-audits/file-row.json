@@ -135,6 +135,7 @@
     "tools/playwright/attachment-composition.spec.js-snapshots/composer-content-stress-attachment-narrow-chromium-linux.png",
     "tools/playwright/attachment-composition.spec.js-snapshots/file-upload-showcase-populated-attachment-narrow-chromium-linux.png"
   ],
+  "adapterEvidence": ["docs/component-audits/vue-file-row.json"],
   "evidence": {
     "source-integrity": "pass: Documents.svg is traced directly for geometry and paint rather than relying on prior source tests",
     "structural-contract": "pass: all 18 initial File Row roots and 24 inert diagnostic rows are classified; dynamic selection/removal runs the shared occurrence guard with explicit expected row IDs",

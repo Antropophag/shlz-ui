@@ -1,0 +1,91 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "cbd32657811c234c1f4aa6f3f88e41bdd4f78866968e4418a7a8f90ae5e6f7e2",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "adapters/vue-file-row",
+        "content": "- **WHEN** a row contains an image visual and icon actions\n- **THEN** the filename is announced once, each action is announced from its label, and no decorative graphic creates another accessible image name",
+        "id": "adapters/vue-file-row::Accessible decorative content::Inspect the accessibility tree",
+        "name": "Inspect the accessibility tree",
+        "requirement": "Accessible decorative content",
+        "requirementContent": "The adapter SHALL keep the visual and action graphics out of the accessibility tree, SHALL name action buttons from their labels, and SHALL not duplicate the filename's accessible name."
+      },
+      {
+        "capability": "adapters/vue-file-row",
+        "content": "- **WHEN** a trailing action is disabled\n- **THEN** its native button is disabled and no action event is emitted from user activation",
+        "id": "adapters/vue-file-row::Application-owned actions::Disabled command",
+        "name": "Disabled command",
+        "requirement": "Application-owned actions",
+        "requirementContent": "The adapter SHALL render each declared action as an independent native `button` of type `button`, SHALL expose the action label as its accessible name, and SHALL emit one `action` event containing that action's identifier and native mouse event after an enabled action is activated. The application SHALL own every resulting command and side effect."
+      },
+      {
+        "capability": "adapters/vue-file-row",
+        "content": "- **WHEN** a user activates an enabled trailing action\n- **THEN** the primary target is not activated and exactly one action event identifies the requested application command",
+        "id": "adapters/vue-file-row::Application-owned actions::Run an enabled command",
+        "name": "Run an enabled command",
+        "requirement": "Application-owned actions",
+        "requirementContent": "The adapter SHALL render each declared action as an independent native `button` of type `button`, SHALL expose the action label as its accessible name, and SHALL emit one `action` event containing that action's identifier and native mouse event after an enabled action is activated. The application SHALL own every resulting command and side effect."
+      },
+      {
+        "capability": "adapters/vue-file-row",
+        "content": "- **WHEN** a row receives a nonblank destination\n- **THEN** the filename is the only primary native link and keyboard activation retains native anchor behavior",
+        "id": "adapters/vue-file-row::Native primary semantics::Navigate to a file",
+        "name": "Navigate to a file",
+        "requirement": "Native primary semantics",
+        "requirementContent": "The adapter SHALL render a non-interactive row root. A nonblank `href` SHALL make the complete filename a native anchor and SHALL support the declared `target`, `rel`, and `download` anchor options; an absent or blank `href` SHALL make it non-focusable text. The visible filename SHALL remain complete in the document and available as a title while its source-backed single line may truncate visually."
+      },
+      {
+        "capability": "adapters/vue-file-row",
+        "content": "- **WHEN** a row has no nonblank destination\n- **THEN** the filename is rendered as non-interactive text and the row does not acquire a role, tab stop, or click delegation",
+        "id": "adapters/vue-file-row::Native primary semantics::Present a read-only file",
+        "name": "Present a read-only file",
+        "requirement": "Native primary semantics",
+        "requirementContent": "The adapter SHALL render a non-interactive row root. A nonblank `href` SHALL make the complete filename a native anchor and SHALL support the declared `target`, `rel`, and `download` anchor options; an absent or blank `href` SHALL make it non-focusable text. The visible filename SHALL remain complete in the document and available as a title while its source-backed single line may truncate visually."
+      },
+      {
+        "capability": "adapters/vue-file-row",
+        "content": "- **WHEN** the error message changes between nonblank, different nonblank, and blank values\n- **THEN** the current message and error presentation update without stale descriptive references",
+        "id": "adapters/vue-file-row::Source-backed presentation and error context::Invalid row context",
+        "name": "Invalid row context",
+        "requirement": "Source-backed presentation and error context",
+        "requirementContent": "The adapter SHALL reuse the framework-neutral File Row classes for the 55px body, decorative 38px visual, container-owned width, default and real hover paint, ellipsized filename, optional metadata, and fixed trailing actions. A nonblank `error` SHALL select the existing 73px error composition, expose its message as text, and associate it with the primary filename element; blank or absent error content SHALL not create an error state."
+      },
+      {
+        "capability": "adapters/vue-file-row",
+        "content": "- **WHEN** a long filename with metadata, visual, and multiple actions is rendered in a narrow container\n- **THEN** the filename ellipsizes while the complete name remains available and the visual and actions remain contained without defining a public width enum",
+        "id": "adapters/vue-file-row::Source-backed presentation and error context::Long narrow row",
+        "name": "Long narrow row",
+        "requirement": "Source-backed presentation and error context",
+        "requirementContent": "The adapter SHALL reuse the framework-neutral File Row classes for the 55px body, decorative 38px visual, container-owned width, default and real hover paint, ellipsized filename, optional metadata, and fixed trailing actions. A nonblank `error` SHALL select the existing 73px error composition, expose its message as text, and associate it with the primary filename element; blank or absent error content SHALL not create an error state."
+      },
+      {
+        "capability": "adapters/vue-file-row",
+        "content": "- **WHEN** a server-rendered row hydrates, reacts to prop changes, unmounts, and mounts again\n- **THEN** server roots are retained, the exposed elements track the current nodes, and each enabled action activation produces exactly one event",
+        "id": "adapters/vue-file-row::Stable SSR lifecycle::Hydrate and remount a row",
+        "name": "Hydrate and remount a row",
+        "requirement": "Stable SSR lifecycle",
+        "requirementContent": "The adapter SHALL render without browser globals, hydrate matching server markup without warnings, expose its current root and primary native elements, and remove all row-owned nodes and action listeners when unmounted."
+      },
+      {
+        "capability": "adapters/vue-file-row",
+        "content": "- **WHEN** a caller supplies a missing filename, contradictory visual kinds, an action without a label or icon, or adapter-owned upload/progress fields\n- **THEN** the packed public types reject that usage",
+        "id": "adapters/vue-file-row::Typed file content::Packed type checking",
+        "name": "Packed type checking",
+        "requirement": "Typed file content",
+        "requirementContent": "`@shlz/vue` SHALL export `ShlzFileRow` with a required nonblank `name`, optional text `meta`, optional decorative `visual`, and optional ordered `actions`. A visual SHALL be either an application-owned image source or an `@shlz/icons` name with its sprite URL. Each action SHALL have a unique nonblank identifier, an accessible label, an icon name and sprite URL, and an optional disabled state."
+      },
+      {
+        "capability": "adapters/vue-file-row",
+        "content": "- **WHEN** the parent replaces the filename, metadata, visual, actions, or disabled action state\n- **THEN** the row presents only the current values in the declared order without retaining stale content or handlers",
+        "id": "adapters/vue-file-row::Typed file content::Replace presented data",
+        "name": "Replace presented data",
+        "requirement": "Typed file content",
+        "requirementContent": "`@shlz/vue` SHALL export `ShlzFileRow` with a required nonblank `name`, optional text `meta`, optional decorative `visual`, and optional ordered `actions`. A visual SHALL be either an application-owned image source or an `@shlz/icons` name with its sprite URL. Each action SHALL have a unique nonblank identifier, an accessible label, an icon name and sprite URL, and an optional disabled state."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "5d3723870fc0ec6c5489c672cc4d0c7dd272f50d63639de1e5e6503d9fd47613"
+}
