@@ -1,7 +1,10 @@
 import { defineComponent, h, nextTick, ref } from "vue";
 import { ShlzSnackbar } from "@shlz/vue";
 export const SendFeedback = defineComponent({
-  props: { spriteUrl: { type: String, required: true } },
+  props: {
+    frame: { type: Number, required: true },
+    spriteUrl: { type: String, required: true },
+  },
   setup(props) {
     const open = ref(true),
       heading = ref(null),
@@ -19,7 +22,7 @@ export const SendFeedback = defineComponent({
           open: open.value,
           spriteUrl: props.spriteUrl,
           title: undone.value ? "Черновик сохранён" : "Письмо отправлено",
-          number: undone.value ? 0 : 5,
+          number: undone.value ? 0 : props.frame,
           actionLabel: undone.value ? undefined : "Отменить",
           closeLabel: "Закрыть уведомление",
           onAction: (event) => {

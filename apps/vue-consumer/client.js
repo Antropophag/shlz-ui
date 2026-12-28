@@ -142,4 +142,7 @@ window.selectConsumer = consumer.selectConsumer;
 window.popoverExperience = consumer.popoverExperience;
 window.notificationSettings = consumer.notifications;
 window.emptyState = consumer.emptyState;
+window.setSnackbarFrame = (value) => {
+  consumer.snackbarFrame = value;
+};
 window.consumerHydrated = true;

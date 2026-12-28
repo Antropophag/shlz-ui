@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { test, expect } from "@playwright/test";
 import { collectHydrationErrors } from "./hydration.js";
 import {
@@ -31,6 +32,37 @@ test.beforeEach(async ({ page }) => {
       () => window.serverSnackbars.filter((node) => node.isConnected).length,
     ),
   ).toBe(2);
+});
+test("all six controlled frames paint their exact white source contours", async ({
+  page,
+}) => {
+  const root = send(page);
+  const frame = root.locator("[data-snackbar-number]");
+  for (let number = 5; number >= 0; number--) {
+    const source = await readFile(
+      new globalThis.URL(
+        `../../apps/showcase/generated/source-references/snackbar-${6 - number}.svg`,
+        import.meta.url,
+      ),
+      "utf8",
+    );
+    const [, contour] = source.match(
+      /<path fill-rule="evenodd" clip-rule="evenodd" d="([^"]+)" fill="white"\/>/,
+    );
+    await page.evaluate((value) => window.setSnackbarFrame(value), number);
+    await expect(frame).toHaveAttribute("data-snackbar-number", String(number));
+    await expect(frame).toHaveText(String(number));
+    await expect(frame).toHaveAttribute("aria-hidden", "true");
+    await expect(frame.locator("svg")).toHaveCSS("width", "64px");
+    await expect(frame.locator("svg")).toHaveCSS("height", "58px");
+    const path = frame.locator("path");
+    await expect(path).toBeVisible();
+    await expect(path).toHaveAttribute("d", contour);
+    await expect(path).toHaveCSS("fill", "rgb(255, 255, 255)");
+    await expect(path).toHaveCSS("fill-rule", "evenodd");
+    await readable(frame);
+  }
+  await expect(history(page)).toHaveAttribute("data-feedback-events", "");
 });
 for (const width of [1440, 320])
   test(`keyboard feedback at ${width}px retains zero until close`, async ({
@@ -100,13 +132,19 @@ test("disabled long content fits at 320px with scaled text", async ({
 }) => {
   await page.setViewportSize({ width: 320, height: 900 });
   const root = page.locator('[data-component-audit-id="vue-snackbar-stress"]');
-  await expect(root.getByRole("button")).toBeDisabled();
+  const disabled = root.getByRole("button");
+  await expect(disabled).toBeDisabled();
   for (const size of [14, 28]) {
     await root.evaluate((n, v) => {
       n.style.fontSize = `${v}px`;
       n.style.lineHeight = "1.4";
     }, size);
     await readable(root.getByRole("status"));
+    const paint = await textContrastEvidence(disabled);
+    test.info().annotations.push({
+      type: "disabled-contrast",
+      description: `${size}px: ${paint.ratio.toFixed(2)}:1 (informational)`,
+    });
     expect(
       await root.evaluate((n) =>
         [n, ...n.querySelectorAll("p,button")].every(

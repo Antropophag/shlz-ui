@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { readFile } from "node:fs/promises";
+import { readZipEntry } from "./lib/source-zip.mjs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { h } from "vue";
@@ -28,16 +29,14 @@ const render = (props) =>
     }),
   );
 assert.equal(await render({ open: false }), "<!---->");
+const archive = await readFile(
+  "shlz-design-source/raw/svg/UI Kit – Basic elements.zip",
+);
 for (let number = 0; number <= 5; number++) {
-  const source = execFileSync(
-    "unzip",
-    [
-      "-p",
-      "shlz-design-source/raw/svg/UI Kit – Basic elements.zip",
-      `components/Snackbar/variants/Number=${number}.svg`,
-    ],
-    { encoding: "utf8" },
-  );
+  const source = readZipEntry(
+    archive,
+    `components/Snackbar/variants/Number=${number}.svg`,
+  ).toString("utf8");
   const [, path] = source.match(
     /fill-rule="evenodd" clip-rule="evenodd" d="([^"]+)"/,
   );

@@ -13,7 +13,8 @@ export async function expectSnackbarFocus(page, root) {
     const style = window.getComputedStyle(node),
       surface = node.parentElement;
     const inset =
-      parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset);
+      Number.parseFloat(style.outlineWidth) +
+      Number.parseFloat(style.outlineOffset);
     const box = node.getBoundingClientRect(),
       pill = surface.getBoundingClientRect();
     return {

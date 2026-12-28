@@ -69,7 +69,7 @@
   "interactionEvidence": {
     "types": {
       "staticVisual": [
-        "pass: Desktop and narrow dark pills with decorative frames and disabled wrapping action"
+        "pass: All six hydrated frame paths match the source contours, with white fill on the dark surface. Disabled action rgb(11,22,35) on rgb(238,240,244) measured 15.96:1 at 14 and 28px (informational, no threshold)."
       ],
       "realInteractionVisual": [
         "pass: Hover and active action paint rgb(238,240,244), text contrast ≥4.5:1 and visible focus contrast ≥3:1"
