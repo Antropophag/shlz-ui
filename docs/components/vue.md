@@ -638,3 +638,7 @@ h(ShlzDocumentRow, {
 ```
 
 Unlike File Row, the [Document Row](document-row.md) extension has room for **one** optional `FileRowAction`. Supply a nonblank localized label (blank labels suppress the button). Native disabled commands skip keyboard navigation. Applications own safe URLs, formatting and action effects. No whole-row activation, upload, progress or validation state is provided. The adapter opts into `shlz-document-row--accessible` for supporting text and action contrast without changing the existing default presentation.
+
+### V31 — форма заявки
+
+`apps/vue-consumer/request-form.js` объединяет ShlzInput, ShlzSelect и четыре ShlzButton в нативной форме. Состояние изолировано в `setup`. При скрытии получателя сохраняется черновик выбора, но поле отсутствует в `FormData`. Обновление списка выбирает первый доступный отдел. Submit показывает локальный снимок без сетевого запроса; reset восстанавливает исходный список, видимость и значения, удаляет снимок. Это пример потребителя, не новый компонент или API форм.

@@ -45,7 +45,10 @@
       "executable_fixtures": [
         "apps/vue-consumer/select.js#vue-select-disabled"
       ],
-      "live_consumers": ["apps/vue-consumer/select.js#vue-select-status"],
+      "live_consumers": [
+        "apps/vue-consumer/select.js#vue-select-status",
+        "apps/vue-consumer/request-form.js#vue-select-request"
+      ],
       "data_workspace_consumers": [],
       "inert_diagnostics": [],
       "legacy_native_implementations": [],
@@ -1598,7 +1601,10 @@
         "apps/vue-consumer/app.js#vue-input-alias-0",
         "apps/vue-consumer/app.js#vue-input-alias-1"
       ],
-      "live_consumers": ["apps/vue-consumer/app.js#vue-input-draft"],
+      "live_consumers": [
+        "apps/vue-consumer/app.js#vue-input-draft",
+        "apps/vue-consumer/request-form.js#vue-input-request"
+      ],
       "data_workspace_consumers": [],
       "inert_diagnostics": [],
       "legacy_native_implementations": [],
@@ -1714,7 +1720,13 @@
         "apps/vue-consumer/app.js#button-vue-matrix",
         "apps/vue-consumer/app.js#button-vue-stress"
       ],
-      "live_consumers": ["apps/vue-consumer/app.js#button-vue-consumer"],
+      "live_consumers": [
+        "apps/vue-consumer/app.js#button-vue-consumer",
+        "apps/vue-consumer/request-form.js#button-vue-request-toggle",
+        "apps/vue-consumer/request-form.js#button-vue-request-refresh",
+        "apps/vue-consumer/request-form.js#button-vue-request-submit",
+        "apps/vue-consumer/request-form.js#button-vue-request-reset"
+      ],
       "data_workspace_consumers": [],
       "inert_diagnostics": [],
       "legacy_native_implementations": [],

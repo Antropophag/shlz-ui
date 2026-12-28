@@ -98,6 +98,9 @@ window.serverPopoverState = window.serverPopovers.map((panel) => ({
   id: panel.id,
   hidden: panel.hidden,
 }));
+window.serverRequestControls = [
+  ...document.querySelectorAll("#request-form [data-component-audit-id]"),
+];
 const app = createConsumer(
   searchParams.has("iconSizeProbe"),
   searchParams.has("openPopover"),

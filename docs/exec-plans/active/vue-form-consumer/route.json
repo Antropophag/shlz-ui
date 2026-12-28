@@ -2,9 +2,7 @@
   "kind": "route",
   "payload": {
     "intent": "Issue #92 V31: Vue application form with native submit/reset, reactive options and conditional fields",
-    "material": [
-      "newCapability"
-    ],
+    "material": ["newCapability"],
     "materialSignals": {
       "deploymentSemantics": false,
       "destructiveOrIrreversible": false,

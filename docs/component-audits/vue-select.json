@@ -16,6 +16,7 @@
   "legacySelectors": [],
   "diagnosticBoundaries": [],
   "occurrences": [
+    { "id": "vue-select-request", "kind": "live-consumer" },
     {
       "id": "vue-select-status",
       "kind": "live-consumer"
