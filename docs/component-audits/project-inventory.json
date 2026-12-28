@@ -23,6 +23,70 @@
   ],
   "families": [
     {
+      "canonical_name": "Vue Select",
+      "category": "framework-adapters",
+      "implementation_status": "reusable",
+      "audit_status": "VERIFIED",
+      "authoritative_source": [
+        "shlz-design-source/raw/svg/Select.svg",
+        "shlz-design-source/raw/svg/Dropdown menu.svg"
+      ],
+      "production_implementation": [
+        "packages/vue/src/select.ts",
+        "packages/behaviors/src/select.ts",
+        "packages/styles/components/field.css"
+      ],
+      "behavior": ["packages/behaviors/src/select.ts"],
+      "docs": [
+        "docs/components/vue.md",
+        "docs/components/select.md",
+        "docs/component-audits/vue-select.json"
+      ],
+      "executable_fixtures": [
+        "apps/vue-consumer/select.js#vue-select-disabled"
+      ],
+      "live_consumers": ["apps/vue-consumer/select.js#vue-select-status"],
+      "data_workspace_consumers": [],
+      "inert_diagnostics": [],
+      "legacy_native_implementations": [],
+      "local_alternatives": [],
+      "scope": [
+        "Controlled string single-select with reactive options, native form events, keyboard controller lifecycle, SSR hydration and teardown"
+      ],
+      "known_findings": [],
+      "limitations": [
+        "Explicit empty option owns placeholder fallback; no search, multiselect, status rows, async loading, virtualization or Nuxt certification."
+      ],
+      "tests": [
+        "tools/playwright-vue/select.spec.js",
+        "tools/vue-contract-oracle.mjs",
+        "tools/vue-package-smoke.mjs"
+      ],
+      "evidence": {
+        "source-integrity": "pass: adapter reuses unchanged Select and Dropdown menu authority",
+        "structural-contract": "pass: typed export, SSR oracle, deterministic relationships and three classified roots",
+        "runtime-browser": "pass: controlled projection, repeated and refused commits, reactive options, reset and teardown execute in Chromium",
+        "accessibility": "pass: named combobox/listbox relationships, disabled state, Arrow/Home/End and focus return use the core controller",
+        "focused-visual": "pass: medium geometry and real open narrow snapshot use existing styles",
+        "consumer-integration": "pass: application-owned request status filter supplies options, accepts/refuses updates and owns reset",
+        "responsive-content-stress": "pass: long Cyrillic selected content remains contained at 320px"
+      },
+      "measured_counts": {
+        "executableShowcase": 0,
+        "liveConsumers": 1,
+        "dataWorkspace": 0,
+        "inertDiagnostics": 0,
+        "legacyNative": 0,
+        "localAlternatives": 0
+      },
+      "measurement": {
+        "date": "2026-12-28",
+        "surface": "apps/vue-consumer",
+        "method": "Observed 3 classified roots: one live controlled filter, one long/narrow stress fixture and one disabled/error fixture.",
+        "source": "docs/component-audits/vue-select.json"
+      }
+    },
+    {
       "canonical_name": "Vue Dropdown Menu",
       "category": "framework-adapters",
       "implementation_status": "reusable",

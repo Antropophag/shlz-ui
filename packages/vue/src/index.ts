@@ -55,6 +55,12 @@ export {
 } from "./tooltip.js";
 export { ShlzInput, type InputProps, type InputHandle } from "./input.js";
 export {
+  ShlzSelect,
+  type SelectHandle,
+  type SelectOption,
+  type SelectProps,
+} from "./select.js";
+export {
   ShlzTextarea,
   type TextareaProps,
   type TextareaHandle,

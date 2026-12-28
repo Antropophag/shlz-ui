@@ -1,6 +1,6 @@
 # Vue adapter
 
-`@shlz/vue` is an optional, private, packable workspace. It exports `ShlzAvatar`, `ShlzBadge`, `ShlzButton`, `ShlzCheckbox`, `ShlzDropdownMenu`, `ShlzEmptyState`, `ShlzFileRow`, `ShlzIcon`, `ShlzInput`, `ShlzLink`, `ShlzPagination`, `ShlzPopover`, `ShlzRadio`, `ShlzSegment`, `ShlzStatus`, `ShlzSwitch`, `ShlzTabs`, `ShlzTag`, `ShlzTextarea` and `ShlzTooltip`; the remaining unimplemented adapters are tracked in [issue #92](https://github.com/Antropophag/shlz-ui/issues/92). It is not published to a registry. It supports Vue >=3.5.0 <3.6.0, verified with 3.5.42. No Nuxt module, auto-import integration or independent Nuxt verification is included.
+`@shlz/vue` is an optional, private, packable workspace. It exports `ShlzAvatar`, `ShlzBadge`, `ShlzButton`, `ShlzCheckbox`, `ShlzDropdownMenu`, `ShlzEmptyState`, `ShlzFileRow`, `ShlzIcon`, `ShlzInput`, `ShlzLink`, `ShlzPagination`, `ShlzPopover`, `ShlzRadio`, `ShlzSegment`, `ShlzSelect`, `ShlzStatus`, `ShlzSwitch`, `ShlzTabs`, `ShlzTag`, `ShlzTextarea` and `ShlzTooltip`; the remaining unimplemented adapters are tracked in [issue #92](https://github.com/Antropophag/shlz-ui/issues/92). It is not published to a registry. It supports Vue >=3.5.0 <3.6.0, verified with 3.5.42. No Nuxt module, auto-import integration or independent Nuxt verification is included.
 
 ## Consumer setup
 
@@ -180,6 +180,34 @@ Import `ShlzTag` from `@shlz/vue` and provide concise visible text through the d
 ```
 
 Import `ShlzLink` from `@shlz/vue`. Provide a trusted destination and meaningful, non-interactive default slot content. Native anchor attributes and listeners pass through; the adapter owns the role and availability. Cancel a click in application code if needed. No router integration or URL sanitization is provided. A null or blank `href` renders non-interactive text retaining only id, class, style and data attributes. `LinkHandle.element` follows the current anchor or span. See [Link](link.md).
+
+## ShlzSelect
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { ShlzSelect, type SelectOption } from "@shlz/vue";
+const status = ref("new");
+const options: readonly SelectOption[] = [
+  { value: "", label: "Choose status" },
+  { value: "new", label: "New" },
+  { value: "work", label: "In progress" },
+];
+</script>
+
+<template>
+  <ShlzSelect
+    v-model="status"
+    label="Status"
+    name="status"
+    :options="options"
+  />
+</template>
+```
+
+The application owns the string model and readonly options. Values are unique strings; labels are nonblank; an explicit empty-string option owns placeholder display and the fallback while a selected option is temporarily absent. Parent and option changes are silent. A user choice preserves the controller's bubbling native `input` then `change`; `change` requests one `update:modelValue`, and a refusing parent is restored after the Vue flush. Repeated choice remains an explicit request.
+
+The adapter renders the existing Select field structure, creates `SelectController` only in the browser, destroys it on unmount, and exposes `SelectHandle.trigger` plus the hidden form `input`. `name`, `form`, `disabled`, large/medium size, error presentation and root data/class/style attributes are supported. The application owns validation policy, reset, persistence and option loading. Search, multiselect, status rows, async loading and virtualization are unsupported. See [Select](select.md).
 
 ## ShlzSwitch
 

@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "feature/vue-select-adapter",
+    "commit": "ba34f872eca6d381897e2f2bf245532adc076f83",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "feature/vue-select-adapter",
+      "headRefOid": "ba34f872eca6d381897e2f2bf245532adc076f83",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/147"
+    },
+    "repository": {
+      "checkoutDigest": "7d75855385c1fd79ed1694b8a685c13be2dc9001e1703c865fc8acec9bcc167a",
+      "digest": "b708cef1455f8b3c228ed6a349c9e6c362f46f42de82a4202d8cc6cfaf227f4e",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/feature/vue-select-adapter"
+  },
+  "requirementsDigest": "58b2bc4060ecfa70dca5ecd7969fb02fc32fbd9f8053ae6bc3f7721a4f999be3",
+  "routeDigest": "821893e429d2c5cd26712f9f3b71dccaeb23687ce82da21a68512e1b54106ec3",
+  "version": 1,
+  "digest": "9030c1016331c41a197cbbd054ccb9cadb2476fa18ff2ecb093c9c95e70be202"
+}

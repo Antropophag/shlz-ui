@@ -13,6 +13,7 @@ import { TabsConsumer } from "./tabs.js";
 import { PaginationConsumer } from "./pagination.js";
 import { TooltipConsumer } from "./tooltip.js";
 import { DropdownMenuConsumer } from "./dropdown-menu.js";
+import { SelectConsumer } from "./select.js";
 import { PopoverExperience } from "./popover.js";
 import {
   ShlzButton,
@@ -68,6 +69,7 @@ export function createConsumer(iconSizeProbe = false, openPopover = false) {
         const tooltipConsumer = ref(null);
         const popoverExperience = ref(null);
         const dropdownMenu = ref(null);
+        const selectConsumer = ref(null);
         expose({
           identities,
           badges,
@@ -84,6 +86,7 @@ export function createConsumer(iconSizeProbe = false, openPopover = false) {
           tooltipConsumer,
           popoverExperience,
           dropdownMenu,
+          selectConsumer,
           setDraft: (value) => {
             draft.value = value;
           },
@@ -460,6 +463,7 @@ export function createConsumer(iconSizeProbe = false, openPopover = false) {
                 initiallyOpen: openPopover,
               }),
               h(DropdownMenuConsumer, { ref: dropdownMenu }),
+              h(SelectConsumer, { ref: selectConsumer }),
               h(NotificationSettings, { ref: notifications }),
               h(EmptyStateExamples, { ref: emptyState }),
             ],
