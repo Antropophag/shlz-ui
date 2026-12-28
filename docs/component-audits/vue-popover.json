@@ -112,7 +112,8 @@
         "inspected captured closed, hover, pointer-down, focus-visible, explicit-close, Escape-close, outside-close and disabled states at 1440px"
       ],
       "realInteractionVisual": [
-        "settled pointer, Enter and Space activation captures show the real opened surface; pointer placement resolved to bottom-start"
+        "settled pointer, Enter and Space activation captures show the real opened surface; pointer placement resolved to bottom-start",
+        "focused browser tests compare computed hover and pressed colors, disabled foreground/background and cursor, the focus ring on activation and after explicit and Escape close, and unfocused paint after outside dismissal"
       ],
       "runtimeBehavior": [
         "focused automation and the manual walk prove all 12 placements, keyboard activation, disabled suppression, exact dismissal edits, focus policy, narrow scrolling and remount isolation"

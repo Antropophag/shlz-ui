@@ -156,17 +156,15 @@ test("reacts to content, placement, offset and disabled props", async ({
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
   await api(page, "setDisabled", true);
   await expect(trigger).toBeDisabled();
+  await expect(trigger).toHaveCSS("cursor", "not-allowed");
+  await expect(trigger).toHaveCSS("color", "rgb(147, 156, 165)");
+  await expect(trigger).toHaveCSS("background-color", "rgb(238, 240, 244)");
   await trigger.press("Space");
   expect((await read(page)).edits).toEqual([]);
 });
 
-test("dismisses once and follows the focus restoration policy", async ({
-  page,
-}) => {
-  const trigger = page.getByRole("button", { name: "Действия с заказом" });
-  const panel = page.locator("#booking-popover");
-  await trigger.focus();
-  await trigger.press("Enter");
+async function expectKeyboardFocus(trigger) {
+  await expect(trigger).toBeFocused();
   await expect(trigger).toHaveCSS("outline-style", "solid");
   await expect(trigger).toHaveCSS("outline-color", "rgb(37, 61, 152)");
   await expect(trigger).toHaveCSS("outline-offset", "2px");
@@ -178,17 +176,37 @@ test("dismisses once and follows the focus restoration policy", async ({
         .trim(),
     ),
   ).toBe("1.5px");
-  await panel.getByRole("button", { name: "Готово" }).click();
+}
+
+test("dismisses once and follows the focus restoration policy", async ({
+  page,
+}) => {
+  const trigger = page.getByRole("button", { name: "Действия с заказом" });
+  const panel = page.locator("#booking-popover");
+  await trigger.focus();
+  await trigger.press("Enter");
+  await expectKeyboardFocus(trigger);
+  await panel.getByRole("button", { name: "Готово" }).press("Enter");
   await expect(panel).toBeHidden();
-  await expect(trigger).toBeFocused();
+  await expectKeyboardFocus(trigger);
   await trigger.press("Space");
+  await expect(panel).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(panel).toBeHidden();
-  await expect(trigger).toBeFocused();
-  await trigger.click();
+  await expectKeyboardFocus(trigger);
+  await trigger.hover();
+  await expect(trigger).toHaveCSS("color", "rgb(37, 61, 152)");
+  await page.mouse.down();
+  await expect(trigger).toHaveCSS("color", "rgb(22, 39, 115)");
+  await expect(trigger).toHaveCSS("background-color", "rgb(223, 226, 240)");
+  await page.mouse.up();
+  await expect(panel).toBeVisible();
   await page.locator("h1").click();
   await expect(panel).toBeHidden();
   await expect(trigger).not.toBeFocused();
+  await expect(trigger).toHaveCSS("outline-style", "none");
+  await expect(trigger).toHaveCSS("color", "rgb(11, 22, 35)");
+  await expect(trigger).toHaveCSS("background-color", "rgb(238, 240, 244)");
   expect((await read(page)).edits).toEqual([
     true,
     false,
