@@ -33,12 +33,24 @@
         "id": "ssr-lifecycle",
         "owner": "agent",
         "status": "delegated"
+      },
+      {
+        "blocking": true,
+        "id": "shared-private-seams",
+        "owner": "user",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "drawer-browser-evidence",
+        "owner": "user",
+        "status": "resolved"
       }
     ],
-    "intent": "GitHub #92 V27: controlled Vue Drawer adapter over the framework-agnostic Drawer controller",
-    "revision": 1
+    "intent": "GitHub #92 V27 follow-up: remove Modal/Drawer duplication through private shared Vue lifecycle and evidence infrastructure while preserving public contracts",
+    "revision": 2
   },
-  "routeDigest": "247f2e62f635019fe708b6c79928f49b81b54ac69c617785375d0bbf6a8eebe1",
+  "routeDigest": "114804e81b8fd7f80f9c866ee452d73e2ba4bfeaeefcb9579b47ee67efe51f3a",
   "version": 1,
-  "digest": "38d2926e9250de17902ac6c7a2fdb4aa0f3c4dae4a91a10be6284eda306b7492"
+  "digest": "44a93ab8a65d858827df33a4805e7055c990aa087e5b3291601a8d72d1c5d2f4"
 }

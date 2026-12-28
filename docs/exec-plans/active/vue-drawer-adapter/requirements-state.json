@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "revision": 1,
-  "intent": "GitHub #92 V27: controlled Vue Drawer adapter reusing the established native dialog contract",
+  "revision": 2,
+  "intent": "GitHub #92 V27 follow-up: remove Modal/Drawer duplication through private shared Vue lifecycle and evidence infrastructure while preserving public contracts",
   "route": "open-spec",
   "openSpec": {
     "change": "vue-drawer-adapter",
@@ -45,6 +45,20 @@
       "owner": "agent",
       "status": "delegated",
       "provenance": "The issue delegates adapter API and the established Vue foundation requires server-safe import, stable hydration and browser-only controller lifecycle."
+    },
+    {
+      "blocking": true,
+      "id": "shared-private-seams",
+      "owner": "user",
+      "status": "resolved",
+      "provenance": "The user explicitly authorized shared private Vue lifecycle, fixtures, tests and oracle infrastructure without public contract changes, evidence reduction or Sonar bypasses."
+    },
+    {
+      "blocking": true,
+      "id": "drawer-browser-evidence",
+      "owner": "user",
+      "status": "resolved",
+      "provenance": "The user explicitly requires a real browser walk to replace the Drawer audit measurements copied from Modal while retaining separate component evidence."
     }
   ]
 }
