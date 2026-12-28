@@ -13,3 +13,5 @@ Use distinct spans and decorative img assets as documented, not generic Tag slot
 ## Risks / Trade-offs
 
 Blank command inputs hide the action rather than producing an unnamed button. Check narrow Cyrillic ellipsis and focus on real hydrated markup. Rollback removes the additive export and its consumer.
+
+At 160px the existing flex layout reduced the 24px command to its 16px icon width. Prevent shrink only for the direct Person Tag command. The name absorbs pressure; generic Tag and the existing 24px portrait remain unchanged.

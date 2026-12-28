@@ -28,6 +28,11 @@
       "id": "ssr-lifecycle",
       "owner": "agent",
       "blocking": true
+    },
+    {
+      "id": "remove-geometry",
+      "blocking": true,
+      "owner": "agent"
     }
   ],
   "materialSignals": {
@@ -46,7 +51,7 @@
     "number": 14,
     "expectedProductionDelta": {
       "kind": "public-interface",
-      "description": "Export ShlzPersonTag with static or named native remove composition and a typed remove request."
+      "description": "Export ShlzPersonTag with static or named native remove composition and a typed remove request. Preserve 24px remove target in narrow Person Tags with scoped shared CSS."
     },
     "evidenceRisk": {
       "testFirst": true,

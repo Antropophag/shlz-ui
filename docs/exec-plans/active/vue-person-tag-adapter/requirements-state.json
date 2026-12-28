@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 2,
+  "revision": 3,
   "intent": "GitHub #92 V14: Vue Person Tag composition and removal event without business logic",
   "route": "open-spec",
   "openSpec": {
@@ -45,6 +45,13 @@
       "owner": "agent",
       "status": "delegated",
       "provenance": "Vue foundation SSR and hydration; no state or controller."
+    },
+    {
+      "id": "remove-geometry",
+      "blocking": true,
+      "owner": "agent",
+      "status": "delegated",
+      "provenance": "Supervisor approved scoped flex-shrink correction and styles patch changeset after 160px browser probe measured a 16px command."
     }
   ]
 }

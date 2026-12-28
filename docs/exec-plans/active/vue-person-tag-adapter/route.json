@@ -44,6 +44,11 @@
         "blocking": true,
         "id": "ssr-lifecycle",
         "owner": "agent"
+      },
+      {
+        "blocking": true,
+        "id": "remove-geometry",
+        "owner": "agent"
       }
     ],
     "route": "open-spec",
@@ -56,7 +61,7 @@
       },
       "executionPath": "product",
       "expectedProductionDelta": {
-        "description": "Export ShlzPersonTag with static or named native remove composition and a typed remove request.",
+        "description": "Export ShlzPersonTag with static or named native remove composition and a typed remove request. Preserve 24px remove target in narrow Person Tags with scoped shared CSS.",
         "kind": "public-interface"
       },
       "heavyExecution": true,
@@ -66,5 +71,5 @@
     }
   },
   "version": 1,
-  "digest": "d62c30d71b002f408c61396b0f58da8afb0a1cab337cf2349802021f76514fb6"
+  "digest": "bd7acc67d9904c59f721143aaad628e912524a40222be602e46533c51e35532c"
 }

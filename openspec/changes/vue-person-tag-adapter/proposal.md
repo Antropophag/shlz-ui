@@ -18,4 +18,4 @@ None.
 
 ## Impact
 
-Vue entry, examples, tests and audits only. No core, V17 or release changes.
+Vue entry, examples, tests, audits and a scoped @shlz/styles patch for compressed Person Tag commands. No V17 or publishing.

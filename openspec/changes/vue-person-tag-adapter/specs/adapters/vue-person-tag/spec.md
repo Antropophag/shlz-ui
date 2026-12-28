@@ -17,3 +17,12 @@ Optional remove with nonblank label and iconSrc SHALL add a named native non-sub
 
 - **WHEN** pointer or keyboard activates enabled removal, including after remount
 - **THEN** one remove event carries the native MouseEvent, disabled controls emit nothing and only the parent changes membership
+
+### Requirement: Shared command geometry
+
+HTML and Vue Person Tags SHALL preserve the native 24×24 command and portrait in constrained space without changing ordinary Tag.
+
+#### Scenario: Narrow closable identity
+
+- **WHEN** a long name is rendered inside 160px
+- **THEN** only the name truncates, the root does not overflow and keyboard focus remains visible

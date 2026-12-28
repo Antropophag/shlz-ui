@@ -33,12 +33,18 @@
         "id": "ssr-lifecycle",
         "owner": "agent",
         "status": "delegated"
+      },
+      {
+        "blocking": true,
+        "id": "remove-geometry",
+        "owner": "agent",
+        "status": "delegated"
       }
     ],
     "intent": "GitHub #92 V14: Vue Person Tag composition and removal event without business logic",
-    "revision": 2
+    "revision": 3
   },
-  "routeDigest": "d62c30d71b002f408c61396b0f58da8afb0a1cab337cf2349802021f76514fb6",
+  "routeDigest": "bd7acc67d9904c59f721143aaad628e912524a40222be602e46533c51e35532c",
   "version": 1,
-  "digest": "21fb38aabbb1ea40594bf02f940d7a290e8f865b3c4afd667371aa1c162c4cbb"
+  "digest": "6f47560d1314407f55ec41d92f807291cb9853abf416199c7f777311c193764c"
 }
