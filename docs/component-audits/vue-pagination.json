@@ -91,7 +91,16 @@
     "unclassified": 0,
     "inertDiagnostics": 0
   },
-  "findings": [],
+  "findings": [
+    {
+      "id": "pagination-default-source-contrast",
+      "severity": "P3",
+      "status": "documented-wave35",
+      "description": "Non-blocking for the Vue adapter: the existing Default #939CA5 on white is below 4.5:1. The adapter adds no paint or override. Correcting it requires a shared source decision for all Pagination consumers; retain the core finding until then.",
+      "evidence": "docs/component-audits/wave-35-interaction-evidence-report.md",
+      "tracking": "docs/component-audits/pagination.json"
+    }
+  ],
   "acceptedDeviations": [],
   "knownLimitations": [
     "Application owns safe URLs, page totals, current-page validity, window generation, router interception and data loading.",

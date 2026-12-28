@@ -343,8 +343,6 @@ for (const variant of ['underline','pill','boxed']) {
 }
 const invalidTabs = [[[],'none','at least one item'],[[{id:'',label:'Blank id'}],'','nonblank id'],[[{id:'same',label:'One'},{id:'same',label:'Two'}],'same','duplicated'],[[{id:'blank',label:' '}],'blank','nonblank label'],[[{id:'off',label:'Off',disabled:true}],'off','enabled item'],[[{id:'one',label:'One'}],'missing','modelValue']];
 for (const [items,modelValue,message] of invalidTabs) await assert.rejects(renderToString(createSSRApp({render:()=>h(ShlzTabs,{items,modelValue,ariaLabel:'Invalid probe'})})), error => error instanceof TypeError && error.message.includes(message));
-const fields = () => renderToString(createSSRApp({render: () => ['first','second'].map(id => h(ShlzInput, {id,label:id,modelValue:'a&b',error:'Check', 'aria-describedby':'hint'}))}));
-const textareas = () => renderToString(createSSRApp({render: () => ['first','second'].map(id => h(ShlzTextarea, {id,label:id,modelValue:'a&b\nsecond',error:'Check', 'aria-describedby':'hint', maxlength:500}))}));
 const pagination = () => renderToString(createSSRApp({render: () => h(ShlzPagination,{label:'Result pages',spriteUrl:'/icons.svg',current:1,items:[{kind:'page',value:1,href:'/results?page=1'},{kind:'ellipsis',key:'tail'},{kind:'page',value:2,href:'/results?page=2'}],previous:{href:null,unavailableLabel:'Previous unavailable'},next:{href:'/results?page=2',label:'Next page'}})}));
 for (const label of ['', '   ']) {
   const warnings = [];

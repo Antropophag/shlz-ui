@@ -1,6 +1,6 @@
 ## 1. Contract-first public adapter
 
-- [ ] 1.1 Add RED packed-consumer type and SSR/hydration oracle cases for the exact `PaginationProps`, item/direction unions, `PaginationNavigate`, handle, unsupported totals, and invalid combinations; verify the unchanged baseline fails those new cases for missing exports.
+- [x] 1.1 Add RED packed-consumer type and SSR/hydration oracle cases for the exact `PaginationProps`, item/direction unions, `PaginationNavigate`, handle, unsupported totals, and invalid combinations; verify the unchanged baseline fails those new cases for missing exports.
 - [x] 1.2 Implement `ShlzPagination` and its public types in `packages/vue`, export them from the package seam, and verify focused type, server-render, hydration, exactly-one-event, and existing Vue package smoke checks pass.
 
 ## 2. Consumer and runtime evidence
@@ -11,8 +11,8 @@
 
 ## 3. Ownership and component gate
 
-- [ ] 3.1 Update Vue documentation and the Pagination audit census/manifest to classify every Vue root and native substitute, distinguish source facts from repository decisions, record app ownership and unsupported modes, and verify the shared occurrence guard reports exact counts with zero unclassified roots.
-- [ ] 3.2 Run the applicable source-integrity, structural, browser runtime, accessibility, focused visual, consumer integration, responsive/content-stress, SSR, package, and regression checks; record failures and limitations without treating structural or page-level evidence as substitutes.
+- [x] 3.1 Update Vue documentation and the Pagination audit census/manifest to classify every Vue root and native substitute, distinguish source facts from repository decisions, record app ownership and unsupported modes, and verify the shared occurrence guard reports exact counts with zero unclassified roots.
+- [x] 3.2 Run the applicable source-integrity, structural, browser runtime, accessibility, focused visual, consumer integration, responsive/content-stress, SSR, package, and regression checks; record failures and limitations without treating structural or page-level evidence as substitutes.
 
 ## 4. Completion
 
