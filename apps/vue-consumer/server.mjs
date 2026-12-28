@@ -24,6 +24,7 @@ const server = createHttpServer((request, response) => {
           searchParams.has("iconSizeProbe"),
           searchParams.has("openPopover"),
           searchParams.has("openModal"),
+          searchParams.has("openDrawer"),
         ),
       );
       const html = await vite.transformIndexHtml(

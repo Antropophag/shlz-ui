@@ -1,0 +1,92 @@
+{
+  "component": "vue-drawer",
+  "authoritativeSource": "shlz-design-source/raw/svg/Drawer.svg",
+  "referenceSources": [
+    "docs/components/drawer.md",
+    "docs/adr/0007-native-dialog-overlays.md",
+    "openspec/changes/vue-drawer-adapter/specs/adapters/vue-drawer/spec.md"
+  ],
+  "implementation": [
+    "packages/vue/src/drawer.ts",
+    "packages/styles/components/drawer.css"
+  ],
+  "behavior": "packages/behaviors/src/drawer.ts",
+  "docs": "docs/components/vue.md",
+  "rootSelector": "[data-component-audit-id^='vue-drawer-']",
+  "legacySelectors": ["dialog[data-shlz-drawer]", ".shlz-drawer__surface"],
+  "diagnosticBoundaries": ["[inert]"],
+  "diagnosticOccurrenceCount": 0,
+  "occurrences": [
+    {
+      "id": "vue-drawer-order-consumer",
+      "kind": "live-consumer"
+    },
+    {
+      "id": "vue-drawer-terms-stress",
+      "kind": "content-stress-fixture"
+    }
+  ],
+  "supportedSizes": ["right-side-420", "viewport-bounded"],
+  "supportedStates": [
+    "closed",
+    "open",
+    "focus-visible",
+    "cancel",
+    "close",
+    "backdrop-opt-in",
+    "remounted"
+  ],
+  "contentStress": ["long-body", "narrow-viewport"],
+  "sourceClaims": [
+    {
+      "classification": "source-fact",
+      "claim": "The 420×196 structured white surface has 16px corners, a 56px header, 32px close control and 60px footer. Four compact examples are separate.",
+      "evidence": "shlz-design-source/raw/svg/Drawer.svg"
+    },
+    {
+      "classification": "repository-decision",
+      "claim": "The native controller owns top-layer entry, backdrop gestures and eligible focus return. Vue owns model reconciliation and silent disposal.",
+      "evidence": "openspec/changes/vue-drawer-adapter/specs/adapters/vue-drawer/spec.md"
+    }
+  ],
+  "browserTests": ["tools/playwright-vue/drawer.spec.js"],
+  "visualSnapshots": [],
+  "evidence": {
+    "source-integrity": "pass: inspected Drawer.svg directly; the structured and four compact surfaces remain unchanged",
+    "structural-contract": "pass: packed types and server-only rendering for initial true and false, reserved attribute oracle and generated id isolation",
+    "runtime-browser": "pass: eight Chromium flows exercise hydration, controlled acceptance and refusal, native form return values, cancellation, marked and scoped dismissal, backdrop, rapid reopen and disposal",
+    "accessibility": "pass: named native drawer, autofocus, inert background, keyboard navigation, preventable Escape and eligible versus disabled focus restoration",
+    "focused-visual": "pass: real open surface is 420px wide, white with 16px corners and two shadows; 56px header, 24px inset, 32px close, 60px footer, focus-visible ring and active text contrast checked",
+    "consumer-integration": "pass: order submission accepts one false request and close:send, updates the application and clears the native result on reopening",
+    "responsive-content-stress": "pass: at 320×480 the 304×464 surface stays inset by 8px; long Cyrillic body scrolls locally between stable header and footer"
+  },
+  "interactionEvidence": {
+    "types": {
+      "staticVisual": [
+        "Inspected desktop and narrow captures alongside the raw structure. Actual height follows slot content rather than the gallery specimen."
+      ],
+      "realInteractionVisual": [
+        "Enter opens the 420px structured surface. Shift+Tab produces a solid 2px close outline, Escape restores visible launcher focus, and the narrow opened state keeps controls visible after scrolling."
+      ],
+      "runtimeBehavior": [
+        "A real drawer blocks background focus, emits one dismissal request, respects cancellation and rejection, and isolates the next cycle after a rapid prop change or unmount."
+      ]
+    },
+    "materialStates": ["open", "focus-visible", "narrow-layout"],
+    "browserTest": "tools/playwright-vue/drawer.spec.js",
+    "manualStateWalk": "pass: independently inspected hover and pressed launcher paints, 420×184 pointer-open content, Shift+Tab close ring, Escape return, Space reopen, Enter scoped dismissal, disabled launcher and the scrolled 304×464 surface with a visible marked action."
+  },
+  "observedCounts": {
+    "classifiedRoots": 2,
+    "liveConsumers": 1,
+    "contentStressFixtures": 1,
+    "unclassified": 0,
+    "inertDiagnostics": 0,
+    "legacyNative": 0
+  },
+  "findings": [],
+  "acceptedDeviations": [],
+  "knownLimitations": [
+    "Structured Drawer only. Native dialog support is required. No compact status presets, nested/concurrent dialogs, global enhancement or portals."
+  ]
+}

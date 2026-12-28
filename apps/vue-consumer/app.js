@@ -14,6 +14,7 @@ import { PaginationConsumer } from "./pagination.js";
 import { TableConsumer } from "./table.js";
 import { TooltipConsumer } from "./tooltip.js";
 import { ModalExperience } from "./modal.js";
+import { DrawerExperience } from "./drawer.js";
 import { DropdownMenuConsumer } from "./dropdown-menu.js";
 import { SelectConsumer } from "./select.js";
 import { PopoverExperience } from "./popover.js";
@@ -31,6 +32,7 @@ export function createConsumer(
   iconSizeProbe = false,
   openPopover = false,
   openModal = false,
+  openDrawer = false,
 ) {
   return createSSRApp(
     defineComponent({
@@ -76,6 +78,7 @@ export function createConsumer(
         const tooltipConsumer = ref(null);
         const popoverExperience = ref(null);
         const modalExperience = ref(null);
+        const drawerExperience = ref(null);
         const dropdownMenu = ref(null);
         const selectConsumer = ref(null);
         expose({
@@ -95,6 +98,7 @@ export function createConsumer(
           tooltipConsumer,
           popoverExperience,
           modalExperience,
+          drawerExperience,
           dropdownMenu,
           selectConsumer,
           setDraft: (value) => {
@@ -476,6 +480,10 @@ export function createConsumer(
               h(ModalExperience, {
                 ref: modalExperience,
                 initiallyOpen: openModal,
+              }),
+              h(DrawerExperience, {
+                ref: drawerExperience,
+                initiallyOpen: openDrawer,
               }),
               h(DropdownMenuConsumer, { ref: dropdownMenu }),
               h(SelectConsumer, { ref: selectConsumer }),

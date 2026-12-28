@@ -359,6 +359,17 @@ const rawOpen: ModalProps = {...modalProps, open:true};
 // @ts-expect-error return values are strings
 const invalidModal: ModalProps = {...modalProps, onClose:(value:number)=>void value};
 void [rawOpen, invalidModal];
+import { ShlzDrawer, type DrawerHandle, type DrawerProps, type DrawerSlots } from '@shlz/vue';
+const drawerProps: DrawerProps = { modelValue:true, title:'Filters', backdropClose:true, closeLabel:'Close', onClose:value=>value.toUpperCase(), onCancel:event=>event.preventDefault(), 'onUpdate:modelValue': open=>void open };
+const drawerSlots = {default:({close})=>h('button',{onClick:()=>close('ok')},'OK'), footer:({close})=>h('button',{onClick:()=>close()},'Cancel')} satisfies DrawerSlots;
+const drawerRef = ref<DrawerHandle | null>(null);
+h(ShlzDrawer, {...drawerProps, ref:drawerRef}, drawerSlots);
+drawerRef.value?.dialog?.matches(':modal');
+// @ts-expect-error a model is required
+h(ShlzDrawer, {title:'Filters'});
+// @ts-expect-error the raw native open attribute is reserved
+const rawDrawerOpen: DrawerProps = {...drawerProps, open:true};
+void rawDrawerOpen;
 import { ShlzDropdownMenu, type DropdownMenuHandle, type DropdownMenuProps, type DropdownMenuItem, type DropdownMenuSlots } from '@shlz/vue';
 const commands: readonly DropdownMenuItem[] = [{id:'edit',label:'Edit',current:true},{id:'delete',label:'Delete',disabled:true}];
 const dropdown: DropdownMenuProps = {label:'Actions',items:commands,onCommand:id=>id.toUpperCase(),class:'orders'};
@@ -426,7 +437,7 @@ void [ownedType, ownedExpanded, ownedControls, ownedMarker];
     String.raw`import assert from 'node:assert/strict';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
-import { ShlzButton, ShlzCheckbox, ShlzDropdownMenu, ShlzEmptyState, ShlzIcon, ShlzInput, ShlzModal, ShlzPagination, ShlzPopover, ShlzStatus, ShlzTextarea, ShlzFileRow, ShlzTable, ShlzTabs } from '@shlz/vue';
+import { ShlzButton, ShlzCheckbox, ShlzDrawer, ShlzDropdownMenu, ShlzEmptyState, ShlzIcon, ShlzInput, ShlzModal, ShlzPagination, ShlzPopover, ShlzStatus, ShlzTextarea, ShlzFileRow, ShlzTable, ShlzTabs } from '@shlz/vue';
 const fields = () => renderToString(createSSRApp({render: () => ['first','second'].map(id => h(ShlzInput, {id,label:id,modelValue:'a&b',error:'Check', 'aria-describedby':'hint'}))}));
 const textareas = () => renderToString(createSSRApp({render: () => ['first','second'].map(id => h(ShlzTextarea, {id,label:id,modelValue:'a&b\nsecond',error:'Check', 'aria-describedby':'hint', maxlength:500}))}));
 const tabItems = [{id:'punctuation:/%',label:'Summary & status'},{id:'кириллица',label:'Доставка'},{id:'disabled',label:'Archive',disabled:true}];
@@ -619,6 +630,12 @@ for (const modelValue of [false,true]) {
   assert.match(markup,/^<dialog /);
   assert.match(markup,/aria-labelledby="shlz-modal-[^"]+-title"/);
   assert.doesNotMatch(markup,/ open|shlz-modal__footer|shlz-modal__close/);
+  const drawer = () => renderToString(createSSRApp({render:()=>h(ShlzDrawer,{modelValue,title:'Filters'}, {default:()=> 'Body'})}));
+  const drawerMarkup = await drawer();
+  assert.equal(drawerMarkup,await drawer());
+  assert.match(drawerMarkup,/^<dialog /);
+  assert.match(drawerMarkup,/aria-labelledby="shlz-drawer-[^"]+-title"/);
+  assert.doesNotMatch(drawerMarkup,/ open|shlz-drawer__footer|shlz-drawer__close/);
   const menu = await renderToString(createSSRApp({render:()=>h(ShlzDropdownMenu,{label:'Actions',items:[{id:'edit',label:'Edit'}],disabled:modelValue})}));
   assert.match(menu,/role="menuitem"/);
   assert.equal(menu.includes(' disabled'),modelValue);

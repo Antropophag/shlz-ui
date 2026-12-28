@@ -11,4 +11,4 @@
 ## 3. Validation
 
 - [x] 3.1 Run applicable repository and focused checks and discriminate the reconciliation failure against a known-bad adapter.
-- [ ] 3.2 Bind candidate validation, independent Standards and Spec reviews, conformance and delivery receipts; report CI and thread state on the unmerged draft PR.
+- [x] 3.2 Bind candidate validation, independent Standards and Spec reviews, conformance and delivery receipts; report CI and thread state on the unmerged draft PR.
