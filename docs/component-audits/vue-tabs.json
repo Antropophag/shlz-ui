@@ -1,0 +1,106 @@
+{
+  "component": "vue-tabs",
+  "authoritativeSource": "shlz-design-source/raw/svg/Tabs.svg",
+  "referenceSources": [
+    "docs/components/tabs.md",
+    "openspec/changes/vue-tabs-adapter/specs/adapters/vue-tabs/spec.md"
+  ],
+  "implementation": [
+    "packages/vue/src/tabs.ts",
+    "packages/styles/components/tabs.css"
+  ],
+  "behavior": "packages/vue/src/tabs.ts",
+  "docs": "docs/components/vue.md",
+  "rootSelector": ".shlz-tabs",
+  "legacySelectors": ["[data-shlz-tabs]"],
+  "diagnosticBoundaries": ["[inert]"],
+  "diagnosticOccurrenceCount": 0,
+  "occurrences": [
+    { "id": "vue-tabs-order", "kind": "live-consumer" },
+    { "id": "vue-tabs-underline", "kind": "executable-fixture" },
+    { "id": "vue-tabs-pill", "kind": "executable-fixture" },
+    { "id": "vue-tabs-boxed-stress", "kind": "content-stress-fixture" }
+  ],
+  "supportedSizes": ["underline-61", "pill-40", "boxed-39"],
+  "supportedStates": [
+    "active",
+    "inactive",
+    "hover",
+    "focus-visible",
+    "disabled"
+  ],
+  "contentStress": [
+    "custom visual tab label with stable accessible name",
+    "long Cyrillic label and panel at 320px",
+    "reactive item replacement",
+    "repeated mount and unmount"
+  ],
+  "sourceClaims": [
+    {
+      "classification": "source-fact",
+      "claim": "Tabs.svg contains distinct underline (four 61px state variants), pill (four 40px state variants), and boxed (six 39px Select/State variants) families.",
+      "evidence": "shlz-design-source/raw/svg/Tabs.svg"
+    },
+    {
+      "classification": "derived-pattern",
+      "claim": "Tab width is content-driven and the source establishes no narrow-screen overflow policy.",
+      "evidence": "shlz-design-source/raw/svg/Tabs.svg"
+    },
+    {
+      "classification": "repository-decision",
+      "claim": "Vue declaratively owns controlled selection, focus requests and ARIA state without TabsController.",
+      "evidence": "openspec/changes/vue-tabs-adapter/design.md"
+    }
+  ],
+  "browserTests": ["tools/playwright-vue/tabs.spec.js"],
+  "visualSnapshots": [],
+  "evidence": {
+    "source-integrity": "pass: original Tabs.svg was inspected read-only and the adapter adds no style values",
+    "structural-contract": "pass: the packed consumer reported types, server-safe import, deterministic SSR, invalid-input rejection, and isolated requests passing",
+    "runtime-browser": "pass: the integrated Vue suite passed 66/66 tests including seven Tabs cases; five framework-neutral Tabs checks passed",
+    "accessibility": "pass: captured browser evidence verifies the named tablist, unique scoped tab/panel relationships, native disabled buttons, roving focus, and accessible custom labels",
+    "focused-visual": "pass: the strengthened focused Tabs rerun passed 7/7 and verified 61px, 40px, and 39px geometry plus selected, inactive, real-hover, disabled and ArrowRight focus-visible paint for all three variants",
+    "consumer-integration": "pass: the live controlled order consumer retained its hydrated root and a remount produced one response per click and keyboard move",
+    "responsive-content-stress": "pass: the consumer scrolls the tab list locally. The 272px root ends at x=296 on a 320px viewport. Home/End reach both ends without page overflow at 100% and 200% root text"
+  },
+  "interactionEvidence": {
+    "types": {
+      "staticVisual": [
+        "pass: 1440px selected matrix and 320px stress captures were inspected for all three families"
+      ],
+      "realInteractionVisual": [
+        "pass: real hover was exercised for underline, pill, and boxed Tabs; the focused browser spec verified exact hover and disabled paint for every family plus a real boxed focus-visible outline"
+      ],
+      "runtimeBehavior": [
+        "pass: captured pointer, automatic keyboard activation, atomic replacement, and remount flows each match the browser results"
+      ]
+    },
+    "materialStates": [
+      "underline-active",
+      "underline-hover",
+      "pill-active",
+      "pill-hover",
+      "boxed-active",
+      "boxed-hover",
+      "focus-visible",
+      "disabled"
+    ],
+    "browserTest": "tools/playwright-vue/tabs.spec.js",
+    "manualStateWalk": "pass: inspected the fresh selected matrix, hover, pointer, keyboard, focus-visible, disabled, reactive replacement, remount, and 320px stress captures; automated real-interaction assertions cover exact disabled paint in all three families"
+  },
+  "observedCounts": {
+    "classifiedRoots": 4,
+    "liveConsumers": 1,
+    "fixtures": 3,
+    "unclassified": 0,
+    "inertDiagnostics": 0
+  },
+  "findings": [],
+  "acceptedDeviations": [],
+  "knownLimitations": [
+    "Overflow, wrapping, routing, persistence, asynchronous data and lazy panel mounting remain consumer-owned.",
+    "At 320px the boxed fixture initially shows only part of the list. Scroll or use the keyboard to reach the initially selected final tab. Its panel is visible without scrolling."
+  ],
+  "componentAuditStatus": "VERIFIED",
+  "deliveryBoundary": "Component-specific VERIFIED evidence is complete; final change conformance, review, CI, and delivery are evaluated separately and do not alter this component audit verdict."
+}

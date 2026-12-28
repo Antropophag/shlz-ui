@@ -1,5 +1,6 @@
 import "@shlz/styles/shlz.css";
 import "@fontsource/golos-text/400.css";
+import "./tabs.css";
 import { createConsumer } from "./app.js";
 
 window.serverFields = [...document.querySelectorAll("input.shlz-input")].map(
@@ -16,6 +17,7 @@ window.serverBadges = [
   ),
 ];
 window.serverTags = [...document.querySelectorAll("#tag-examples .shlz-tag")];
+window.serverTabs = [...document.querySelectorAll(".shlz-tabs")];
 window.serverLinks = [...document.querySelectorAll(".shlz-link")];
 window.serverStatuses = [...document.querySelectorAll(".shlz-status")];
 window.serverRequestStatus = document.querySelector(
@@ -73,6 +75,7 @@ window.agreementForm = {
 window.identities = consumer.identities;
 window.badges = consumer.badges;
 window.tags = consumer.tags;
+window.tabs = consumer.tabs;
 window.formNavigation = consumer.formNavigation;
 window.requestStatus = consumer.requestStatus;
 window.preferences = consumer.preferences;

@@ -92,6 +92,20 @@ import { ShlzSwitch, type SwitchProps, type SwitchHandle } from '@shlz/vue';
 import { ShlzLink, type LinkProps, type LinkHandle } from '@shlz/vue';
 import { ShlzAvatar, type AvatarContent, type AvatarProps } from '@shlz/vue';
 import { ShlzTag, type TagProps, type TagVariant } from '@shlz/vue';
+import { ShlzTabs, type TabsHandle, type TabsItem, type TabsProps, type TabsVariant } from '@shlz/vue';
+const tabItems = [{id:'summary',label:'Summary'},{id:'archive',label:'Archive',disabled:true}] as const satisfies readonly TabsItem[];
+const tabVariant: TabsVariant = 'boxed';
+const tabs: TabsProps = {items:tabItems,modelValue:'summary',ariaLabel:'Order sections',variant:tabVariant,id:'packed-tabs','data-probe':'types','onUpdate:modelValue': id => id.toUpperCase()};
+h(ShlzTabs, tabs, {tab:({item,selected}:{item:TabsItem;selected:boolean}) => item.label+':'+selected,default:({item,selected}:{item:TabsItem;selected:boolean}) => item.id+':'+selected});
+const focusTabs = (handle: TabsHandle) => handle.element?.focus(); void focusTabs;
+// @ts-expect-error ariaLabel is required
+h(ShlzTabs, {items:tabItems,modelValue:'summary'});
+// @ts-expect-error variant is a closed union
+h(ShlzTabs, {items:tabItems,modelValue:'summary',ariaLabel:'Tabs',variant:'card'});
+// @ts-expect-error emitted identities are strings
+h(ShlzTabs, {items:tabItems,modelValue:'summary',ariaLabel:'Tabs','onUpdate:modelValue':(id:number)=>id});
+// @ts-expect-error every item requires a label
+h(ShlzTabs, {items:[{id:'missing-label'}],modelValue:'missing-label',ariaLabel:'Tabs'});
 type Identity = InstanceType<typeof ShlzAvatar>['$props'];
 const initials: AvatarContent = {kind:'text',text:'АП'};
 const identity: Identity = {content:initials, label:'Анна Петрова',size:24};
@@ -293,9 +307,19 @@ const invalid: ButtonVariant = 'loading'; void invalid;
     String.raw`import assert from 'node:assert/strict';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
-import { ShlzButton, ShlzCheckbox, ShlzEmptyState, ShlzIcon, ShlzInput, ShlzStatus, ShlzTextarea, ShlzFileRow } from '@shlz/vue';
+import { ShlzButton, ShlzCheckbox, ShlzEmptyState, ShlzIcon, ShlzInput, ShlzStatus, ShlzTextarea, ShlzFileRow, ShlzTabs } from '@shlz/vue';
 const fields = () => renderToString(createSSRApp({render: () => ['first','second'].map(id => h(ShlzInput, {id,label:id,modelValue:'a&b',error:'Check', 'aria-describedby':'hint'}))}));
 const textareas = () => renderToString(createSSRApp({render: () => ['first','second'].map(id => h(ShlzTextarea, {id,label:id,modelValue:'a&b\nsecond',error:'Check', 'aria-describedby':'hint', maxlength:500}))}));
+const tabItems = [{id:'punctuation:/%',label:'Summary & status'},{id:'кириллица',label:'Доставка'},{id:'disabled',label:'Archive',disabled:true}];
+const tabs = variant => renderToString(createSSRApp({render:()=>h(ShlzTabs,{items:tabItems,modelValue:'punctuation:/%',ariaLabel:'Order <sections>',variant},{tab:({item})=>h('strong',item.label),default:({item})=>h('p','Panel '+item.label)})}));
+for (const variant of ['underline','pill','boxed']) {
+  const first = await tabs(variant); const second = await tabs(variant);
+  assert.equal(first,second); assert.match(first,/role="tablist"/); assert.match(first,/aria-label="Order &lt;sections&gt;"/);
+  assert.equal((first.match(/role="tab"/g)??[]).length,3); assert.equal((first.match(/role="tabpanel"/g)??[]).length,3);
+  assert.equal((first.match(/aria-selected="true"/g)??[]).length,1); assert.doesNotMatch(first,/TabsController|data-shlz-tabs/);
+}
+const invalidTabs = [[[],'none','at least one item'],[[{id:'',label:'Blank id'}],'','nonblank id'],[[{id:'same',label:'One'},{id:'same',label:'Two'}],'same','duplicated'],[[{id:'blank',label:' '}],'blank','nonblank label'],[[{id:'off',label:'Off',disabled:true}],'off','enabled item'],[[{id:'one',label:'One'}],'missing','modelValue']];
+for (const [items,modelValue,message] of invalidTabs) await assert.rejects(renderToString(createSSRApp({render:()=>h(ShlzTabs,{items,modelValue,ariaLabel:'Invalid probe'})})), error => error instanceof TypeError && error.message.includes(message));
 for (const label of ['', '   ']) {
   const warnings = [];
   const app = createSSRApp({render: () => h(ShlzInput, {label, modelValue:''})});

@@ -9,6 +9,7 @@ import { TagExamples } from "./tag.js";
 import { EmptyStateExamples } from "./empty-state.js";
 import { FileRowConsumer } from "./file-row.js";
 import { ReportingPeriod } from "./segment.js";
+import { TabsConsumer } from "./tabs.js";
 import {
   ShlzButton,
   ShlzCheckbox,
@@ -50,6 +51,7 @@ export function createConsumer(iconSizeProbe = false) {
         };
         const identities = ref(null);
         const badges = ref(null);
+        const tabs = ref(null);
         const formNavigation = ref(null);
         const requestStatus = ref(null);
         const notifications = ref(null);
@@ -61,6 +63,7 @@ export function createConsumer(iconSizeProbe = false) {
         expose({
           identities,
           badges,
+          tabs,
           formNavigation,
           requestStatus,
           notifications,
@@ -127,6 +130,7 @@ export function createConsumer(iconSizeProbe = false) {
               h(FormNavigation, { ref: formNavigation }),
               h(RequestStatus, { ref: requestStatus }),
               h(BadgeExamples, { ref: badges }),
+              h(TabsConsumer, { ref: tabs }),
               h(ShlzIcon, {
                 ...iconProps.value,
                 "data-component-audit-id": "icon-vue-search",

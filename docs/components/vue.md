@@ -1,6 +1,6 @@
 # Vue adapter
 
-`@shlz/vue` is an optional, private, packable workspace. It exports `ShlzAvatar`, `ShlzBadge`, `ShlzButton`, `ShlzCheckbox`, `ShlzEmptyState`, `ShlzFileRow`, `ShlzIcon`, `ShlzInput`, `ShlzLink`, `ShlzRadio`, `ShlzSegment`, `ShlzStatus`, `ShlzSwitch`, `ShlzTag` and `ShlzTextarea`; the remaining unimplemented adapters are tracked in [issue #92](https://github.com/Antropophag/shlz-ui/issues/92). It is not published to a registry. It supports Vue >=3.5.0 <3.6.0, verified with 3.5.42. No Nuxt module, auto-import integration or independent Nuxt verification is included.
+`@shlz/vue` is an optional, private, packable workspace. It exports `ShlzAvatar`, `ShlzBadge`, `ShlzButton`, `ShlzCheckbox`, `ShlzEmptyState`, `ShlzFileRow`, `ShlzIcon`, `ShlzInput`, `ShlzLink`, `ShlzRadio`, `ShlzSegment`, `ShlzStatus`, `ShlzSwitch`, `ShlzTabs`, `ShlzTag` and `ShlzTextarea`; the remaining unimplemented adapters are tracked in [issue #92](https://github.com/Antropophag/shlz-ui/issues/92). It is not published to a registry. It supports Vue >=3.5.0 <3.6.0, verified with 3.5.42. No Nuxt module, auto-import integration or independent Nuxt verification is included.
 
 ## Consumer setup
 
@@ -20,6 +20,42 @@ import "@shlz/styles/shlz.css";
 ```
 
 The application supplies `save`, fonts and business state. See [Button](button.md) for the source-backed appearance and unsupported states. Native HTML/PHP consumers continue to load the standalone CSS without Vue.
+
+## ShlzTabs
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { ShlzTabs, type TabsItem } from "@shlz/vue";
+
+const items: readonly TabsItem[] = [
+  { id: "summary", label: "Сводка" },
+  { id: "delivery", label: "Доставка" },
+  { id: "archive", label: "Архив", disabled: true },
+];
+const selected = ref("summary");
+</script>
+
+<template>
+  <ShlzTabs
+    v-model="selected"
+    :items="items"
+    aria-label="Разделы заказа"
+    variant="underline"
+  >
+    <template #tab="{ item, selected: active }">
+      {{ active ? "●" : "○" }} {{ item.label }}
+    </template>
+    <template #default="{ item }">Панель {{ item.label }}</template>
+  </ShlzTabs>
+</template>
+```
+
+`ShlzTabs` requires a nonempty readonly item collection, a nonblank unique `id` and `label` for every item, at least one enabled item, a controlled `modelValue` identifying an enabled item, and a nonblank `ariaLabel`. Invalid runtime input throws `TypeError`. The variants are `underline` (default), `pill` and `boxed`. The adapter renders native button tabs and mounted panels, hiding each unselected panel without destroying its local state.
+
+The application owns the items, selected identity and panel data. Pointer activation and Arrow Left/Right, Home and End request one `update:modelValue`; the rendered selection changes only when the parent supplies the new model. Disabled tabs are skipped. The `tab` and default scoped slots receive `{ item, selected }`; `item.label` remains the accessible tab name even with custom visual content. Native root attributes and listeners target the single `.shlz-tabs` root, and `TabsHandle.element` exposes that root.
+
+Server rendering uses deterministic root-scoped tab/panel relationships for matching input and does not instantiate `TabsController` or access browser globals. Use identical server and client input for hydration. Overflow, wrapping, routing, persistence, asynchronous data and lazy panel mounting remain consumer-owned. See [Tabs](tabs.md) for the framework-neutral visual and interaction contract.
 
 ## ShlzInput
 
@@ -315,4 +351,4 @@ Import and render with `createSSRApp` and `vue/server-renderer`; load CSS in the
 
 The small consumer in `apps/vue-consumer/` is an executable form/lifecycle example. Run `npm run generate && npm run build:packages && node apps/vue-consumer/server.mjs`, then visit localhost port 4175. This is a local development/test server, not deployment infrastructure.
 
-`npm run test:vue` verifies packed consumption, TypeScript, independent server renders, hydration DOM identity, native events/forms, reactive state, mount/unmount, source paints, sizes and narrow content. Vue occurrences have separate manifests `docs/component-audits/vue-avatar.json`, `docs/component-audits/vue-badge.json`, `docs/component-audits/vue-button.json`, `docs/component-audits/vue-checkbox.json`, `docs/component-audits/vue-empty-state.json`, `docs/component-audits/vue-file-row.json`, `docs/component-audits/vue-icon.json`, `docs/component-audits/vue-input.json`, `docs/component-audits/vue-link.json`, `docs/component-audits/vue-radio.json`, `docs/component-audits/vue-segment.json`, `docs/component-audits/vue-status.json`, `docs/component-audits/vue-switch.json`, `docs/component-audits/vue-tag.json` and `docs/component-audits/vue-textarea.json` so existing Showcase census expectations remain scoped to their own surfaces. Parent component manifests link applicable evidence; no manifest certifies another component.
+`npm run test:vue` verifies packed consumption, TypeScript, independent server renders, hydration DOM identity, native events/forms, reactive state, mount/unmount, source paints, sizes and narrow content. Vue occurrences have separate manifests `docs/component-audits/vue-avatar.json`, `docs/component-audits/vue-badge.json`, `docs/component-audits/vue-button.json`, `docs/component-audits/vue-checkbox.json`, `docs/component-audits/vue-empty-state.json`, `docs/component-audits/vue-file-row.json`, `docs/component-audits/vue-icon.json`, `docs/component-audits/vue-input.json`, `docs/component-audits/vue-link.json`, `docs/component-audits/vue-radio.json`, `docs/component-audits/vue-segment.json`, `docs/component-audits/vue-status.json`, `docs/component-audits/vue-switch.json`, `docs/component-audits/vue-tabs.json`, `docs/component-audits/vue-tag.json` and `docs/component-audits/vue-textarea.json` so existing Showcase census expectations remain scoped to their own surfaces. Parent component manifests link applicable evidence; no manifest certifies another component.

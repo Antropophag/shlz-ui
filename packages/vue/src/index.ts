@@ -22,6 +22,13 @@ export {
   type BadgeCountTone,
   type BadgeDotTone,
 } from "./badge.js";
+export {
+  ShlzTabs,
+  type TabsHandle,
+  type TabsItem,
+  type TabsProps,
+  type TabsVariant,
+} from "./tabs.js";
 export { ShlzLink, type LinkProps, type LinkHandle } from "./link.js";
 export {
   ShlzStatus,
