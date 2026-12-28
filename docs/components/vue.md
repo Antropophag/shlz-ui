@@ -1,10 +1,27 @@
 # Vue adapter
 
-`@shlz/vue` is an optional, private, packable workspace. It exports `ShlzAvatar`, `ShlzBadge`, `ShlzButton`, `ShlzCheckbox`, `ShlzDropdownMenu`, `ShlzEmptyState`, `ShlzFileRow`, `ShlzIcon`, `ShlzInput`, `ShlzLink`, `ShlzModal`, `ShlzDrawer`, `ShlzPagination`, `ShlzPopover`, `ShlzRadio`, `ShlzSegment`, `ShlzSelect`, `ShlzStatus`, `ShlzSwitch`, `ShlzTable`, `ShlzTabs`, `ShlzTag`, `ShlzTextarea` and `ShlzTooltip`; the remaining unimplemented adapters are tracked in [issue #92](https://github.com/Antropophag/shlz-ui/issues/92). It is not published to a registry. It supports Vue >=3.5.0 <3.6.0, verified with 3.5.42. No Nuxt module, auto-import integration or independent Nuxt verification is included.
+`@shlz/vue` is an optional, private ESM adapter with TypeScript declarations. It is not published to a registry. Vue `>=3.5.0 <3.6.0` and `@shlz/styles` `0.1.0` are peers. The external smoke uses Vue `3.5.42` and TypeScript `5.9.2`; this is not a test of every peer version. There is no Nuxt module, auto-import integration or independent Nuxt verification.
 
 ## Consumer setup
 
-Install the packed `@shlz/vue`, its `@shlz/behaviors` and `@shlz/icons` dependencies, `@shlz/styles` and its `@shlz/tokens` dependency with compatible Vue. The adapter exports ESM JavaScript and declarations; no consumer SFC compilation of library files is necessary.
+From the repository root, build and pack the five matching `0.1.0` packages. Use a fresh directory so npm cannot resolve workspace links or stale tarballs:
+
+```sh
+npm ci
+npm run build
+out=$(mktemp -d)
+for package in tokens styles icons behaviors vue; do
+  (cd "packages/$package" && npm pack --pack-destination "$out")
+done
+```
+
+In the same shell, switch to your external application directory and run:
+
+```sh
+npm install vue@3.5.42 "$out"/*.tgz
+```
+
+Install together: the adapter depends on `@shlz/behaviors` and `@shlz/icons`, and styles depend on `@shlz/tokens`. Keep the tarballs available at stable paths if your lockfile refers to them. Import CSS once in the browser entry and place components inside `.shlz-scope`. Library files do not require SFC compilation.
 
 ```vue
 <script setup lang="ts">
@@ -20,6 +37,54 @@ import "@shlz/styles/shlz.css";
 ```
 
 The application supplies `save`, fonts and business state. See [Button](button.md) for the source-backed appearance and unsupported states. Native HTML/PHP consumers continue to load the standalone CSS without Vue.
+
+## Component index
+
+Follow the export links for examples, valid combinations and limits. These are key inputs, not exhaustive prop lists. `model` means `modelValue` plus `update:modelValue` (`v-model`). Events below are component events, not native listeners such as Button's `@click`. A dash means no component event or no supported slot, respectively. `defineTooltipProps` is a helper, not a component.
+
+| Export                                | Key inputs                                            | Events                           | Slots                               |
+| ------------------------------------- | ----------------------------------------------------- | -------------------------------- | ----------------------------------- |
+| [ShlzAvatar](#shlzavatar)             | content, size, label                                  | —                                | —                                   |
+| [ShlzBadge](#shlzbadge)               | kind, content, tone                                   | —                                | —                                   |
+| [ShlzButton](#shlzbutton)             | variant, size, iconOnly, disabled                     | —                                | default                             |
+| [ShlzCheckbox](#shlzcheckbox)         | label, boolean model                                  | update:modelValue                | —                                   |
+| [ShlzDocumentRow](#shlzdocumentrow)   | name, href, visual, meta, modified or compact, action | action                           | —                                   |
+| [ShlzDrawer](#drawer)                 | title, boolean model                                  | update:modelValue, cancel, close | default, footer                     |
+| [ShlzDropdownMenu](#shlzdropdownmenu) | label, items                                          | command                          | item                                |
+| [ShlzEmptyState](#shlzemptystate)     | variant, headingLevel                                 | —                                | visual, title, description, actions |
+| [ShlzFileRow](#shlzfilerow)           | name, href, visual, actions                           | action                           | —                                   |
+| [ShlzIcon](#shlzicon)                 | name, spriteUrl, label                                | —                                | —                                   |
+| [ShlzInput](#shlzinput)               | label, string model, error                            | update:modelValue                | —                                   |
+| [ShlzLink](#shlzlink)                 | href                                                  | —                                | default                             |
+| [ShlzModal](#shlzmodal)               | title, boolean model                                  | update:modelValue, cancel, close | default, footer                     |
+| [ShlzNotification](#notification)     | title, spriteUrl, message, actionLabel, closeLabel    | action, close                    | —                                   |
+| [ShlzPagination](#shlzpagination)     | label, spriteUrl, current, items, previous, next      | navigate                         | —                                   |
+| [ShlzPersonTag](#person-tag-v14)      | name, avatarSrc, remove                               | remove                           | —                                   |
+| [ShlzPopover](#shlzpopover)           | boolean model, panelId, role                          | update:modelValue                | trigger, default                    |
+| [ShlzRadio](#shlzradio)               | label, name, value, nullable string model             | update:modelValue                | —                                   |
+| [ShlzSegment](#shlzsegment)           | label, name, options, nullable string model           | update:modelValue                | —                                   |
+| [ShlzSelect](#shlzselect)             | label, options, string model, error                   | update:modelValue                | —                                   |
+| [ShlzSnackbar](#controlled-snackbar)  | open, title, spriteUrl, number                        | update:open, action, close       | —                                   |
+| [ShlzStatus](#status)                 | text, paint                                           | —                                | —                                   |
+| [ShlzSwitch](#shlzswitch)             | label, boolean model                                  | update:modelValue                | —                                   |
+| [ShlzTable](#shlztable)               | caption                                               | —                                | head, default                       |
+| [ShlzTabs](#shlztabs)                 | items, ariaLabel, model                               | update:modelValue                | tab, default                        |
+| [ShlzTag](#shlztag)                   | variant                                               | —                                | default                             |
+| [ShlzTextarea](#shlztextarea)         | label, string model, error                            | update:modelValue                | —                                   |
+| [ShlzTooltip](#shlztooltip)           | content, placement                                    | —                                | default                             |
+
+## Plain HTML and PHP
+
+For server-generated HTML, omit Vue and the adapter. Serve `@shlz/styles/shlz.css` as a static asset and link it on the page. Use native markup inside the same scope:
+
+```html
+<link rel="stylesheet" href="/assets/shlz.css" />
+<section class="shlz-scope">
+  <button type="button" class="shlz-button">Save</button>
+</section>
+```
+
+Use standalone `@shlz/behaviors` for interactive widgets, not on nodes already managed by the adapter. After the build, `npm run test:packages` checks standalone modules and assets in a clean project without Vue; it does not execute PHP. `npm run test:vue` separately installs the five tarballs in a temporary project for type and SSR checks before running the browser suite.
 
 ## ShlzTable
 

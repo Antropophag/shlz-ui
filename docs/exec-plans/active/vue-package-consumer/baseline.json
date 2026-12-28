@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "feature/vue-package-consumer",
+    "commit": "c05dea8dc64e8baf2deb0798944493f7ddb12a14",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "feature/vue-package-consumer",
+      "headRefOid": "c05dea8dc64e8baf2deb0798944493f7ddb12a14",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/158"
+    },
+    "repository": {
+      "checkoutDigest": "fe6ff3f8558bbf362a801bb20e14987d53aa69140f1e892cfea9c53ee7a54422",
+      "digest": "c58c0b60e5c38ee865460216f87f0c1bb3fde56b5ff3fbed58676da8e41b26c6",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/feature/vue-package-consumer"
+  },
+  "requirementsDigest": "93851770fde12e65347e4fd620c403a7cf4d001c2a7e84d9cef1f9258e2337d6",
+  "routeDigest": "93923b2e82c20a1c8d4644e121aca6160a88dfa6fa5f0dab6af30ec3062155f2",
+  "version": 1,
+  "digest": "1283cb727e1f0c0b53d4f946e097bf5d1946a77f5de7e48f93c70abeb1a5770c"
+}

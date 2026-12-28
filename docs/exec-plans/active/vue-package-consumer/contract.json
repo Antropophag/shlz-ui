@@ -1,0 +1,35 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "fe12ca7b58f874da76989e553139e8c8b6f5cea1c7c42e9e11bbd253bdb01b65",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "vue-package-consumer",
+        "content": "- **WHEN** the Vue smoke consumes local tarballs outside the workspace\n- **THEN** it checks declarations and server rendering including Select without publication",
+        "id": "vue-package-consumer::Private Vue consumer compatibility::External project",
+        "name": "External project",
+        "requirement": "Private Vue consumer compatibility",
+        "requirementContent": "The repository SHALL document the implemented Vue surface and verify packed consumption while preserving framework-free use."
+      },
+      {
+        "capability": "vue-package-consumer",
+        "content": "- **WHEN** a consumer follows the guide\n- **THEN** they can install compatible local packages, import ESM and scoped CSS and find props, events, slots and limits for all 28 components",
+        "id": "vue-package-consumer::Private Vue consumer compatibility::Install and use the adapter",
+        "name": "Install and use the adapter",
+        "requirement": "Private Vue consumer compatibility",
+        "requirementContent": "The repository SHALL document the implemented Vue surface and verify packed consumption while preserving framework-free use."
+      },
+      {
+        "capability": "vue-package-consumer",
+        "content": "- **WHEN** the existing core package smoke runs without the adapter\n- **THEN** standalone CSS and behavior exports remain accessible to HTML and PHP consumers",
+        "id": "vue-package-consumer::Private Vue consumer compatibility::Standalone assets",
+        "name": "Standalone assets",
+        "requirement": "Private Vue consumer compatibility",
+        "requirementContent": "The repository SHALL document the implemented Vue surface and verify packed consumption while preserving framework-free use."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "43fdb9a332d0b84cff24847047d38b59dd8837c395a2140e7a2e2c04c91f85bd"
+}

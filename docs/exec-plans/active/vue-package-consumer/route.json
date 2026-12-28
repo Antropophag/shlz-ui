@@ -2,9 +2,7 @@
   "kind": "route",
   "payload": {
     "intent": "Issue #92 V34: document the 28 Vue adapters and audit packed and framework-free consumers (delegated API decisions)",
-    "material": [
-      "newCapability"
-    ],
+    "material": ["newCapability"],
     "materialSignals": {
       "deploymentSemantics": false,
       "destructiveOrIrreversible": false,

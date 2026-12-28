@@ -48,6 +48,9 @@ try {
   writeFileSync(
     path.join(dir, "consumer.ts"),
     String.raw`import { h, ref } from 'vue';
+import { ShlzSelect, type SelectProps } from '@shlz/vue';
+const selectProps = {label:'Route',modelValue:'air',options:[{value:'',label:'Choose'},{value:'air',label:'Air'}],'onUpdate:modelValue':value=>value.toUpperCase()} satisfies SelectProps;
+h(ShlzSelect,selectProps);
 import { ShlzCheckbox, ShlzIcon, ShlzInput, ShlzStatus, ShlzTextarea, type CheckboxProps, type CheckboxHandle, type InputProps, type InputHandle, type StatusHandle, type StatusPaint, type StatusProps, type TextareaProps, type TextareaHandle, ShlzDocumentRow,type DocumentRowProps,type DocumentRowHandle, ShlzFileRow, type FileRowAction, type FileRowHandle, type FileRowProps, type FileRowVisual } from '@shlz/vue';
 import { ShlzEmptyState, type EmptyStateHandle, type EmptyStateHeadingLevel, type EmptyStateProps, type EmptyStateSlots, type EmptyStateVariant } from '@shlz/vue';
 const emptyVariants: EmptyStateVariant[] = ['fluid', 'simple', 'customize', 'basic'];
@@ -475,6 +478,9 @@ void [ownedType, ownedExpanded, ownedControls, ownedMarker];
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
 import { ShlzButton, ShlzCheckbox, ShlzDrawer, ShlzDropdownMenu, ShlzEmptyState, ShlzIcon, ShlzInput, ShlzModal, ShlzPagination, ShlzPopover, ShlzStatus, ShlzTextarea, ShlzDocumentRow, ShlzFileRow, ShlzTable, ShlzTabs } from '@shlz/vue';
+import { ShlzSelect } from '@shlz/vue';
+const select = await renderToString(h(ShlzSelect,{label:'Route',modelValue:'air',name:'route',options:[{value:'',label:'Choose'},{value:'air',label:'Air'}]}));
+assert.match(select,/<input[^>]*name="route"[^>]*value="air"/);
 import {ShlzSnackbar,ShlzNotification} from '@shlz/vue';
 assert.match(await renderToString(h(ShlzSnackbar,{open:true,title:'Sent',spriteUrl:'/sprite.svg'})),/data-snackbar-number="5"/);
 assert.match(await renderToString(h(ShlzNotification,{title:'Saved',spriteUrl:'/sprite.svg'})),/role="status"/);
