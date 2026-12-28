@@ -44,6 +44,11 @@ window.serverPaginations = [
     "nav.shlz-pagination[data-component-audit-id='vue-pagination-consumer']",
   ),
 ];
+window.serverTables = [
+  ...document.querySelectorAll(
+    "table.shlz-table[data-component-audit-id='vue-table-consumer']",
+  ),
+];
 window.serverIcons = [
   ...document.querySelectorAll(
     "svg.shlz-icon:not(.shlz-pagination .shlz-pagination__icon, .shlz-file-row__visual > svg.shlz-icon, .shlz-file-row__action > svg.shlz-icon)",
@@ -113,6 +118,7 @@ window.preferences = consumer.preferences;
 window.fileRows = consumer.fileRows;
 window.reportingPeriod = consumer.reportingPeriod;
 window.paginationConsumer = consumer.paginationConsumer;
+window.tableConsumer = consumer.tableConsumer;
 window.tooltipConsumer = consumer.tooltipConsumer;
 window.modalExperience = consumer.modalExperience;
 window.dropdownMenu = consumer.dropdownMenu;

@@ -1,0 +1,59 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "52f2629c93fb74d386cfc41834d5a53abaf2cae641ed99053805ed19d69158ed",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "adapters/vue-table",
+        "content": "- **WHEN** the application hydrates, reorders keyed rows, edits content, adds or removes rows and displays an empty result\n- **THEN** the same table reflects each update, surviving keyed rows retain identity and nested controls keep native activation without synthetic edits",
+        "id": "adapters/vue-table::Application row updates and lifecycle::Hydrated keyed updates",
+        "name": "Hydrated keyed updates",
+        "requirement": "Application row updates and lifecycle",
+        "requirementContent": "The adapter SHALL render current slot content and attributes without data ownership, model events or a controller. Matching SSR and client renders SHALL preserve native nodes without hydration warnings or cross-request state."
+      },
+      {
+        "capability": "adapters/vue-table",
+        "content": "- **WHEN** the application removes and remounts the table repeatedly\n- **THEN** old nodes disconnect, the current ref resolves the new table and a native action runs once per activation",
+        "id": "adapters/vue-table::Application row updates and lifecycle::Removal and remount",
+        "name": "Removal and remount",
+        "requirement": "Application row updates and lifecycle",
+        "requirementContent": "The adapter SHALL render current slot content and attributes without data ownership, model events or a controller. Matching SSR and client renders SHALL preserve native nodes without hydration warnings or cross-request state."
+      },
+      {
+        "capability": "adapters/vue-table",
+        "content": "- **WHEN** long content and intrinsically wide columns exceed a 320px viewport\n- **THEN** text can wrap, the focused region scrolls horizontally by keyboard to reveal trailing content, nested controls remain reachable and the document does not overflow",
+        "id": "adapters/vue-table::Local overflow and fidelity::Narrow viewport",
+        "name": "Narrow viewport",
+        "requirement": "Local overflow and fidelity",
+        "requirementContent": "The adapter SHALL wrap the table in a focusable `div.shlz-table-wrap` region named from the current caption and rely on existing Table CSS without grid roles or arrow-key handlers."
+      },
+      {
+        "capability": "adapters/vue-table",
+        "content": "- **WHEN** normal header and body rows render and the pointer hovers and leaves a body row\n- **THEN** ordinary cells retain the core 50px height, 8px inline padding, 1px divider and distinct heading and body typography, with the core hover paint only during hover",
+        "id": "adapters/vue-table::Local overflow and fidelity::Standard cells",
+        "name": "Standard cells",
+        "requirement": "Local overflow and fidelity",
+        "requirementContent": "The adapter SHALL wrap the table in a focusable `div.shlz-table-wrap` region named from the current caption and rely on existing Table CSS without grid roles or arrow-key handlers."
+      },
+      {
+        "capability": "adapters/vue-table",
+        "content": "- **WHEN** the parent supplies caption text containing markup, table classes, attributes, listeners and slot rows\n- **THEN** the caption is escaped, native attributes and listeners apply to the table, classes merge, and a role or DOM content override cannot replace native table semantics or children",
+        "id": "adapters/vue-table::Typed native table composition::Native semantics and ownership",
+        "name": "Native semantics and ownership",
+        "requirement": "Typed native table composition",
+        "requirementContent": "`@shlz/vue` SHALL export `ShlzTable`, `TableProps`, `TableSlots` and `TableHandle`. The adapter SHALL require a string `caption` and render it as text in a native caption. It SHALL render `head` rows in `thead.shlz-table__head` and default rows in `tbody` inside `table.shlz-table`, even when the body is empty. The caller SHALL supply meaningful caption text, native rows, scoped headings, cells and cell classes."
+      },
+      {
+        "capability": "adapters/vue-table",
+        "content": "- **WHEN** a consumer imports the packed public surface\n- **THEN** declarations accept the named and default row slots and native attributes, reject a missing or non-string caption and expose a nullable HTMLTableElement as `element`",
+        "id": "adapters/vue-table::Typed native table composition::Packed consumer",
+        "name": "Packed consumer",
+        "requirement": "Typed native table composition",
+        "requirementContent": "`@shlz/vue` SHALL export `ShlzTable`, `TableProps`, `TableSlots` and `TableHandle`. The adapter SHALL require a string `caption` and render it as text in a native caption. It SHALL render `head` rows in `thead.shlz-table__head` and default rows in `tbody` inside `table.shlz-table`, even when the body is empty. The caller SHALL supply meaningful caption text, native rows, scoped headings, cells and cell classes."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "1a791ee545dbc84f80494fc6235fd30fda2466c76d0c4dbad42c93089d8779b5"
+}

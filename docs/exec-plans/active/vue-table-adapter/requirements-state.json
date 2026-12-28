@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "revision": 1,
+  "intent": "GitHub #92 V28: semantic Vue Table with native row slots, reactive application rows and local horizontal overflow",
+  "route": "open-spec",
+  "openSpec": {
+    "change": "vue-table-adapter",
+    "status": "synthesized"
+  },
+  "authorization": {
+    "status": "pre-authorized"
+  },
+  "decisions": [
+    {
+      "blocking": true,
+      "id": "scope",
+      "owner": "user",
+      "status": "resolved",
+      "provenance": "User explicitly authorizes autonomous V28 only through a draft PR for #92, no data grid or merge."
+    },
+    {
+      "blocking": true,
+      "id": "source",
+      "owner": "repo",
+      "status": "resolved",
+      "provenance": "Original Table Cell.svg and Table.svg masks and SHA-256 verified against docs/components/table-source.md."
+    },
+    {
+      "blocking": true,
+      "id": "core-contract",
+      "owner": "repo",
+      "status": "resolved",
+      "provenance": "docs/components/table.md and packages/styles/components/table.css define the native markup and presentation; no JS controller."
+    },
+    {
+      "blocking": true,
+      "id": "table-api",
+      "owner": "agent",
+      "status": "delegated",
+      "provenance": "User delegates API: required caption, head and default native row slots, table attrs and element handle per adapters/vue-table."
+    },
+    {
+      "blocking": true,
+      "id": "ssr-lifecycle",
+      "owner": "agent",
+      "status": "delegated",
+      "provenance": "User delegation and Vue foundation: deterministic SSR structure and no client-only state or controller."
+    }
+  ]
+}
