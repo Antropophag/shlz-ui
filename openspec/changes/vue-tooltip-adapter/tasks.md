@@ -2,7 +2,7 @@
 
 - [x] 1.1 Add a symmetric packed Tooltip contract oracle and type/SSR cases that reject baseline and verify the specified props, slot constraints, markup, stable IDs, and browser-global-free render.
 - [x] 1.2 Implement `packages/vue/src/tooltip.ts`, export its public types/module, and verify packed build/type tests cover a native trigger and a single-root SHLZ Vue trigger without changing core Tooltip behavior.
-- [ ] 1.3 Document the exact props, slot/root constraints, ownership, SSR contract, unsupported modes, and plain HTML compatibility; verify documentation examples type-check against the packed package.
+- [x] 1.3 Document the exact props, slot/root constraints, ownership, SSR contract, unsupported modes, and plain HTML compatibility; verify documentation examples type-check against the packed package.
 
 ## 2. Lifecycle and consumer evidence
 

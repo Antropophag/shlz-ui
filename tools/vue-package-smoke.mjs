@@ -242,7 +242,7 @@ const incompleteSegmentIcon: Segment = { ...segment, options:[{value:'month',lab
 const tooltipPlacement: TooltipPlacement = 'bottom-start';
 const tooltipProps: TooltipProps = { content:'Сохранить изменения', placement:tooltipPlacement, openDelay:400, closeDelay:100, offset:8, multiline:false };
 h(ShlzTooltip, tooltipProps, { default: () => h('button', 'Native') });
-h(ShlzTooltip, { content:'SHLZ trigger' }, { default: () => h(ShlzButton, () => 'Save') });
+h(ShlzTooltip, { content:'Сохранить изменения', placement:'bottom-start' }, { default: () => h(ShlzButton, () => 'Сохранить') });
 // @ts-expect-error content is required
 h(ShlzTooltip, {}, { default: () => h('button', 'Missing content') });
 // @ts-expect-error content is plain text

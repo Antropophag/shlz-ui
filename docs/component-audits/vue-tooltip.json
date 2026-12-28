@@ -9,7 +9,10 @@
   "docs": "docs/components/vue.md",
   "behavior": "packages/behaviors/src/tooltip.ts",
   "rootSelector": ".shlz-tooltip[data-component-audit-id^='vue-tooltip-']",
-  "legacySelectors": [".shlz-tooltip", "[title]"],
+  "legacySelectors": [
+    ".shlz-tooltip",
+    "[title]:not(.shlz-file-row[data-component-audit-id^='vue-file-row-'] > .shlz-file-row__content > :is(a.shlz-file-row__primary, span.shlz-file-row__title))"
+  ],
   "diagnosticBoundaries": ["[inert]"],
   "diagnosticOccurrenceCount": 0,
   "occurrences": [
@@ -57,9 +60,9 @@
   "evidence": {
     "source-integrity": "pass: Tooltip.svg SHA-256 dd46298b3f80605a71369e51d3cb71e721958ec4bb13cb66f6a85dd084b22594; direct re-attestation found eight 100x37, radius-8, #0B1623 surfaces",
     "structural-contract": "pass: packed Vue consumer types, server-safe import, SSR and isolated requests passed; the symmetric oracle accepted 12/12 candidate placements and rejected 12/12 known-bad placements",
-    "runtime-browser": "pass: the captured 42-test Vue suite passed 42/42 before integration, including all 6 Vue Tooltip tests",
+    "runtime-browser": "pass: the integrated Vue suite passed 77/77, including all 6 Tooltip tests. The four File Row title attributes are checked as full filenames, not Tooltip triggers",
     "accessibility": "pass: focused browser coverage preserved native button semantics and pre-existing descriptions, exercised focus, Escape/reopen and active ownership, and the real open text contrast guard passed",
-    "focused-visual": "pass: six fresh captures were inspected for keyboard-open, Escape-closed, pointer-gap, native active owner, multiline narrow and reactive open states; open paint measured #0B1623 on white text, 8px radius/padding, 15px/400 type and an 8x8 arrow",
+    "focused-visual": "pass: six fresh captures were inspected for keyboard-open, Escape-closed, pointer-gap, native active owner, multiline narrow and reactive open states; open paint measured white text on #0B1623, 8px radius/padding, 15px/400 type and an 8x8 arrow",
     "consumer-integration": "pass: the hydrated live ShlzButton consumer and native fixture retained their server nodes without reported hydration errors and application activation remained single-dispatch",
     "responsive-content-stress": "pass: inspected 320px captures keep the long Cyrillic multiline top-end surface in bounds and place the reactive right-end/20px-offset 100px surface at x=185, fully within the 320px viewport"
   },

@@ -31,6 +31,17 @@ test("hydrates stable sibling markup and preserves native trigger semantics", as
 }) => {
   const census = await expectClassifiedComponentOccurrences(page, manifest);
   expect(census.occurrences).toHaveLength(manifest.occurrences.length);
+  // File Row owns native titles that repeat the complete filename, not Tooltip triggers.
+  const filenames = page.locator(
+    ".shlz-file-row[data-component-audit-id^='vue-file-row-'] > .shlz-file-row__content > [title]",
+  );
+  await expect(filenames).toHaveCount(4);
+  for (const filename of await filenames.all()) {
+    await expect(filename).toHaveAttribute(
+      "title",
+      await filename.textContent(),
+    );
+  }
   expect(
     await page.evaluate(() =>
       window.serverTooltipTriggers.every(
