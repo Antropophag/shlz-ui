@@ -10,11 +10,11 @@
 
 ## 3. Duplication follow-up
 
-- [ ] 3.1 Replace duplicated Modal/Drawer Vue lifecycle code with one private parameterized implementation without changing either public contract.
-- [ ] 3.2 Consolidate consumer fixtures, Playwright contracts and lifecycle oracle infrastructure while retaining separate component identities, assertions and evidence.
-- [ ] 3.3 Perform a real Drawer browser state walk and replace inherited Modal geometry in the Drawer audit with observed measurements.
+- [x] 3.1 Replace duplicated Modal/Drawer Vue lifecycle code with one private parameterized implementation without changing either public contract.
+- [x] 3.2 Consolidate consumer fixtures, Playwright contracts and lifecycle oracle infrastructure while retaining separate component identities, assertions and evidence.
+- [x] 3.3 Perform a real Drawer browser state walk and replace inherited Modal geometry in the Drawer audit with observed measurements.
 
 ## 4. Validation
 
-- [ ] 4.1 Run applicable repository and focused checks and discriminate the reconciliation failure against a known-bad adapter.
+- [x] 4.1 Run applicable repository and focused checks and discriminate the reconciliation failure against a known-bad adapter.
 - [ ] 4.2 Verify both Modal and Drawer identities, Sonar/CI, and bind refreshed validation, independent Standards and Spec reviews, conformance and delivery receipts on the unmerged draft PR.

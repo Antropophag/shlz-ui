@@ -58,7 +58,7 @@
     "accessibility": "pass: named native drawer, autofocus, inert background, keyboard navigation, preventable Escape and eligible versus disabled focus restoration",
     "focused-visual": "pass: real open surface is 420px wide, white with left 16px corners; 64px header, 24px inset, 32px close, 72px footer, focus-visible ring and active text contrast checked",
     "consumer-integration": "pass: order submission accepts one false request and close:send, updates the application and clears the native result on reopening",
-    "responsive-content-stress": "pass: at 320×480 the 304×464 surface stays inset by 8px; long Cyrillic body scrolls locally between stable header and footer"
+    "responsive-content-stress": "pass: at a 320×480 viewport the Drawer surface measures 320×480 at x=0, y=0; long Cyrillic body scrolls locally between stable header and footer"
   },
   "interactionEvidence": {
     "types": {
@@ -74,7 +74,7 @@
     },
     "materialStates": ["open", "focus-visible", "narrow-layout"],
     "browserTest": "tools/playwright-vue/drawer.spec.js",
-    "manualStateWalk": "pass: independently inspected hover and pressed launcher paints, 420×184 pointer-open content, Shift+Tab close ring, Escape return, Space reopen, Enter scoped dismissal, disabled launcher and the scrolled 304×464 surface with a visible marked action."
+    "manualStateWalk": "pass: real Chromium walk inspected hover and pressed launcher paints, a 420×720 Drawer surface at x=860, y=0 in a 1280×720 viewport, Shift+Tab close ring, Escape return, Space reopen, Enter scoped dismissal, disabled launcher, and the scrolled 320×480 surface at x=0, y=0 with a visible marked action."
   },
   "observedCounts": {
     "classifiedRoots": 2,
