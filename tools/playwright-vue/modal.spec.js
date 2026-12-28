@@ -1,7 +1,7 @@
-import { expect } from "@playwright/test";
+import { test, expect } from "@playwright/test";
 import { registerDialogScenarios } from "./dialog-scenarios.js";
 
-await registerDialogScenarios({
+const verifyNarrowModal = await registerDialogScenarios({
   kind: "modal",
   idPrefix: "",
   serverKey: "serverModals",
@@ -20,3 +20,8 @@ await registerDialogScenarios({
     expect(footer.y + footer.height).toBeLessThanOrEqual(472);
   },
 });
+
+test(
+  "320px Modal retains its inset while long content scrolls between fixed regions",
+  verifyNarrowModal,
+);

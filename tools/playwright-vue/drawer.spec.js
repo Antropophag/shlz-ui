@@ -1,7 +1,7 @@
-import { expect } from "@playwright/test";
+import { test, expect } from "@playwright/test";
 import { registerDialogScenarios } from "./dialog-scenarios.js";
 
-await registerDialogScenarios({
+const verifyNarrowDrawer = await registerDialogScenarios({
   kind: "drawer",
   idPrefix: "drawer-",
   serverKey: "serverDrawers",
@@ -31,3 +31,8 @@ await registerDialogScenarios({
     expect(footer.y + footer.height).toBeLessThanOrEqual(480);
   },
 });
+
+test(
+  "320px Drawer fills the viewport while long content scrolls between fixed regions",
+  verifyNarrowDrawer,
+);

@@ -218,9 +218,7 @@ export async function registerDialogScenarios({
     await check(page, false, { events: [false, "close:"] });
     await expect(launcher(page)).toBeFocused();
   });
-  test("320px long content scrolls locally with fixed regions and marked close", async ({
-    page,
-  }) => {
+  return async function verifyNarrowLayout({ page }) {
     await page.setViewportSize({ width: 320, height: 480 });
     await terms(page).click();
     const selector = `#${idPrefix}terms-dialog`;
@@ -240,5 +238,5 @@ export async function registerDialogScenarios({
     await dialog.getByText("Прочитано").click();
     await expect(page.locator(selector)).toBeHidden();
     await expect(terms(page)).toBeFocused();
-  });
+  };
 }
