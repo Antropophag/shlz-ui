@@ -616,3 +616,25 @@ Nonblank `actionLabel` and `closeLabel` enable separate native non-submit button
 ```
 
 Serve `close-remove.svg` as `closeUrl`. Omit `remove` for static display; blank label or icon URL also suppresses the button. `remove.disabled` disables the native command. `remove` emits the original `MouseEvent`; the parent updates membership and restores focus. No lookup, selection, implicit removal or controller.
+
+## ShlzDocumentRow
+
+Use `ShlzDocumentRow` in a `.shlz-document-list` for linked documents. `DocumentRowProps` requires `name`, `href`, a `visual` URL for the decorative file asset and formatted `meta`. Supply `modified` for rich rows or `compact: true` without a timestamp. The full filename is the native link text and `title`. `DocumentRowHandle` exposes `element` and `primary`.
+
+```js
+h(ShlzDocumentRow, {
+  name: "Report.pdf",
+  href: "/reports/1",
+  visual: "/file-types/file-pdf-default.svg",
+  meta: "Version 2 · 17 KB",
+  modified: "15.07.2026, 13:57",
+  action: {
+    id: "pin",
+    label: "Pin Report.pdf",
+    icon: { name: "star", spriteUrl: "/sprite.svg" },
+  },
+  onAction: (id, event) => handleCommand(id, event),
+});
+```
+
+Unlike File Row, the [Document Row](document-row.md) extension has room for **one** optional `FileRowAction`. Supply a nonblank localized label (blank labels suppress the button). Native disabled commands skip keyboard navigation. Applications own safe URLs, formatting and action effects. No whole-row activation, upload, progress or validation state is provided. The adapter opts into `shlz-document-row--accessible` for supporting text and action contrast without changing the existing default presentation.

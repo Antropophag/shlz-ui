@@ -2,10 +2,7 @@
   "kind": "route",
   "payload": {
     "intent": "Issue #92 V17: typed Vue Document Row for rich and compact document metadata, native primary navigation, and application-owned commands",
-    "material": [
-      "newCapability",
-      "publicContract"
-    ],
+    "material": ["newCapability", "publicContract"],
     "materialSignals": {
       "deploymentSemantics": false,
       "destructiveOrIrreversible": false,

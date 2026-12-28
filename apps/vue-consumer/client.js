@@ -43,6 +43,7 @@ window.serverTextareas = [...document.querySelectorAll("textarea")].map(
     description: node.getAttribute("aria-describedby"),
   }),
 );
+window.serverDocuments = [...document.querySelectorAll(".shlz-document-row")];
 window.serverFileRows = [...document.querySelectorAll(".shlz-file-row")];
 window.serverPaginations = [
   ...document.querySelectorAll(
@@ -56,7 +57,7 @@ window.serverTables = [
 ];
 window.serverIcons = [
   ...document.querySelectorAll(
-    "svg.shlz-icon:not(.shlz-pagination .shlz-pagination__icon, .shlz-file-row__visual > svg.shlz-icon, .shlz-file-row__action > svg.shlz-icon, .shlz-notification__icon > svg.shlz-icon, .shlz-notification__close > svg.shlz-icon)",
+    "svg.shlz-icon:not(.shlz-pagination .shlz-pagination__icon, .shlz-file-row__visual > svg.shlz-icon, .shlz-document-row[data-component-audit-id^='vue-document-row-'] > .shlz-document-row__actions > .shlz-document-row__action > svg.shlz-icon, .shlz-file-row__action > svg.shlz-icon, .shlz-notification__icon > svg.shlz-icon, .shlz-notification__close > svg.shlz-icon)",
   ),
 ];
 window.serverButton = document.querySelector("#reactive-button");
@@ -132,6 +133,7 @@ window.tabs = consumer.tabs;
 window.formNavigation = consumer.formNavigation;
 window.requestStatus = consumer.requestStatus;
 window.preferences = consumer.preferences;
+window.documentList = consumer.documentList;
 window.fileRows = consumer.fileRows;
 window.reportingPeriod = consumer.reportingPeriod;
 window.paginationConsumer = consumer.paginationConsumer;

@@ -48,7 +48,7 @@ try {
   writeFileSync(
     path.join(dir, "consumer.ts"),
     String.raw`import { h, ref } from 'vue';
-import { ShlzCheckbox, ShlzIcon, ShlzInput, ShlzStatus, ShlzTextarea, type CheckboxProps, type CheckboxHandle, type InputProps, type InputHandle, type StatusHandle, type StatusPaint, type StatusProps, type TextareaProps, type TextareaHandle, ShlzFileRow, type FileRowAction, type FileRowHandle, type FileRowProps, type FileRowVisual } from '@shlz/vue';
+import { ShlzCheckbox, ShlzIcon, ShlzInput, ShlzStatus, ShlzTextarea, type CheckboxProps, type CheckboxHandle, type InputProps, type InputHandle, type StatusHandle, type StatusPaint, type StatusProps, type TextareaProps, type TextareaHandle, ShlzDocumentRow,type DocumentRowProps,type DocumentRowHandle, ShlzFileRow, type FileRowAction, type FileRowHandle, type FileRowProps, type FileRowVisual } from '@shlz/vue';
 import { ShlzEmptyState, type EmptyStateHandle, type EmptyStateHeadingLevel, type EmptyStateProps, type EmptyStateSlots, type EmptyStateVariant } from '@shlz/vue';
 const emptyVariants: EmptyStateVariant[] = ['fluid', 'simple', 'customize', 'basic'];
 const emptyLevels: EmptyStateHeadingLevel[] = [2, 3, 4, 5, 6];
@@ -74,6 +74,17 @@ const typedMultiline: TextareaProps = multiline; h(ShlzTextarea, typedMultiline)
 const focusTextarea = (handle: TextareaHandle) => handle.element?.focus(); void focusTextarea;
 const fileVisual: FileRowVisual = {kind:'icon',name:'file-pdf',spriteUrl:'/icons.svg'};
 const fileActions: readonly FileRowAction[] = [{id:'remove',label:'Remove report.pdf',icon:{name:'trash',spriteUrl:'/icons.svg'}}];
+const docBase={name:'a.pdf',href:'/a',visual:'/pdf.svg',meta:'v1'};
+const richDoc:DocumentRowProps={...docBase,modified:'Today',action:fileActions[0]};
+h(ShlzDocumentRow,{...richDoc,onAction:(id:string,event:MouseEvent)=>[id,event.type]});
+h(ShlzDocumentRow,{...docBase,compact:true});
+declare const docHandle:DocumentRowHandle;docHandle.primary?.focus();
+// @ts-expect-error compact documents omit timestamps
+const badDoc:DocumentRowProps={...docBase,compact:true,modified:'Now'};void badDoc;
+// @ts-expect-error rich documents require a timestamp
+h(ShlzDocumentRow,docBase);
+// @ts-expect-error no upload engine
+const uploadDoc:DocumentRowProps={...richDoc,progress:10};void uploadDoc;
 const fileRow: FileRowProps = {name:'report.pdf',href:'/report.pdf',meta:'PDF · 2.4 MB',visual:fileVisual,actions:fileActions,download:true,id:'attachment',class:'report',style:{maxWidth:'30rem'},'data-component-audit-id':'report-file','aria-describedby':'report-help'};
 // @ts-expect-error error owns the invalid state
 const invalidFileState: FileRowProps = {name:'report.pdf','aria-invalid':true}; void invalidFileState;
@@ -463,7 +474,7 @@ void [ownedType, ownedExpanded, ownedControls, ownedMarker];
     String.raw`import assert from 'node:assert/strict';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
-import { ShlzButton, ShlzCheckbox, ShlzDrawer, ShlzDropdownMenu, ShlzEmptyState, ShlzIcon, ShlzInput, ShlzModal, ShlzPagination, ShlzPopover, ShlzStatus, ShlzTextarea, ShlzFileRow, ShlzTable, ShlzTabs } from '@shlz/vue';
+import { ShlzButton, ShlzCheckbox, ShlzDrawer, ShlzDropdownMenu, ShlzEmptyState, ShlzIcon, ShlzInput, ShlzModal, ShlzPagination, ShlzPopover, ShlzStatus, ShlzTextarea, ShlzDocumentRow, ShlzFileRow, ShlzTable, ShlzTabs } from '@shlz/vue';
 import {ShlzSnackbar,ShlzNotification} from '@shlz/vue';
 assert.match(await renderToString(h(ShlzSnackbar,{open:true,title:'Sent',spriteUrl:'/sprite.svg'})),/data-snackbar-number="5"/);
 assert.match(await renderToString(h(ShlzNotification,{title:'Saved',spriteUrl:'/sprite.svg'})),/role="status"/);
@@ -606,6 +617,8 @@ assert.match(textareaMarkup, /<textarea[^>]*maxlength="500"[^>]*>a&amp;b\nsecond
 const textareaLinks = [...textareaMarkup.matchAll(/aria-describedby="hint ([^"]+)"/g)].map(match => match[1]);
 assert.equal(new Set(textareaLinks).size, 2);
 for (const id of textareaLinks) assert.ok(textareaMarkup.includes('id="'+id+'"'));
+const documentHtml=await renderToString(createSSRApp({render:()=>h(ShlzDocumentRow,{name:'a.pdf',href:'/a',visual:'/pdf.svg',meta:'v1',modified:'Today'})}));
+assert.match(documentHtml,/shlz-document-row__modified">Today/);
 const renderFileRow = props => renderToString(createSSRApp({render:()=>h(ShlzFileRow,props)}));
 const linkedFile = await renderFileRow({name:'report.pdf',href:'/report.pdf',target:'_blank',rel:'noopener',download:true,meta:'PDF · 2.4 MB',visual:{kind:'icon',name:'file-pdf',spriteUrl:'/icons.svg'},actions:[{id:'remove',label:'Remove report.pdf',icon:{name:'trash',spriteUrl:'/icons.svg'}}],error:'Rejected'});
 assert.match(linkedFile,/^<div[^>]*shlz-file-row/); assert.match(linkedFile,/<a[^>]*href="\/report.pdf"[^>]*target="_blank"[^>]*rel="noopener"[^>]*download/);

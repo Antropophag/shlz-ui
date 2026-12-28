@@ -140,3 +140,23 @@
     column-gap: var(--shlz-source-spacing-8);
   }
 }
+
+.shlz-document-row--accessible
+  :is(
+    .shlz-document-row__meta,
+    .shlz-document-row__modified,
+    .shlz-document-row__action
+  ) {
+  color: var(--shlz-semantic-color-text-supporting-accessible);
+}
+
+.shlz-document-row--accessible .shlz-document-row__actions {
+  overflow: visible;
+}
+
+.shlz-document-row--accessible .shlz-document-row__action:disabled {
+  opacity: var(--shlz-semantic-opacity-disabled);
+  cursor: default;
+  color: var(--shlz-semantic-color-text-secondary);
+  background: transparent;
+}
