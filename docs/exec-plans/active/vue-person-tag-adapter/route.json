@@ -1,0 +1,70 @@
+{
+  "kind": "route",
+  "payload": {
+    "intent": "GitHub #92 V14: Vue Person Tag composition and removal event without business logic",
+    "material": [
+      "newCapability",
+      "publicContract"
+    ],
+    "materialSignals": {
+      "deploymentSemantics": false,
+      "destructiveOrIrreversible": false,
+      "externalAutomation": false,
+      "externalEffects": false,
+      "materialAmbiguity": false,
+      "newCapability": true,
+      "permissionsOrSecurity": false,
+      "publicContract": true,
+      "publicUrlOrDomain": false,
+      "publishingOrRelease": false
+    },
+    "openSpecChange": "vue-person-tag-adapter",
+    "requiredDecisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user"
+      },
+      {
+        "blocking": true,
+        "id": "source",
+        "owner": "repo"
+      },
+      {
+        "blocking": true,
+        "id": "core-contract",
+        "owner": "repo"
+      },
+      {
+        "blocking": true,
+        "id": "person-tag-api",
+        "owner": "agent"
+      },
+      {
+        "blocking": true,
+        "id": "ssr-lifecycle",
+        "owner": "agent"
+      }
+    ],
+    "route": "open-spec",
+    "unknown": [],
+    "wave": {
+      "evidenceKind": null,
+      "evidenceRisk": {
+        "independentReview": true,
+        "testFirst": true
+      },
+      "executionPath": "product",
+      "expectedProductionDelta": {
+        "description": "Export ShlzPersonTag with static or named native remove composition and a typed remove request.",
+        "kind": "public-interface"
+      },
+      "heavyExecution": true,
+      "number": 14,
+      "roadmapAdvance": true,
+      "workKind": "product"
+    }
+  },
+  "version": 1,
+  "digest": "d62c30d71b002f408c61396b0f58da8afb0a1cab337cf2349802021f76514fb6"
+}

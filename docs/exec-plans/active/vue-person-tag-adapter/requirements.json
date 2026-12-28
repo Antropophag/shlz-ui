@@ -1,0 +1,44 @@
+{
+  "kind": "requirements",
+  "payload": {
+    "authorization": "pre-authorized",
+    "change": "vue-person-tag-adapter",
+    "decisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "source",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "core-contract",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "person-tag-api",
+        "owner": "agent",
+        "status": "delegated"
+      },
+      {
+        "blocking": true,
+        "id": "ssr-lifecycle",
+        "owner": "agent",
+        "status": "delegated"
+      }
+    ],
+    "intent": "GitHub #92 V14: Vue Person Tag composition and removal event without business logic",
+    "revision": 2
+  },
+  "routeDigest": "d62c30d71b002f408c61396b0f58da8afb0a1cab337cf2349802021f76514fb6",
+  "version": 1,
+  "digest": "21fb38aabbb1ea40594bf02f940d7a290e8f865b3c4afd667371aa1c162c4cbb"
+}
