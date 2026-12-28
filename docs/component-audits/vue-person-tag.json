@@ -1,0 +1,99 @@
+{
+  "component": "vue-person-tag",
+  "authoritativeSource": "shlz-design-source/raw/svg/Tag.svg",
+  "referenceSources": [
+    "docs/components/person-tag.md",
+    "docs/components/tag-source.md"
+  ],
+  "implementation": [
+    "packages/vue/src/person-tag.ts",
+    "packages/styles/components/tag.css"
+  ],
+  "docs": "docs/components/vue.md",
+  "behavior": null,
+  "rootSelector": ".shlz-person-tag",
+  "legacySelectors": [
+    ".shlz-tag__avatar",
+    ".shlz-tag__remove",
+    ".shlz-person-tag__label",
+    ".shlz-tag__icon"
+  ],
+  "diagnosticBoundaries": ["[inert]"],
+  "diagnosticOccurrenceCount": 0,
+  "occurrences": [
+    {
+      "id": "vue-person-tag-static",
+      "kind": "executable-fixture"
+    },
+    {
+      "id": "vue-person-tag-recipient",
+      "kind": "live-consumer"
+    },
+    {
+      "id": "vue-person-tag-stress",
+      "kind": "content-stress-fixture"
+    }
+  ],
+  "supportedSizes": ["30px shell", "24px portrait and command"],
+  "supportedStates": ["default", "closable", "disabled removal"],
+  "contentStress": ["160px long Cyrillic name at 320px"],
+  "sourceClaims": [
+    {
+      "classification": "source-fact",
+      "claim": "Default and Closable outlined specimens measure 193/213×30 with 24px portraits.",
+      "evidence": "shlz-design-source/raw/svg/Tag.svg"
+    },
+    {
+      "classification": "repository-decision",
+      "claim": "Use a native optional command and parent-owned membership.",
+      "evidence": "docs/components/person-tag.md"
+    }
+  ],
+  "browserTests": ["tools/playwright-vue/person-tag.spec.js"],
+  "visualSnapshots": [],
+  "evidence": {
+    "source-integrity": "pass: Tag.svg at y=672.5 and 742.5, 192/212×29 plus centered 1px stroke and 24px portrait.",
+    "structural-contract": "pass: typed packed consumer and SSR oracle distinguish empty alt from duplicated identity.",
+    "runtime-browser": "pass: hydrated nodes persist through name and portrait replacement; native commands survive remount.",
+    "accessibility": "pass: decorative images, non-submit person-specific button, visible keyboard outline, disabled inertness and parent focus restoration.",
+    "focused-visual": "pass: 30px shell, 24px avatar and target, 16px icon, semantic border, hover and active paint.",
+    "consumer-integration": "pass: recipient membership changes once for pointer, Enter and Space; parent restores the recipient.",
+    "responsive-content-stress": "pass: 320px viewport, 160px long Cyrillic tags truncate only the name with no root overflow."
+  },
+  "interactionEvidence": {
+    "types": {
+      "staticVisual": [
+        "pass: 30px shell, 24px avatar and target, 16px icon, semantic border, hover and active paint."
+      ],
+      "realInteractionVisual": [
+        "pass: hover 8%, active 14%, keyboard outline 2px and disabled opacity 0.4"
+      ],
+      "runtimeBehavior": [
+        "pass: recipient membership changes once for pointer, Enter and Space; parent restores the recipient."
+      ]
+    },
+    "materialStates": [
+      "hover",
+      "active",
+      "focus-visible",
+      "disabled",
+      "narrow-layout"
+    ],
+    "browserTest": "tools/playwright-vue/person-tag.spec.js",
+    "manualStateWalk": "pass: Chromium at 1440 and 320px; 160px stress command grew from 16 to 24px, portrait stayed 24px, label 88/304px. Hover and pointer-down, then pointer, Space and Enter across restores produced exactly three removals. Tab and Shift+Tab showed a 2px rgb(37,61,152) outline. Clicking the disabled command (opacity 0.4) left the count at three."
+  },
+  "observedCounts": {
+    "classifiedRoots": 3,
+    "liveConsumers": 1,
+    "fixtures": 1,
+    "contentStressFixtures": 1,
+    "unclassified": 0,
+    "inertDiagnostics": 0,
+    "legacyNativeSubstitutes": 0
+  },
+  "findings": [],
+  "acceptedDeviations": [],
+  "knownLimitations": [
+    "The consumer supplies working image assets, a localized command name and post-removal focus. Semantic border rgb(209,216,223) follows existing Tag CSS rather than raw SVG #E0E0E0."
+  ]
+}

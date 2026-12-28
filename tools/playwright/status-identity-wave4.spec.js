@@ -207,3 +207,28 @@ test("Wave 4 accessibility ownership follows composition context", async ({
     ),
   ).toHaveCount(0);
 });
+
+test("narrow Person Tag keeps a full native target beside a truncated name", async ({
+  page,
+}) => {
+  const root = page.locator("[data-person-tag-consumer]");
+  await root.evaluate((node) => {
+    node.style.inlineSize = "160px";
+    node.querySelector(".shlz-person-tag__label").textContent =
+      "Екатерина Константинопольская-Смирнова";
+  });
+  const button = root.getByRole("button");
+  await expect(root).toHaveCSS("width", "160px");
+  for (const part of [root.locator(".shlz-tag__avatar"), button]) {
+    await expect(part).toHaveCSS("width", "24px");
+    await expect(part).toHaveCSS("height", "24px");
+  }
+  const label = root.locator(".shlz-person-tag__label");
+  await expect(label).toHaveCSS("text-overflow", "ellipsis");
+  expect(await label.evaluate((n) => n.scrollWidth > n.clientWidth)).toBe(true);
+  expect(await root.evaluate((n) => n.scrollWidth <= n.clientWidth)).toBe(true);
+  await label.click();
+  await page.keyboard.press("Tab");
+  await expect(button).toBeFocused();
+  await expect(button).toHaveCSS("outline", "rgb(37, 61, 152) solid 2px");
+});

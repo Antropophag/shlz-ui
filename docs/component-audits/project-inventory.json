@@ -681,6 +681,69 @@
       }
     },
     {
+      "canonical_name": "Vue Person Tag",
+      "category": "framework-adapters",
+      "implementation_status": "reusable",
+      "audit_status": "VERIFIED",
+      "authoritative_source": ["shlz-design-source/raw/svg/Tag.svg"],
+      "production_implementation": [
+        "packages/vue/src/person-tag.ts",
+        "packages/styles/components/tag.css"
+      ],
+      "behavior": [],
+      "docs": [
+        "docs/components/vue.md",
+        "docs/component-audits/vue-person-tag.json"
+      ],
+      "executable_fixtures": [
+        "apps/vue-consumer/person-tag.js#vue-person-tag-static",
+        "apps/vue-consumer/person-tag.js#vue-person-tag-stress"
+      ],
+      "live_consumers": [
+        "apps/vue-consumer/person-tag.js#vue-person-tag-recipient"
+      ],
+      "data_workspace_consumers": [],
+      "inert_diagnostics": [],
+      "legacy_native_implementations": [],
+      "local_alternatives": [],
+      "scope": [
+        "Static or removable identity with parent-owned membership and bounded name."
+      ],
+      "known_findings": [],
+      "limitations": [
+        "The consumer supplies working image assets, a localized command name and post-removal focus. Semantic border rgb(209,216,223) follows existing Tag CSS rather than raw SVG #E0E0E0."
+      ],
+      "tests": [
+        "tools/playwright-vue/person-tag.spec.js",
+        "tools/vue-person-tag-oracle.mjs",
+        "tools/vue-package-smoke.mjs",
+        "tools/playwright/status-identity-wave4.spec.js"
+      ],
+      "evidence": {
+        "source-integrity": "pass: Tag.svg at y=672.5 and 742.5, 192/212×29 plus centered 1px stroke and 24px portrait.",
+        "structural-contract": "pass: typed packed consumer and SSR oracle distinguish empty alt from duplicated identity.",
+        "runtime-browser": "pass: hydrated nodes persist through name and portrait replacement; native commands survive remount.",
+        "accessibility": "pass: decorative images, non-submit person-specific button, visible keyboard outline, disabled inertness and parent focus restoration.",
+        "focused-visual": "pass: 30px shell, 24px avatar and target, 16px icon, semantic border, hover and active paint.",
+        "consumer-integration": "pass: recipient membership changes once for pointer, Enter and Space; parent restores the recipient.",
+        "responsive-content-stress": "pass: 320px viewport, 160px long Cyrillic tags truncate only the name with no root overflow."
+      },
+      "measured_counts": {
+        "executableShowcase": 0,
+        "liveConsumers": 1,
+        "dataWorkspace": 0,
+        "inertDiagnostics": 0,
+        "legacyNative": 0,
+        "localAlternatives": 0
+      },
+      "measurement": {
+        "date": "2026-12-29",
+        "surface": "apps/vue-consumer",
+        "method": "One static fixture, one live recipient and one stress fixture. No unclassified roots, diagnostics or substitutes.",
+        "source": "docs/component-audits/vue-person-tag.json"
+      }
+    },
+    {
       "canonical_name": "Vue Link",
       "category": "framework-adapters",
       "implementation_status": "reusable",

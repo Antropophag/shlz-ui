@@ -10,7 +10,7 @@
   "behavior": null,
   "rootSelector": ".shlz-avatar",
   "legacySelectors": [
-    "img:not(.shlz-empty-state img, .shlz-file-row__visual > img)"
+    "img:not(.shlz-empty-state img, .shlz-file-row__visual > img, .shlz-person-tag[data-component-audit-id^='vue-person-tag-'] > img.shlz-tag__avatar, .shlz-person-tag[data-component-audit-id^='vue-person-tag-'] > .shlz-tag__remove > img.shlz-tag__icon)"
   ],
   "diagnosticBoundaries": ["[inert]"],
   "diagnosticOccurrenceCount": 0,

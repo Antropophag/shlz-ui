@@ -1,0 +1,72 @@
+{
+  "kind": "route",
+  "payload": {
+    "intent": "GitHub #92 V14: Vue Person Tag composition and removal event without business logic",
+    "material": ["newCapability", "publicContract"],
+    "materialSignals": {
+      "deploymentSemantics": false,
+      "destructiveOrIrreversible": false,
+      "externalAutomation": false,
+      "externalEffects": false,
+      "materialAmbiguity": false,
+      "newCapability": true,
+      "permissionsOrSecurity": false,
+      "publicContract": true,
+      "publicUrlOrDomain": false,
+      "publishingOrRelease": false
+    },
+    "openSpecChange": "vue-person-tag-adapter",
+    "requiredDecisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user"
+      },
+      {
+        "blocking": true,
+        "id": "source",
+        "owner": "repo"
+      },
+      {
+        "blocking": true,
+        "id": "core-contract",
+        "owner": "repo"
+      },
+      {
+        "blocking": true,
+        "id": "person-tag-api",
+        "owner": "agent"
+      },
+      {
+        "blocking": true,
+        "id": "ssr-lifecycle",
+        "owner": "agent"
+      },
+      {
+        "blocking": true,
+        "id": "remove-geometry",
+        "owner": "agent"
+      }
+    ],
+    "route": "open-spec",
+    "unknown": [],
+    "wave": {
+      "evidenceKind": null,
+      "evidenceRisk": {
+        "independentReview": true,
+        "testFirst": true
+      },
+      "executionPath": "product",
+      "expectedProductionDelta": {
+        "description": "Export ShlzPersonTag with static or named native remove composition and a typed remove request. Preserve 24px remove target in narrow Person Tags with scoped shared CSS.",
+        "kind": "public-interface"
+      },
+      "heavyExecution": true,
+      "number": 14,
+      "roadmapAdvance": true,
+      "workKind": "product"
+    }
+  },
+  "version": 1,
+  "digest": "bd7acc67d9904c59f721143aaad628e912524a40222be602e46533c51e35532c"
+}

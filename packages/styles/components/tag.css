@@ -76,3 +76,7 @@
   cursor: default;
   opacity: 0.4;
 }
+
+.shlz-person-tag > .shlz-tag__remove {
+  flex-shrink: 0;
+}

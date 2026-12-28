@@ -192,6 +192,16 @@ const badgeDotLabel: BadgeProps = {kind:'dot',label:'Unread'}; void badgeDotLabe
 const badgeBadSize: BadgeProps = {content:'1',size:'large'}; void badgeBadSize;
 // @ts-expect-error count rejects unsupported tone
 const badgeBadTone: BadgeProps = {content:'1',tone:'green'}; void badgeBadTone;
+import { ShlzPersonTag, type PersonTagProps } from '@shlz/vue';
+const person: PersonTagProps = {name:'Anna',avatarSrc:'/user.svg',remove:{label:'Remove Anna',iconSrc:'/close.svg'},onRemove:event=>{const native:MouseEvent=event;void native;}};
+h(ShlzPersonTag,person);
+type Person = InstanceType<typeof ShlzPersonTag>['$props'];
+// @ts-expect-error a command requires a name
+const unnamed: Person = {...person,remove:{iconSrc:'/close.svg'}};void unnamed;
+// @ts-expect-error no generic Tag variant
+const outlined: Person = {...person,variant:'outlined'};void outlined;
+// @ts-expect-error no clickable root
+const clickable: Person = {...person,onClick:()=>undefined};void clickable;
 type Tag = InstanceType<typeof ShlzTag>['$props'];
 const tagVariant: TagVariant = 'outlined';
 const tag: Tag = { variant: tagVariant, id: 'packed-tag', class: 'consumer', style: 'vertical-align:middle', 'data-probe': 'safe' };

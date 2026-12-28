@@ -1,0 +1,35 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "9a9a5127d1e6666dc215c40a43e0f6265bfb86e8aabbea13e350fc560e5e9bbb",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "adapters/vue-person-tag",
+        "content": "- **WHEN** pointer or keyboard activates enabled removal, including after remount\n- **THEN** one remove event carries the native MouseEvent, disabled controls emit nothing and only the parent changes membership",
+        "id": "adapters/vue-person-tag::Consumer removal::Activate command",
+        "name": "Activate command",
+        "requirement": "Consumer removal",
+        "requirementContent": "Optional remove with nonblank label and iconSrc SHALL add a named native non-submit button with decorative image and optional disabled state. Missing or blank command inputs SHALL leave static identity."
+      },
+      {
+        "capability": "adapters/vue-person-tag",
+        "content": "- **WHEN** matching server markup hydrates and name or avatar changes\n- **THEN** roots persist without hydration errors, the 30px shell keeps the 24px portrait and long names truncate in narrow space without losing text",
+        "id": "adapters/vue-person-tag::Person composition::Parent changes identity",
+        "name": "Parent changes identity",
+        "requirement": "Person composition",
+        "requirementContent": "The optional Vue entry SHALL export ShlzPersonTag and PersonTagProps with required name and avatarSrc strings and only id, class, style and data attributes forwarded. It SHALL render the Person Tag span with decorative image and escaped bounded name."
+      },
+      {
+        "capability": "adapters/vue-person-tag",
+        "content": "- **WHEN** a long name is rendered inside 160px\n- **THEN** only the name truncates, the root does not overflow and keyboard focus remains visible",
+        "id": "adapters/vue-person-tag::Shared command geometry::Narrow closable identity",
+        "name": "Narrow closable identity",
+        "requirement": "Shared command geometry",
+        "requirementContent": "HTML and Vue Person Tags SHALL preserve the native 24×24 command and portrait in constrained space without changing ordinary Tag."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "3b5abb6979e2f6c74c264274b5eefc386290de421b3d82fb47b3264ade571255"
+}
