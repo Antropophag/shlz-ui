@@ -114,9 +114,9 @@ For M/L/XL work, or whenever scope/context growth is uncertain, use the receipt-
 
 Normal new implementation starts from clean current `origin/main` on a task branch/worktree. An explicitly based episode may instead start from a clean, fully pushed, verified open-PR head; its immutable baseline scopes routing, validation, and review. Both paths deliver a validated, reviewed, open PR. For an explicit user request to merge one or more PRs after delivery, follow [User-directed merge](docs/agent-execution.md#user-directed-merge). Never commit or push implementation directly to `main`. Before completion, create conformance and delivery receipts; material scope discovered on a direct route requires re-routing.
 
-## Subagent model limit
+## Subagent model
 
-All spawned subagents, including nested subagents, must use a model and reasoning effort no stronger than `gpt-5.6-sol` with `reasoning_effort: low`. Explicitly set this configuration when spawning; use a weaker configuration only when its compliance with this ceiling is known. Choose a fork mode that permits explicit model and reasoning overrides rather than inheriting a stronger parent configuration. If the ceiling cannot be enforced, perform the work locally without spawning a subagent.
+For every subagent, including nested agents and independent reviewers, explicitly select the main session’s current provider and model ID with `reasoning_effort: low`. Pass that selection to nested agents. If the runtime cannot enforce it, work locally and report any required independent review as blocked.
 
 ## UI component completion gate
 
