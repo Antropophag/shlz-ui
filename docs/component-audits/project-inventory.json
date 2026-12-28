@@ -3198,7 +3198,8 @@
     {
       "tests": [
         "tools/tests/calendar-grid.test.mjs",
-        "tools/playwright/calendar-grid.spec.js"
+        "tools/playwright/calendar-grid.spec.js",
+        "tools/playwright-vue/calendar-grid-contract.spec.js"
       ],
       "evidence": {
         "source-integrity": "pass: raw Calendar hash is attested and source remains unchanged",
@@ -3224,6 +3225,7 @@
       ],
       "executable_fixtures": [
         "tools/fixtures/calendar-grid.html",
+        "tools/fixtures/calendar-grid-vue-probe.js",
         "apps/showcase/src/calendar-grid-showcase.js"
       ],
       "live_consumers": ["apps/showcase/src/calendar-grid-showcase.js"],
