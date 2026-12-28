@@ -16,5 +16,5 @@
 
 ## 4. Validation and delivery
 
-- [ ] 4.1 Run focused unit/type/build/SSR/browser/accessibility/visual/consumer checks, the unchanged core Empty State regressions, and the repository-required aggregate checks; inspect snapshots and record exact results, limitations, and source integrity.
-- [ ] 4.2 Run independent Standards and Spec reviews, address all actionable findings, then create contract, validation, review, conformance, and draft-PR delivery receipts bound to the same candidate; verify required CI and review threads while leaving merge user-owned.
+- [x] 4.1 Run focused unit/type/build/SSR/browser/accessibility/visual/consumer checks, the unchanged core Empty State regressions, and the repository-required aggregate checks; inspect snapshots and record exact results, limitations, and source integrity.
+- [x] 4.2 Run independent Standards and Spec reviews, address all actionable findings, then create contract, validation, review, conformance, and draft-PR delivery receipts bound to the same candidate; verify required CI and review threads while leaving merge user-owned.
