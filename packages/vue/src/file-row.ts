@@ -96,15 +96,18 @@ const FileRowImplementation = defineComponent({
         "aria-describedby": error ? errorId : undefined,
       };
 
-      const visual = props.visual
-        ? h(
-            "span",
-            { class: "shlz-file-row__visual", "aria-hidden": "true" },
-            props.visual.kind === "image"
-              ? [h("img", { src: props.visual.src, alt: "" })]
-              : [decorativeIcon(props.visual.name, props.visual.spriteUrl)],
-          )
-        : null;
+      let visual = null;
+      if (props.visual) {
+        const asset =
+          props.visual.kind === "image"
+            ? h("img", { src: props.visual.src, alt: "" })
+            : decorativeIcon(props.visual.name, props.visual.spriteUrl);
+        visual = h(
+          "span",
+          { class: "shlz-file-row__visual", "aria-hidden": "true" },
+          [asset],
+        );
+      }
       const filename = href
         ? h(
             "a",
@@ -170,11 +173,12 @@ const FileRowImplementation = defineComponent({
   },
 });
 
-export const ShlzFileRow = FileRowImplementation as unknown as {
-  new (): Omit<InstanceType<typeof FileRowImplementation>, "$props"> & {
-    $props: FileRowProps &
-      VNodeProps & {
-        onAction?: (id: string, event: MouseEvent) => void;
-      };
-  } & FileRowHandle;
-};
+export const ShlzFileRow = FileRowImplementation as unknown as new () => Omit<
+  InstanceType<typeof FileRowImplementation>,
+  "$props"
+> & {
+  $props: FileRowProps &
+    VNodeProps & {
+      onAction?: (id: string, event: MouseEvent) => void;
+    };
+} & FileRowHandle;

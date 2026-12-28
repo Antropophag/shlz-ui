@@ -71,6 +71,8 @@ test("keeps commands application-owned and emits enabled action once", async ({
   const row = consumer(page);
   const disabled = row.getByRole("button", { name: "Remove attachment" });
   await expect(disabled).toBeDisabled();
+  await expect(disabled).toHaveCSS("opacity", "0.5");
+  await expect(disabled).toHaveCSS("cursor", "not-allowed");
   await disabled.click({ force: true });
   expect((await read(page)).commands).toEqual([]);
 
@@ -134,14 +136,27 @@ test("uses source geometry, real hover paint and contained narrow ellipsis", asy
     width: 38,
     height: 38,
   });
-  const before = await row.evaluate(
-    (node) => globalThis.getComputedStyle(node).backgroundColor,
-  );
-  await row.hover();
-  const hovered = await row.evaluate(
-    (node) => globalThis.getComputedStyle(node).backgroundColor,
-  );
-  expect(hovered).not.toBe(before);
+  await expect(row).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await row.hover({ position: { x: 12, y: 12 } });
+  await expect(row).toHaveCSS("background-color", "rgb(244, 246, 249)");
+  await page.mouse.down();
+  await expect(row).toHaveCSS("background-color", "rgb(244, 246, 249)");
+  expect((await row.boundingBox()).height).toBe(55);
+  await page.mouse.up();
+
+  const primary = row.getByRole("link");
+  const download = row.getByRole("button", { name: "Download attachment" });
+  await download.focus();
+  await page.keyboard.press("Shift+Tab");
+  for (const control of [primary, download]) {
+    await expect(control).toBeFocused();
+    await expect(control).toHaveCSS("outline", "rgb(37, 61, 152) solid 2px");
+    await expect(control).toHaveCSS("outline-offset", "2px");
+    await page.keyboard.press("Tab");
+  }
+  await expect(
+    row.getByRole("button", { name: "Remove attachment" }),
+  ).not.toBeFocused();
 
   const stress = page.locator(
     '[data-component-audit-id="vue-file-row-stress"]',

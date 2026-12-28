@@ -436,39 +436,42 @@ const fileRowCases = {
   error: ["absent", "present"],
   anchorOptions: ["absent", "present"],
 };
-const checkFileRow = async (key, value) => {
-  assert.ok(fileRowCases[key]?.includes(value));
+const fileRowActions = (value) => {
+  if (value === "none") return [];
+  const actions = [
+    {
+      id: "remove",
+      label: "Remove report.pdf",
+      icon: { name: "trash", spriteUrl: "/sprite.svg" },
+      disabled: value === "disabled",
+    },
+  ];
+  if (value === "multiple")
+    actions.push({
+      id: "download",
+      label: "Download report.pdf",
+      icon: { name: "download", spriteUrl: "/sprite.svg" },
+      disabled: false,
+    });
+  return actions;
+};
+const fileRowProps = (key, value) => {
   const props = { name: "report.pdf", href: "/report.pdf" };
   if (key === "primary" && value === "readonly") props.href = "   ";
   if (key === "visual" && value === "image")
     props.visual = { kind: "image", src: "/preview.png" };
   if (key === "visual" && value === "icon")
-    props.visual = {
-      kind: "icon",
-      name: "file-pdf",
-      spriteUrl: "/sprite.svg",
-    };
+    props.visual = { kind: "icon", name: "file-pdf", spriteUrl: "/sprite.svg" };
   if (key === "meta" && value === "present") props.meta = "PDF · 2.4 MB";
-  if (key === "actions" && value !== "none") {
-    props.actions = [
-      {
-        id: "remove",
-        label: "Remove report.pdf",
-        icon: { name: "trash", spriteUrl: "/sprite.svg" },
-        disabled: value === "disabled",
-      },
-    ];
-    if (value === "multiple")
-      props.actions.push({
-        id: "download",
-        label: "Download report.pdf",
-        icon: { name: "download", spriteUrl: "/sprite.svg" },
-        disabled: false,
-      });
-  }
+  if (key === "actions") props.actions = fileRowActions(value);
   if (key === "error") props.error = value === "present" ? "Rejected" : " ";
   if (key === "anchorOptions" && value === "present")
     Object.assign(props, { target: "_blank", rel: "noopener", download: true });
+  return props;
+};
+const checkFileRow = async (key, value) => {
+  assert.ok(fileRowCases[key]?.includes(value));
+  const props = fileRowProps(key, value);
   const html = await renderToString(
     createSSRApp({ render: () => h(ShlzFileRow, props) }),
   );
@@ -487,7 +490,7 @@ const checkFileRow = async (key, value) => {
   if (key === "meta")
     assert.equal(html.includes("shlz-file-row__meta"), value === "present");
   if (key === "actions") {
-    const expected = value === "none" ? 0 : value === "multiple" ? 2 : 1;
+    const expected = { none: 0, enabled: 1, disabled: 1, multiple: 2 }[value];
     assert.equal((html.match(/type="button"/g) ?? []).length, expected);
     assert.equal(/\sdisabled(?:[\s=>])/.test(html), value === "disabled");
   }
