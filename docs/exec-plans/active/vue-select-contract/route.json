@@ -1,0 +1,56 @@
+{
+  "kind": "route",
+  "payload": {
+    "intent": "GitHub #92 V24: decide and probe controlled Vue selection, option replacement and event feedback with the existing SelectController; no V25 adapter",
+    "material": [
+      "publicContract"
+    ],
+    "materialSignals": {
+      "deploymentSemantics": false,
+      "destructiveOrIrreversible": false,
+      "externalAutomation": false,
+      "externalEffects": false,
+      "materialAmbiguity": false,
+      "newCapability": false,
+      "permissionsOrSecurity": false,
+      "publicContract": true,
+      "publicUrlOrDomain": false,
+      "publishingOrRelease": false
+    },
+    "openSpecChange": "vue-select-contract",
+    "requiredDecisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user"
+      },
+      {
+        "blocking": true,
+        "id": "core-contract",
+        "owner": "repo"
+      },
+      {
+        "blocking": true,
+        "id": "selection-api",
+        "owner": "agent"
+      }
+    ],
+    "route": "open-spec",
+    "unknown": [],
+    "wave": {
+      "evidenceKind": "discovery",
+      "evidenceRisk": {
+        "independentReview": false,
+        "testFirst": false
+      },
+      "executionPath": "bounded-evidence",
+      "expectedProductionDelta": null,
+      "heavyExecution": false,
+      "number": 24,
+      "roadmapAdvance": false,
+      "workKind": "discovery"
+    }
+  },
+  "version": 1,
+  "digest": "6c5fb03517abf8733b11caa10a15a8bec39e354be74e8b0542ee75dbcc329f2e"
+}
