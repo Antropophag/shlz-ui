@@ -33,6 +33,7 @@ const {
   ShlzLink,
   ShlzTag,
   ShlzRadio,
+  ShlzDropdownMenu,
   ShlzPopover,
   ShlzSegment,
   ShlzStatus,
@@ -463,6 +464,48 @@ const checkLink = async (mode) => {
     assert.doesNotMatch(html, /href=|target=|tabindex=/);
   }
 };
+const checkDropdownMenu = async (layout) => {
+  assert.ok(ShlzDropdownMenu, "missing ShlzDropdownMenu");
+  assert.ok(["default", "scrollable"].includes(layout));
+  const items = Array.from(
+    { length: layout === "default" ? 8 : 9 },
+    (_, i) => ({
+      id: `action-${i}`,
+      label: `Action ${i}`,
+      disabled: i === 0,
+      current: i === 1,
+    }),
+  );
+  const render = (commands, label = "Actions") => {
+    const app = createSSRApp({
+      render: () => h(ShlzDropdownMenu, { items: commands, label }),
+    });
+    app.config.warnHandler = () => {};
+    return renderToString(app);
+  };
+  const html = await render(items);
+  const menuId = html.match(/aria-controls="([^"]+)"/)?.[1];
+  assert.ok(menuId && html.includes(`id="${menuId}"`));
+  assert.match(html, /aria-expanded="false"/);
+  assert.match(html, /role="menu"[^>]* hidden/);
+  assert.equal(html.match(/role="menuitem"/g)?.length, items.length);
+  assert.equal(html.match(/tabindex="-1"/g)?.length, items.length);
+  assert.match(html, /aria-disabled="true"/);
+  assert.match(html, /aria-current="true"/);
+  assert.equal(
+    html.includes("shlz-dropdown__menu--scrollable"),
+    layout === "scrollable",
+  );
+  assert.match(await render([]), /<button[^>]* disabled/);
+  for (const invalid of [
+    [items[0], items[0]],
+    [{ id: " ", label: "One" }],
+    [{ id: "one", label: " " }],
+  ])
+    await assert.rejects(render(invalid), TypeError);
+  await assert.rejects(render(items, " "), TypeError);
+};
+
 const popoverPlacements = new Set([
   "top",
   "top-start",
@@ -881,6 +924,7 @@ else if (set === "vue-avatar.variant") await checkAvatar(member);
 else if (set?.startsWith("vue-tag."))
   await checkTag(set.slice("vue-tag.".length), member);
 else if (set === "vue-link.mode") await checkLink(member);
+else if (set === "vue-dropdown-menu.layout") await checkDropdownMenu(member);
 else if (set === "vue-popover.placement") await checkPopover(member);
 else if (set?.startsWith("vue-switch."))
   await checkSwitch(set.slice("vue-switch.".length), member);
@@ -923,6 +967,8 @@ else {
     for (const value of values) await checkTag(key, value);
   }
   for (const mode of Object.keys(linkModes)) await checkLink(mode);
+  for (const layout of ["default", "scrollable"])
+    await checkDropdownMenu(layout);
   for (const placement of popoverPlacements) await checkPopover(placement);
   for (const [key, values] of Object.entries(switchCases)) {
     for (const value of values) await checkSwitch(key, value);

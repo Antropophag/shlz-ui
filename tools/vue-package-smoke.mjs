@@ -333,6 +333,19 @@ h(ShlzButton, { variant, size, disabled: false, type: 'submit' }, () => 'Save');
 const focus = (handle: ButtonHandle) => handle.element?.focus(); void focus;
 // @ts-expect-error unsupported mode
 const invalid: ButtonVariant = 'loading'; void invalid;
+import { ShlzDropdownMenu, type DropdownMenuHandle, type DropdownMenuProps, type DropdownMenuItem, type DropdownMenuSlots } from '@shlz/vue';
+const commands: readonly DropdownMenuItem[] = [{id:'edit',label:'Edit',current:true},{id:'delete',label:'Delete',disabled:true}];
+const dropdown: DropdownMenuProps = {label:'Actions',items:commands,onCommand:id=>id.toUpperCase(),class:'orders'};
+const dropdownHandle = ref<DropdownMenuHandle | null>(null);
+const dropdownSlots = {item:({item})=>h('span',item.label)} satisfies DropdownMenuSlots;
+h(ShlzDropdownMenu,{...dropdown,ref:dropdownHandle},dropdownSlots);
+dropdownHandle.value?.trigger?.focus(); dropdownHandle.value?.menu?.getAttribute('role');
+// @ts-expect-error a named trigger is required
+h(ShlzDropdownMenu,{items:commands});
+// @ts-expect-error command identities must be strings
+h(ShlzDropdownMenu,{label:'Actions',items:[{id:1,label:'Edit'}]});
+// @ts-expect-error command payloads are string ids
+h(ShlzDropdownMenu,{label:'Actions',items:commands,onCommand:(id:number)=>void id});
 import { ShlzPopover, type PopoverHandle, type PopoverPlacement, type PopoverProps, type PopoverSlots, type PopoverTriggerAttrs } from '@shlz/vue';
 const placements: PopoverPlacement[] = ['top','top-start','top-end','right','right-start','right-end','bottom','bottom-start','bottom-end','left','left-start','left-end'];
 const triggerAttrs: PopoverTriggerAttrs = { class:'shlz-button', 'aria-label':'Actions', onClick:()=>undefined };
@@ -387,7 +400,7 @@ void [ownedType, ownedExpanded, ownedControls, ownedMarker];
     String.raw`import assert from 'node:assert/strict';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
-import { ShlzButton, ShlzCheckbox, ShlzEmptyState, ShlzIcon, ShlzInput, ShlzPagination, ShlzPopover, ShlzStatus, ShlzTextarea, ShlzFileRow, ShlzTabs } from '@shlz/vue';
+import { ShlzButton, ShlzCheckbox, ShlzDropdownMenu, ShlzEmptyState, ShlzIcon, ShlzInput, ShlzPagination, ShlzPopover, ShlzStatus, ShlzTextarea, ShlzFileRow, ShlzTabs } from '@shlz/vue';
 const fields = () => renderToString(createSSRApp({render: () => ['first','second'].map(id => h(ShlzInput, {id,label:id,modelValue:'a&b',error:'Check', 'aria-describedby':'hint'}))}));
 const textareas = () => renderToString(createSSRApp({render: () => ['first','second'].map(id => h(ShlzTextarea, {id,label:id,modelValue:'a&b\nsecond',error:'Check', 'aria-describedby':'hint', maxlength:500}))}));
 const tabItems = [{id:'punctuation:/%',label:'Summary & status'},{id:'кириллица',label:'Доставка'},{id:'disabled',label:'Archive',disabled:true}];
@@ -569,6 +582,9 @@ assert.match(namedEmpty,/role="img"/); assert.match(namedEmpty,/aria-label="Empt
 const absentEmpty = await renderToString(createSSRApp({render:()=>h(ShlzEmptyState)}));
 assert.doesNotMatch(absentEmpty,/shlz-empty-state__(visual|title|description|actions)/);
 for (const modelValue of [false,true]) {
+  const menu = await renderToString(createSSRApp({render:()=>h(ShlzDropdownMenu,{label:'Actions',items:[{id:'edit',label:'Edit'}],disabled:modelValue})}));
+  assert.match(menu,/role="menuitem"/);
+  assert.equal(menu.includes(' disabled'),modelValue);
   const popover = await renderToString(createSSRApp({render:()=>h(ShlzPopover,{modelValue,panelId:'ssr-'+modelValue,role:'region'},{trigger:({expanded})=>'Expanded: '+expanded,default:({close})=>h('button',{onClick:close},'Close')})}));
   assert.match(popover,new RegExp('aria-controls="ssr-'+modelValue+'"'));
   assert.match(popover,new RegExp('aria-expanded="'+modelValue+'"'));

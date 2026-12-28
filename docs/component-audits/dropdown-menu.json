@@ -5,6 +5,7 @@
     "docs/components/dropdown-menu.md",
     "docs/components/dropdown-source.md"
   ],
+  "adapterEvidence": ["docs/component-audits/vue-dropdown-menu.json"],
   "implementation": ["packages/styles/components/dropdown.css"],
   "behavior": "packages/behaviors/src/dropdown.ts",
   "docs": "docs/components/dropdown-menu.md",

@@ -60,6 +60,13 @@ export {
   type TextareaHandle,
 } from "./textarea.js";
 export {
+  ShlzDropdownMenu,
+  type DropdownMenuHandle,
+  type DropdownMenuItem,
+  type DropdownMenuProps,
+  type DropdownMenuSlots,
+} from "./dropdown-menu.js";
+export {
   ShlzEmptyState,
   type EmptyStateHandle,
   type EmptyStateHeadingLevel,
