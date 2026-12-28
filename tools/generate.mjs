@@ -107,7 +107,32 @@ for (const alias of compatibilityAliases) {
   alias.colorMode = target.entry.currentColor ? "currentColor" : "multicolor";
 }
 const symbols = [];
-const symbolFromSvg = (name, svg) => {
+// At 16px / DPR 1 the authored 1.5 × 16/24 lands exactly on the
+// single-pixel hairline path (#135). The smallest tested offset restores
+// diagonal coverage and prevents double-weight dots in WebKit.
+// Scope by source variant so aliases match and standalone SVGs stay verbatim.
+const hairlineVariants = new Set([
+  "chevron-up",
+  "chevron-down",
+  "edit",
+  "link",
+  "link-interface-3",
+  "six-dot-grid",
+  "drag-handle",
+  "close-remove",
+  "close-interface-1",
+  "checkmark",
+  "check",
+  "arrow-up-md",
+  "arrow-down-md",
+  "arrow-left-md",
+  "arrow-right-md",
+  "arrow-up-interface-1",
+  "arrow-down-interface-1",
+  "arrow-left-interface-1",
+  "arrow-right-interface-1",
+]);
+const symbolFromSvg = (name, { svg, name: variant }) => {
   const root = svg.match(/<svg\b([^>]*)>/)?.[1] ?? "";
   const viewBox = root.match(/\bviewBox=["']([^"']+)["']/)?.[1] ?? "0 0 24 24";
   const presentationAttributes = [
@@ -133,6 +158,9 @@ const symbolFromSvg = (name, svg) => {
     })
     .join("");
   let body = svg.match(/<svg[^>]*>([\s\S]*?)<\/svg>/)?.[1] ?? "";
+  if (hairlineVariants.has(variant)) {
+    body = body.replaceAll('stroke-width="1.5"', 'stroke-width="1.501"');
+  }
   const prefix = `shlz-icon-${name}-`;
   const ids = [...body.matchAll(/\bid=["']([^"']+)["']/g)].map(
     (match) => match[1],
@@ -150,19 +178,18 @@ const symbolFromSvg = (name, svg) => {
   return `<symbol id="shlz-icon-${name}" viewBox="${viewBox}"${presentationAttributes}>${body}</symbol>`;
 };
 for (const entry of emittedVariants.values()) {
-  const { svg } = entry;
-  symbols.push(symbolFromSvg(entry.name, svg));
+  symbols.push(symbolFromSvg(entry.name, entry));
 }
 for (const entry of manifest.filter(
   ({ name, variants }) => !variants.some((variant) => variant.name === name),
 )) {
   const primary = entry.variants.find(({ primary }) => primary);
   const target = emittedVariants.get(primary.name);
-  symbols.push(symbolFromSvg(entry.name, target.svg));
+  symbols.push(symbolFromSvg(entry.name, target));
 }
 for (const alias of compatibilityAliases) {
   const target = emittedVariants.get(alias.variant);
-  symbols.push(symbolFromSvg(alias.alias, target.svg));
+  symbols.push(symbolFromSvg(alias.alias, target));
 }
 await writeFile(
   path.join(iconDist, "sprite.svg"),

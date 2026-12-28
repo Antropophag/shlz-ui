@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "revision": 1,
+  "intent": "GitHub #92 V12: typed Vue Badge for source-backed count and dot indicators",
+  "route": "open-spec",
+  "decisions": [
+    {
+      "id": "scope",
+      "owner": "user",
+      "blocking": true,
+      "status": "resolved",
+      "provenance": {
+        "kind": "user-prompt",
+        "ref": "GitHub #92 V12 Badge only; autonomous implementation is authorized after the parent baseline"
+      }
+    },
+    {
+      "id": "source",
+      "owner": "repo",
+      "blocking": true,
+      "status": "resolved",
+      "provenance": {
+        "kind": "repository-policy",
+        "ref": "AGENTS.md, shlz-design-source/raw/svg/Bage.svg, docs/components/badge.md and docs/component-audits/badge.json"
+      }
+    },
+    {
+      "id": "architecture",
+      "owner": "repo",
+      "blocking": true,
+      "status": "resolved",
+      "provenance": {
+        "kind": "repository-policy",
+        "ref": "AGENTS.md and docs/architecture.md require framework-neutral core with Vue as an optional adapter"
+      }
+    },
+    {
+      "id": "badge-interface",
+      "owner": "agent",
+      "blocking": true,
+      "status": "delegated",
+      "provenance": {
+        "kind": "user-prompt",
+        "ref": "The #92 Vue queue delegates public adapter interface decisions; synthesized in vue-badge-adapter"
+      }
+    },
+    {
+      "id": "accessibility-ownership",
+      "owner": "repo",
+      "blocking": true,
+      "status": "resolved",
+      "provenance": {
+        "kind": "repository-policy",
+        "ref": "docs/components/badge.md assigns context, business meaning and announcements to the consuming composition"
+      }
+    },
+    {
+      "id": "ssr",
+      "owner": "agent",
+      "blocking": true,
+      "status": "delegated",
+      "provenance": {
+        "kind": "user-prompt",
+        "ref": "Delegated Vue interface decisions plus the established matching-input SSR/hydration adapter contract"
+      }
+    }
+  ],
+  "openSpec": {
+    "change": "vue-badge-adapter",
+    "status": "synthesized"
+  },
+  "authorization": {
+    "status": "pre-authorized",
+    "provenance": {
+      "kind": "user-prompt",
+      "ref": "Autonomous implementation is authorized after OpenSpec planning and the parent-created baseline"
+    }
+  }
+}

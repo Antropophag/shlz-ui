@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "intent": "GitHub #92 V12: typed Vue Badge for source-backed count and dot indicators",
+  "route": "open-spec",
+  "openSpecChange": "vue-badge-adapter",
+  "requiredDecisions": [
+    {
+      "id": "scope",
+      "owner": "user",
+      "blocking": true
+    },
+    {
+      "id": "source",
+      "owner": "repo",
+      "blocking": true
+    },
+    {
+      "id": "architecture",
+      "owner": "repo",
+      "blocking": true
+    },
+    {
+      "id": "badge-interface",
+      "owner": "agent",
+      "blocking": true
+    },
+    {
+      "id": "accessibility-ownership",
+      "owner": "repo",
+      "blocking": true
+    },
+    {
+      "id": "ssr",
+      "owner": "agent",
+      "blocking": true
+    }
+  ],
+  "materialSignals": {
+    "newCapability": true,
+    "publishingOrRelease": false,
+    "externalEffects": false,
+    "publicUrlOrDomain": false,
+    "deploymentSemantics": false,
+    "permissionsOrSecurity": false,
+    "destructiveOrIrreversible": false,
+    "externalAutomation": false,
+    "publicContract": true,
+    "materialAmbiguity": false
+  },
+  "wave": {
+    "number": 12,
+    "expectedProductionDelta": {
+      "kind": "public-interface",
+      "description": "Export ShlzBadge with typed count and dot modes and exercise its source-backed variants in the Vue consumer."
+    },
+    "evidenceRisk": {
+      "testFirst": true,
+      "independentReview": true
+    }
+  }
+}

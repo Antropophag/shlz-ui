@@ -1,0 +1,44 @@
+{
+  "kind": "requirements",
+  "payload": {
+    "authorization": "pre-authorized",
+    "change": "vue-segment-adapter",
+    "decisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "source",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "architecture",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "segment-interface",
+        "owner": "agent",
+        "status": "delegated"
+      },
+      {
+        "blocking": true,
+        "id": "native-events-and-ssr",
+        "owner": "agent",
+        "status": "delegated"
+      }
+    ],
+    "intent": "Issue #92 V18: controlled native-radio Vue Segment adapter with source-backed sizes, icons and keyboard behavior",
+    "revision": 1
+  },
+  "routeDigest": "9c44442b06fab1da6d465d74456db78b37a1dbd7490a59d6482303c0d35ef050",
+  "version": 1,
+  "digest": "441b568c7b7b9b0ca406cf0628642c0473146caa5c6a3854a411e6358a127461"
+}

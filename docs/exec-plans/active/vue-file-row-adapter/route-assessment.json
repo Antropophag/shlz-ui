@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "intent": "Issue #92 V16: typed Vue File Row for file content, native primary navigation, and application-owned commands",
+  "route": "open-spec",
+  "openSpecChange": "vue-file-row-adapter",
+  "requiredDecisions": [
+    { "id": "scope", "owner": "user", "blocking": true },
+    { "id": "source", "owner": "repo", "blocking": true },
+    { "id": "architecture", "owner": "repo", "blocking": true },
+    { "id": "file-row-api", "owner": "agent", "blocking": true },
+    { "id": "command-ownership", "owner": "agent", "blocking": true },
+    { "id": "ssr", "owner": "agent", "blocking": true }
+  ],
+  "materialSignals": {
+    "newCapability": true,
+    "publishingOrRelease": false,
+    "externalEffects": false,
+    "publicUrlOrDomain": false,
+    "deploymentSemantics": false,
+    "permissionsOrSecurity": false,
+    "destructiveOrIrreversible": false,
+    "externalAutomation": false,
+    "publicContract": true,
+    "materialAmbiguity": false
+  },
+  "wave": {
+    "number": 16,
+    "expectedProductionDelta": {
+      "kind": "public-interface",
+      "description": "Export ShlzFileRow and exercise native primary navigation, reactive file content, and application-owned trailing commands in the Vue consumer."
+    },
+    "evidenceRisk": {
+      "testFirst": true,
+      "independentReview": true
+    }
+  }
+}

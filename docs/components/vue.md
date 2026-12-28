@@ -1,6 +1,6 @@
 # Vue adapter
 
-`@shlz/vue` is an optional, private, packable workspace. It exports `ShlzAvatar`, `ShlzButton`, `ShlzCheckbox`, `ShlzIcon`, `ShlzInput`, `ShlzLink`, `ShlzRadio`, `ShlzSwitch`, `ShlzTabs` and `ShlzTextarea`; the remaining adapters are tracked in [issue #92](https://github.com/Antropophag/shlz-ui/issues/92). It is not published to a registry. It supports Vue >=3.5.0 <3.6.0, verified with 3.5.42. No Nuxt module, auto-import integration or independent Nuxt verification is included.
+`@shlz/vue` is an optional, private, packable workspace. It exports `ShlzAvatar`, `ShlzBadge`, `ShlzButton`, `ShlzCheckbox`, `ShlzEmptyState`, `ShlzFileRow`, `ShlzIcon`, `ShlzInput`, `ShlzLink`, `ShlzRadio`, `ShlzSegment`, `ShlzStatus`, `ShlzSwitch`, `ShlzTabs`, `ShlzTag` and `ShlzTextarea`; the remaining unimplemented adapters are tracked in [issue #92](https://github.com/Antropophag/shlz-ui/issues/92). It is not published to a registry. It supports Vue >=3.5.0 <3.6.0, verified with 3.5.42. No Nuxt module, auto-import integration or independent Nuxt verification is included.
 
 ## Consumer setup
 
@@ -124,6 +124,29 @@ The parent owns validation, reset, persistence, counter display and any announce
 
 `AvatarProps` requires one `AvatarContent`: short `text` for kind `text`, or a consumer-owned `src` for `image` or `icon`. Pass a numeric size (24, 32 by default, 40 or 64). Omit `label` beside visible identification. Blank labels are decorative; otherwise the trimmed name is on the photo's alt or the text/icon root. The span accepts class, style, id and data attributes, not interaction handlers. Supply a separate control for actions and replace content yourself on load failure. See [Avatar](avatar.md).
 
+## ShlzBadge
+
+```vue
+<ShlzBadge content="8" />
+<ShlzBadge content="128" size="medium" tone="invert" label="128 unread" />
+<ShlzBadge kind="dot" tone="neutral" />
+```
+
+`ShlzBadge` is a static count-or-dot adapter. Count mode requires nonblank string `content`, accepts `small` (16px, default) or `medium` (23px), and accepts `blue` (default), `invert` or `neutral`. One trimmed Unicode code point uses compact geometry; longer content uses the source minimum width and may expand. Dot mode uses fixed 10px geometry and accepts only `blue` (default) or `neutral`.
+
+A nonblank count `label` replaces its accessible text with a trimmed `aria-label`. Otherwise the visible count participates in its parent composition. Dots are always empty and `aria-hidden`; adjacent application text owns their meaning. The root accepts class, style, id and data attributes, but filters listeners, roles, focus and live-region attributes. Compose it inside a native control when interaction is needed.
+
+The application owns count formatting, localization, caps, business meaning and announcements. The adapter provides no actions, animation, live region, formatter or Status mapping. See [Badge](badge.md).
+
+## ShlzTag
+
+```vue
+<ShlzTag>Новый заказ</ShlzTag>
+<ShlzTag variant="outlined">По гарантии</ShlzTag>
+```
+
+Import `ShlzTag` from `@shlz/vue` and provide concise visible text through the default slot. The optional `variant` is limited to `filled` (the default) and `outlined`. The adapter renders a non-interactive `.shlz-tag` span and preserves only id, class, style and data attributes. It does not support Person Tag, rich or interactive slot content, icons, removal, selection, semantic colors, disabled states, truncation, tooltips, navigation, controllers or action events. See [Tag](tag.md).
+
 ## ShlzLink
 
 ```vue
@@ -181,6 +204,34 @@ const delivery = ref<string | null>(null);
 
 Use a shared nonblank name and model per group, unique string values and nonblank labels. `null` or an unmatched string clears selection. The application owns the fieldset, legend, reset and validation. Native selection publishes one string from `change`; `input` and `change` listeners receive native events. Parent changes are silent. `RadioHandle.element` exposes the input. Class and style target the label; native form attributes and listeners target the input. See [Radio](radio.md) for native grouping and keyboard behavior.
 
+## ShlzSegment
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { ShlzSegment } from "@shlz/vue";
+const period = ref<string | null>("month");
+const options = [
+  { value: "month", label: "30 days" },
+  { value: "quarter", label: "90 days" },
+] as const;
+</script>
+
+<template>
+  <ShlzSegment
+    v-model="period"
+    label="Reporting period"
+    name="period"
+    :options="options"
+    required
+  />
+</template>
+```
+
+Supply a nonblank group `label` and `name`, a readonly non-empty option tuple with unique nonblank string values and visible labels, and a controlled string-or-null model. An unmatched model renders no checked option and emits no corrective update. Sizes are `small` (26px), `medium` (33px, default) and `large` (41px). Optional decorative icons require an `@shlz/icons` name and application-owned sprite URL.
+
+The adapter owns the fieldset, visually hidden legend and adjacent radio/label structure. Same-name native radios retain pointer, Space and Arrow-key behavior, mutual exclusion, required validity and form data. The application owns option data, selected value, persistence, submission and responsive placement. Group `disabled`, per-option `disabled`, `required` and explicit `form` are supported. Native `input` and `change` bubble from the fieldset, and `SegmentHandle.element` exposes that fieldset. Tabs, navigation, commands, multi-selection, equal-width layout and responsive overflow are outside this contract. See [Segment](segment.md).
+
 ## ShlzCheckbox
 
 ```vue
@@ -206,6 +257,58 @@ const accepted = ref(false);
 `ShlzCheckbox` requires a nonblank visible `label` and controlled boolean `v-model`. Native label activation, Space, `input`, `change` and form participation remain browser-owned; the adapter publishes the native checked boolean once from `change`. Parent replacements and application reset do not synthesize edit events. Class and style target the wrapping `label.shlz-choice`; native attributes and listeners target the checkbox. A `CheckboxHandle` exposes the native `element`.
 
 `size` is large (20px, default) or medium (16px). Set the independent `indeterminate` prop for mixed presentation; it updates the native DOM property after mount, does not alter `modelValue`, and is not a third submitted value. The application owns string `value`, grouping, validation, reset, parent/child aggregation and persistence. No array/set model, true/false-value mapping, tri-state model, validation row or switch semantics are included. See [Checkbox](checkbox.md) for the framework-neutral contract.
+
+## ShlzEmptyState
+
+```vue
+<ShlzEmptyState variant="fluid" :heading-level="3">
+  <template #visual><img src="/empty.svg" alt="" /></template>
+  <template #title>No results</template>
+  <template #description>Change the filters and try again.</template>
+  <template #actions><ShlzButton>Reset filters</ShlzButton></template>
+</ShlzEmptyState>
+```
+
+Import `ShlzEmptyState` from `@shlz/vue`. `variant` is `fluid` (default), `simple`, `customize`, or `basic`; `headingLevel` is 2 through 6 (default 2). The `visual`, `title`, `description`, and `actions` slots are optional, and an omitted or empty slot creates no wrapper. Native div attributes and listeners fall through to the root, while `EmptyStateHandle.element` exposes that root.
+
+Use `simple`, `customize`, and `basic` only with the corresponding short, source-backed compositions. Use `fluid` for application content that must accommodate narrow containers, localization, or long text. The adapter supplies no copy, illustration, action, visibility condition, loading/error/retry state, or announcement; the application owns all of them.
+
+Visual content is decorative by default. A trimmed nonblank `visualLabel` exposes the visual wrapper as one named image; in that mode, keep the slotted SVG or image itself decorative to avoid a duplicate accessible name. Put interactive controls in `actions`, not on the Empty State root. See [Empty State](empty-state.md) for the framework-neutral presentation contract.
+
+## ShlzFileRow
+
+```vue
+<script setup lang="ts">
+import { ShlzFileRow } from "@shlz/vue";
+const spriteUrl = "/assets/shlz-icons.svg";
+const remove = (id: string) => {
+  // The application owns the command and its effects.
+};
+</script>
+
+<template>
+  <ShlzFileRow
+    name="report.pdf"
+    href="/files/report.pdf"
+    meta="PDF · 2.4 MB"
+    :visual="{ kind: 'icon', name: 'file-pdf', spriteUrl }"
+    :actions="[
+      {
+        id: 'remove',
+        label: 'Remove report.pdf',
+        icon: { name: 'trash', spriteUrl },
+      },
+    ]"
+    @action="remove"
+  />
+</template>
+```
+
+`ShlzFileRow` requires a complete, nonblank `name`. A nonblank `href` makes only the filename a native anchor and passes through `target`, `rel` and `download`; an absent or blank destination renders non-focusable text. The row root remains inert. The optional `meta` is application-formatted text. A visual is either a decorative application image (`{ kind: "image", src }`) or decorative SHLZ icon (`{ kind: "icon", name, spriteUrl }`).
+
+Each ordered action requires a unique nonblank `id`, accessible `label` and icon. It renders as an independent native `type="button"` and emits `action(id, event)` once when enabled. The application owns removal, download, analytics and every other side effect. Individual actions may be disabled; there is no disabled-row, upload, progress, preview, fallback, file-type inference or whole-row activation API.
+
+A nonblank `error` selects the existing 73px error composition and describes the current filename element. Blank errors remove the message and association. The complete filename remains in the document and in `title` while CSS may ellipsize it. `FileRowHandle.element` exposes the current root and `FileRowHandle.primary` the current anchor or span. Matching SSR props preserve the server nodes during hydration. See [File Row](file-row.md) for the framework-neutral source-backed composition.
 
 ## ShlzIcon
 
@@ -236,10 +339,16 @@ Native attributes (`name`, `value`, `form`, `aria-*`, `data-*`, etc.), consumer 
 
 A component ref exposes `element` after mount. Type the ref as `ButtonHandle | null`; `handle?.element?.focus()` accesses the native button. The ref becomes null when the component is removed. No other imperative component API is promised.
 
+## Status
+
+Import `ShlzStatus` from `@shlz/vue` and provide required application-owned `text`. The optional `paint` is one of `blue` (default), `green`, `bright-green`, `source-blue`, `orange`, `purple`, `cyan`, `pink` or `neutral`. Paint names are presentation families, not business states; the application owns domain vocabulary, localization, mapping, transitions and any surrounding live announcement. `StatusHandle.element` exposes the native span for focus-independent inspection.
+
+The adapter renders one non-interactive `.shlz-status` span and forwards only `id`, `class`, `style` and `data-*` attributes. It does not forward roles, live-region attributes, keyboard focus or event listeners. Long text remains complete and nowrap under the existing 30px pill contract, so narrow owners must supply their own containment strategy. See [Status](status.md) for the framework-neutral contract.
+
 ## SSR and evidence
 
 Import and render with `createSSRApp` and `vue/server-renderer`; load CSS in the application browser entry. Use matching server/client props and slot content for hydration. Button and Icon render without browser globals and generate no IDs.
 
 The small consumer in `apps/vue-consumer/` is an executable form/lifecycle example. Run `npm run generate && npm run build:packages && node apps/vue-consumer/server.mjs`, then visit localhost port 4175. This is a local development/test server, not deployment infrastructure.
 
-`npm run test:vue` verifies packed consumption, TypeScript, independent server renders, hydration DOM identity, native events/forms, reactive state, mount/unmount, source paints, sizes and narrow content. Vue occurrences have separate manifests `docs/component-audits/vue-button.json`, `docs/component-audits/vue-checkbox.json`, `docs/component-audits/vue-icon.json`, `docs/component-audits/vue-input.json`, `docs/component-audits/vue-link.json`, `docs/component-audits/vue-radio.json`, `docs/component-audits/vue-switch.json`, `docs/component-audits/vue-tabs.json` and `docs/component-audits/vue-textarea.json` so existing Showcase census expectations remain scoped to their own surfaces. The parent Button manifest links that evidence; no manifest certifies another component.
+`npm run test:vue` verifies packed consumption, TypeScript, independent server renders, hydration DOM identity, native events/forms, reactive state, mount/unmount, source paints, sizes and narrow content. Vue occurrences have separate manifests `docs/component-audits/vue-avatar.json`, `docs/component-audits/vue-badge.json`, `docs/component-audits/vue-button.json`, `docs/component-audits/vue-checkbox.json`, `docs/component-audits/vue-empty-state.json`, `docs/component-audits/vue-file-row.json`, `docs/component-audits/vue-icon.json`, `docs/component-audits/vue-input.json`, `docs/component-audits/vue-link.json`, `docs/component-audits/vue-radio.json`, `docs/component-audits/vue-segment.json`, `docs/component-audits/vue-status.json`, `docs/component-audits/vue-switch.json`, `docs/component-audits/vue-tabs.json`, `docs/component-audits/vue-tag.json` and `docs/component-audits/vue-textarea.json` so existing Showcase census expectations remain scoped to their own surfaces. Parent component manifests link applicable evidence; no manifest certifies another component.
