@@ -25,6 +25,7 @@ window.serverSwitches = [
   ...document.querySelectorAll("input.shlz-switch__input"),
 ];
 window.serverRadios = [...document.querySelectorAll("input.shlz-radio")];
+window.serverSegments = [...document.querySelectorAll("fieldset.shlz-segment")];
 window.serverCheckboxes = [
   ...document.querySelectorAll("input.shlz-checkbox"),
 ].map((node) => ({ node, checked: node.checked }));
@@ -76,6 +77,7 @@ window.formNavigation = consumer.formNavigation;
 window.requestStatus = consumer.requestStatus;
 window.preferences = consumer.preferences;
 window.fileRows = consumer.fileRows;
+window.reportingPeriod = consumer.reportingPeriod;
 window.notificationSettings = consumer.notifications;
 window.emptyState = consumer.emptyState;
 window.consumerHydrated = true;

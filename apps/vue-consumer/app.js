@@ -8,6 +8,7 @@ import { DeliveryPreferences } from "./delivery.js";
 import { TagExamples } from "./tag.js";
 import { EmptyStateExamples } from "./empty-state.js";
 import { FileRowConsumer } from "./file-row.js";
+import { ReportingPeriod } from "./segment.js";
 import {
   ShlzButton,
   ShlzCheckbox,
@@ -56,6 +57,7 @@ export function createConsumer(iconSizeProbe = false) {
         const tags = ref(null);
         const emptyState = ref(null);
         const fileRows = ref(null);
+        const reportingPeriod = ref(null);
         expose({
           identities,
           badges,
@@ -66,6 +68,7 @@ export function createConsumer(iconSizeProbe = false) {
           tags,
           emptyState,
           fileRows,
+          reportingPeriod,
           setDraft: (value) => {
             draft.value = value;
           },
@@ -433,6 +436,7 @@ export function createConsumer(iconSizeProbe = false) {
               ),
               h(DeliveryPreferences, { ref: preferences }),
               h(FileRowConsumer, { ref: fileRows }),
+              h(ReportingPeriod, { ref: reportingPeriod }),
               h(NotificationSettings, { ref: notifications }),
               h(EmptyStateExamples, { ref: emptyState }),
             ],

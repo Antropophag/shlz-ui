@@ -32,6 +32,7 @@ const {
   ShlzLink,
   ShlzTag,
   ShlzRadio,
+  ShlzSegment,
   ShlzStatus,
   ShlzSwitch,
 } = await import(pathToFileURL(resolvedModule));
@@ -345,6 +346,82 @@ const checkRadio = async (key, value) => {
   assert.equal(/\schecked(?:[\s=>])/.test(html), props.modelValue === "mail");
   assert.equal(/\sdisabled(?:[\s=>])/.test(html), props.disabled);
 };
+const segmentCases = {
+  size: ["small", "medium", "large"],
+  selection: ["matched", "unknown", "empty"],
+  disabled: ["false", "true"],
+  optionDisabled: ["false", "true"],
+  required: ["false", "true"],
+  icon: ["absent", "present"],
+};
+const checkSegment = async (key, value) => {
+  assert.ok(ShlzSegment && segmentCases[key]?.includes(value));
+  const selection = { matched: "month", unknown: "missing", empty: null };
+  const withIcon = key === "icon" && value === "present";
+  const props = {
+    label: "Reporting period",
+    name: "period",
+    options: [
+      {
+        value: "month",
+        label: "30 days",
+        ...(withIcon
+          ? {
+              icon: {
+                name: "calendar-interface",
+                spriteUrl: "/sprite.svg",
+              },
+            }
+          : {}),
+      },
+      {
+        value: "quarter",
+        label: "90 days",
+        disabled: key === "optionDisabled" && value === "true",
+      },
+    ],
+    modelValue: key === "selection" ? selection[value] : "month",
+    size: key === "size" ? value : "medium",
+    disabled: key === "disabled" && value === "true",
+    required: key === "required" && value === "true",
+    form: "report-form",
+  };
+  const html = await renderToString(
+    createSSRApp({ render: () => h(ShlzSegment, props) }),
+  );
+  assert.match(html, /^<fieldset\b[^>]*shlz-segment/);
+  assert.match(
+    html,
+    /<legend\b[^>]*shlz-visually-hidden[^>]*>Reporting period/,
+  );
+  assert.equal((html.match(/type="radio"/g) ?? []).length, 2);
+  assert.equal((html.match(/name="period"/g) ?? []).length, 2);
+  assert.equal((html.match(/form="report-form"/g) ?? []).length, 3);
+  assert.equal(
+    (html.match(/\schecked(?:[\s=>])/g) ?? []).length,
+    props.modelValue === "month" ? 1 : 0,
+  );
+  assert.equal(html.includes("shlz-segment--sm"), props.size === "small");
+  assert.equal(html.includes("shlz-segment--lg"), props.size === "large");
+  assert.equal(
+    /^<fieldset\b[^>]*\sdisabled(?:[\s=>])/.test(html),
+    props.disabled,
+  );
+  assert.equal(
+    (html.match(/\srequired(?:[\s=>])/g) ?? []).length,
+    props.required ? 2 : 0,
+  );
+  assert.equal(
+    /value="quarter"[^>]*\sdisabled(?:[\s=>])/.test(html),
+    props.options[1].disabled,
+  );
+  assert.equal(html.includes("shlz-segment__icon"), withIcon);
+  assert.equal(html.includes('aria-hidden="true"'), withIcon);
+  assert.equal(
+    html.includes('href="/sprite.svg#shlz-icon-calendar-interface"'),
+    withIcon,
+  );
+};
 const checkboxCases = {
   size: ["large", "medium"],
   checked: ["false", "true"],
@@ -564,6 +641,8 @@ else if (set?.startsWith("vue-switch."))
   await checkSwitch(set.slice("vue-switch.".length), member);
 else if (set?.startsWith("vue-radio."))
   await checkRadio(set.slice("vue-radio.".length), member);
+else if (set?.startsWith("vue-segment."))
+  await checkSegment(set.slice("vue-segment.".length), member);
 else if (set?.startsWith("vue-checkbox."))
   await checkCheckbox(set.slice("vue-checkbox.".length), member);
 else if (set === "vue-icon.mode") await checkIcon(member);
@@ -597,6 +676,9 @@ else {
   }
   for (const [key, values] of Object.entries(radioCases)) {
     for (const value of values) await checkRadio(key, value);
+  }
+  for (const [key, values] of Object.entries(segmentCases)) {
+    for (const value of values) await checkSegment(key, value);
   }
   for (const [key, values] of Object.entries(checkboxCases)) {
     for (const value of values) await checkCheckbox(key, value);
