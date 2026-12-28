@@ -5,4 +5,4 @@
 
 ## 2. Validation
 
-- [ ] 2.1 Validate the contract and repository checks, then exercise the review CLI with independent Pi outcomes for the candidate and verify conformance and delivery.
+- [x] 2.1 Validate the contract and repository checks, then exercise the review CLI with independent Pi outcomes for the candidate and verify conformance and delivery.
