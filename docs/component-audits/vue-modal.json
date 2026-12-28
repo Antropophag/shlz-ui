@@ -8,6 +8,7 @@
   ],
   "implementation": [
     "packages/vue/src/modal.ts",
+    "packages/vue/src/internal/dialog-component.ts",
     "packages/styles/components/modal.css"
   ],
   "behavior": "packages/behaviors/src/modal.ts",

@@ -225,7 +225,7 @@ export async function registerDialogScenarios({
     await expect(launcher(page)).toBeFocused();
   });
   async function verifyLongContent(page, verifyLayout) {
-    await terms(page).click();
+    await terms(page).press("Enter");
     const selector = `#${idPrefix}terms-dialog`;
     const dialog = page.locator(`${selector}:modal`);
     const body = dialog.locator(`.shlz-${kind}__body`);
@@ -240,7 +240,18 @@ export async function registerDialogScenarios({
     ).toBe(true);
     expect(await dialog.locator("header").boundingBox()).toEqual(header);
     expect(await dialog.locator("footer").boundingBox()).toEqual(footer);
-    await dialog.getByText("Прочитано").click();
+    const done = dialog.getByRole("button", { name: "Прочитано" });
+    await page.keyboard.press("Tab");
+    await expect(done).toBeFocused();
+    await expect(done).toBeInViewport({ ratio: 1 });
+    await expect(done).toHaveCSS("outline-style", "solid");
+    await expect(done).toHaveCSS("outline-width", "1px");
+    for (const text of [body, done]) {
+      expect((await textContrastEvidence(text)).ratio).toBeGreaterThanOrEqual(
+        4.5,
+      );
+    }
+    await done.press("Space");
     await expect(page.locator(selector)).toBeHidden();
     await expect(terms(page)).toBeFocused();
   }

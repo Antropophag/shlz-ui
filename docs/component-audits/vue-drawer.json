@@ -8,6 +8,7 @@
   ],
   "implementation": [
     "packages/vue/src/drawer.ts",
+    "packages/vue/src/internal/dialog-component.ts",
     "packages/styles/components/drawer.css"
   ],
   "behavior": "packages/behaviors/src/drawer.ts",
