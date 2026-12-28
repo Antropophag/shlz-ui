@@ -1,0 +1,115 @@
+{
+  "component": "vue-empty-state",
+  "authoritativeSource": "shlz-design-source/raw/svg/UI Kit – Basic elements.zip",
+  "referenceSources": [
+    "docs/components/empty-state.md",
+    "openspec/changes/vue-empty-state-adapter/specs/adapters/vue-empty-state/spec.md"
+  ],
+  "implementation": [
+    "packages/vue/src/empty-state.ts",
+    "packages/styles/components/empty-state.css"
+  ],
+  "docs": "docs/components/vue.md",
+  "behavior": null,
+  "rootSelector": "[data-component-audit-id^='vue-empty-state-']",
+  "legacySelectors": [".shlz-empty-state"],
+  "diagnosticBoundaries": ["[inert]"],
+  "diagnosticOccurrenceCount": 0,
+  "occurrences": [
+    {
+      "id": "vue-empty-state-simple",
+      "kind": "executable-fixture"
+    },
+    {
+      "id": "vue-empty-state-customize",
+      "kind": "executable-fixture"
+    },
+    {
+      "id": "vue-empty-state-basic",
+      "kind": "executable-fixture"
+    },
+    {
+      "id": "vue-empty-state-results",
+      "kind": "live-consumer"
+    }
+  ],
+  "supportedSizes": [
+    "simple-220x67",
+    "customize-159x136.507",
+    "basic-167x262",
+    "fluid-composition"
+  ],
+  "supportedStates": [
+    "fluid",
+    "simple",
+    "customize",
+    "basic",
+    "decorative-visual",
+    "named-visual",
+    "optional-regions"
+  ],
+  "contentStress": [
+    "long-title",
+    "long-description",
+    "280px-container",
+    "200-percent-text",
+    "native-action"
+  ],
+  "sourceClaims": [
+    {
+      "classification": "source-fact",
+      "claim": "Empty/Simple node 76:6246 is 220x67, Empty/Customize node 58:8307 is 159x136.5073699951172, and Empty/Basic node 58:8366 is 167x262; all three ZIP entries are exported without extraction errors",
+      "evidence": "shlz-design-source/raw/svg/UI Kit – Basic elements.zip"
+    },
+    {
+      "classification": "repository-decision",
+      "claim": "Fluid named regions generalize the compositions without owning application empty-data state or actions",
+      "evidence": "openspec/changes/vue-empty-state-adapter/design.md"
+    },
+    {
+      "classification": "repository-decision",
+      "claim": "A present visual is decorative unless the consumer supplies a trimmed visualLabel",
+      "evidence": "openspec/changes/vue-empty-state-adapter/design.md"
+    }
+  ],
+  "browserTests": ["tools/playwright-vue/empty-state.spec.js"],
+  "visualSnapshots": [],
+  "evidence": {
+    "source-integrity": "pass: the authoritative ZIP was re-read directly; Simple, Customize and Basic entries match nodes 76:6246, 58:8307 and 58:8366 and report no extraction errors",
+    "structural-contract": "pass: the focused rerun reports packed Vue types, server-safe import, SSR and isolated requests passed, and the four Empty State browser cases passed",
+    "runtime-browser": "pass: the captured walk retained all four SSR roots, reactively replaced variant, heading, visual mode and optional description, and unmounted/remounted the live consumer without browser errors",
+    "accessibility": "pass: the captured walk proves h3/h4 semantics, decorative visual suppression, one trimmed named image, optional paragraph removal and visible native keyboard focus",
+    "focused-visual": "pass: the captured walk measured Simple 220x67, Customize 159x136.5 and Basic 167x262 with the expected region order; all three screenshots were visually inspected",
+    "consumer-integration": "pass: the captured walk proves one pointer activation, one keyboard activation, application-owned unmount and a connected remount",
+    "responsive-content-stress": "pass: at 320px and 200% root text, the visible consumer heading wraps, the fluid root measures 272px and full document scrollWidth is 320px"
+  },
+  "interactionEvidence": {
+    "types": {
+      "staticVisual": [
+        "pass: visually inspected captures and measured walk data cover Simple, Customize, Basic, fluid, reactive optional-region and narrow compositions"
+      ],
+      "realInteractionVisual": [
+        "not-applicable: Empty State owns no hover, focus, active or disabled visual state"
+      ],
+      "runtimeBehavior": [
+        "not-applicable: visibility and nested action activation are consumer and nested-component behavior"
+      ]
+    },
+    "materialStates": [],
+    "browserTest": "tools/playwright-vue/empty-state.spec.js",
+    "manualStateWalk": "pass: inspected 10 captures covering pointer active, keyboard focus, reactive named/optional, application hidden/remounted and all source variants; repeated full-page walk at 320px and 200% text after fixing heading overflow"
+  },
+  "observedCounts": {
+    "classifiedRoots": 4,
+    "liveConsumers": 1,
+    "fixtures": 3,
+    "unclassified": 0,
+    "inertDiagnostics": 0
+  },
+  "findings": [],
+  "acceptedDeviations": [],
+  "knownLimitations": [
+    "Application owns visibility, content, illustration descendants, announcements and nested actions.",
+    "Fixed source variants use canonical short content; long and narrow content is supported by the fluid composition."
+  ]
+}

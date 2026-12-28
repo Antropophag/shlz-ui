@@ -1,0 +1,6 @@
+#vue-tabs-consumer .shlz-tabs__list {
+  overflow-x: auto;
+
+  /* Reserve the 2px focus outline plus its 2px offset inside the scrollport. */
+  padding: var(--shlz-source-spacing-4);
+}

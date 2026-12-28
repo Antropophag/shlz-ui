@@ -84,6 +84,7 @@
     "tools/playwright/status-empty-contrast.spec.js-snapshots/empty-state-accessible-text-chromium-linux.png",
     "tools/playwright/status-empty-contrast.spec.js-snapshots/empty-state-accessible-stress-chromium-linux.png"
   ],
+  "adapterEvidence": ["docs/component-audits/vue-empty-state.json"],
   "evidence": {
     "source-integrity": "pass: three source variants and their distinct typography/geometry are checked against extracted source references",
     "structural-contract": "pass: all five roots are classified and optional visual/title/description/action regions remain composable",

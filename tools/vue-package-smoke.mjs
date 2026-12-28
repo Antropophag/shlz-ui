@@ -48,7 +48,22 @@ try {
   writeFileSync(
     path.join(dir, "consumer.ts"),
     String.raw`import { h, ref } from 'vue';
-import { ShlzCheckbox, ShlzIcon, ShlzInput, ShlzTextarea, type CheckboxProps, type CheckboxHandle, type InputProps, type InputHandle, type TextareaProps, type TextareaHandle } from '@shlz/vue';
+import { ShlzCheckbox, ShlzIcon, ShlzInput, ShlzStatus, ShlzTextarea, type CheckboxProps, type CheckboxHandle, type InputProps, type InputHandle, type StatusHandle, type StatusPaint, type StatusProps, type TextareaProps, type TextareaHandle, ShlzFileRow, type FileRowAction, type FileRowHandle, type FileRowProps, type FileRowVisual } from '@shlz/vue';
+import { ShlzEmptyState, type EmptyStateHandle, type EmptyStateHeadingLevel, type EmptyStateProps, type EmptyStateSlots, type EmptyStateVariant } from '@shlz/vue';
+const emptyVariants: EmptyStateVariant[] = ['fluid', 'simple', 'customize', 'basic'];
+const emptyLevels: EmptyStateHeadingLevel[] = [2, 3, 4, 5, 6];
+const emptyHandle = ref<EmptyStateHandle | null>(null); void emptyHandle;
+const readEmptyElement = (handle: EmptyStateHandle) => handle.element; void readEmptyElement;
+const emptyProps: EmptyStateProps = { id:'empty', class:'consumer', 'data-probe':'native-div-attribute', onClick:()=>undefined };
+const emptySlots: EmptyStateSlots = { visual:()=>[h('svg',{'aria-hidden':'true'})], title:()=>[h('span','No results')], description:()=>[h('span','Change filters')], actions:()=>[h('button',{type:'button'},'Reset')] };
+for (const emptyVariant of emptyVariants) for (const emptyLevel of emptyLevels) h(ShlzEmptyState,{...emptyProps,variant:emptyVariant,headingLevel:emptyLevel},{...emptySlots});
+h(ShlzEmptyState,{visualLabel:' Named visual '},{}); h(ShlzEmptyState,{},{});
+// @ts-expect-error unsupported variant is outside the closed set
+h(ShlzEmptyState,{variant:'compact'});
+// @ts-expect-error heading level 1 is outside the closed set
+h(ShlzEmptyState,{headingLevel:1});
+// @ts-expect-error default slot is not part of the public interface
+const unsupportedEmptySlots: EmptyStateSlots = {default:()=>[]}; void unsupportedEmptySlots;
 type Field = InstanceType<typeof ShlzInput>['$props'];
 const field: Field = { modelValue: 'draft', label: 'Draft', type: 'text', size: 'medium', name: 'draft', readonly: true, 'onUpdate:modelValue': value => value.trim(), onInput: event => event.preventDefault() };
 const typedField: InputProps = field; h(ShlzInput, typedField);
@@ -57,11 +72,69 @@ type Multiline = InstanceType<typeof ShlzTextarea>['$props'];
 const multiline: Multiline = { modelValue: 'first\nsecond', label: 'Comment', name: 'comment', maxlength: 500, wrap: 'soft', 'onUpdate:modelValue': value => value.trim(), onInput: event => event.preventDefault() };
 const typedMultiline: TextareaProps = multiline; h(ShlzTextarea, typedMultiline);
 const focusTextarea = (handle: TextareaHandle) => handle.element?.focus(); void focusTextarea;
+const fileVisual: FileRowVisual = {kind:'icon',name:'file-pdf',spriteUrl:'/icons.svg'};
+const fileActions: readonly FileRowAction[] = [{id:'remove',label:'Remove report.pdf',icon:{name:'trash',spriteUrl:'/icons.svg'}}];
+const fileRow: FileRowProps = {name:'report.pdf',href:'/report.pdf',meta:'PDF · 2.4 MB',visual:fileVisual,actions:fileActions,download:true,id:'attachment',class:'report',style:{maxWidth:'30rem'},'data-component-audit-id':'report-file','aria-describedby':'report-help'};
+// @ts-expect-error error owns the invalid state
+const invalidFileState: FileRowProps = {name:'report.pdf','aria-invalid':true}; void invalidFileState;
+h(ShlzFileRow,{...fileRow,onAction:(id:string,event:MouseEvent)=>[id,event.type]});
+declare const fileRowHandle: FileRowHandle;
+fileRowHandle.element?.focus(); fileRowHandle.primary?.focus();
+// @ts-expect-error name is required
+h(ShlzFileRow,{actions:fileActions});
+// @ts-expect-error visual kinds cannot carry fields from another branch
+const contradictoryFileVisual: FileRowVisual = {kind:'image',src:'/preview.png',name:'file-pdf'}; void contradictoryFileVisual;
+// @ts-expect-error actions require an accessible label
+const unnamedFileAction: FileRowAction = {id:'remove',icon:{name:'trash',spriteUrl:'/icons.svg'}}; void unnamedFileAction;
+// @ts-expect-error upload/progress is not adapter API
+const fileEngine: FileRowProps = {name:'report.pdf',progress:10}; void fileEngine;
+import { ShlzPagination, type PaginationDirection, type PaginationHandle, type PaginationItem, type PaginationNavigate, type PaginationPageValue, type PaginationProps } from '@shlz/vue';
+const paginationValue: PaginationPageValue = 'last'; void paginationValue;
+const paginationItems = [{kind:'page',value:1,href:'/results?page=1'},{kind:'ellipsis',key:'tail'},{kind:'page',value:'last',href:'/results?page=last',label:'Last page'}] as const satisfies readonly PaginationItem[];
+const paginationProps = {label:'Result pages',spriteUrl:'/icons.svg',current:1,items:paginationItems,previous:{href:null,unavailableLabel:'Previous unavailable'},next:{href:'/results?page=last',label:'Next page'}} satisfies PaginationProps;
+const paginationRoot = {...paginationProps, id:'pager', class:['results'], style:{margin:0}, 'data-section':'results'} satisfies PaginationProps;
+h(ShlzPagination, paginationRoot);
+// @ts-expect-error the nav name is owned by label
+const paginationNameOverride: PaginationProps = {...paginationProps, 'aria-label':'Override'}; void paginationNameOverride;
+const focusPagination = (handle: PaginationHandle) => handle.element?.focus(); void focusPagination;
+const observePagination = (payload: PaginationNavigate) => { payload.event.preventDefault(); if (payload.kind === 'page') String(payload.value); }; void observePagination;
+// @ts-expect-error totals and window generation are application-owned
+const paginationTotals: PaginationProps = {...paginationProps,totalPages:42}; void paginationTotals;
+// @ts-expect-error a landmark label is required
+const paginationNoLabel: PaginationProps = {...paginationProps,label:undefined}; void paginationNoLabel;
+// @ts-expect-error the application supplies the sprite URL
+const paginationNoSprite: PaginationProps = {...paginationProps,spriteUrl:undefined}; void paginationNoSprite;
+// @ts-expect-error a page destination is required
+const paginationMissingHref: PaginationItem = {kind:'page',value:2}; void paginationMissingHref;
+// @ts-expect-error an ellipsis needs a stable key
+const paginationMissingKey: PaginationItem = {kind:'ellipsis'}; void paginationMissingKey;
+// @ts-expect-error ellipses have no destination
+const paginationEllipsisHref: PaginationItem = {kind:'ellipsis',key:'tail',href:'/results'}; void paginationEllipsisHref;
+// @ts-expect-error unavailable directions cannot carry destinations
+const paginationUnavailableHref: PaginationDirection = {href:null,unavailableLabel:'Unavailable',label:'Previous'}; void paginationUnavailableHref;
+// @ts-expect-error available directions require an accessible label
+const paginationMissingLabel: PaginationDirection = {href:'/results?page=2'}; void paginationMissingLabel;
 import { ShlzRadio, type RadioProps, type RadioHandle } from '@shlz/vue';
+import { ShlzSegment, type SegmentProps, type SegmentOption, type SegmentIcon, type SegmentSize, type SegmentHandle } from '@shlz/vue';
 import { ShlzTooltip, type TooltipPlacement, type TooltipProps } from '@shlz/vue';
 import { ShlzSwitch, type SwitchProps, type SwitchHandle } from '@shlz/vue';
 import { ShlzLink, type LinkProps, type LinkHandle } from '@shlz/vue';
 import { ShlzAvatar, type AvatarContent, type AvatarProps } from '@shlz/vue';
+import { ShlzTag, type TagProps, type TagVariant } from '@shlz/vue';
+import { ShlzTabs, type TabsHandle, type TabsItem, type TabsProps, type TabsVariant } from '@shlz/vue';
+const tabItems = [{id:'summary',label:'Summary'},{id:'archive',label:'Archive',disabled:true}] as const satisfies readonly TabsItem[];
+const tabVariant: TabsVariant = 'boxed';
+const tabs: TabsProps = {items:tabItems,modelValue:'summary',ariaLabel:'Order sections',variant:tabVariant,id:'packed-tabs','data-probe':'types','onUpdate:modelValue': id => id.toUpperCase()};
+h(ShlzTabs, tabs, {tab:({item,selected}:{item:TabsItem;selected:boolean}) => item.label+':'+selected,default:({item,selected}:{item:TabsItem;selected:boolean}) => item.id+':'+selected});
+const focusTabs = (handle: TabsHandle) => handle.element?.focus(); void focusTabs;
+// @ts-expect-error ariaLabel is required
+h(ShlzTabs, {items:tabItems,modelValue:'summary'});
+// @ts-expect-error variant is a closed union
+h(ShlzTabs, {items:tabItems,modelValue:'summary',ariaLabel:'Tabs',variant:'card'});
+// @ts-expect-error emitted identities are strings
+h(ShlzTabs, {items:tabItems,modelValue:'summary',ariaLabel:'Tabs','onUpdate:modelValue':(id:number)=>id});
+// @ts-expect-error every item requires a label
+h(ShlzTabs, {items:[{id:'missing-label'}],modelValue:'missing-label',ariaLabel:'Tabs'});
 type Identity = InstanceType<typeof ShlzAvatar>['$props'];
 const initials: AvatarContent = {kind:'text',text:'АП'};
 const identity: Identity = {content:initials, label:'Анна Петрова',size:24};
@@ -74,6 +147,46 @@ const ambiguous: Identity = {content:{kind:'text',text:'A',src:'avatar.svg'}}; v
 const unsupported: Identity = {content:{kind:'badge'}}; void unsupported;
 // @ts-expect-error unsupported diameter
 const wrongDiameter: Identity = {...identity,size:48}; void wrongDiameter;
+import { ShlzBadge, type BadgeProps, type BadgeSize, type BadgeCountTone, type BadgeDotTone } from '@shlz/vue';
+void ShlzBadge;
+const badgeSizes: BadgeSize[] = ['small', 'medium'];
+const badgeCountTones: BadgeCountTone[] = ['blue', 'invert', 'neutral'];
+const badgeDotTones: BadgeDotTone[] = ['blue', 'neutral'];
+const badges: BadgeProps[] = [
+  {content:'1'},
+  ...badgeSizes.flatMap(size => badgeCountTones.map(tone => ({kind:'count' as const,content:'128',size,tone}))),
+  ...badgeDotTones.map(tone => ({kind:'dot' as const,tone})),
+]; void badges;
+// @ts-expect-error count content is required
+const badgeMissingCount: BadgeProps = {kind:'count'}; void badgeMissingCount;
+// @ts-expect-error dot rejects count content
+const badgeDotContent: BadgeProps = {kind:'dot',content:'1'}; void badgeDotContent;
+// @ts-expect-error dot rejects count size
+const badgeDotSize: BadgeProps = {kind:'dot',size:'small'}; void badgeDotSize;
+// @ts-expect-error dot rejects count-only invert paint
+const badgeDotInvert: BadgeProps = {kind:'dot',tone:'invert'}; void badgeDotInvert;
+// @ts-expect-error dot rejects a count label
+const badgeDotLabel: BadgeProps = {kind:'dot',label:'Unread'}; void badgeDotLabel;
+// @ts-expect-error count rejects unsupported size
+const badgeBadSize: BadgeProps = {content:'1',size:'large'}; void badgeBadSize;
+// @ts-expect-error count rejects unsupported tone
+const badgeBadTone: BadgeProps = {content:'1',tone:'green'}; void badgeBadTone;
+type Tag = InstanceType<typeof ShlzTag>['$props'];
+const tagVariant: TagVariant = 'outlined';
+const tag: Tag = { variant: tagVariant, id: 'packed-tag', class: 'consumer', style: 'vertical-align:middle', 'data-probe': 'safe' };
+const typedTag: TagProps = tag; h(ShlzTag, typedTag, () => 'По гарантии');
+// @ts-expect-error variants are limited to the source-backed pair
+const invalidTagVariant: Tag = { variant: 'selected' }; void invalidTagVariant;
+// @ts-expect-error Tag does not own interaction actions
+const interactiveTag: Tag = { onClick: () => undefined }; void interactiveTag;
+// @ts-expect-error generic Tag has no disabled state
+const disabledTag: Tag = { disabled: true }; void disabledTag;
+// @ts-expect-error generic Tag is text only
+const iconTag: Tag = { icon: 'search' }; void iconTag;
+// @ts-expect-error generic Tag does not expose removal
+const removableTag: Tag = { removable: true }; void removableTag;
+// @ts-expect-error generic Tag does not own selection
+const modelTag: Tag = { modelValue: true }; void modelTag;
 type Destination = InstanceType<typeof ShlzLink>['$props'];
 const destination: Destination = {href:'#preferences', rel:'noopener', target:'_self', onClick: e=>e.preventDefault()};
 const typedLink: LinkProps = destination; h(ShlzLink, typedLink, ()=>'Settings');
@@ -109,6 +222,23 @@ const booleanOption: Option = { ...option, modelValue:true }; void booleanOption
 const numberOption: Option = { ...option, value:1 }; void numberOption;
 // @ts-expect-error selection is owned by the model
 const checkedOption: Option = { ...option, checked:true }; void checkedOption;
+type Segment = InstanceType<typeof ShlzSegment>['$props'];
+const segmentOptions = [{ value:'month', label:'30 days', icon:{ name:'calendar-interface', spriteUrl:'/icons.svg' } }, { value:'quarter', label:'90 days', disabled:true }] as const satisfies readonly [SegmentOption, ...SegmentOption[]];
+const segment: Segment = { label:'Reporting period', name:'period', options:segmentOptions, modelValue:'month', size:'medium', required:true, form:'report-form', 'onUpdate:modelValue': value => value.trim(), onInput:event => event.preventDefault() };
+const typedSegment: SegmentProps = segment; h(ShlzSegment, typedSegment);
+const segmentIcon: SegmentIcon = segmentOptions[0].icon; void segmentIcon;
+const segmentSize: SegmentSize = 'large'; void segmentSize;
+const focusSegment = (handle: SegmentHandle) => handle.element?.focus(); void focusSegment;
+// @ts-expect-error a non-empty option tuple is required
+const emptySegment: Segment = { ...segment, options:[] }; void emptySegment;
+// @ts-expect-error only source-backed sizes are supported
+const wrongSegmentSize: Segment = { ...segment, size:'extra-large' }; void wrongSegmentSize;
+// @ts-expect-error every option requires a value
+const missingSegmentValue: Segment = { ...segment, options:[{label:'Missing'}] }; void missingSegmentValue;
+// @ts-expect-error every option requires a visible label
+const missingSegmentLabel: Segment = { ...segment, options:[{value:'missing'}] }; void missingSegmentLabel;
+// @ts-expect-error icons require both a name and sprite URL
+const incompleteSegmentIcon: Segment = { ...segment, options:[{value:'month',label:'Month',icon:{name:'calendar-interface'}}] }; void incompleteSegmentIcon;
 const tooltipPlacement: TooltipPlacement = 'bottom-start';
 const tooltipProps: TooltipProps = { content:'Сохранить изменения', placement:tooltipPlacement, openDelay:400, closeDelay:100, offset:8, multiline:false };
 h(ShlzTooltip, tooltipProps, { default: () => h('button', 'Native') });
@@ -154,6 +284,20 @@ h(ShlzIcon, search);
 const unknownIcon: IconProps = { name: 'not-an-shlz-icon', spriteUrl: '/icons.svg' }; void unknownIcon;
 // @ts-expect-error the application supplies the sprite URL
 const missingSprite: IconProps = { name: 'search' }; void missingSprite;
+type PublicStatus = InstanceType<typeof ShlzStatus>['$props'];
+const statusPaint: StatusPaint = 'bright-green';
+const status: PublicStatus = { text: 'Выполнено', paint: statusPaint };
+const typedStatus: StatusProps = status; h(ShlzStatus, typedStatus);
+h(ShlzStatus, { text: 'По умолчанию' });
+const statusRef = ref<InstanceType<typeof ShlzStatus> | null>(null);
+const statusElement: HTMLSpanElement | null | undefined = statusRef.value?.element; void statusElement;
+const inspectStatus = (handle: StatusHandle) => handle.element?.getBoundingClientRect(); void inspectStatus;
+// @ts-expect-error Status supports only the closed source-backed paint union.
+const unsupportedStatusPaint: PublicStatus = { text: 'Ошибка', paint: 'red' }; void unsupportedStatusPaint;
+// @ts-expect-error Status text is required and must be a string.
+const numericStatusText: PublicStatus = { text: 42 }; void numericStatusText;
+// @ts-expect-error Status text is required.
+const missingStatusText: PublicStatus = { paint: 'green' }; void missingStatusText;
 import { ShlzButton, type ButtonHandle, type ButtonVariant, type ButtonSize } from '@shlz/vue';
 const buttonRef = ref<InstanceType<typeof ShlzButton> | null>(null);
 const native: HTMLButtonElement | null | undefined = buttonRef.value?.element; void native;
@@ -202,9 +346,20 @@ const invalid: ButtonVariant = 'loading'; void invalid;
     String.raw`import assert from 'node:assert/strict';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
-import { ShlzButton, ShlzCheckbox, ShlzIcon, ShlzInput, ShlzTextarea } from '@shlz/vue';
+import { ShlzButton, ShlzCheckbox, ShlzEmptyState, ShlzIcon, ShlzInput, ShlzPagination, ShlzStatus, ShlzTextarea, ShlzFileRow, ShlzTabs } from '@shlz/vue';
 const fields = () => renderToString(createSSRApp({render: () => ['first','second'].map(id => h(ShlzInput, {id,label:id,modelValue:'a&b',error:'Check', 'aria-describedby':'hint'}))}));
 const textareas = () => renderToString(createSSRApp({render: () => ['first','second'].map(id => h(ShlzTextarea, {id,label:id,modelValue:'a&b\nsecond',error:'Check', 'aria-describedby':'hint', maxlength:500}))}));
+const tabItems = [{id:'punctuation:/%',label:'Summary & status'},{id:'кириллица',label:'Доставка'},{id:'disabled',label:'Archive',disabled:true}];
+const tabs = variant => renderToString(createSSRApp({render:()=>h(ShlzTabs,{items:tabItems,modelValue:'punctuation:/%',ariaLabel:'Order <sections>',variant},{tab:({item})=>h('strong',item.label),default:({item})=>h('p','Panel '+item.label)})}));
+for (const variant of ['underline','pill','boxed']) {
+  const first = await tabs(variant); const second = await tabs(variant);
+  assert.equal(first,second); assert.match(first,/role="tablist"/); assert.match(first,/aria-label="Order &lt;sections&gt;"/);
+  assert.equal((first.match(/role="tab"/g)??[]).length,3); assert.equal((first.match(/role="tabpanel"/g)??[]).length,3);
+  assert.equal((first.match(/aria-selected="true"/g)??[]).length,1); assert.doesNotMatch(first,/TabsController|data-shlz-tabs/);
+}
+const invalidTabs = [[[],'none','at least one item'],[[{id:'',label:'Blank id'}],'','nonblank id'],[[{id:'same',label:'One'},{id:'same',label:'Two'}],'same','duplicated'],[[{id:'blank',label:' '}],'blank','nonblank label'],[[{id:'off',label:'Off',disabled:true}],'off','enabled item'],[[{id:'one',label:'One'}],'missing','modelValue']];
+for (const [items,modelValue,message] of invalidTabs) await assert.rejects(renderToString(createSSRApp({render:()=>h(ShlzTabs,{items,modelValue,ariaLabel:'Invalid probe'})})), error => error instanceof TypeError && error.message.includes(message));
+const pagination = () => renderToString(createSSRApp({render: () => h(ShlzPagination,{label:'Result pages',spriteUrl:'/icons.svg',current:1,items:[{kind:'page',value:1,href:'/results?page=1'},{kind:'ellipsis',key:'tail'},{kind:'page',value:2,href:'/results?page=2'}],previous:{href:null,unavailableLabel:'Previous unavailable'},next:{href:'/results?page=2',label:'Next page'}})}));
 for (const label of ['', '   ']) {
   const warnings = [];
   const app = createSSRApp({render: () => h(ShlzInput, {label, modelValue:''})});
@@ -219,13 +374,51 @@ assert.equal(new Set(links).size, 2);
 for (const id of links) assert.ok(markup.includes('id="'+id+'"'));
 assert.match(markup, /value="a&amp;b"/);
 assert.match(markup, /aria-invalid="true"/);
-import { ShlzRadio, ShlzSwitch, ShlzLink, ShlzAvatar, ShlzTooltip } from '@shlz/vue';
+import { ShlzRadio, ShlzSwitch, ShlzLink, ShlzAvatar, ShlzBadge, ShlzTag, ShlzSegment, ShlzTooltip } from '@shlz/vue';
 const renderAvatar = (content,label) => renderToString(createSSRApp({render:()=>h(ShlzAvatar,{content,label,role:'button',tabindex:0})}));
 const marker = await renderAvatar({kind:'text',text:'A&B'},' Anna ');
 assert.match(marker,/shlz-avatar--32/); assert.match(marker,/aria-label="Anna"/); assert.match(marker,/A&amp;B/);
 assert.doesNotMatch(marker,/button|tabindex/);
 const portrait = await renderAvatar({kind:'image',src:'/photo.jpg'},'Anna');
 assert.match(portrait,/alt="Anna"/); assert.doesNotMatch(portrait,/aria-label/);
+const renderBadge = props => renderToString(createSSRApp({render:()=>h(ShlzBadge,{...props,role:'status',tabindex:0,'aria-live':'polite',onClick:()=>{}})}));
+const badgeWarnings = async props => {
+  const warnings = [];
+  const app = createSSRApp({render:()=>h(ShlzBadge,props)});
+  app.config.warnHandler = message => warnings.push(message);
+  await renderToString(app);
+  return warnings;
+};
+assert.match((await badgeWarnings({})).join(' '), /custom validator.*kind/);
+assert.match((await badgeWarnings({content:'   '})).join(' '), /custom validator.*content/);
+assert.deepEqual(await badgeWarnings({kind:'dot'}), []);
+for (const conflict of [{content:'7'}, {size:'medium'}, {label:'Unread'}, {tone:'invert'}]) {
+  const invalidDot = {kind:'dot', ...conflict};
+  assert.match((await badgeWarnings(invalidDot)).join(' '), /custom validator/);
+}
+const countBadge = await renderBadge({content:'128',size:'medium',tone:'invert',label:' 128 unread '});
+assert.match(countBadge,/^<span /); assert.match(countBadge,/shlz-badge--lg/); assert.match(countBadge,/shlz-badge--invert/); assert.match(countBadge,/aria-label="128 unread"/); assert.match(countBadge,/>128<\/span>$/);
+assert.doesNotMatch(countBadge,/role=|tabindex=|aria-live|onClick/);
+const dotBadge = await renderBadge({kind:'dot',tone:'neutral'});
+assert.match(dotBadge,/shlz-badge-dot--neutral/); assert.match(dotBadge,/aria-hidden="true"/); assert.match(dotBadge,/><\/span>$/);
+const packedBadgeVariants = ['small','medium'].flatMap(size => ['blue','invert','neutral'].flatMap(tone => ['8','128'].map(content => ({content,size,tone})))).concat([{kind:'dot',tone:'blue'},{kind:'dot',tone:'neutral'}]);
+const renderBadgeMatrix = () => renderToString(createSSRApp({render:()=>h('main',packedBadgeVariants.map(props=>h(ShlzBadge,props)))}));
+const packedBadgeMarkup = await renderBadgeMatrix();
+assert.equal(packedBadgeMarkup,await renderBadgeMatrix());
+assert.equal((packedBadgeMarkup.match(/class="shlz-badge(?: |")/g) ?? []).length,12);
+assert.equal(
+  (packedBadgeMarkup.match(/class="[^"]*\bshlz-badge-dot\b[^"]*"/g) ?? [])
+    .length,
+  2,
+);
+const renderTag = (props,label) => renderToString(createSSRApp({render:()=>h(ShlzTag,props,()=>label)}));
+const [filledTag,outlinedTag] = await Promise.all([
+  renderTag({id:'packed-tag',class:'consumer',style:'vertical-align:middle','data-probe':'safe',role:'button',tabindex:0,onClick:()=>undefined},'Новый заказ'),
+  renderTag({variant:'outlined'},'По гарантии'),
+]);
+assert.match(filledTag,/^<span /); assert.match(filledTag,/class="shlz-tag consumer"/); assert.match(filledTag,/id="packed-tag"/); assert.match(filledTag,/data-probe="safe"/);
+assert.doesNotMatch(filledTag,/role=|tabindex=|onclick|onClick/); assert.equal((filledTag.match(/Новый заказ/g) ?? []).length,1);
+assert.match(outlinedTag,/class="shlz-tag shlz-tag--outlined"/); assert.equal((outlinedTag.match(/По гарантии/g) ?? []).length,1);
 const renderLink = href => renderToString(createSSRApp({render:()=>h(ShlzLink,{href,rel:'noopener',target:'_self',tabindex:0,role:'button',disabled:true,'aria-disabled':'true'},()=> 'A & B')}));
 const [anchorMarkup,spanMarkup] = await Promise.all([renderLink('#draft'),renderLink(null)]);
 assert.doesNotMatch(anchorMarkup,/disabled|role=/);
@@ -243,6 +436,17 @@ assert.equal((chosen.match(/type="radio"/g) ?? []).length, 2);
 assert.equal((chosen.match(/checked/g) ?? []).length, 1);
 assert.match(chosen, /value="phone"[^>]*checked/);
 assert.doesNotMatch(empty, /checked/);
+const segment = modelValue => renderToString(createSSRApp({render: () => h(ShlzSegment,{label:'Reporting period',name:'period',modelValue,size:'small',required:true,form:'report-form',options:[{value:'month',label:'30 days',icon:{name:'calendar-interface',spriteUrl:'/icons.svg'}},{value:'quarter',label:'90 days',disabled:true}]})}));
+const [segmentChosen,segmentEmpty] = await Promise.all([segment('month'),segment(null)]);
+assert.match(segmentChosen, /^<fieldset[^>]*shlz-segment--sm/);
+assert.equal((segmentChosen.match(/type="radio"/g) ?? []).length, 2);
+assert.equal((segmentChosen.match(/checked/g) ?? []).length, 1);
+assert.equal((segmentChosen.match(/name="period"/g) ?? []).length, 2);
+assert.equal((segmentChosen.match(/required/g) ?? []).length, 2);
+assert.equal((segmentChosen.match(/form="report-form"/g) ?? []).length, 3);
+assert.match(segmentChosen, /aria-hidden="true"/);
+assert.match(segmentChosen, /href="\/icons.svg#shlz-icon-calendar-interface"/);
+assert.doesNotMatch(segmentEmpty, /checked/);
 const renderTooltip = () => renderToString(createSSRApp({render:()=>h(ShlzTooltip,{content:'A & B',placement:'bottom-start',openDelay:25,closeDelay:10,offset:12,multiline:true},{default:()=>h(ShlzButton,()=> 'Save')})}));
 const firstTooltip = await renderTooltip();
 const secondTooltip = await renderTooltip();
@@ -270,6 +474,21 @@ assert.match(textareaMarkup, /<textarea[^>]*maxlength="500"[^>]*>a&amp;b\nsecond
 const textareaLinks = [...textareaMarkup.matchAll(/aria-describedby="hint ([^"]+)"/g)].map(match => match[1]);
 assert.equal(new Set(textareaLinks).size, 2);
 for (const id of textareaLinks) assert.ok(textareaMarkup.includes('id="'+id+'"'));
+const renderFileRow = props => renderToString(createSSRApp({render:()=>h(ShlzFileRow,props)}));
+const linkedFile = await renderFileRow({name:'report.pdf',href:'/report.pdf',target:'_blank',rel:'noopener',download:true,meta:'PDF · 2.4 MB',visual:{kind:'icon',name:'file-pdf',spriteUrl:'/icons.svg'},actions:[{id:'remove',label:'Remove report.pdf',icon:{name:'trash',spriteUrl:'/icons.svg'}}],error:'Rejected'});
+assert.match(linkedFile,/^<div[^>]*shlz-file-row/); assert.match(linkedFile,/<a[^>]*href="\/report.pdf"[^>]*target="_blank"[^>]*rel="noopener"[^>]*download/);
+assert.match(linkedFile,/title="report.pdf"/); assert.match(linkedFile,/aria-invalid="true"/); assert.match(linkedFile,/aria-describedby=/); assert.match(linkedFile,/Rejected/);
+assert.equal((linkedFile.match(/type="button"/g) ?? []).length,1); assert.match(linkedFile,/aria-label="Remove report.pdf"/); assert.match(linkedFile,/aria-hidden="true"/);
+const readonlyFile = await renderFileRow({name:'notes.txt',href:'   '});
+assert.match(readonlyFile,/shlz-file-row__title/); assert.doesNotMatch(readonlyFile,/<a\b|href=|aria-invalid|aria-describedby/);
+const paginationMarkup = await pagination();
+assert.match(paginationMarkup,/^<nav[^>]*shlz-pagination/);
+assert.match(paginationMarkup,/aria-label="Result pages"/);
+assert.equal((paginationMarkup.match(/aria-current="page"/g) ?? []).length,1);
+assert.equal((paginationMarkup.match(/<a\b/g) ?? []).length,3);
+assert.match(paginationMarkup,/aria-disabled="true"/);
+assert.match(paginationMarkup,/shlz-pagination__item--ellipsis/);
+assert.match(paginationMarkup,/icons\.svg#shlz-icon-arrow-(left|right)-md/);
 const image = label => renderToString(createSSRApp({render: () => h(ShlzIcon, {name:'search',spriteUrl:'/icons.svg',label,role:'button',tabindex:0,'aria-labelledby':'wrong',viewBox:'wrong'})}));
 const [hidden, named] = await Promise.all([image('  '), image(' Search ')]);
 assert.match(hidden, /aria-hidden="true"/);
@@ -279,11 +498,28 @@ assert.match(named, /aria-label="Search"/);
 assert.doesNotMatch(named, /aria-hidden|wrong/);
 assert.ok(named.includes('href="/icons.svg#shlz-icon-search"'));
 assert.ok(named.includes('viewBox="0 0 24 24"'));
+const statusPaints = ['blue','green','bright-green','source-blue','orange','purple','cyan','pink','neutral'];
+const statusMarkup = await renderToString(createSSRApp({render:()=>h('main',statusPaints.map(paint=>h(ShlzStatus,{text:paint === 'blue' ? '<По умолчанию>' : paint,...(paint === 'blue' ? {} : {paint}),id:'status-'+paint,class:'packed-consumer',role:'status','aria-live':'polite',tabindex:0,onClick:()=>{},'data-packed':paint})))}));
+assert.equal((statusMarkup.match(/class="shlz-status/g) ?? []).length,9);
+assert.match(statusMarkup,/&lt;По умолчанию&gt;/);
+assert.match(statusMarkup,/class="shlz-status packed-consumer"/);
+for (const paint of statusPaints.slice(1)) assert.match(statusMarkup,new RegExp('shlz-status--'+paint));
+for (const forwarded of ['id="status-blue"','data-packed="blue"']) assert.match(statusMarkup,new RegExp(forwarded));
+for (const filtered of [' role=',' aria-live=',' tabindex=',' onClick=']) assert.doesNotMatch(statusMarkup,new RegExp(filtered));
 assert.equal(typeof window, 'undefined'); assert.equal(typeof document, 'undefined');
 const render = (label, props={}) => renderToString(createSSRApp({render: () => h(ShlzButton, props, () => label)}));
 const [a,b] = await Promise.all([render('First'), render('Second', {variant:'primary',size:'sm',disabled:true,'aria-label':'Save',class:'custom'})]);
 assert.match(a, /type="button"/); assert.match(a, />First<\/button>/); assert.ok(!a.includes('Second'));
 assert.match(b, /disabled/); assert.match(b, /shlz-button--primary/); assert.match(b, /shlz-button--sm/); assert.match(b, /custom/); assert.match(b, /aria-label="Save"/); assert.ok(!b.includes('First'));
+for (const variant of ['fluid','simple','customize','basic']) for (const headingLevel of [2,3,4,5,6]) {
+  const html = await renderToString(createSSRApp({render:()=>h(ShlzEmptyState,{variant,headingLevel,'data-native':'forwarded'},{visual:()=>h('svg',{'aria-hidden':'true'}),title:()=> 'No results',description:()=> 'Change filters',actions:()=>h('button',{type:'button'},'Reset')})}));
+  assert.match(html,new RegExp('<h'+headingLevel+'[^>]*>No results</h'+headingLevel+'>')); assert.match(html,/data-native="forwarded"/); assert.match(html,/shlz-empty-state__description/); assert.match(html,/shlz-empty-state__actions/);
+  if (variant === 'fluid') assert.doesNotMatch(html,/shlz-empty-state--/); else assert.match(html,new RegExp('shlz-empty-state--'+variant));
+}
+const namedEmpty = await renderToString(createSSRApp({render:()=>h(ShlzEmptyState,{visualLabel:'  Empty archive  '},{visual:()=>h('svg',{'aria-hidden':'true'}),title:()=>[],description:()=>[],actions:()=>[]})}));
+assert.match(namedEmpty,/role="img"/); assert.match(namedEmpty,/aria-label="Empty archive"/); assert.doesNotMatch(namedEmpty,/shlz-empty-state__(title|description|actions)/);
+const absentEmpty = await renderToString(createSSRApp({render:()=>h(ShlzEmptyState)}));
+assert.doesNotMatch(absentEmpty,/shlz-empty-state__(visual|title|description|actions)/);
 console.log('Packed Vue consumer: types, server-safe import, SSR and isolated requests passed');
 `,
   );
