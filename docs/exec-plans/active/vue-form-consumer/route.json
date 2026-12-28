@@ -1,0 +1,74 @@
+{
+  "kind": "route",
+  "payload": {
+    "intent": "Issue #92 V31: Vue application form with native submit/reset, reactive options and conditional fields",
+    "material": [
+      "newCapability"
+    ],
+    "materialSignals": {
+      "deploymentSemantics": false,
+      "destructiveOrIrreversible": false,
+      "externalAutomation": false,
+      "externalEffects": false,
+      "materialAmbiguity": false,
+      "newCapability": true,
+      "permissionsOrSecurity": false,
+      "publicContract": false,
+      "publicUrlOrDomain": false,
+      "publishingOrRelease": false
+    },
+    "openSpecChange": "vue-form-consumer",
+    "requiredDecisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user"
+      },
+      {
+        "blocking": true,
+        "id": "source",
+        "owner": "repo"
+      },
+      {
+        "blocking": true,
+        "id": "architecture",
+        "owner": "repo"
+      },
+      {
+        "blocking": true,
+        "id": "form-composition",
+        "owner": "agent"
+      },
+      {
+        "blocking": true,
+        "id": "command-ownership",
+        "owner": "agent"
+      },
+      {
+        "blocking": true,
+        "id": "ssr",
+        "owner": "agent"
+      }
+    ],
+    "route": "open-spec",
+    "unknown": [],
+    "wave": {
+      "evidenceKind": null,
+      "evidenceRisk": {
+        "independentReview": true,
+        "testFirst": true
+      },
+      "executionPath": "product",
+      "expectedProductionDelta": {
+        "description": "Issue #92 V31: Vue application form with native submit/reset, reactive options and conditional fields",
+        "kind": "consumer"
+      },
+      "heavyExecution": true,
+      "number": 31,
+      "roadmapAdvance": true,
+      "workKind": "product"
+    }
+  },
+  "version": 1,
+  "digest": "aea0c5b958df9cd3ea563caf1242e0e20bf879b3622f523805981f6ead0b7547"
+}

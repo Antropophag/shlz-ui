@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "revision": 1,
+  "intent": "Issue #92 V31: Vue application form with native submit/reset, reactive options and conditional fields",
+  "route": "open-spec",
+  "openSpec": {
+    "change": "vue-form-consumer",
+    "status": "synthesized"
+  },
+  "authorization": {
+    "status": "pre-authorized"
+  },
+  "decisions": [
+    {
+      "blocking": true,
+      "id": "scope",
+      "owner": "user",
+      "status": "resolved"
+    },
+    {
+      "blocking": true,
+      "id": "source",
+      "owner": "repo",
+      "status": "resolved"
+    },
+    {
+      "blocking": true,
+      "id": "architecture",
+      "owner": "repo",
+      "status": "resolved"
+    },
+    {
+      "blocking": true,
+      "id": "form-composition",
+      "owner": "agent",
+      "status": "delegated"
+    },
+    {
+      "blocking": true,
+      "id": "command-ownership",
+      "owner": "agent",
+      "status": "delegated"
+    },
+    {
+      "blocking": true,
+      "id": "ssr",
+      "owner": "agent",
+      "status": "delegated"
+    }
+  ]
+}
