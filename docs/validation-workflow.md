@@ -11,6 +11,10 @@ Material and review-risky work has two independent outcomes:
 
 Both review outcomes bind the same contract digest and candidate but use distinct runtime identities. Neither axis substitutes for the other.
 
+For Pi, run each axis in a fresh session with `pi --print --mode json --no-session`. After successful completion, use the `session` event's `id` as `runtimeId` and `pi-jsonl` as `runtimeSource`. Record `pass` only for an explicit passing final report. Keep raw logs local. The harness validates the supplied fields, not the underlying logs.
+
+Existing `codex-exec-jsonl` reports retain their original source. Both axes require nonempty string IDs without surrounding whitespace. Reusing an ID fails even across different sources.
+
 When the current delta marks state-machine, persistence, or subprocess failure invariants, run a purpose-built executable fixture against the candidate and a known-bad adapter. `failure-proof` passes only when every marked invariant discriminates candidate PASS from known-bad FAIL and matches the current contract/head.
 
 After remediation, recreate every receipt whose candidate, contract, oracle, or validation closure changed. Finish with route conformance and delivery validation from the immutable execution baseline.

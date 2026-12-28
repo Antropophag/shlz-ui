@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "fix/pi-review-receipts",
+    "commit": "3554bf8c2d29ac552a60762342f8ddae2e76bb17",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "fix/pi-review-receipts",
+      "headRefOid": "3554bf8c2d29ac552a60762342f8ddae2e76bb17",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/141"
+    },
+    "repository": {
+      "checkoutDigest": "beef806d2d7e62ae85022115d0825ef0b008677ef9272ca7379df6aaee425e93",
+      "digest": "514a234be62c044ac5df128d1644933c604bb0c615ead4a5e3768e670af0258a",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/fix/pi-review-receipts"
+  },
+  "requirementsDigest": "06c552dce6a45981c11716c2f7ff038dbf46c22298bf6eeeda33b641fb32996a",
+  "routeDigest": "d2640745d43543900b3c83b88f12d214a1865bfabff9083be86ab6407dc4d3ea",
+  "version": 1,
+  "digest": "2a583fcfcabe92d0137d4647594f2d1d72a796fcde566909c3026186e4468b54"
+}

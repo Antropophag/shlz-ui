@@ -932,14 +932,18 @@ export function assertIsolatedExecutionAllowed(dependencies) {
     "bounded evidence must execute inline",
   );
 }
+const reviewSources = new Set(["pi-jsonl", "codex-exec-jsonl"]);
+
 export function review({ contractReceipt, candidateHead, standards, spec }) {
   verify(contractReceipt, "contract");
   assert(sha.test(candidateHead), "invalid candidate head");
   for (const [axis, value] of Object.entries({ standards, spec }))
     assert(
       value?.outcome === "pass" &&
-        value.runtimeId &&
-        value.runtimeSource === "codex-exec-jsonl" &&
+        reviewSources.has(value.runtimeSource) &&
+        typeof value.runtimeId === "string" &&
+        value.runtimeId.length > 0 &&
+        value.runtimeId === value.runtimeId.trim() &&
         value.candidateHead === candidateHead &&
         value.contractDigest === contractReceipt.payload.contractDigest,
       `${axis} review is incomplete or stale`,
