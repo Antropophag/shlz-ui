@@ -41,6 +41,12 @@ export async function registerDialogScenarios({
     page,
   }) => {
     await expectClassifiedComponentOccurrences(page, manifest);
+    // Each native dialog must belong to exactly one audited family.
+    await expect(
+      page.locator(
+        'dialog:not([data-shlz-modal][data-component-audit-id^="vue-modal-"], [data-shlz-drawer][data-component-audit-id^="vue-drawer-"]), dialog[data-shlz-modal][data-shlz-drawer]',
+      ),
+    ).toHaveCount(0);
     const errors = collectHydrationErrors(page);
     for (const initial of [false, true]) {
       if (initial) {

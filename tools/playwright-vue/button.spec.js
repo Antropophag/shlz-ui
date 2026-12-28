@@ -100,7 +100,14 @@ test("classified occurrences, source sizes, icons and narrow content", async ({
   page,
 }) => {
   const inventory = await expectClassifiedComponentOccurrences(page, manifest);
-  console.log("Vue Button observed census", JSON.stringify(inventory));
+  const buttons = page.locator(manifest.legacySelectors.join(","));
+  expect({
+    buttons: await buttons.count(),
+    classifiedRoots: inventory.occurrences.length,
+    unclassified: inventory.unclassifiedLegacy.length,
+    inertDiagnostics: inventory.diagnosticLegacy,
+    iconChildren: await buttons.locator(".shlz-button__icon").count(),
+  }).toEqual(manifest.observedCounts);
   for (const variant of ["neutral", "primary", "text"])
     for (const [size, height] of [
       ["md", 40],
