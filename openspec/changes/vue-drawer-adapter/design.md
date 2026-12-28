@@ -1,6 +1,6 @@
 ## Context
 
-`Drawer.svg` contains one standalone 420×900 right-side surface with zero variants. Its source header is 64px, inline inset 24px, close control 32px and footer 72px. The existing responsive CSS preserves that width on desktop and fits the viewport below 420px; arbitrary slot content scrolls in the body. Non-modal and alternate-edge placements are not established (`docs/components/drawer.md`). Native semantics, focus and conservative backdrop behavior are repository decisions (ADR 0007).
+`Drawer.svg` contains one standalone 420×900 surface with four rounded corners and zero variants. Its source header is 64px, inline inset 24px, close control 32px and footer 72px. Right attachment, zero right-edge radii and modal behavior are repository decisions. The existing responsive CSS preserves the source width on desktop and fits the viewport below 420px; arbitrary slot content scrolls in the body. Non-modal and alternate-edge placements are not established (`docs/components/drawer.md`). Native semantics, focus and conservative backdrop behavior are repository decisions (ADR 0007).
 
 ## Goals / Non-Goals
 

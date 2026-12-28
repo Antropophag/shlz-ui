@@ -71,6 +71,7 @@ export const DrawerExperience = defineComponent({
               "data-component-audit-id": "vue-drawer-order-consumer",
               "data-note": settings.value.note,
               modelValue: open.value,
+              "aria-modal": "false",
               "onUpdate:modelValue": update,
               onCancel: (event) => {
                 events.push("cancel");

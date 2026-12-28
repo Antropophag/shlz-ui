@@ -369,7 +369,9 @@ drawerRef.value?.dialog?.matches(':modal');
 h(ShlzDrawer, {title:'Filters'});
 // @ts-expect-error the raw native open attribute is reserved
 const rawDrawerOpen: DrawerProps = {...drawerProps, open:true};
-void rawDrawerOpen;
+// @ts-expect-error native modal semantics are adapter-owned
+const rawDrawerModal: DrawerProps = {...drawerProps, 'aria-modal':'false'};
+void [rawDrawerOpen, rawDrawerModal];
 import { ShlzDropdownMenu, type DropdownMenuHandle, type DropdownMenuProps, type DropdownMenuItem, type DropdownMenuSlots } from '@shlz/vue';
 const commands: readonly DropdownMenuItem[] = [{id:'edit',label:'Edit',current:true},{id:'delete',label:'Delete',disabled:true}];
 const dropdown: DropdownMenuProps = {label:'Actions',items:commands,onCommand:id=>id.toUpperCase(),class:'orders'};

@@ -40,7 +40,7 @@
   "sourceClaims": [
     {
       "classification": "source-fact",
-      "claim": "Drawer.svg contains one standalone 420×900 right-side surface with zero variants, a 64px header, 32px close control and 72px footer.",
+      "claim": "Drawer.svg contains one standalone 420×900 surface with four rounded corners and zero variants, a 64px header, 32px close control and 72px footer.",
       "evidence": "shlz-design-source/raw/svg/Drawer.svg"
     },
     {

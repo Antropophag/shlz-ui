@@ -49,7 +49,7 @@ export interface DrawerSlots {
 }
 
 const reserved =
-  /^[.^]?(?:open|closedby|role|aria-?(?:label|labelledby|drawer|hidden)|hidden|inert|data-shlz-drawer(?:-.*)?|innerHTML|textContent)$/i;
+  /^[.^]?(?:open|closedby|role|aria-?(?:label|labelledby|modal|hidden)|hidden|inert|data-shlz-drawer(?:-.*)?|innerHTML|textContent)$/i;
 
 const DrawerImplementation = defineComponent({
   name: "ShlzDrawer",
