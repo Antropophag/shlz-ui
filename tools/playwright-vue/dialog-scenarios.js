@@ -218,15 +218,14 @@ export async function registerDialogScenarios({
     await check(page, false, { events: [false, "close:"] });
     await expect(launcher(page)).toBeFocused();
   });
-  return async function verifyNarrowLayout({ page }) {
-    await page.setViewportSize({ width: 320, height: 480 });
+  async function verifyLongContent(page, verifyLayout) {
     await terms(page).click();
     const selector = `#${idPrefix}terms-dialog`;
     const dialog = page.locator(`${selector}:modal`);
     const body = dialog.locator(`.shlz-${kind}__body`);
     const header = await dialog.locator("header").boundingBox();
     const footer = await dialog.locator("footer").boundingBox();
-    await narrow(dialog, header, footer);
+    await verifyLayout(dialog, header, footer);
     expect(
       await body.evaluate((node) => {
         node.scrollTop = node.scrollHeight;
@@ -238,5 +237,18 @@ export async function registerDialogScenarios({
     await dialog.getByText("Прочитано").click();
     await expect(page.locator(selector)).toBeHidden();
     await expect(terms(page)).toBeFocused();
+  }
+  if (kind === "drawer") {
+    test("desktop Drawer scrolls long content between fixed regions", async ({
+      page,
+    }) => {
+      await verifyLongContent(page, (dialog) =>
+        geometry(dialog, dialog.locator(".shlz-drawer__surface")),
+      );
+    });
+  }
+  return async function verifyNarrowLayout({ page }) {
+    await page.setViewportSize({ width: 320, height: 480 });
+    await verifyLongContent(page, narrow);
   };
 }

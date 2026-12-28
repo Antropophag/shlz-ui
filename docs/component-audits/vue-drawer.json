@@ -54,16 +54,16 @@
   "evidence": {
     "source-integrity": "pass: inspected Drawer.svg directly; the standalone 420×900 surface remains unchanged",
     "structural-contract": "pass: packed types and server-only rendering for initial true and false, reserved attribute oracle and generated id isolation",
-    "runtime-browser": "pass: eight Chromium flows exercise hydration, controlled acceptance and refusal, native form return values, cancellation, marked and scoped dismissal, backdrop, rapid reopen and disposal",
+    "runtime-browser": "pass: nine Chromium flows exercise hydration, controlled acceptance and refusal, native form return values, cancellation, marked and scoped dismissal, backdrop, rapid reopen and disposal",
     "accessibility": "pass: named native drawer, autofocus, inert background, keyboard navigation, preventable Escape and eligible versus disabled focus restoration",
     "focused-visual": "pass: real open surface is 420px wide, white with left 16px corners; 64px header, 24px inset, 32px close, 72px footer, focus-visible ring and active text contrast checked",
     "consumer-integration": "pass: order submission accepts one false request and close:send, updates the application and clears the native result on reopening",
-    "responsive-content-stress": "pass: at a 320×480 viewport the Drawer surface measures 320×480 at x=0, y=0; long Cyrillic body scrolls locally between stable header and footer"
+    "responsive-content-stress": "pass: at 1280×720 and 320×480 the long Cyrillic body scrolls locally between stable header and footer; the marked footer action closes the Drawer and restores focus"
   },
   "interactionEvidence": {
     "types": {
       "staticVisual": [
-        "Inspected desktop and narrow captures alongside the raw structure. Actual height follows slot content rather than the gallery specimen."
+        "Inspected desktop and narrow captures alongside the raw structure. The right-aligned surface fills the dynamic viewport height (100dvh), measuring 420×720 at 1280×720 and 320×480 at 320×480."
       ],
       "realInteractionVisual": [
         "Enter opens the 420px structured surface. Shift+Tab produces a solid 2px close outline, Escape restores visible launcher focus, and the narrow opened state keeps controls visible after scrolling."
