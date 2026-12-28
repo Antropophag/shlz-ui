@@ -273,4 +273,20 @@ test("custom labels stay accessibly named and long content survives 320px", asyn
   await expect(
     stress.getByRole("tabpanel", { name: "Подробные условия заказа" }),
   ).toBeVisible();
+  for (const scale of ["100%", "200%"]) {
+    await page.evaluate((size) => {
+      document.documentElement.style.fontSize = size;
+    }, scale);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(320);
+    const first = root.getByRole("tab").first();
+    const last = root.getByRole("tab").last();
+    await first.focus();
+    await first.press("End");
+    await expect(last).toBeFocused();
+    await expect(last).toBeInViewport();
+    await last.press("Home");
+    await expect(first).toBeInViewport();
+  }
 });

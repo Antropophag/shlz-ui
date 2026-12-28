@@ -11,7 +11,7 @@
 ## 3. Consumer and component evidence
 
 - [x] 3.1 Add one application-owned Vue consumer composition plus a bounded three-family fixture with stable audit ids and repeated mount/unmount controls; verify SSR hydration retains roots and a remount produces exactly one response per interaction.
-- [ ] 3.2 Add the independent `vue-tabs` audit manifest/occurrence guard and focused browser coverage for source geometry, real hover/focus/disabled paint, ARIA/focus behavior, custom slots, reactive content, 320px long-content stress, and observed occurrence counts; verify every applicable component-gate evidence level and manual state walk is recorded without changing the core Tabs verdict.
+- [x] 3.2 Add the independent `vue-tabs` audit manifest/occurrence guard and focused browser coverage for source geometry, real hover/focus/disabled paint, ARIA/focus behavior, custom slots, reactive content, 320px long-content stress, and observed occurrence counts; verify every applicable component-gate evidence level and manual state walk is recorded without changing the core Tabs verdict.
 
 ## 4. Validation and delivery
 

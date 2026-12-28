@@ -1,5 +1,6 @@
 import "@shlz/styles/shlz.css";
 import "@fontsource/golos-text/400.css";
+import "./tabs.css";
 import { createConsumer } from "./app.js";
 
 window.serverFields = [...document.querySelectorAll("input.shlz-input")].map(

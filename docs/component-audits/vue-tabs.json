@@ -57,11 +57,11 @@
   "evidence": {
     "source-integrity": "pass: original Tabs.svg was inspected read-only and the adapter adds no style values",
     "structural-contract": "pass: the packed consumer reported types, server-safe import, deterministic SSR, invalid-input rejection, and isolated requests passing",
-    "runtime-browser": "pass: the pre-integration Vue suite passed 43/43 tests, including seven Tabs cases for pointer, keyboard, reactive replacement, and remount behavior; the strengthened focused Tabs rerun then passed 7/7",
+    "runtime-browser": "pass: the integrated Vue suite passed 66/66 tests including seven Tabs cases; five framework-neutral Tabs checks passed",
     "accessibility": "pass: captured browser evidence verifies the named tablist, unique scoped tab/panel relationships, native disabled buttons, roving focus, and accessible custom labels",
     "focused-visual": "pass: the strengthened focused Tabs rerun passed 7/7 and verified 61px, 40px, and 39px geometry plus exact selected, real-hover, disabled, and focus-visible paint",
     "consumer-integration": "pass: the live controlled order consumer retained its hydrated root and a remount produced one response per click and keyboard move",
-    "responsive-content-stress": "pass with limitation: at 320px the 272px root stays within the viewport while its 429px tab row clips/overflows under the explicitly consumer-owned policy; relationships and selected panel remain correct"
+    "responsive-content-stress": "pass: the consumer scrolls the tab list locally. The 272px root ends at x=296 on a 320px viewport. Home/End reach both ends without page overflow at 100% and 200% root text"
   },
   "interactionEvidence": {
     "types": {
@@ -99,7 +99,7 @@
   "acceptedDeviations": [],
   "knownLimitations": [
     "Overflow, wrapping, routing, persistence, asynchronous data and lazy panel mounting remain consumer-owned.",
-    "The captured 320px fixture visibly overflows/clips its tab row; overflow and wrapping remain consumer-owned by contract."
+    "At 320px the boxed fixture initially shows only part of the list. Scroll or use the keyboard to reach the initially selected final tab. Its panel is visible without scrolling."
   ],
   "componentAuditStatus": "VERIFIED",
   "deliveryBoundary": "Component-specific VERIFIED evidence is complete; final change conformance, review, CI, and delivery are evaluated separately and do not alter this component audit verdict."
