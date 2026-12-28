@@ -20,7 +20,7 @@ const names = [
 ];
 const sizes = [16, 20, 24];
 
-for (const dpr of [1, 2]) {
+for (const dpr of [1, 1.25, 1.5, 2, 3]) {
   test.describe(`icon raster at ${dpr}x`, () => {
     test.use({ deviceScaleFactor: dpr });
     test("production sprite preserves small strokes", async ({
