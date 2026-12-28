@@ -20,6 +20,18 @@
     {
       "id": "button-vue-stress",
       "kind": "content-stress-fixture"
+    },
+    {
+      "id": "button-vue-empty-state-customize",
+      "kind": "executable-fixture"
+    },
+    {
+      "id": "button-vue-empty-state-basic",
+      "kind": "executable-fixture"
+    },
+    {
+      "id": "button-vue-empty-state-results",
+      "kind": "live-consumer"
     }
   ],
   "supportedSizes": ["large-40", "medium-32", "small-26"],

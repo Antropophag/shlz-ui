@@ -6,6 +6,7 @@ import { RequestStatus } from "./status.js";
 import { NotificationSettings } from "./notifications.js";
 import { DeliveryPreferences } from "./delivery.js";
 import { TagExamples } from "./tag.js";
+import { EmptyStateExamples } from "./empty-state.js";
 import {
   ShlzButton,
   ShlzCheckbox,
@@ -52,6 +53,7 @@ export function createConsumer(iconSizeProbe = false) {
         const notifications = ref(null);
         const preferences = ref(null);
         const tags = ref(null);
+        const emptyState = ref(null);
         expose({
           identities,
           badges,
@@ -60,6 +62,7 @@ export function createConsumer(iconSizeProbe = false) {
           notifications,
           preferences,
           tags,
+          emptyState,
           setDraft: (value) => {
             draft.value = value;
           },
@@ -108,7 +111,11 @@ export function createConsumer(iconSizeProbe = false) {
               style: "max-width:720px;margin:24px auto;padding:16px",
             },
             [
-              h("h1", "Vue form consumer"),
+              h(
+                "h1",
+                { style: { overflowWrap: "anywhere" } },
+                "Vue form consumer",
+              ),
               h(ProfileIdentities, { ref: identities }),
               h(TagExamples, { ref: tags }),
               h(FormNavigation, { ref: formNavigation }),
@@ -423,6 +430,7 @@ export function createConsumer(iconSizeProbe = false) {
               ),
               h(DeliveryPreferences, { ref: preferences }),
               h(NotificationSettings, { ref: notifications }),
+              h(EmptyStateExamples, { ref: emptyState }),
             ],
           );
       },

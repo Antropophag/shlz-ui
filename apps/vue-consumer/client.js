@@ -37,6 +37,9 @@ window.serverTextareas = [...document.querySelectorAll("textarea")].map(
 );
 window.serverIcons = [...document.querySelectorAll("svg.shlz-icon")];
 window.serverButton = document.querySelector("#reactive-button");
+window.serverEmptyStates = [
+  ...document.querySelectorAll("[data-component-audit-id^='vue-empty-state-']"),
+];
 const app = createConsumer(
   new globalThis.URL(window.location.href).searchParams.has("iconSizeProbe"),
 );
@@ -68,4 +71,5 @@ window.formNavigation = consumer.formNavigation;
 window.requestStatus = consumer.requestStatus;
 window.preferences = consumer.preferences;
 window.notificationSettings = consumer.notifications;
+window.emptyState = consumer.emptyState;
 window.consumerHydrated = true;

@@ -47,6 +47,21 @@ try {
     path.join(dir, "consumer.ts"),
     String.raw`import { h, ref } from 'vue';
 import { ShlzCheckbox, ShlzIcon, ShlzInput, ShlzStatus, ShlzTextarea, type CheckboxProps, type CheckboxHandle, type InputProps, type InputHandle, type StatusHandle, type StatusPaint, type StatusProps, type TextareaProps, type TextareaHandle } from '@shlz/vue';
+import { ShlzEmptyState, type EmptyStateHandle, type EmptyStateHeadingLevel, type EmptyStateProps, type EmptyStateSlots, type EmptyStateVariant } from '@shlz/vue';
+const emptyVariants: EmptyStateVariant[] = ['fluid', 'simple', 'customize', 'basic'];
+const emptyLevels: EmptyStateHeadingLevel[] = [2, 3, 4, 5, 6];
+const emptyHandle = ref<EmptyStateHandle | null>(null); void emptyHandle;
+const readEmptyElement = (handle: EmptyStateHandle) => handle.element; void readEmptyElement;
+const emptyProps: EmptyStateProps = { id:'empty', class:'consumer', 'data-probe':'native-div-attribute', onClick:()=>undefined };
+const emptySlots: EmptyStateSlots = { visual:()=>[h('svg',{'aria-hidden':'true'})], title:()=>[h('span','No results')], description:()=>[h('span','Change filters')], actions:()=>[h('button',{type:'button'},'Reset')] };
+for (const emptyVariant of emptyVariants) for (const emptyLevel of emptyLevels) h(ShlzEmptyState,{...emptyProps,variant:emptyVariant,headingLevel:emptyLevel},{...emptySlots});
+h(ShlzEmptyState,{visualLabel:' Named visual '},{}); h(ShlzEmptyState,{},{});
+// @ts-expect-error unsupported variant is outside the closed set
+h(ShlzEmptyState,{variant:'compact'});
+// @ts-expect-error heading level 1 is outside the closed set
+h(ShlzEmptyState,{headingLevel:1});
+// @ts-expect-error default slot is not part of the public interface
+const unsupportedEmptySlots: EmptyStateSlots = {default:()=>[]}; void unsupportedEmptySlots;
 type Field = InstanceType<typeof ShlzInput>['$props'];
 const field: Field = { modelValue: 'draft', label: 'Draft', type: 'text', size: 'medium', name: 'draft', readonly: true, 'onUpdate:modelValue': value => value.trim(), onInput: event => event.preventDefault() };
 const typedField: InputProps = field; h(ShlzInput, typedField);
@@ -244,7 +259,7 @@ const invalid: ButtonVariant = 'loading'; void invalid;
     String.raw`import assert from 'node:assert/strict';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
-import { ShlzButton, ShlzCheckbox, ShlzIcon, ShlzInput, ShlzStatus, ShlzTextarea } from '@shlz/vue';
+import { ShlzButton, ShlzCheckbox, ShlzEmptyState, ShlzIcon, ShlzInput, ShlzStatus, ShlzTextarea } from '@shlz/vue';
 const fields = () => renderToString(createSSRApp({render: () => ['first','second'].map(id => h(ShlzInput, {id,label:id,modelValue:'a&b',error:'Check', 'aria-describedby':'hint'}))}));
 const textareas = () => renderToString(createSSRApp({render: () => ['first','second'].map(id => h(ShlzTextarea, {id,label:id,modelValue:'a&b\nsecond',error:'Check', 'aria-describedby':'hint', maxlength:500}))}));
 for (const label of ['', '   ']) {
@@ -359,6 +374,15 @@ const render = (label, props={}) => renderToString(createSSRApp({render: () => h
 const [a,b] = await Promise.all([render('First'), render('Second', {variant:'primary',size:'sm',disabled:true,'aria-label':'Save',class:'custom'})]);
 assert.match(a, /type="button"/); assert.match(a, />First<\/button>/); assert.ok(!a.includes('Second'));
 assert.match(b, /disabled/); assert.match(b, /shlz-button--primary/); assert.match(b, /shlz-button--sm/); assert.match(b, /custom/); assert.match(b, /aria-label="Save"/); assert.ok(!b.includes('First'));
+for (const variant of ['fluid','simple','customize','basic']) for (const headingLevel of [2,3,4,5,6]) {
+  const html = await renderToString(createSSRApp({render:()=>h(ShlzEmptyState,{variant,headingLevel,'data-native':'forwarded'},{visual:()=>h('svg',{'aria-hidden':'true'}),title:()=> 'No results',description:()=> 'Change filters',actions:()=>h('button',{type:'button'},'Reset')})}));
+  assert.match(html,new RegExp('<h'+headingLevel+'[^>]*>No results</h'+headingLevel+'>')); assert.match(html,/data-native="forwarded"/); assert.match(html,/shlz-empty-state__description/); assert.match(html,/shlz-empty-state__actions/);
+  if (variant === 'fluid') assert.doesNotMatch(html,/shlz-empty-state--/); else assert.match(html,new RegExp('shlz-empty-state--'+variant));
+}
+const namedEmpty = await renderToString(createSSRApp({render:()=>h(ShlzEmptyState,{visualLabel:'  Empty archive  '},{visual:()=>h('svg',{'aria-hidden':'true'}),title:()=>[],description:()=>[],actions:()=>[]})}));
+assert.match(namedEmpty,/role="img"/); assert.match(namedEmpty,/aria-label="Empty archive"/); assert.doesNotMatch(namedEmpty,/shlz-empty-state__(title|description|actions)/);
+const absentEmpty = await renderToString(createSSRApp({render:()=>h(ShlzEmptyState)}));
+assert.doesNotMatch(absentEmpty,/shlz-empty-state__(visual|title|description|actions)/);
 console.log('Packed Vue consumer: types, server-safe import, SSR and isolated requests passed');
 `,
   );

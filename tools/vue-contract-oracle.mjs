@@ -24,6 +24,7 @@ const {
   ShlzBadge,
   ShlzButton,
   ShlzCheckbox,
+  ShlzEmptyState,
   ShlzIcon,
   ShlzInput,
   ShlzTextarea,
@@ -86,6 +87,77 @@ const checkBadge = async (mode, member) => {
     assert.equal(html.includes("shlz-badge--single"), shape === "compact");
     assert.equal(html.includes('aria-label="128 unread"'), shape === "regular");
     assert.match(html, shape === "compact" ? />8<\/span>$/ : />128<\/span>$/);
+  }
+};
+const emptyStateCases = {
+  variant: ["fluid", "simple", "customize", "basic"],
+  headingLevel: ["2", "3", "4", "5", "6"],
+  visualMode: ["decorative", "named"],
+  regionPresence: ["absent", "present"],
+};
+const checkEmptyState = async (key, value) => {
+  assert.ok(ShlzEmptyState && emptyStateCases[key]?.includes(value));
+  const props = {};
+  const slots = {};
+  if (key === "variant") props.variant = value;
+  if (key === "headingLevel") {
+    props.headingLevel = Number(value);
+    slots.title = () => "No results";
+  }
+  if (key === "visualMode") {
+    slots.visual = () => h("svg", { "aria-hidden": "true" });
+    if (value === "named") props.visualLabel = "  Empty archive  ";
+  }
+  if (key === "regionPresence" && value === "present") {
+    slots.visual = () => h("svg", { "aria-hidden": "true" });
+    slots.title = () => "No results";
+    slots.description = () => "Change filters";
+    slots.actions = () => h("button", { type: "button" }, "Reset");
+  }
+  const html = await renderToString(
+    createSSRApp({
+      render: () =>
+        h(
+          ShlzEmptyState,
+          { ...props, id: "empty", "data-native": "forwarded" },
+          slots,
+        ),
+    }),
+  );
+  assert.match(html, /^<div\b/);
+  assert.match(html, /shlz-empty-state/);
+  assert.match(html, /data-native="forwarded"/);
+  if (key === "variant")
+    assert.equal(
+      html.includes(`shlz-empty-state--${value}`),
+      value !== "fluid",
+    );
+  if (key === "headingLevel")
+    assert.match(
+      html,
+      new RegExp(
+        `<h${value}[^>]*shlz-empty-state__title[^>]*>No results</h${value}>`,
+      ),
+    );
+  if (key === "visualMode") {
+    const wrapper = html.match(
+      /<span\b[^>]*class="shlz-empty-state__visual"[^>]*>/,
+    )?.[0];
+    assert.ok(wrapper);
+    assert.equal(wrapper.includes('role="img"'), value === "named");
+    assert.equal(
+      wrapper.includes('aria-label="Empty archive"'),
+      value === "named",
+    );
+    assert.equal(
+      wrapper.includes('aria-hidden="true"'),
+      value === "decorative",
+    );
+  }
+  const present = key === "regionPresence" && value === "present";
+  if (key === "regionPresence") {
+    for (const region of ["visual", "title", "description", "actions"])
+      assert.equal(html.includes(`shlz-empty-state__${region}`), present);
   }
 };
 const fieldCases = {
@@ -396,6 +468,8 @@ const check = async (setId, value) => {
 };
 if (set?.startsWith("vue-badge."))
   await checkBadge(set.slice("vue-badge.".length), member);
+else if (set?.startsWith("vue-empty-state."))
+  await checkEmptyState(set.slice("vue-empty-state.".length), member);
 else if (set?.startsWith("vue-input."))
   await checkField(set.slice("vue-input.".length), member);
 else if (set?.startsWith("vue-textarea."))
@@ -416,6 +490,9 @@ else if (set) await check(set, member);
 else {
   for (const [mode, members] of Object.entries(badgeCases)) {
     for (const badgeMember of members) await checkBadge(mode, badgeMember);
+  }
+  for (const [key, values] of Object.entries(emptyStateCases)) {
+    for (const value of values) await checkEmptyState(key, value);
   }
   for (const [key, values] of Object.entries(fieldCases)) {
     for (const value of values) await checkField(key, value);

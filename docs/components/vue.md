@@ -1,6 +1,6 @@
 # Vue adapter
 
-`@shlz/vue` is an optional, private, packable workspace. It exports `ShlzAvatar`, `ShlzBadge`, `ShlzButton`, `ShlzCheckbox`, `ShlzIcon`, `ShlzInput`, `ShlzLink`, `ShlzRadio`, `ShlzStatus`, `ShlzSwitch`, `ShlzTag` and `ShlzTextarea`; the remaining unimplemented adapters are tracked in [issue #92](https://github.com/Antropophag/shlz-ui/issues/92). It is not published to a registry. It supports Vue >=3.5.0 <3.6.0, verified with 3.5.42. No Nuxt module, auto-import integration or independent Nuxt verification is included.
+`@shlz/vue` is an optional, private, packable workspace. It exports `ShlzAvatar`, `ShlzBadge`, `ShlzButton`, `ShlzCheckbox`, `ShlzEmptyState`, `ShlzIcon`, `ShlzInput`, `ShlzLink`, `ShlzRadio`, `ShlzStatus`, `ShlzSwitch`, `ShlzTag` and `ShlzTextarea`; the remaining unimplemented adapters are tracked in [issue #92](https://github.com/Antropophag/shlz-ui/issues/92). It is not published to a registry. It supports Vue >=3.5.0 <3.6.0, verified with 3.5.42. No Nuxt module, auto-import integration or independent Nuxt verification is included.
 
 ## Consumer setup
 
@@ -194,6 +194,23 @@ const accepted = ref(false);
 
 `size` is large (20px, default) or medium (16px). Set the independent `indeterminate` prop for mixed presentation; it updates the native DOM property after mount, does not alter `modelValue`, and is not a third submitted value. The application owns string `value`, grouping, validation, reset, parent/child aggregation and persistence. No array/set model, true/false-value mapping, tri-state model, validation row or switch semantics are included. See [Checkbox](checkbox.md) for the framework-neutral contract.
 
+## ShlzEmptyState
+
+```vue
+<ShlzEmptyState variant="fluid" :heading-level="3">
+  <template #visual><img src="/empty.svg" alt="" /></template>
+  <template #title>No results</template>
+  <template #description>Change the filters and try again.</template>
+  <template #actions><ShlzButton>Reset filters</ShlzButton></template>
+</ShlzEmptyState>
+```
+
+Import `ShlzEmptyState` from `@shlz/vue`. `variant` is `fluid` (default), `simple`, `customize`, or `basic`; `headingLevel` is 2 through 6 (default 2). The `visual`, `title`, `description`, and `actions` slots are optional, and an omitted or empty slot creates no wrapper. Native div attributes and listeners fall through to the root, while `EmptyStateHandle.element` exposes that root.
+
+Use `simple`, `customize`, and `basic` only with the corresponding short, source-backed compositions. Use `fluid` for application content that must accommodate narrow containers, localization, or long text. The adapter supplies no copy, illustration, action, visibility condition, loading/error/retry state, or announcement; the application owns all of them.
+
+Visual content is decorative by default. A trimmed nonblank `visualLabel` exposes the visual wrapper as one named image; in that mode, keep the slotted SVG or image itself decorative to avoid a duplicate accessible name. Put interactive controls in `actions`, not on the Empty State root. See [Empty State](empty-state.md) for the framework-neutral presentation contract.
+
 ## ShlzIcon
 
 ```vue
@@ -235,4 +252,4 @@ Import and render with `createSSRApp` and `vue/server-renderer`; load CSS in the
 
 The small consumer in `apps/vue-consumer/` is an executable form/lifecycle example. Run `npm run generate && npm run build:packages && node apps/vue-consumer/server.mjs`, then visit localhost port 4175. This is a local development/test server, not deployment infrastructure.
 
-`npm run test:vue` verifies packed consumption, TypeScript, independent server renders, hydration DOM identity, native events/forms, reactive state, mount/unmount, source paints, sizes and narrow content. Vue occurrences have separate manifests `docs/component-audits/vue-avatar.json`, `docs/component-audits/vue-badge.json`, `docs/component-audits/vue-button.json`, `docs/component-audits/vue-checkbox.json`, `docs/component-audits/vue-icon.json`, `docs/component-audits/vue-input.json`, `docs/component-audits/vue-link.json`, `docs/component-audits/vue-radio.json`, `docs/component-audits/vue-status.json`, `docs/component-audits/vue-switch.json`, `docs/component-audits/vue-tag.json` and `docs/component-audits/vue-textarea.json` so existing Showcase census expectations remain scoped to their own surfaces. Parent component manifests link applicable evidence; no manifest certifies another component.
+`npm run test:vue` verifies packed consumption, TypeScript, independent server renders, hydration DOM identity, native events/forms, reactive state, mount/unmount, source paints, sizes and narrow content. Vue occurrences have separate manifests `docs/component-audits/vue-avatar.json`, `docs/component-audits/vue-badge.json`, `docs/component-audits/vue-button.json`, `docs/component-audits/vue-checkbox.json`, `docs/component-audits/vue-empty-state.json`, `docs/component-audits/vue-icon.json`, `docs/component-audits/vue-input.json`, `docs/component-audits/vue-link.json`, `docs/component-audits/vue-radio.json`, `docs/component-audits/vue-status.json`, `docs/component-audits/vue-switch.json`, `docs/component-audits/vue-tag.json` and `docs/component-audits/vue-textarea.json` so existing Showcase census expectations remain scoped to their own surfaces. Parent component manifests link applicable evidence; no manifest certifies another component.

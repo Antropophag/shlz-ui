@@ -1,0 +1,91 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "ca19b6df59e1b410f62ea79fbfa13278568e466b0e7869bb70b4e71b1e4810c8",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "adapters/vue-empty-state",
+        "content": "- **WHEN** an application changes between populated and empty results\n- **THEN** the application mounts, unmounts, or hides the Empty State and the adapter emits no state-change event or automatic announcement",
+        "id": "adapters/vue-empty-state::Consumer-owned state and actions::Application controls visibility",
+        "name": "Application controls visibility",
+        "requirement": "Consumer-owned state and actions",
+        "requirementContent": "The adapter SHALL own no visibility condition, loading/error/retry state, action command, announcement, or nested-control event. Reactive parent changes SHALL replace props and slot content without stale regions or duplicated handlers; nested Button or Link modules retain their native semantics."
+      },
+      {
+        "capability": "adapters/vue-empty-state",
+        "content": "- **WHEN** the parent changes the variant, heading level, description presence, visual label, or action slot after hydration\n- **THEN** the same mounted module reflects only the current composition and invokes a nested native action once per activation",
+        "id": "adapters/vue-empty-state::Consumer-owned state and actions::Replace composition",
+        "name": "Replace composition",
+        "requirement": "Consumer-owned state and actions",
+        "requirementContent": "The adapter SHALL own no visibility condition, loading/error/retry state, action command, announcement, or nested-control event. Reactive parent changes SHALL replace props and slot content without stale regions or duplicated handlers; nested Button or Link modules retain their native semantics."
+      },
+      {
+        "capability": "adapters/vue-empty-state",
+        "content": "- **WHEN** a fluid composition contains a long title, long description, native action, and consumer visual in a narrow container at 200 percent text size\n- **THEN** its rendered regions remain ordered, readable, and contained without clipping or horizontal page overflow",
+        "id": "adapters/vue-empty-state::Preserve framework-neutral presentation::Fluid content stress",
+        "name": "Fluid content stress",
+        "requirement": "Preserve framework-neutral presentation",
+        "requirementContent": "The adapter SHALL render the existing Empty State root and region classes. A source-backed variant SHALL select only its corresponding existing variant class, while `fluid` SHALL add no source-variant modifier. The adapter SHALL not introduce design values or generate illustration, title, description, or action content."
+      },
+      {
+        "capability": "adapters/vue-empty-state",
+        "content": "- **WHEN** Simple, Customize, and Basic are rendered with their canonical short content\n- **THEN** each composition retains its established source-backed root geometry, region order, typography, illustration region, and action minima",
+        "id": "adapters/vue-empty-state::Preserve framework-neutral presentation::Source-backed compositions",
+        "name": "Source-backed compositions",
+        "requirement": "Preserve framework-neutral presentation",
+        "requirementContent": "The adapter SHALL render the existing Empty State root and region classes. A source-backed variant SHALL select only its corresponding existing variant class, while `fluid` SHALL add no source-variant modifier. The adapter SHALL not introduce design values or generate illustration, title, description, or action content."
+      },
+      {
+        "capability": "adapters/vue-empty-state",
+        "content": "- **WHEN** the visual slot is present without a nonblank visual label\n- **THEN** the visual wrapper and its decorative content are absent from the accessibility tree",
+        "id": "adapters/vue-empty-state::Semantic and accessible regions::Decorative visual",
+        "name": "Decorative visual",
+        "requirement": "Semantic and accessible regions",
+        "requirementContent": "The adapter SHALL wrap title content in the selected native heading level, description content in a paragraph, and actions in a neutral group container. A present visual SHALL be decorative by default; a trimmed nonblank `visualLabel` SHALL instead expose the visual wrapper as one named image. Slotted visual descendants remain consumer-owned and SHALL not create an additional accessible image name for the same illustration."
+      },
+      {
+        "capability": "adapters/vue-empty-state",
+        "content": "- **WHEN** the visual slot is present with a padded nonblank visual label\n- **THEN** the wrapper exposes one image role with the trimmed accessible name and the illustration does not duplicate that name",
+        "id": "adapters/vue-empty-state::Semantic and accessible regions::Meaningful visual",
+        "name": "Meaningful visual",
+        "requirement": "Semantic and accessible regions",
+        "requirementContent": "The adapter SHALL wrap title content in the selected native heading level, description content in a paragraph, and actions in a neutral group container. A present visual SHALL be decorative by default; a trimmed nonblank `visualLabel` SHALL instead expose the visual wrapper as one named image. Slotted visual descendants remain consumer-owned and SHALL not create an additional accessible image name for the same illustration."
+      },
+      {
+        "capability": "adapters/vue-empty-state",
+        "content": "- **WHEN** the consumer selects heading level 4 and supplies title and description slots\n- **THEN** the output contains an `h4` followed by a paragraph and does not add a live, alert, or error role",
+        "id": "adapters/vue-empty-state::Semantic and accessible regions::Page-appropriate heading",
+        "name": "Page-appropriate heading",
+        "requirement": "Semantic and accessible regions",
+        "requirementContent": "The adapter SHALL wrap title content in the selected native heading level, description content in a paragraph, and actions in a neutral group container. A present visual SHALL be decorative by default; a trimmed nonblank `visualLabel` SHALL instead expose the visual wrapper as one named image. Slotted visual descendants remain consumer-owned and SHALL not create an additional accessible image name for the same illustration."
+      },
+      {
+        "capability": "adapters/vue-empty-state",
+        "content": "- **WHEN** the four variants, both visual accessibility modes, optional-region combinations, and a nested action are server-rendered and hydrated with matching inputs\n- **THEN** the server roots are retained and the hydrated semantics and composition match the server output",
+        "id": "adapters/vue-empty-state::Stable SSR and hydration::Hydrate representative matrix",
+        "name": "Hydrate representative matrix",
+        "requirement": "Stable SSR and hydration",
+        "requirementContent": "The adapter SHALL import and render without browser globals and SHALL hydrate matching props and slots without replacing its server-rendered root or reporting a hydration mismatch."
+      },
+      {
+        "capability": "adapters/vue-empty-state",
+        "content": "- **WHEN** the consumer omits any named slot\n- **THEN** the corresponding visual, heading, paragraph, or actions wrapper is absent rather than rendered empty",
+        "id": "adapters/vue-empty-state::Typed Empty State composition::Optional regions",
+        "name": "Optional regions",
+        "requirement": "Typed Empty State composition",
+        "requirementContent": "`@shlz/vue` SHALL export `ShlzEmptyState` with a `variant` of `fluid` (default), `simple`, `customize`, or `basic`; a `headingLevel` of 2 through 6 (default 2); and named `visual`, `title`, `description`, and `actions` slots. It SHALL expose the rendered root element through its component handle and forward native div attributes and listeners without defining component events."
+      },
+      {
+        "capability": "adapters/vue-empty-state",
+        "content": "- **WHEN** a packed consumer uses each supported variant, heading level, named slot, native div attribute, or root handle\n- **THEN** type checking accepts the usage and rejects unsupported variants, heading levels, or slot names",
+        "id": "adapters/vue-empty-state::Typed Empty State composition::Packed type contract",
+        "name": "Packed type contract",
+        "requirement": "Typed Empty State composition",
+        "requirementContent": "`@shlz/vue` SHALL export `ShlzEmptyState` with a `variant` of `fluid` (default), `simple`, `customize`, or `basic`; a `headingLevel` of 2 through 6 (default 2); and named `visual`, `title`, `description`, and `actions` slots. It SHALL expose the rendered root element through its component handle and forward native div attributes and listeners without defining component events."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "cecefa15c226890871e2ab1e80d2cccdc0e4dee183dc826a5c0e01da85e7d936"
+}

@@ -9,7 +9,7 @@
   "docs": "docs/components/vue.md",
   "behavior": null,
   "rootSelector": ".shlz-avatar",
-  "legacySelectors": ["img"],
+  "legacySelectors": ["img:not(.shlz-empty-state img)"],
   "diagnosticBoundaries": ["[inert]"],
   "diagnosticOccurrenceCount": 0,
   "occurrences": [
