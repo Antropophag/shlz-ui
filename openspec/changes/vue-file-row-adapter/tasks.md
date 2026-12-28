@@ -15,6 +15,6 @@
 
 ## 4. Verification and delivery
 
-- [ ] 4.1 Run the contract/TDD receipt, focused tests, package/browser regressions, `npm run check`, and required visual inspection; verify candidate-bound validation succeeds with logs retained outside the repository.
-- [ ] 4.2 Run independent Standards and Spec reviews in fresh context, resolve actionable findings, then verify conformance covers every declared path and no unrelated diff.
-- [ ] 4.3 Commit and push the validated candidate, open a draft PR to `main`, verify draft/head/check/thread state, and emit the delivery receipt; leave merge and ready-for-review transitions user-owned.
+- [x] 4.1 Run the contract/TDD receipt, focused tests, package/browser regressions, `npm run check`, and required visual inspection; verify candidate-bound validation succeeds with logs retained outside the repository.
+- [x] 4.2 Run independent Standards and Spec reviews in fresh context, resolve actionable findings, then verify conformance covers every declared path and no unrelated diff.
+- [x] 4.3 Commit and push the validated candidate, open a draft PR to `main`, verify draft/head/check/thread state, and emit the delivery receipt; leave merge and ready-for-review transitions user-owned.
