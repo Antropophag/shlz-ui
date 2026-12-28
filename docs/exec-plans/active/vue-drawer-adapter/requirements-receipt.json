@@ -1,0 +1,44 @@
+{
+  "kind": "requirements",
+  "payload": {
+    "authorization": "pre-authorized",
+    "change": "vue-drawer-adapter",
+    "decisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "source",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "core-contract",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "drawer-api",
+        "owner": "agent",
+        "status": "delegated"
+      },
+      {
+        "blocking": true,
+        "id": "ssr-lifecycle",
+        "owner": "agent",
+        "status": "delegated"
+      }
+    ],
+    "intent": "GitHub #92 V27: controlled Vue Drawer adapter reusing the established native dialog contract",
+    "revision": 1
+  },
+  "routeDigest": "c09cd83c01393f94d114574b129092149165ce9e07fc29a6429cff8d4469f11d",
+  "version": 1,
+  "digest": "2cc55da250fe2da1c7114060f953b7cfc5667179f52c75bbc4e31b8bd0398459"
+}

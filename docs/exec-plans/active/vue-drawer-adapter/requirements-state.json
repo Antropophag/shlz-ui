@@ -1,7 +1,7 @@
 {
   "version": 1,
   "revision": 1,
-  "intent": "GitHub #92 V27: controlled Vue Drawer adapter over the framework-agnostic Drawer controller",
+  "intent": "GitHub #92 V27: controlled Vue Drawer adapter reusing the established native dialog contract",
   "route": "open-spec",
   "openSpec": {
     "change": "vue-drawer-adapter",
