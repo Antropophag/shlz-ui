@@ -333,12 +333,13 @@ h(ShlzButton, { variant, size, disabled: false, type: 'submit' }, () => 'Save');
 const focus = (handle: ButtonHandle) => handle.element?.focus(); void focus;
 // @ts-expect-error unsupported mode
 const invalid: ButtonVariant = 'loading'; void invalid;
-import { ShlzPopover, type PopoverHandle, type PopoverPlacement, type PopoverProps, type PopoverTriggerAttrs } from '@shlz/vue';
+import { ShlzPopover, type PopoverHandle, type PopoverPlacement, type PopoverProps, type PopoverSlots, type PopoverTriggerAttrs } from '@shlz/vue';
 const placements: PopoverPlacement[] = ['top','top-start','top-end','right','right-start','right-end','bottom','bottom-start','bottom-end','left','left-start','left-end'];
 const triggerAttrs: PopoverTriggerAttrs = { class:'shlz-button', 'aria-label':'Actions', onClick:()=>undefined };
 const popoverProps: PopoverProps = { modelValue:false, placement:placements[0], offset:0, triggerAttrs, role:'region', 'aria-label':'Actions panel', 'onUpdate:modelValue': expanded=>void expanded };
 const popoverHandle = ref<PopoverHandle | null>(null);
-h(ShlzPopover, {...popoverProps, ref:popoverHandle}, {trigger:({expanded}: {expanded: boolean})=>expanded?'Open':'Closed',default:({close}: {close: () => void})=>h('button',{onClick:close},()=> 'Close')});
+const popoverSlots = {trigger:({expanded})=>expanded?'Open':'Closed',default:({close})=>h('button',{onClick:close},'Close')} satisfies PopoverSlots;
+h(ShlzPopover, {...popoverProps, ref:popoverHandle}, popoverSlots);
 popoverHandle.value?.trigger?.focus(); popoverHandle.value?.panel?.getAttribute('role');
 // @ts-expect-error modelValue is required
 h(ShlzPopover, {});

@@ -23,7 +23,7 @@ import {
 
 const spriteUrl = "/packages/icons/dist/sprite.svg";
 
-export function createConsumer(iconSizeProbe = false) {
+export function createConsumer(iconSizeProbe = false, openPopover = false) {
   return createSSRApp(
     defineComponent({
       setup(_, { expose }) {
@@ -452,7 +452,10 @@ export function createConsumer(iconSizeProbe = false) {
               h(ReportingPeriod, { ref: reportingPeriod }),
               h(PaginationConsumer, { ref: paginationConsumer }),
               h(TooltipConsumer, { ref: tooltipConsumer }),
-              h(PopoverExperience, { ref: popoverExperience }),
+              h(PopoverExperience, {
+                ref: popoverExperience,
+                initiallyOpen: openPopover,
+              }),
               h(NotificationSettings, { ref: notifications }),
               h(EmptyStateExamples, { ref: emptyState }),
             ],

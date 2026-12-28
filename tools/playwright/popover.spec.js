@@ -168,6 +168,71 @@ test("viewport edge has a visual baseline", async ({ page }) => {
   await screenshotPair(page, trigger, popover, "popover-edge.png");
 });
 
+test("PopoverController reports actual transitions and releases ownership on destroy", async ({
+  page,
+}) => {
+  await page.goto(fixtureUrl("plain-html.html"));
+  const result = await page.evaluate(async () => {
+    const { PopoverController, enhancePopovers } =
+      await import("../../packages/behaviors/dist/browser.js");
+    const trigger = document.querySelector(
+      '[data-shlz-popover-trigger="fixture-popover"]',
+    );
+    const panel = document.getElementById("fixture-popover");
+    const done = document.createElement("button");
+    done.dataset.shlzPopoverClose = "";
+    panel.append(done);
+    const transitions = [];
+    const controller = new PopoverController(trigger, {
+      onExpandedChange(expanded) {
+        transitions.push([
+          expanded,
+          trigger.getAttribute("aria-expanded"),
+          panel.hidden,
+        ]);
+      },
+    });
+    const reused = enhancePopovers().includes(controller);
+    controller.close();
+    controller.open();
+    controller.open();
+    controller.close();
+    controller.close();
+    trigger.click();
+    trigger.click();
+    trigger.click();
+    done.click();
+    trigger.click();
+    document.dispatchEvent(
+      new window.KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+    );
+    trigger.click();
+    document.body.dispatchEvent(
+      new window.PointerEvent("pointerdown", { bubbles: true }),
+    );
+    trigger.disabled = true;
+    controller.open();
+    trigger.disabled = false;
+    controller.open();
+    controller.destroy();
+    controller.destroy();
+    const replacement = new PopoverController(trigger);
+    replacement.open();
+    controller.close();
+    const independent = replacement.expanded;
+    replacement.destroy();
+    return { reused, transitions, independent };
+  });
+  expect(result.reused).toBe(true);
+  expect(result.independent).toBe(true);
+  expect(result.transitions).toEqual(
+    Array.from({ length: 6 }, () => [
+      [true, "true", false],
+      [false, "false", true],
+    ]).flat(),
+  );
+});
+
 test("plain HTML consumes standalone CSS and bundled ESM behavior", async ({
   page,
 }) => {

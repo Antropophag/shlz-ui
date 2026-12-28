@@ -69,7 +69,7 @@ export class PopoverController {
   }
 
   close({ restoreFocus = false } = {}): void {
-    if (!this.expanded) return;
+    if (this.#destroyed || !this.expanded) return;
     this.#cleanupPositioning?.();
     this.#cleanupPositioning = undefined;
     this.trigger.setAttribute("aria-expanded", "false");

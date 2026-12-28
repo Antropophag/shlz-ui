@@ -41,6 +41,44 @@ test("retains SSR nodes and classifies every Vue Popover occurrence", async ({
   await expect(trigger).toHaveAttribute("aria-controls", "booking-popover");
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
   await expect(page.locator("#booking-popover")).toBeHidden();
+  for (const node of await page.locator("[data-shlz-popover]").all()) {
+    await expect(node.locator("button[data-vue-popover-done]")).toHaveCount(1);
+    await expect(node.locator("xpath=preceding-sibling::*[1]")).toHaveAttribute(
+      "data-shlz-popover-trigger",
+      await node.getAttribute("id"),
+    );
+  }
+  const errors = collectHydrationErrors(page);
+  await page.goto("/?openPopover");
+  await page.waitForFunction(() => window.consumerHydrated);
+  expect(errors).toEqual([]);
+  const association = await page.evaluate(() => {
+    const { trigger, panel, hidden, id } = window.serverPopoverState.find(
+      ({ panel }) =>
+        panel.dataset.componentAuditId === "vue-popover-booking-consumer",
+    );
+    return {
+      hidden,
+      id,
+      connected: trigger.isConnected && panel.isConnected,
+      retained: panel.id === id && trigger.getAttribute("aria-controls") === id,
+    };
+  });
+  expect(association).toEqual({
+    hidden: false,
+    id: expect.stringMatching(/^shlz-popover-/),
+    connected: true,
+    retained: true,
+  });
+  await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  const openPanel = page.locator(
+    '[data-component-audit-id="vue-popover-booking-consumer"]',
+  );
+  await expect(openPanel).toBeVisible();
+  expect((await read(page)).edits).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(openPanel).toBeHidden();
+  expect((await read(page)).edits).toEqual([false]);
 });
 
 test("accepts and rejects controlled requests without duplicate edits", async ({
@@ -62,13 +100,31 @@ test("accepts and rejects controlled requests without duplicate edits", async ({
   await expect(panel).toBeHidden();
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
   expect((await read(page)).edits).toEqual([true, true]);
+  await api(page, "setOpen", true);
+  await expect(panel).toBeVisible();
+  const markedClose = await panel.evaluateHandle((node) => {
+    const button = document.createElement("button");
+    button.dataset.shlzPopoverClose = "";
+    button.textContent = "Close panel";
+    node.append(button);
+    return button;
+  });
+  await markedClose.asElement().click();
+  await expect(panel).toBeVisible();
+  await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  expect((await read(page)).edits).toEqual([true, true, false]);
 });
 
 test("reacts to content, placement, offset and disabled props", async ({
   page,
 }) => {
   const trigger = page.getByRole("button", { name: "Действия с заказом" });
+  await api(page, "setOpen", true);
   await api(page, "setNote", "Обновлённое очень длинное содержимое заказа");
+  await expect(trigger).toHaveAttribute("data-note", /Обновлённое/);
+  const panel = page.locator("#booking-popover");
+  await expect(panel).toHaveAttribute("data-current-note", /Обновлённое/);
+  await expect(panel).toContainText(/Обновлённое/);
   await page.evaluate(() =>
     window.popoverExperience.setPlacement("top-end", 16),
   );
@@ -78,6 +134,7 @@ test("reacts to content, placement, offset and disabled props", async ({
     "top-end",
   );
   await expect(trigger).toHaveAttribute("data-shlz-popover-offset", "16");
+  await api(page, "setOpen", false);
   await api(page, "setDisabled", true);
   await expect(trigger).toBeDisabled();
   await trigger.press("Space");
@@ -89,11 +146,23 @@ test("dismisses once and follows the focus restoration policy", async ({
 }) => {
   const trigger = page.getByRole("button", { name: "Действия с заказом" });
   const panel = page.locator("#booking-popover");
-  await trigger.click();
+  await trigger.focus();
+  await trigger.press("Enter");
+  await expect(trigger).toHaveCSS("outline-style", "solid");
+  await expect(trigger).toHaveCSS("outline-color", "rgb(37, 61, 152)");
+  await expect(trigger).toHaveCSS("outline-offset", "2px");
+  expect(
+    await trigger.evaluate((node) =>
+      window
+        .getComputedStyle(node)
+        .getPropertyValue("--shlz-semantic-border-width-icon")
+        .trim(),
+    ),
+  ).toBe("1.5px");
   await panel.getByRole("button", { name: "Готово" }).click();
   await expect(panel).toBeHidden();
   await expect(trigger).toBeFocused();
-  await trigger.click();
+  await trigger.press("Space");
   await page.keyboard.press("Escape");
   await expect(panel).toBeHidden();
   await expect(trigger).toBeFocused();

@@ -104,7 +104,7 @@
     "accessibility": "pass: native association, focus-visible, Enter, Space, disabled suppression, Escape and explicit-close focus restoration, and outside-dismissal focus policy passed and were manually inspected",
     "focused-visual": "pass: settled real pointer, Enter and Space interactions showed the opened source surface; the inspected pointer state measured 236px width, 12px radius, white paint and two shadow layers",
     "consumer-integration": "pass: the application-owned booking flow passed with the exact accepted edit sequence true,false,true,false,true,false and returned to closed state",
-    "responsive-content-stress": "pass: the 320px long-content surface remained viewport-bounded at 236px before and after scrolling, repositioned from y=328 to y=289, and the conditional instance remounted with isolated controller state"
+    "responsive-content-stress": "pass: the 320px long-content surface remained viewport-bounded at 236px before and after scrolling, repositioned from y=486 to y=447 at x=60 with bottom-end placement, and the conditional instance remounted with isolated controller state"
   },
   "interactionEvidence": {
     "types": {

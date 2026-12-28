@@ -30,6 +30,7 @@ const surface = (title, body, close, fluid = false) => [
         {
           type: "button",
           class: "shlz-button shlz-button--sm",
+          "data-vue-popover-done": "",
           onClick: close,
         },
         "Готово",
@@ -40,8 +41,9 @@ const surface = (title, body, close, fluid = false) => [
 
 export const PopoverExperience = defineComponent({
   name: "PopoverExperience",
-  setup(_, { expose }) {
-    const bookingOpen = ref(false);
+  props: { initiallyOpen: Boolean },
+  setup(props, { expose }) {
+    const bookingOpen = ref(props.initiallyOpen);
     const bookingDisabled = ref(false);
     const booking = ref(null);
     const placement = ref("bottom-start");
@@ -114,7 +116,8 @@ export const PopoverExperience = defineComponent({
         ShlzPopover,
         {
           ref: reference,
-          panelId: id,
+          panelId: reference && props.initiallyOpen ? undefined : id,
+          "data-current-note": reference ? note.value : undefined,
           modelValue: open,
           placement: preferred,
           offset: reference ? offset.value : 8,
@@ -125,6 +128,8 @@ export const PopoverExperience = defineComponent({
           triggerAttrs: {
             class: "shlz-button",
             style: triggerStyle,
+            "aria-label": reference ? label : undefined,
+            "data-note": reference ? note.value : undefined,
           },
           "onUpdate:modelValue": update,
         },
