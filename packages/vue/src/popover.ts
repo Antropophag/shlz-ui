@@ -9,7 +9,6 @@ import {
   onUpdated,
   ref,
   useId,
-  watch,
   type ButtonHTMLAttributes,
   type HTMLAttributes,
   type PropType,
@@ -147,15 +146,12 @@ const PopoverImplementation = defineComponent({
       reconciling = false;
     });
 
-    watch(
-      () => props.modelValue,
-      () => void nextTick(reconcile),
-    );
-    watch(
-      () => [props.placement, props.offset] as const,
-      () => void nextTick(() => controller?.updatePosition()),
-    );
-    onUpdated(() => void controller?.updatePosition());
+    onUpdated(() => {
+      // Reconcile after all trigger and panel attributes have been patched.
+      // Rejected requests may skip rendering and still use nextTick above.
+      reconcile();
+      void controller?.updatePosition();
+    });
 
     return () => {
       const id = props.panelId || generatedId;

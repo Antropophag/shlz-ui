@@ -119,10 +119,15 @@ test("reacts to content, placement, offset and disabled props", async ({
   page,
 }) => {
   const trigger = page.getByRole("button", { name: "Действия с заказом" });
+  await trigger.evaluate((node) => node.scrollIntoView({ block: "center" }));
   await api(page, "setOpen", true);
+  const panel = page.locator("#booking-popover");
+  await expect(panel).toBeVisible();
+  await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  await expect(panel).toHaveAttribute("data-placement", "bottom-start");
+  const before = await panel.boundingBox();
   await api(page, "setNote", "Обновлённое очень длинное содержимое заказа");
   await expect(trigger).toHaveAttribute("data-note", /Обновлённое/);
-  const panel = page.locator("#booking-popover");
   await expect(panel).toHaveAttribute("data-current-note", /Обновлённое/);
   await expect(panel).toContainText(/Обновлённое/);
   await page.evaluate(() =>
@@ -134,7 +139,21 @@ test("reacts to content, placement, offset and disabled props", async ({
     "top-end",
   );
   await expect(trigger).toHaveAttribute("data-shlz-popover-offset", "16");
+  await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  await expect(panel).toBeVisible();
+  await expect(panel).toHaveAttribute("data-placement", "top-end");
+  expect((await panel.boundingBox()).y).toBeLessThan(before.y);
+  expect(
+    await page.evaluate(() =>
+      window.serverPopoverState.every(
+        ({ panel, trigger }) => panel.isConnected && trigger.isConnected,
+      ),
+    ),
+  ).toBe(true);
+  expect((await read(page)).edits).toEqual([]);
   await api(page, "setOpen", false);
+  await expect(panel).toBeHidden();
+  await expect(trigger).toHaveAttribute("aria-expanded", "false");
   await api(page, "setDisabled", true);
   await expect(trigger).toBeDisabled();
   await trigger.press("Space");
