@@ -1,10 +1,10 @@
 ## Context
 
-`Drawer.svg` contains a 572×196 structured white surface and four 416/417×165 compact examples with 16px corners. Only the structured composition is exposed here. Its source header is 56px, inline inset 24px, close control 32px and footer 60px. The existing responsive CSS, not a fixed gallery height, governs arbitrary slot content. The compact examples are appearance evidence, not an established public workflow/status API (`docs/components/drawer.md`). Native semantics, focus and conservative backdrop behavior are repository decisions (ADR 0007).
+`Drawer.svg` contains one standalone 420×900 right-side surface with zero variants. Its source header is 64px, inline inset 24px, close control 32px and footer 72px. The existing responsive CSS preserves that width on desktop and fits the viewport below 420px; arbitrary slot content scrolls in the body. Non-modal and alternate-edge placements are not established (`docs/components/drawer.md`). Native semantics, focus and conservative backdrop behavior are repository decisions (ADR 0007).
 
 ## Goals / Non-Goals
 
-Deliver V26 as one adapter over the established controller with one application owner. Do not bind a second trigger, add a focus trap, portal, nested dialog manager, status API, global enhancement, new design values or Drawer behavior.
+Deliver V27 as one adapter over the established controller with one application owner. Do not bind a second trigger, add a focus trap, portal, nested dialog manager, status API, global enhancement, new design values or Drawer behavior.
 
 ## Decisions
 

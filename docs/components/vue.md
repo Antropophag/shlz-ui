@@ -1,6 +1,6 @@
 # Vue adapter
 
-`@shlz/vue` is an optional, private, packable workspace. It exports `ShlzAvatar`, `ShlzBadge`, `ShlzButton`, `ShlzCheckbox`, `ShlzDropdownMenu`, `ShlzEmptyState`, `ShlzFileRow`, `ShlzIcon`, `ShlzInput`, `ShlzLink`, `ShlzModal`, `ShlzPagination`, `ShlzPopover`, `ShlzRadio`, `ShlzSegment`, `ShlzSelect`, `ShlzStatus`, `ShlzSwitch`, `ShlzTable`, `ShlzTabs`, `ShlzTag`, `ShlzTextarea` and `ShlzTooltip`; the remaining unimplemented adapters are tracked in [issue #92](https://github.com/Antropophag/shlz-ui/issues/92). It is not published to a registry. It supports Vue >=3.5.0 <3.6.0, verified with 3.5.42. No Nuxt module, auto-import integration or independent Nuxt verification is included.
+`@shlz/vue` is an optional, private, packable workspace. It exports `ShlzAvatar`, `ShlzBadge`, `ShlzButton`, `ShlzCheckbox`, `ShlzDropdownMenu`, `ShlzEmptyState`, `ShlzFileRow`, `ShlzIcon`, `ShlzInput`, `ShlzLink`, `ShlzModal`, `ShlzDrawer`, `ShlzPagination`, `ShlzPopover`, `ShlzRadio`, `ShlzSegment`, `ShlzSelect`, `ShlzStatus`, `ShlzSwitch`, `ShlzTable`, `ShlzTabs`, `ShlzTag`, `ShlzTextarea` and `ShlzTooltip`; the remaining unimplemented adapters are tracked in [issue #92](https://github.com/Antropophag/shlz-ui/issues/92). It is not published to a registry. It supports Vue >=3.5.0 <3.6.0, verified with 3.5.42. No Nuxt module, auto-import integration or independent Nuxt verification is included.
 
 ## Consumer setup
 
@@ -415,8 +415,6 @@ A nonblank `error` selects the existing 73px error composition and describes the
 
 ## ShlzModal
 
-## ShlzDropdownMenu
-
 ```vue
 <script setup lang="ts">
 import { ref } from "vue";
@@ -448,15 +446,21 @@ const result = ref("");
 The parent opens the dialog. A completed user dismissal requests `update:modelValue(false)` once and `close` reports the string return value (empty unless supplied). Parent-driven closure also reports `close`, without a model edit. Rejecting a request reopens after the Vue update; use `@cancel.prevent` to veto native Escape before dismissal instead. Unmount closes silently. The browser manages initial focus, background inertness and keyboard containment. Open from a focused launcher for eligible focus return, and use `autofocus` on a safe action.
 
 Both initial states render closed on the server. After hydration, the existing [Modal](modal.md) controller opens a true model with `showModal()`. `ModalHandle.dialog` is a nullable native reference. Ordinary attributes, styles, classes and listeners reach the dialog; its native visibility, semantics, naming and controller markers are reserved. Do not bind `open`, call native visibility methods, attach declarative triggers or run global enhancement over this subtree. Only the structured composition is supported, with short headings/actions and a scrollable body. No compact status API, concurrent or nested dialogs, teleport or Nuxt integration is implied.
+
+## ShlzDropdownMenu
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
 import { ShlzDropdownMenu, type DropdownMenuItem } from "@shlz/vue";
 
 const actions: readonly DropdownMenuItem[] = [
-{ id: "archive", label: "В архив" },
-{ id: "delete", label: "Удалить", disabled: true },
+  { id: "archive", label: "В архив" },
+  { id: "delete", label: "Удалить", disabled: true },
 ];
 const archived = ref(false);
 function run(id: string) {
-if (id === "archive") archived.value = true;
+  if (id === "archive") archived.value = true;
 }
 </script>
 

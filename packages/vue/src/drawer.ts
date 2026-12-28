@@ -20,7 +20,7 @@ export type DrawerProps = Omit<
   | "role"
   | "aria-label"
   | "aria-labelledby"
-  | "aria-drawer"
+  | "aria-modal"
   | "aria-hidden"
   | "hidden"
   | "inert"

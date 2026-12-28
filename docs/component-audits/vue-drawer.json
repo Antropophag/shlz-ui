@@ -40,7 +40,7 @@
   "sourceClaims": [
     {
       "classification": "source-fact",
-      "claim": "The 420×196 structured white surface has 16px corners, a 56px header, 32px close control and 60px footer. Four compact examples are separate.",
+      "claim": "Drawer.svg contains one standalone 420×900 right-side surface with zero variants, a 64px header, 32px close control and 72px footer.",
       "evidence": "shlz-design-source/raw/svg/Drawer.svg"
     },
     {
@@ -52,11 +52,11 @@
   "browserTests": ["tools/playwright-vue/drawer.spec.js"],
   "visualSnapshots": [],
   "evidence": {
-    "source-integrity": "pass: inspected Drawer.svg directly; the structured and four compact surfaces remain unchanged",
+    "source-integrity": "pass: inspected Drawer.svg directly; the standalone 420×900 surface remains unchanged",
     "structural-contract": "pass: packed types and server-only rendering for initial true and false, reserved attribute oracle and generated id isolation",
     "runtime-browser": "pass: eight Chromium flows exercise hydration, controlled acceptance and refusal, native form return values, cancellation, marked and scoped dismissal, backdrop, rapid reopen and disposal",
     "accessibility": "pass: named native drawer, autofocus, inert background, keyboard navigation, preventable Escape and eligible versus disabled focus restoration",
-    "focused-visual": "pass: real open surface is 420px wide, white with 16px corners and two shadows; 56px header, 24px inset, 32px close, 60px footer, focus-visible ring and active text contrast checked",
+    "focused-visual": "pass: real open surface is 420px wide, white with left 16px corners; 64px header, 24px inset, 32px close, 72px footer, focus-visible ring and active text contrast checked",
     "consumer-integration": "pass: order submission accepts one false request and close:send, updates the application and clears the native result on reopening",
     "responsive-content-stress": "pass: at 320×480 the 304×464 surface stays inset by 8px; long Cyrillic body scrolls locally between stable header and footer"
   },

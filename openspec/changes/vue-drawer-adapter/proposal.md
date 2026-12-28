@@ -1,6 +1,6 @@
 ## Why
 
-GitHub #92 V26 needs a Vue 3 Drawer whose parent owns visibility without turning native drawer focus, dismissal and teardown into a second framework-specific dialog implementation.
+GitHub #92 V27 needs a Vue 3 Drawer whose parent owns visibility without turning native drawer focus, dismissal and teardown into a second framework-specific dialog implementation.
 
 ## What Changes
 
