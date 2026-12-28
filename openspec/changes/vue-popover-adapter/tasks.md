@@ -16,5 +16,5 @@
 
 ## 4. Validation and delivery
 
-- [ ] 4.1 Run source integrity, formatting/lint, unit, package build, packed consumer, focused Vue/core Popover browser and visual checks, then the applicable repository aggregate; inspect snapshots and retain complete logs outside the planning artifacts.
-- [ ] 4.2 Run independent Standards and Spec reviews, address all actionable findings, regenerate candidate-bound contract/TDD/validation/conformance/delivery receipts, verify draft PR head/CI/review-thread state, and leave the PR open for the user-owned merge decision.
+- [x] 4.1 Run source integrity, formatting/lint, unit, package build, packed consumer, focused Vue/core Popover browser and visual checks, then the applicable repository aggregate; inspect snapshots and retain complete logs outside the planning artifacts.
+- [x] 4.2 Run independent Standards and Spec reviews, address all actionable findings, regenerate candidate-bound contract/TDD/validation/conformance/delivery receipts, verify draft PR head/CI/review-thread state, and leave the PR open for the user-owned merge decision.
