@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "intent": "GitHub #92 V27: controlled Vue Drawer adapter reusing the established native dialog contract",
+  "route": "open-spec",
+  "openSpecChange": "vue-drawer-adapter",
+  "requiredDecisions": [
+    { "id": "scope", "owner": "user", "blocking": true },
+    { "id": "source", "owner": "repo", "blocking": true },
+    { "id": "core-contract", "owner": "repo", "blocking": true },
+    { "id": "drawer-api", "owner": "agent", "blocking": true },
+    { "id": "ssr-lifecycle", "owner": "agent", "blocking": true }
+  ],
+  "materialSignals": {
+    "newCapability": true,
+    "publishingOrRelease": false,
+    "externalEffects": false,
+    "publicUrlOrDomain": false,
+    "deploymentSemantics": false,
+    "permissionsOrSecurity": false,
+    "destructiveOrIrreversible": false,
+    "externalAutomation": false,
+    "publicContract": true,
+    "materialAmbiguity": false
+  },
+  "wave": {
+    "number": 27,
+    "expectedProductionDelta": {
+      "kind": "public-interface",
+      "description": "Export controlled ShlzDrawer reusing DrawerController and the established dialog reconciliation contract, with independent Drawer SSR, lifecycle, accessibility, visual and consumer evidence."
+    },
+    "evidenceRisk": { "testFirst": true, "independentReview": true }
+  }
+}

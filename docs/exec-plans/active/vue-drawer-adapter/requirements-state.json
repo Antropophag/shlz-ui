@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "revision": 1,
+  "intent": "GitHub #92 V27: controlled Vue Drawer adapter over the framework-agnostic Drawer controller",
+  "route": "open-spec",
+  "openSpec": {
+    "change": "vue-drawer-adapter",
+    "status": "synthesized"
+  },
+  "authorization": {
+    "status": "pre-authorized"
+  },
+  "decisions": [
+    {
+      "blocking": true,
+      "id": "scope",
+      "owner": "user",
+      "status": "resolved",
+      "provenance": "GitHub #92 V27 delegation limits this episode to the Drawer adapter and authorizes autonomous implementation after planning."
+    },
+    {
+      "blocking": true,
+      "id": "source",
+      "owner": "repo",
+      "status": "resolved",
+      "provenance": "shlz-design-source/raw/svg/Drawer.svg verified directly; docs/components/drawer.md separates source facts from repository decisions."
+    },
+    {
+      "blocking": true,
+      "id": "core-contract",
+      "owner": "repo",
+      "status": "resolved",
+      "provenance": "packages/behaviors/src/drawer.ts and internal/native-dialog.ts, ADR 0007, Drawer CSS, and the Drawer audit manifest establish the reusable contract."
+    },
+    {
+      "blocking": true,
+      "id": "drawer-api",
+      "owner": "agent",
+      "status": "delegated",
+      "provenance": "The user delegated adapter API decisions for #92 V27; the exact scope is synthesized in adapters/vue-drawer."
+    },
+    {
+      "blocking": true,
+      "id": "ssr-lifecycle",
+      "owner": "agent",
+      "status": "delegated",
+      "provenance": "The issue delegates adapter API and the established Vue foundation requires server-safe import, stable hydration and browser-only controller lifecycle."
+    }
+  ]
+}
