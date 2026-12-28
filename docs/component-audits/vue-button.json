@@ -34,7 +34,12 @@
     {
       "id": "button-vue-empty-state-results",
       "kind": "live-consumer"
-    }
+    },
+    { "id": "button-vue-review-order", "kind": "live-consumer" },
+    { "id": "button-vue-order-cancel", "kind": "live-consumer" },
+    { "id": "button-vue-order-send", "kind": "live-consumer" },
+    { "id": "button-vue-terms", "kind": "executable-fixture" },
+    { "id": "button-vue-terms-done", "kind": "executable-fixture" }
   ],
   "supportedSizes": ["large-40", "medium-32", "small-26"],
   "supportedStates": [

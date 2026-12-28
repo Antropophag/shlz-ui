@@ -29,6 +29,12 @@ export {
   type TabsProps,
   type TabsVariant,
 } from "./tabs.js";
+export {
+  ShlzModal,
+  type ModalHandle,
+  type ModalProps,
+  type ModalSlots,
+} from "./modal.js";
 export { ShlzLink, type LinkProps, type LinkHandle } from "./link.js";
 export {
   ShlzStatus,
