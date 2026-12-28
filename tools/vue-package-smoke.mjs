@@ -116,7 +116,17 @@ const paginationUnavailableHref: PaginationDirection = {href:null,unavailableLab
 const paginationMissingLabel: PaginationDirection = {href:'/results?page=2'}; void paginationMissingLabel;
 import { ShlzRadio, type RadioProps, type RadioHandle } from '@shlz/vue';
 import { ShlzSegment, type SegmentProps, type SegmentOption, type SegmentIcon, type SegmentSize, type SegmentHandle } from '@shlz/vue';
-import { ShlzTooltip, type TooltipPlacement, type TooltipProps } from '@shlz/vue';
+import { ShlzTooltip, defineTooltipProps, type TooltipPlacement, type TooltipProps } from '@shlz/vue';
+const tooltipLiteral = defineTooltipProps({content:'Hint',openDelay:0,closeDelay:100,offset:8.5});
+h(ShlzTooltip, tooltipLiteral, {default:()=>h('button', 'Open')});
+// @ts-expect-error negative open delay
+defineTooltipProps({content:'Hint',openDelay:-1});
+// @ts-expect-error negative close delay
+defineTooltipProps({content:'Hint',closeDelay:-1});
+// @ts-expect-error negative offset
+defineTooltipProps({content:'Hint',offset:-0.5});
+declare const runtimeDelay: number;
+defineTooltipProps({content:'Hint',openDelay:runtimeDelay});
 import { ShlzSwitch, type SwitchProps, type SwitchHandle } from '@shlz/vue';
 import { ShlzLink, type LinkProps, type LinkHandle } from '@shlz/vue';
 import { ShlzAvatar, type AvatarContent, type AvatarProps } from '@shlz/vue';
@@ -448,6 +458,13 @@ assert.match(segmentChosen, /aria-hidden="true"/);
 assert.match(segmentChosen, /href="\/icons.svg#shlz-icon-calendar-interface"/);
 assert.doesNotMatch(segmentEmpty, /checked/);
 const renderTooltip = () => renderToString(createSSRApp({render:()=>h(ShlzTooltip,{content:'A & B',placement:'bottom-start',openDelay:25,closeDelay:10,offset:12,multiline:true},{default:()=>h(ShlzButton,()=> 'Save')})}));
+for (const key of ['openDelay','closeDelay','offset']) {
+  const warnings = [];
+  const app = createSSRApp({render:()=>h(ShlzTooltip,{content:'Hint',[key]:-1},{default:()=>h('button','Trigger')})});
+  app.config.warnHandler = warning => warnings.push(warning);
+  await renderToString(app);
+  assert.ok(warnings.some(warning => warning.includes('custom validator') && warning.includes(key)));
+}
 const firstTooltip = await renderTooltip();
 const secondTooltip = await renderTooltip();
 assert.equal(firstTooltip, secondTooltip);

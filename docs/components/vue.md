@@ -259,6 +259,8 @@ The adapter owns the fieldset, visually hidden legend and adjacent radio/label s
 
 ## ShlzTooltip
 
+Use `defineTooltipProps` from `@shlz/vue` to check numeric literals before passing a configuration to `v-bind` or `h`, for example `defineTooltipProps({ content: "Сохранить изменения", openDelay: 0, offset: 8 })`. It rejects negative literal delays and offsets without changing the object. Direct Vue props and dynamic values are typed as `number`; development validators warn for negative or non-finite numbers.
+
 ```vue
 <script setup lang="ts">
 import { ShlzButton, ShlzTooltip } from "@shlz/vue";

@@ -49,6 +49,7 @@ export {
 } from "./segment.js";
 export {
   ShlzTooltip,
+  defineTooltipProps,
   type TooltipPlacement,
   type TooltipProps,
 } from "./tooltip.js";

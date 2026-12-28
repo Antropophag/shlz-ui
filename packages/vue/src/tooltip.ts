@@ -41,6 +41,21 @@ export interface TooltipProps {
   multiline?: boolean;
 }
 
+type NonNegative<Value> = Value extends number
+  ? `${Value}` extends `-${string}`
+    ? never
+    : Value
+  : Value;
+
+/** Preserve numeric literals for compile-time range checks before Vue widens props. */
+export function defineTooltipProps<const T extends TooltipProps>(
+  props: T & {
+    [K in "openDelay" | "closeDelay" | "offset"]?: NonNegative<T[K]>;
+  },
+): T {
+  return props;
+}
+
 const placements = new Set<TooltipPlacement>([
   "top",
   "top-start",
