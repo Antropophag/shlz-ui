@@ -1,0 +1,67 @@
+{
+  "kind": "route",
+  "payload": {
+    "intent": "GitHub #92 V28: semantic Vue Table with native row slots, reactive application rows and local horizontal overflow",
+    "material": ["newCapability", "publicContract"],
+    "materialSignals": {
+      "deploymentSemantics": false,
+      "destructiveOrIrreversible": false,
+      "externalAutomation": false,
+      "externalEffects": false,
+      "materialAmbiguity": false,
+      "newCapability": true,
+      "permissionsOrSecurity": false,
+      "publicContract": true,
+      "publicUrlOrDomain": false,
+      "publishingOrRelease": false
+    },
+    "openSpecChange": "vue-table-adapter",
+    "requiredDecisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user"
+      },
+      {
+        "blocking": true,
+        "id": "source",
+        "owner": "repo"
+      },
+      {
+        "blocking": true,
+        "id": "core-contract",
+        "owner": "repo"
+      },
+      {
+        "blocking": true,
+        "id": "table-api",
+        "owner": "agent"
+      },
+      {
+        "blocking": true,
+        "id": "ssr-lifecycle",
+        "owner": "agent"
+      }
+    ],
+    "route": "open-spec",
+    "unknown": [],
+    "wave": {
+      "evidenceKind": null,
+      "evidenceRisk": {
+        "independentReview": true,
+        "testFirst": true
+      },
+      "executionPath": "product",
+      "expectedProductionDelta": {
+        "description": "Export ShlzTable in @shlz/vue and exercise native table semantics, application-owned rows, SSR hydration and focusable horizontal scrolling in the Vue consumer.",
+        "kind": "public-interface"
+      },
+      "heavyExecution": true,
+      "number": 28,
+      "roadmapAdvance": true,
+      "workKind": "product"
+    }
+  },
+  "version": 1,
+  "digest": "f710a722fc7e5090b52124a6cdbd2fce743a833b35cb872af5459fa6beaea0ed"
+}
