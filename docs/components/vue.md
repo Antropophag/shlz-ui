@@ -581,3 +581,22 @@ Use `ShlzNotification` and `NotificationProps` from `@shlz/vue` with the existin
 ```
 
 Nonblank `actionLabel` and `closeLabel` enable separate native non-submit buttons. Each emits `action` or `close` with the original click event; `actionDisabled` disables retry. Only `id`, `class`, `style` and `data-*` fall through. The parent owns removal, focus return, placement, lifetime and business actions. No service, queue or timer is installed.
+
+## Controlled Snackbar
+
+`ShlzSnackbar` and `SnackbarProps` use the same local announcement, attribute, `title`, `spriteUrl` and native control conventions as Notification. `open` is required. Only the parent changes visibility: `close` emits the click, then `update:open` requests `false`. `action` does not implicitly dismiss. Restore focus after removing controls.
+
+```vue
+<ShlzSnackbar
+  v-model:open="sent"
+  :sprite-url="spriteUrl"
+  title="Письмо отправлено"
+  :number="5"
+  action-label="Отменить"
+  close-label="Закрыть уведомление"
+  @action="undoSend"
+  @close="restoreFocusAfterUpdate"
+/>
+```
+
+`number` selects a decorative source contour (0–5, default 5). Zero is visible; no countdown, timeout, queue or service runs. Put meaningful information in the title. The shared Snackbar action uses the inverse token for keyboard focus: the ordinary current-color outline was indistinguishable from the dark pill (1:1). This accessibility decision does not change ordinary Notification.

@@ -305,6 +305,13 @@ h(ShlzIcon, search);
 const unknownIcon: IconProps = { name: 'not-an-shlz-icon', spriteUrl: '/icons.svg' }; void unknownIcon;
 // @ts-expect-error the application supplies the sprite URL
 const missingSprite: IconProps = { name: 'search' }; void missingSprite;
+import { ShlzSnackbar, type SnackbarProps } from '@shlz/vue';
+const snack:SnackbarProps={open:true,title:'Sent',spriteUrl:'/sprite.svg',number:0,'onUpdate:open':value=>{const closed:false=value;void closed}};
+h(ShlzSnackbar,snack);
+// @ts-expect-error only source frames are supported
+h(ShlzSnackbar,{...snack,number:6});
+// @ts-expect-error controlled visibility is required
+h(ShlzSnackbar,{title:'Sent',spriteUrl:'/sprite.svg'});
 import { ShlzNotification, type NotificationProps } from '@shlz/vue';
 const feedback:NotificationProps={title:'Saved',spriteUrl:'/sprite.svg',onClose:event=>event.preventDefault()};
 h(ShlzNotification,feedback);
@@ -447,7 +454,8 @@ void [ownedType, ownedExpanded, ownedControls, ownedMarker];
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
 import { ShlzButton, ShlzCheckbox, ShlzDrawer, ShlzDropdownMenu, ShlzEmptyState, ShlzIcon, ShlzInput, ShlzModal, ShlzPagination, ShlzPopover, ShlzStatus, ShlzTextarea, ShlzFileRow, ShlzTable, ShlzTabs } from '@shlz/vue';
-import {ShlzNotification} from '@shlz/vue';
+import {ShlzSnackbar,ShlzNotification} from '@shlz/vue';
+assert.match(await renderToString(h(ShlzSnackbar,{open:true,title:'Sent',spriteUrl:'/sprite.svg'})),/data-snackbar-number="5"/);
 assert.match(await renderToString(h(ShlzNotification,{title:'Saved',spriteUrl:'/sprite.svg'})),/role="status"/);
 const fields = () => renderToString(createSSRApp({render: () => ['first','second'].map(id => h(ShlzInput, {id,label:id,modelValue:'a&b',error:'Check', 'aria-describedby':'hint'}))}));
 const textareas = () => renderToString(createSSRApp({render: () => ['first','second'].map(id => h(ShlzTextarea, {id,label:id,modelValue:'a&b\nsecond',error:'Check', 'aria-describedby':'hint', maxlength:500}))}));

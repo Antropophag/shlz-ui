@@ -170,3 +170,8 @@
     margin-inline-start: auto;
   }
 }
+
+/* Accessibility decision: currentcolor on this action matches its dark surface. */
+.shlz-snackbar .shlz-notification__action:focus-visible {
+  outline-color: var(--shlz-semantic-color-text-inverse);
+}

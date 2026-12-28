@@ -226,3 +226,5 @@ export const ShlzButton = ButtonImplementation as unknown as {
 };
 
 export { ShlzNotification, type NotificationProps } from "./notification.js";
+
+export { ShlzSnackbar, type SnackbarProps } from "./snackbar.js";

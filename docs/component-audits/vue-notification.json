@@ -11,7 +11,7 @@
   ],
   "docs": "docs/components/vue.md",
   "behavior": null,
-  "rootSelector": ".shlz-notification",
+  "rootSelector": ".shlz-notification:not(.shlz-snackbar)",
   "legacySelectors": [],
   "diagnosticBoundaries": ["[inert]"],
   "diagnosticOccurrenceCount": 0,
