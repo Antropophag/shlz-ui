@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "revision": 1,
+  "intent": "GitHub #92 V30: controlled Vue Snackbar, explicit close and action events without timers, queues or services",
+  "route": "open-spec",
+  "openSpec": {
+    "change": "vue-snackbar-adapter",
+    "status": "synthesized"
+  },
+  "authorization": {
+    "status": "pre-authorized"
+  },
+  "decisions": [
+    {
+      "blocking": true,
+      "id": "scope",
+      "owner": "user",
+      "status": "resolved",
+      "provenance": "User authorized autonomous V30 only for #92 without timers, queues or services."
+    },
+    {
+      "blocking": true,
+      "id": "source",
+      "owner": "repo",
+      "status": "resolved",
+      "provenance": "Verified UI Kit \u2013 Basic elements.zip components/Snackbar/variants/Number=5..0.svg and notification-source.md."
+    },
+    {
+      "blocking": true,
+      "id": "core-contract",
+      "owner": "repo",
+      "status": "resolved",
+      "provenance": "packages/styles/components/notification.css and apps/showcase/src/snackbar-contours.js define existing visual contract."
+    },
+    {
+      "blocking": true,
+      "id": "snackbar-api",
+      "owner": "agent",
+      "status": "delegated",
+      "provenance": "User delegated API decisions for #92 V30."
+    },
+    {
+      "blocking": true,
+      "id": "ssr-lifecycle",
+      "owner": "agent",
+      "status": "delegated",
+      "provenance": "User delegated API; Vue foundation requires SSR and stable hydration without global state."
+    }
+  ]
+}

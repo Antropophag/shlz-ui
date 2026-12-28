@@ -1,0 +1,44 @@
+{
+  "kind": "requirements",
+  "payload": {
+    "authorization": "pre-authorized",
+    "change": "vue-snackbar-adapter",
+    "decisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "source",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "core-contract",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "snackbar-api",
+        "owner": "agent",
+        "status": "delegated"
+      },
+      {
+        "blocking": true,
+        "id": "ssr-lifecycle",
+        "owner": "agent",
+        "status": "delegated"
+      }
+    ],
+    "intent": "GitHub #92 V30: controlled Vue Snackbar, explicit close and action events without timers, queues or services",
+    "revision": 1
+  },
+  "routeDigest": "363d17f679f54174e833e08257d9e46bb00752d61570199105b3a35935beaf83",
+  "version": 1,
+  "digest": "de6f23e066c93b33bfa39bf11ca1b48b1051e1f6ca894ad424f7ec68ec6d39d7"
+}
