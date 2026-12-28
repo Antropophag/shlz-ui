@@ -29,6 +29,17 @@ test("hydrates classified native branches with current exposed elements", async 
 }) => {
   const census = await expectClassifiedComponentOccurrences(page, manifest);
   expect(census.occurrences).toHaveLength(expectedRootCount);
+  // These native titles repeat full filenames; they are not Tooltip triggers.
+  const filenames = page.locator(
+    ".shlz-file-row[data-component-audit-id^='vue-file-row-'] > .shlz-file-row__content > :is(a.shlz-file-row__primary, span.shlz-file-row__title)",
+  );
+  await expect(filenames).toHaveCount(expectedRootCount);
+  for (const filename of await filenames.all()) {
+    await expect(filename).toHaveAttribute(
+      "title",
+      await filename.textContent(),
+    );
+  }
   expect(
     await page.evaluate(
       () => window.serverFileRows.filter((node) => node.isConnected).length,

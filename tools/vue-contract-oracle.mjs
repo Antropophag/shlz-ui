@@ -487,7 +487,7 @@ const radioCases = {
   selection: ["matched", "other", "empty"],
   disabled: ["true", "false"],
 };
-const tooltipPlacements = [
+const tooltipPlacements = new Set([
   "top",
   "top-start",
   "top-end",
@@ -500,9 +500,9 @@ const tooltipPlacements = [
   "left",
   "left-start",
   "left-end",
-];
+]);
 const checkTooltip = async (placement) => {
-  assert.ok(ShlzTooltip && tooltipPlacements.includes(placement));
+  assert.ok(ShlzTooltip && tooltipPlacements.has(placement));
   const html = await renderToString(
     createSSRApp({
       render: () =>

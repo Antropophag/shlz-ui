@@ -41,7 +41,7 @@ export interface TooltipProps {
   multiline?: boolean;
 }
 
-const placements: readonly TooltipPlacement[] = [
+const placements = new Set<TooltipPlacement>([
   "top",
   "top-start",
   "top-end",
@@ -54,15 +54,16 @@ const placements: readonly TooltipPlacement[] = [
   "left",
   "left-start",
   "left-end",
-];
+]);
 
 function isNonNegativeFinite(value: number): boolean {
   return Number.isFinite(value) && value >= 0;
 }
 
 function oneTrigger(nodes: VNode | VNode[] | undefined): VNode | undefined {
+  const candidates = nodes ?? [];
   const meaningful = (
-    Array.isArray(nodes) ? nodes : nodes ? [nodes] : []
+    Array.isArray(candidates) ? candidates : [candidates]
   ).filter(
     (node) =>
       node.type !== Comment &&
@@ -94,7 +95,7 @@ export const ShlzTooltip = defineComponent({
     placement: {
       type: String as PropType<TooltipPlacement>,
       default: "top",
-      validator: (value: TooltipPlacement) => placements.includes(value),
+      validator: (value: TooltipPlacement) => placements.has(value),
     },
     openDelay: {
       type: Number,
