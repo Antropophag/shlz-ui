@@ -37,9 +37,43 @@ const {
   ShlzSegment,
   ShlzStatus,
   ShlzSwitch,
+  ShlzTable,
   ShlzTabs,
   ShlzTooltip,
 } = await import(pathToFileURL(resolvedModule));
+const tableCases = ["native"];
+const checkTable = async (member) => {
+  assert.ok(ShlzTable && tableCases.includes(member));
+  const html = await renderToString(
+    createSSRApp({
+      render: () =>
+        h(
+          ShlzTable,
+          {
+            caption: "Requests & changes",
+            class: "consumer-table",
+            id: "requests",
+            role: "grid",
+            innerHTML: "unsafe",
+          },
+          {
+            head: () =>
+              h("tr", { key: "head" }, [h("th", { scope: "col" }, "Request")]),
+            default: () => h("tr", { key: "request-1" }, [h("td", "One")]),
+          },
+        ),
+    }),
+  );
+  assert.match(
+    html,
+    /^<div class="shlz-table-wrap" tabindex="0" role="region" aria-label="Requests &amp; changes">/,
+  );
+  assert.match(
+    html,
+    /<table class="shlz-table consumer-table" id="requests"><caption>Requests &amp; changes<\/caption><thead class="shlz-table__head"><tr><th scope="col">Request<\/th><\/tr><\/thead><tbody><tr><td>One<\/td><\/tr><\/tbody><\/table>/,
+  );
+  assert.doesNotMatch(html, /role="grid"|unsafe/);
+};
 const badgeCases = {
   count: ["small", "medium"].flatMap((size) =>
     ["blue", "invert", "neutral"].flatMap((tone) =>
@@ -865,7 +899,8 @@ const check = async (setId, value) => {
   if (setId === "vue-button.iconOnly")
     assert.equal(html.includes("shlz-button--icon"), value === "true");
 };
-if (set?.startsWith("vue-badge."))
+if (set === "vue-table.contract") await checkTable(member);
+else if (set?.startsWith("vue-badge."))
   await checkBadge(set.slice("vue-badge.".length), member);
 else if (set?.startsWith("vue-empty-state."))
   await checkEmptyState(set.slice("vue-empty-state.".length), member);
@@ -897,6 +932,7 @@ else if (set?.startsWith("vue-file-row."))
 else if (set === "vue-status.paint") await checkStatus(member);
 else if (set) await check(set, member);
 else {
+  for (const tableCase of tableCases) await checkTable(tableCase);
   for (const [mode, members] of Object.entries(badgeCases)) {
     for (const badgeMember of members) await checkBadge(mode, badgeMember);
   }

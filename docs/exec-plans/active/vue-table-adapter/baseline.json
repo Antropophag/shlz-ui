@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "feature/vue-table",
+    "commit": "87a6cc4bffa07ea0f25ec03ac8b8644802e7dded",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "feature/vue-table",
+      "headRefOid": "87a6cc4bffa07ea0f25ec03ac8b8644802e7dded",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/146"
+    },
+    "repository": {
+      "checkoutDigest": "42065e123e27c8488e16191413cf11ec1b3e70921880bf1d6660488ae074c557",
+      "digest": "4241958d9f3b9e5411ba7f1965a43f3ee4e29a525742bc6f6e64e2950b02f746",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/feature/vue-table"
+  },
+  "requirementsDigest": "17a893dce1cfee25569650b5d6f9a1cdd6bdfb64d18edfc586d8fbd53e3d59d2",
+  "routeDigest": "f710a722fc7e5090b52124a6cdbd2fce743a833b35cb872af5459fa6beaea0ed",
+  "version": 1,
+  "digest": "22b4f8dc1687dc03037bfe17b28e04912e3c7fc08cfd4f087fc75a785022d88c"
+}

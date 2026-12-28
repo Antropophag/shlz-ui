@@ -1,6 +1,6 @@
 # Vue adapter
 
-`@shlz/vue` is an optional, private, packable workspace. It exports `ShlzAvatar`, `ShlzBadge`, `ShlzButton`, `ShlzCheckbox`, `ShlzEmptyState`, `ShlzFileRow`, `ShlzIcon`, `ShlzInput`, `ShlzLink`, `ShlzPagination`, `ShlzPopover`, `ShlzRadio`, `ShlzSegment`, `ShlzStatus`, `ShlzSwitch`, `ShlzTabs`, `ShlzTag`, `ShlzTextarea` and `ShlzTooltip`; the remaining unimplemented adapters are tracked in [issue #92](https://github.com/Antropophag/shlz-ui/issues/92). It is not published to a registry. It supports Vue >=3.5.0 <3.6.0, verified with 3.5.42. No Nuxt module, auto-import integration or independent Nuxt verification is included.
+`@shlz/vue` is an optional, private, packable workspace. It exports `ShlzAvatar`, `ShlzBadge`, `ShlzButton`, `ShlzCheckbox`, `ShlzEmptyState`, `ShlzFileRow`, `ShlzIcon`, `ShlzInput`, `ShlzLink`, `ShlzPagination`, `ShlzPopover`, `ShlzRadio`, `ShlzSegment`, `ShlzStatus`, `ShlzSwitch`, `ShlzTable`, `ShlzTabs`, `ShlzTag`, `ShlzTextarea` and `ShlzTooltip`; the remaining unimplemented adapters are tracked in [issue #92](https://github.com/Antropophag/shlz-ui/issues/92). It is not published to a registry. It supports Vue >=3.5.0 <3.6.0, verified with 3.5.42. No Nuxt module, auto-import integration or independent Nuxt verification is included.
 
 ## Consumer setup
 
@@ -20,6 +20,32 @@ import "@shlz/styles/shlz.css";
 ```
 
 The application supplies `save`, fonts and business state. See [Button](button.md) for the source-backed appearance and unsupported states. Native HTML/PHP consumers continue to load the standalone CSS without Vue.
+
+## ShlzTable
+
+```vue
+<script setup lang="ts">
+import { ShlzTable } from "@shlz/vue";
+const rows = [{ id: "request-1", title: "Access request", owner: "Anna" }];
+</script>
+
+<template>
+  <ShlzTable caption="Requests" class="requests-table">
+    <template #head>
+      <tr>
+        <th scope="col">Request</th>
+        <th scope="col">Owner</th>
+      </tr>
+    </template>
+    <tr v-for="row in rows" :key="row.id">
+      <td>{{ row.title }}</td>
+      <td>{{ row.owner }}</td>
+    </tr>
+  </ShlzTable>
+</template>
+```
+
+Supply a meaningful plain-text caption and native `tr`, scoped `th` and `td` slot content. The adapter always renders `table.shlz-table`, `caption`, `thead.shlz-table__head` and `tbody` inside a caption-named, keyboard-focusable `.shlz-table-wrap` region. Native table attributes, listeners and classes target the table; a component ref exposes it as `TableHandle.element`. The application owns stable row keys, data updates, controls, empty content and valid table children. Sorting, selection, editing, fetching, virtualization, generated columns and grid-style arrow navigation are outside the contract. See [Table](table.md) for source-backed cell classes and visual states.
 
 ## ShlzTabs
 

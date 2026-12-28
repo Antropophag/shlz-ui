@@ -11,6 +11,7 @@ import { FileRowConsumer } from "./file-row.js";
 import { ReportingPeriod } from "./segment.js";
 import { TabsConsumer } from "./tabs.js";
 import { PaginationConsumer } from "./pagination.js";
+import { TableConsumer } from "./table.js";
 import { TooltipConsumer } from "./tooltip.js";
 import { PopoverExperience } from "./popover.js";
 import {
@@ -64,6 +65,7 @@ export function createConsumer(iconSizeProbe = false, openPopover = false) {
         const fileRows = ref(null);
         const reportingPeriod = ref(null);
         const paginationConsumer = ref(null);
+        const tableConsumer = ref(null);
         const tooltipConsumer = ref(null);
         const popoverExperience = ref(null);
         expose({
@@ -79,6 +81,7 @@ export function createConsumer(iconSizeProbe = false, openPopover = false) {
           fileRows,
           reportingPeriod,
           paginationConsumer,
+          tableConsumer,
           tooltipConsumer,
           popoverExperience,
           setDraft: (value) => {
@@ -451,6 +454,7 @@ export function createConsumer(iconSizeProbe = false, openPopover = false) {
               h(FileRowConsumer, { ref: fileRows }),
               h(ReportingPeriod, { ref: reportingPeriod }),
               h(PaginationConsumer, { ref: paginationConsumer }),
+              h(TableConsumer, { ref: tableConsumer }),
               h(TooltipConsumer, { ref: tooltipConsumer }),
               h(PopoverExperience, {
                 ref: popoverExperience,

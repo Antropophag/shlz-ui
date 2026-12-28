@@ -17,4 +17,6 @@ Render inside `.shlz-scope`. `ShlzButton` accepts `variant` (neutral/primary/tex
 
 `ShlzIcon` accepts a typed `name`, an application-owned same-origin `spriteUrl` for `@shlz/icons/sprite.svg` and an optional `label`. Without a nonblank label the icon is decorative. Name the parent button instead of its icon. No loading state, model, Nuxt module or publication workflow is included. Matching-input SSR/hydration is supported. Vue and SHLZ styles are peers. See `docs/components/vue.md` in the repository for the consumer contract and evidence.
 
+`ShlzTable` requires a meaningful text `caption`, renders native `head` and default row slots, and forwards native table attributes and listeners. The application owns valid rows, stable keys, heading scopes, cells and empty content. Its named focusable wrapper provides local horizontal overflow; no data-grid behavior or data model is included. `TableHandle.element` exposes the native table.
+
 The prop type rejects `iconOnly: true` with `size: "xs"`. JavaScript inputs combining them render the supported `sm` icon-only size, including SSR and reactive updates.

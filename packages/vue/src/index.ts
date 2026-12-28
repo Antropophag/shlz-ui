@@ -91,6 +91,12 @@ export {
   type PopoverSlots,
   type PopoverTriggerAttrs,
 } from "./popover.js";
+export {
+  ShlzTable,
+  type TableHandle,
+  type TableProps,
+  type TableSlots,
+} from "./table.js";
 
 export const ShlzIcon = defineComponent({
   name: "ShlzIcon",

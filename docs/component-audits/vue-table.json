@@ -1,0 +1,76 @@
+{
+  "component": "vue-table",
+  "authoritativeSource": "shlz-design-source/raw/svg/Table Cell.svg",
+  "referenceSources": [
+    "shlz-design-source/raw/svg/Table.svg",
+    "docs/components/table-source.md",
+    "docs/components/table.md",
+    "openspec/changes/vue-table-adapter/specs/adapters/vue-table/spec.md"
+  ],
+  "implementation": [
+    "packages/vue/src/table.ts",
+    "packages/styles/components/table.css"
+  ],
+  "docs": "docs/components/vue.md",
+  "behavior": null,
+  "rootSelector": "table.shlz-table[data-component-audit-id='vue-table-consumer']",
+  "legacySelectors": [
+    "table.shlz-table:not([data-component-audit-id='vue-table-consumer'])"
+  ],
+  "diagnosticBoundaries": ["[inert]"],
+  "diagnosticOccurrenceCount": 0,
+  "occurrences": [{ "id": "vue-table-consumer", "kind": "live-consumer" }],
+  "supportedSizes": ["50px-row", "content-driven-width"],
+  "supportedStates": ["default", "row-hover", "focus-visible"],
+  "contentStress": ["long-body", "empty", "narrow-overflow-wrapper"],
+  "sourceClaims": [
+    {
+      "classification": "source-fact",
+      "claim": "Table Cell and Table agree on 50px ordinary cells.",
+      "evidence": "docs/components/table-source.md"
+    },
+    {
+      "classification": "repository-decision",
+      "claim": "The Vue adapter preserves native table markup and application-owned rows inside a named keyboard-focusable overflow region.",
+      "evidence": "openspec/changes/vue-table-adapter/design.md"
+    }
+  ],
+  "browserTests": ["tools/playwright-vue/table.spec.js"],
+  "visualSnapshots": [],
+  "evidence": {
+    "source-integrity": "pass: authoritative Table Cell/Table sources and core Table CSS are unchanged by the adapter",
+    "structural-contract": "pass: packed declarations, server rendering and the symmetric oracle accept the candidate and reject the adapter without ShlzTable",
+    "runtime-browser": "pass: reactive keyed updates retain surviving row identity; native commands activate once and remount exposes a fresh table",
+    "accessibility": "pass: native caption, scoped headings, named focusable overflow region, Tab focus and native Enter/Space commands passed",
+    "focused-visual": "pass: ordinary cells retain 50px geometry, 8px inline padding and 1px divider; real row hover changes transparent paint to #EEF0F4",
+    "consumer-integration": "pass: the hydrated application-owned Vue consumer updates, empties and remounts rows without hydration errors",
+    "responsive-content-stress": "pass: at 320px the 272px region keyboard-scrolls a 700px table to scrollLeft 124 without page overflow"
+  },
+  "interactionEvidence": {
+    "types": {
+      "staticVisual": [],
+      "realInteractionVisual": [
+        "pass: real pointer hover changes an ordinary body cell from transparent to rgb(238, 240, 244)"
+      ],
+      "runtimeBehavior": [
+        "pass: keyed updates retain the surviving beta row; native Enter and Space activate alpha and beta once; remount replaces the native table"
+      ]
+    },
+    "materialStates": ["default", "row-hover", "focus-visible"],
+    "browserTest": "tools/playwright-vue/table.spec.js",
+    "manualStateWalk": "pass: agent-operated Chromium walk at 320px covered pointer hover, Tab/focus, native Enter and Space commands, and ArrowRight local overflow; region width 272px, table width 700px, scrollLeft 124, no page overflow; disabled is not applicable because Table defines no disabled state"
+  },
+  "observedCounts": {
+    "classifiedRoots": 1,
+    "liveConsumers": 1,
+    "fixtures": 0,
+    "unclassified": 0,
+    "inertDiagnostics": 0
+  },
+  "findings": [],
+  "acceptedDeviations": [],
+  "knownLimitations": [
+    "Application owns valid native rows, stable keys, heading scopes, cell classes and empty content.",
+    "Sorting, selection, editing, fetching, virtualization and grid keyboard navigation are unsupported."
+  ]
+}
