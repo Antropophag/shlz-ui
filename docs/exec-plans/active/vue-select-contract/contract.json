@@ -1,0 +1,43 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "cbb9df6b3b1ab30e943b9cddbf36bae8a6a5fa7ab28bb2ac2e92c42d99b75997",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "adapters/vue-select-integration",
+        "content": "- **WHEN** the parent removes the selected value and later supplies it again\n- **THEN** the empty option is selected in the interim, the original parent value is preserved and its restored label appears without events",
+        "id": "adapters/vue-select-integration::Controlled value against current options::Missing and restored selection",
+        "name": "Missing and restored selection",
+        "requirement": "Controlled value against current options",
+        "requirementContent": "The probe SHALL project a parent-owned string `modelValue` onto options identified by unique string values, with plain text labels and one explicit empty-string option. After Vue settles, the trigger text, hidden value and sole selected option SHALL agree with the current matching option, or the empty option when unmatched. Parent writes and option edits SHALL NOT publish native or model events."
+      },
+      {
+        "capability": "adapters/vue-select-integration",
+        "content": "- **WHEN** a Vue parent mounts with a selected value, changes it, then replaces and reorders options while renaming the selected label\n- **THEN** each projection matches the current option and no events are observed",
+        "id": "adapters/vue-select-integration::Controlled value against current options::Parent chooses and edits options",
+        "name": "Parent chooses and edits options",
+        "requirement": "Controlled value against current options",
+        "requirementContent": "The probe SHALL project a parent-owned string `modelValue` onto options identified by unique string values, with plain text labels and one explicit empty-string option. After Vue settles, the trigger text, hidden value and sole selected option SHALL agree with the current matching option, or the empty option when unmatched. Parent writes and option edits SHALL NOT publish native or model events."
+      },
+      {
+        "capability": "adapters/vue-select-integration",
+        "content": "- **WHEN** the user chooses a newly inserted option and then chooses it again with the parent accepting updates\n- **THEN** each action produces one native pair and one Vue request for that value, and selection matches the accepted model",
+        "id": "adapters/vue-select-integration::Single commit channel::Accept a dynamically added option and reselect it",
+        "name": "Accept a dynamically added option and reselect it",
+        "requirement": "Single commit channel",
+        "requirementContent": "The probe SHALL use the actual controller for option clicks, preserve its one bubbling hidden-input `input` then `change` pair and publish exactly one Vue `update:modelValue` string per commit from `change` alone. After the Vue flush the parent's actual value SHALL win without a second event cycle."
+      },
+      {
+        "capability": "adapters/vue-select-integration",
+        "content": "- **WHEN** the parent receives the request but leaves its model unchanged\n- **THEN** the controller projection returns to the parent's value and no compensating native or Vue events occur",
+        "id": "adapters/vue-select-integration::Single commit channel::Reject a commit",
+        "name": "Reject a commit",
+        "requirement": "Single commit channel",
+        "requirementContent": "The probe SHALL use the actual controller for option clicks, preserve its one bubbling hidden-input `input` then `change` pair and publish exactly one Vue `update:modelValue` string per commit from `change` alone. After the Vue flush the parent's actual value SHALL win without a second event cycle."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "3bd8d8ff10e30a08a4e219878c212a3fe6f038a4d0201f09e8529d891d7d263b"
+}

@@ -18,4 +18,13 @@ The placeholder requirement buys a defined fallback without changing core or inv
 
 ## Evidence
 
-Run `npx playwright test --config playwright.vue.config.js select-contract.spec.js`. Compare the visible text, selected row, hidden value and actual event log before and after Vue flushes. Use the existing Vite server and public behavior import; no simulated controller or production Vue consumer changes.
+From a clean checkout:
+
+```sh
+npm ci
+npx playwright install chromium
+npm run generate && npm run build:packages
+npx playwright test --config playwright.vue.config.js select-contract.spec.js
+```
+
+Compare the visible text, selected row, hidden value and actual event log before and after Vue flushes. Use the existing Vite server and public behavior import; no simulated controller or production Vue consumer changes.

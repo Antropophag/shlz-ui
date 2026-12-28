@@ -2,9 +2,7 @@
   "kind": "route",
   "payload": {
     "intent": "GitHub #92 V24: decide and probe controlled Vue selection, option replacement and event feedback with the existing SelectController; no V25 adapter",
-    "material": [
-      "publicContract"
-    ],
+    "material": ["publicContract"],
     "materialSignals": {
       "deploymentSemantics": false,
       "destructiveOrIrreversible": false,
