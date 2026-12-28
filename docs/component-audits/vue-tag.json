@@ -1,0 +1,97 @@
+{
+  "component": "vue-tag",
+  "authoritativeSource": "shlz-design-source/raw/svg/Tag.svg",
+  "referenceSources": [
+    "docs/components/tag.md",
+    "docs/components/tag-source.md"
+  ],
+  "implementation": [
+    "packages/vue/src/tag.ts",
+    "packages/styles/components/tag.css"
+  ],
+  "docs": "docs/components/vue.md",
+  "behavior": null,
+  "rootSelector": ".shlz-tag:not(.shlz-person-tag)",
+  "legacySelectors": [
+    ".shlz-tag:not(.shlz-person-tag)[role]",
+    ".shlz-tag:not(.shlz-person-tag)[tabindex]",
+    ".shlz-tag:not(.shlz-person-tag) button",
+    ".shlz-tag:not(.shlz-person-tag) a"
+  ],
+  "diagnosticBoundaries": ["[inert]"],
+  "diagnosticOccurrenceCount": 0,
+  "occurrences": [
+    { "id": "vue-tag-filled", "kind": "executable-fixture" },
+    { "id": "vue-tag-outlined", "kind": "executable-fixture" },
+    { "id": "vue-tag-reactive", "kind": "live-consumer" },
+    { "id": "vue-tag-long-label", "kind": "content-stress-fixture" },
+    { "id": "vue-tag-narrow", "kind": "content-stress-fixture" }
+  ],
+  "supportedSizes": ["30px minimum block size", "content-owned inline size"],
+  "supportedStates": ["filled", "outlined"],
+  "contentStress": [
+    "long Cyrillic label",
+    "long Cyrillic label in a 160px container at a 320px viewport"
+  ],
+  "sourceClaims": [
+    {
+      "classification": "source-fact",
+      "claim": "The authoritative Tag.svg contains the filled and outlined/Stroke generic Tag specimens at 111x30; its re-attested SHA-256 is f94bea181b7233687bab38a3c1d48bcf9b9dba235c1194356558310c49cdf1e4",
+      "evidence": "shlz-design-source/raw/svg/Tag.svg"
+    },
+    {
+      "classification": "repository-decision",
+      "claim": "Generic Tag is a content-width, non-interactive text-bearing span; the 111px specimen width is not fixed",
+      "evidence": "docs/components/tag.md"
+    },
+    {
+      "classification": "repository-decision",
+      "claim": "The Vue adapter forwards only id, class, style and data-* attributes and owns filled/outlined class mapping",
+      "evidence": "openspec/changes/vue-tag-adapter/design.md"
+    }
+  ],
+  "browserTests": ["tools/playwright-vue/tag.spec.js"],
+  "visualSnapshots": [],
+  "evidence": {
+    "source-integrity": "pass: Tag.svg was directly re-inspected at SHA-256 f94bea181b7233687bab38a3c1d48bcf9b9dba235c1194356558310c49cdf1e4; the captured unit regression also passed generic Tag/Person Tag source-family separation",
+    "structural-contract": "pass: captured packed-package smoke passed types, server-safe import and SSR; the current closed oracle matrix passed all four GREEN members and rejected the known-bad adapter",
+    "runtime-browser": "pass: the integrated 46-test Vue run includes the four focused Tag tests; the manual walk reports zero hydration errors, current reactive content/classes, zero hostile calls and three clean mount cycles",
+    "accessibility": "pass: focused browser evidence verifies native unfocusable spans with no role, tabindex, action descendants or forwarded handlers; the walk observed zero Tag stops among 18 keyboard stops",
+    "focused-visual": "pass: focused assertions and the inspected captures verify filled/outlined paint, 30px wide-state geometry, padding, radius and typography; the pointer-down crop is partial and is not used as sole proof",
+    "consumer-integration": "pass: the reactive consumer updates text and variant and survives three mount cycles without duplicate roots",
+    "responsive-content-stress": "pass: the walk measures content-owned wide width and a 160x56 wrapped narrow Tag with zero section overflow at 320px; the section PNG clips the final Tag bottom and is not used as sole proof"
+  },
+  "interactionEvidence": {
+    "types": {
+      "staticVisual": [
+        "pass: automated focused assertions measured filled, outlined, long and narrow fixtures at desktop and 320px"
+      ],
+      "realInteractionVisual": [
+        "not-applicable: generic Tag has no interactive state"
+      ],
+      "runtimeBehavior": [
+        "not-applicable: generic Tag owns no activation, controller or event behavior"
+      ]
+    },
+    "materialStates": [],
+    "browserTest": "tools/playwright-vue/tag.spec.js",
+    "manualStateWalk": "pass: inspected captures and 13.walk cover filled, outlined, pointer-down, reactive transitions, keyboard bypass, long content and 320px narrow wrapping; generic Tag has no Enter/Space activation contract"
+  },
+  "observedCounts": {
+    "classifiedRoots": 5,
+    "liveConsumers": 1,
+    "fixtures": 2,
+    "contentStressFixtures": 2,
+    "unclassified": 0,
+    "inertDiagnostics": 0,
+    "legacyNativeSubstitutes": 0
+  },
+  "findings": [],
+  "acceptedDeviations": [],
+  "knownLimitations": [
+    "Visible concise text is consumer-owned; rich or interactive slot content is unsupported.",
+    "Person Tag, icons, removal, selection, semantic colors, disabled states, truncation and controllers are outside this adapter.",
+    "The pointer-down PNG is horizontally cropped and the 320px section PNG clips the final Tag bottom; measured DOM/paint evidence and dedicated full-state captures remain the proof for those claims.",
+    "After inventory integration all 288 unit and 46 Vue tests passed. CI, review threads and delivery are tracked separately on PR #127."
+  ]
+}

@@ -1,8 +1,12 @@
 import { createSSRApp, defineComponent, h, ref } from "vue";
 import { ProfileIdentities } from "./identities.js";
+import { BadgeExamples } from "./badge.js";
 import { FormNavigation } from "./navigation.js";
+import { RequestStatus } from "./status.js";
 import { NotificationSettings } from "./notifications.js";
 import { DeliveryPreferences } from "./delivery.js";
+import { TagExamples } from "./tag.js";
+import { EmptyStateExamples } from "./empty-state.js";
 import { FileRowConsumer } from "./file-row.js";
 import {
   ShlzButton,
@@ -44,15 +48,23 @@ export function createConsumer(iconSizeProbe = false) {
           agreement.value = false;
         };
         const identities = ref(null);
+        const badges = ref(null);
         const formNavigation = ref(null);
+        const requestStatus = ref(null);
         const notifications = ref(null);
         const preferences = ref(null);
+        const tags = ref(null);
+        const emptyState = ref(null);
         const fileRows = ref(null);
         expose({
           identities,
+          badges,
           formNavigation,
+          requestStatus,
           notifications,
           preferences,
+          tags,
+          emptyState,
           fileRows,
           setDraft: (value) => {
             draft.value = value;
@@ -102,9 +114,16 @@ export function createConsumer(iconSizeProbe = false) {
               style: "max-width:720px;margin:24px auto;padding:16px",
             },
             [
-              h("h1", "Vue form consumer"),
+              h(
+                "h1",
+                { style: { overflowWrap: "anywhere" } },
+                "Vue form consumer",
+              ),
               h(ProfileIdentities, { ref: identities }),
+              h(TagExamples, { ref: tags }),
               h(FormNavigation, { ref: formNavigation }),
+              h(RequestStatus, { ref: requestStatus }),
+              h(BadgeExamples, { ref: badges }),
               h(ShlzIcon, {
                 ...iconProps.value,
                 "data-component-audit-id": "icon-vue-search",
@@ -415,6 +434,7 @@ export function createConsumer(iconSizeProbe = false) {
               h(DeliveryPreferences, { ref: preferences }),
               h(FileRowConsumer, { ref: fileRows }),
               h(NotificationSettings, { ref: notifications }),
+              h(EmptyStateExamples, { ref: emptyState }),
             ],
           );
       },

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "intent": "Issue #92 V15: typed Vue Empty State adapter for source-backed and fluid compositions",
+  "route": "open-spec",
+  "openSpecChange": "vue-empty-state-adapter",
+  "requiredDecisions": [
+    {
+      "id": "scope",
+      "owner": "user",
+      "blocking": true
+    },
+    {
+      "id": "source",
+      "owner": "repo",
+      "blocking": true
+    },
+    {
+      "id": "architecture",
+      "owner": "repo",
+      "blocking": true
+    },
+    {
+      "id": "empty-state-interface",
+      "owner": "agent",
+      "blocking": true
+    },
+    {
+      "id": "accessibility-and-ssr",
+      "owner": "agent",
+      "blocking": true
+    },
+    {
+      "id": "evidence",
+      "owner": "repo",
+      "blocking": true
+    }
+  ],
+  "materialSignals": {
+    "newCapability": true,
+    "publishingOrRelease": false,
+    "externalEffects": false,
+    "publicUrlOrDomain": false,
+    "deploymentSemantics": false,
+    "permissionsOrSecurity": false,
+    "destructiveOrIrreversible": false,
+    "externalAutomation": false,
+    "publicContract": true,
+    "materialAmbiguity": false
+  },
+  "wave": {
+    "number": 15,
+    "expectedProductionDelta": {
+      "kind": "public-interface",
+      "description": "Export ShlzEmptyState with typed source-backed variants, semantic named regions, SSR-safe rendering, and Vue consumer evidence."
+    },
+    "evidenceRisk": {
+      "testFirst": true,
+      "independentReview": true
+    }
+  }
+}

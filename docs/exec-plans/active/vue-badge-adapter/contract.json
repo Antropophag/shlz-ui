@@ -1,0 +1,99 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "56e600b7c84b489cde04355136cb70e970d5018bcdd490541f3c6b8d37f78b7e",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "adapters/vue-badge",
+        "content": "- **WHEN** a packed-package caller supplies each valid count or dot combination\n- **THEN** the public declarations accept the usage and expose `ShlzBadge` and `BadgeProps`",
+        "id": "adapters/vue-badge::Discriminated Badge interface::Packed type checking",
+        "name": "Packed type checking",
+        "requirement": "Discriminated Badge interface",
+        "requirementContent": "`@shlz/vue` SHALL export `ShlzBadge` and `BadgeProps` as a discriminated count-or-dot interface. Count mode SHALL accept required nonblank string `content`, optional `size` of `small` or `medium`, optional `tone` of `blue`, `invert`, or `neutral`, and an optional accessible `label`. Dot mode SHALL accept only `kind: \"dot\"` and optional `tone` of `blue` or `neutral`; it SHALL reject count content, count size, count-only paint, and label props. Defaults SHALL be count mode, small size, and blue tone."
+      },
+      {
+        "capability": "adapters/vue-badge",
+        "content": "- **WHEN** a caller supplies a dot with content, size, invert tone, or label, or a count without content or with an unsupported size or tone\n- **THEN** the packed public declarations reject the usage",
+        "id": "adapters/vue-badge::Discriminated Badge interface::Reject cross-mode combinations",
+        "name": "Reject cross-mode combinations",
+        "requirement": "Discriminated Badge interface",
+        "requirementContent": "`@shlz/vue` SHALL export `ShlzBadge` and `BadgeProps` as a discriminated count-or-dot interface. Count mode SHALL accept required nonblank string `content`, optional `size` of `small` or `medium`, optional `tone` of `blue`, `invert`, or `neutral`, and an optional accessible `label`. Dot mode SHALL accept only `kind: \"dot\"` and optional `tone` of `blue` or `neutral`; it SHALL reject count content, count size, count-only paint, and label props. Defaults SHALL be count mode, small size, and blue tone."
+      },
+      {
+        "capability": "adapters/vue-badge",
+        "content": "- **WHEN** the consumer renders both sizes, all three tones, and one-character and multi-character content\n- **THEN** every count has the corresponding source-backed geometry, typography, paint, and intrinsic width behavior",
+        "id": "adapters/vue-badge::Source-backed count rendering::Render the count matrix",
+        "name": "Render the count matrix",
+        "requirement": "Source-backed count rendering",
+        "requirementContent": "Count mode SHALL render exactly one non-interactive `span.shlz-badge` containing the consumer-provided content. Small and medium SHALL preserve the existing 16px and 23px heights. One trimmed Unicode code point SHALL receive the compact source width; longer supported count content SHALL receive the normal source minimum width and SHALL expand rather than clip under three-plus-character stress. Tone SHALL select only the existing blue, inverted-blue, or neutral-outline paint."
+      },
+      {
+        "capability": "adapters/vue-badge",
+        "content": "- **WHEN** the parent changes count content, size, or tone\n- **THEN** the same current Badge root reflects the new supported presentation without stale content or modifier state",
+        "id": "adapters/vue-badge::Source-backed count rendering::Replace count presentation",
+        "name": "Replace count presentation",
+        "requirement": "Source-backed count rendering",
+        "requirementContent": "Count mode SHALL render exactly one non-interactive `span.shlz-badge` containing the consumer-provided content. Small and medium SHALL preserve the existing 16px and 23px heights. One trimmed Unicode code point SHALL receive the compact source width; longer supported count content SHALL receive the normal source minimum width and SHALL expand rather than clip under three-plus-character stress. Tone SHALL select only the existing blue, inverted-blue, or neutral-outline paint."
+      },
+      {
+        "capability": "adapters/vue-badge",
+        "content": "- **WHEN** the consumer supplies a nonblank three-plus-character formatted count in a narrow composition\n- **THEN** the badge retains its selected height, expands inline without clipping its content, and does not resize its parent interaction target",
+        "id": "adapters/vue-badge::Source-backed count rendering::Stress a formatted count",
+        "name": "Stress a formatted count",
+        "requirement": "Source-backed count rendering",
+        "requirementContent": "Count mode SHALL render exactly one non-interactive `span.shlz-badge` containing the consumer-provided content. Small and medium SHALL preserve the existing 16px and 23px heights. One trimmed Unicode code point SHALL receive the compact source width; longer supported count content SHALL receive the normal source minimum width and SHALL expand rather than clip under three-plus-character stress. Tone SHALL select only the existing blue, inverted-blue, or neutral-outline paint."
+      },
+      {
+        "capability": "adapters/vue-badge",
+        "content": "- **WHEN** blue and neutral dots render beside application-owned explanatory text\n- **THEN** each dot preserves the source-backed geometry and paint, contains no content, and has `aria-hidden=\"true\"`",
+        "id": "adapters/vue-badge::Source-backed dot rendering::Render dot tones",
+        "name": "Render dot tones",
+        "requirement": "Source-backed dot rendering",
+        "requirementContent": "Dot mode SHALL render exactly one empty, non-interactive `span.shlz-badge-dot` with the existing fixed 10px geometry and blue or neutral paint. It SHALL always be hidden from the accessibility tree; the consuming composition SHALL provide any meaningful adjacent text."
+      },
+      {
+        "capability": "adapters/vue-badge",
+        "content": "- **WHEN** the parent reactively changes between a count and a dot\n- **THEN** exactly one current Badge representation remains, with no count content, label, size, or paint state leaking into dot mode",
+        "id": "adapters/vue-badge::Source-backed dot rendering::Switch representation",
+        "name": "Switch representation",
+        "requirement": "Source-backed dot rendering",
+        "requirementContent": "Dot mode SHALL render exactly one empty, non-interactive `span.shlz-badge-dot` with the existing fixed 10px geometry and blue or neutral paint. It SHALL always be hidden from the accessibility tree; the consuming composition SHALL provide any meaningful adjacent text."
+      },
+      {
+        "capability": "adapters/vue-badge",
+        "content": "- **WHEN** the complete count and dot variant matrix is server-rendered and hydrated with matching props\n- **THEN** all server roots are retained, their semantics and content match, and hydration reports no warning",
+        "id": "adapters/vue-badge::Stable SSR and hydration::Hydrate the variant matrix",
+        "name": "Hydrate the variant matrix",
+        "requirement": "Stable SSR and hydration",
+        "requirementContent": "The adapter SHALL import and render without browser globals and SHALL hydrate matching count and dot inputs without warnings or replacement of their server-rendered roots."
+      },
+      {
+        "capability": "adapters/vue-badge",
+        "content": "- **WHEN** an unlabeled count is nested in an already named link, button, tab, or list item\n- **THEN** its visible content participates in the containing composition without creating a second role, focus target, or live region",
+        "id": "adapters/vue-badge::Static accessibility and ownership::Contextual count without label",
+        "name": "Contextual count without label",
+        "requirement": "Static accessibility and ownership",
+        "requirementContent": "The adapter SHALL remain presentation-only. It SHALL NOT add control, `status`, live-region, focus, keyboard, or announcement semantics and SHALL NOT forward event handlers. A nonblank count `label` SHALL replace the count's accessible text once through `aria-label`; without it, the visible count SHALL remain available to the containing composition. The adapter SHALL accept consumer `class`, `style`, `id`, and `data-*` attributes on its root while retaining ownership of structural classes and accessibility semantics."
+      },
+      {
+        "capability": "adapters/vue-badge",
+        "content": "- **WHEN** a count receives a nonblank label such as `\"12 unread notifications\"`\n- **THEN** its root exposes that trimmed accessible label once while retaining the visible formatted count",
+        "id": "adapters/vue-badge::Static accessibility and ownership::Named count",
+        "name": "Named count",
+        "requirement": "Static accessibility and ownership",
+        "requirementContent": "The adapter SHALL remain presentation-only. It SHALL NOT add control, `status`, live-region, focus, keyboard, or announcement semantics and SHALL NOT forward event handlers. A nonblank count `label` SHALL replace the count's accessible text once through `aria-label`; without it, the visible count SHALL remain available to the containing composition. The adapter SHALL accept consumer `class`, `style`, `id`, and `data-*` attributes on its root while retaining ownership of structural classes and accessibility semantics."
+      },
+      {
+        "capability": "adapters/vue-badge",
+        "content": "- **WHEN** runtime attrs include click handlers, role, tabindex, or live-region attributes\n- **THEN** the rendered Badge remains a non-focusable span with no forwarded handler or adapter-created announcement behavior",
+        "id": "adapters/vue-badge::Static accessibility and ownership::Reject interaction leakage",
+        "name": "Reject interaction leakage",
+        "requirement": "Static accessibility and ownership",
+        "requirementContent": "The adapter SHALL remain presentation-only. It SHALL NOT add control, `status`, live-region, focus, keyboard, or announcement semantics and SHALL NOT forward event handlers. A nonblank count `label` SHALL replace the count's accessible text once through `aria-label`; without it, the visible count SHALL remain available to the containing composition. The adapter SHALL accept consumer `class`, `style`, `id`, and `data-*` attributes on its root while retaining ownership of structural classes and accessibility semantics."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "036630e4486004e131aee9d5d293396ec95c8c6e69809619d40080475bb89c6d"
+}

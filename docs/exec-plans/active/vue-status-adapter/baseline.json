@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "feature/vue-status",
+    "commit": "8ecb96f74758c4b6dc7ed552e3c59af7c7164a35",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "feature/vue-status",
+      "headRefOid": "8ecb96f74758c4b6dc7ed552e3c59af7c7164a35",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/125"
+    },
+    "repository": {
+      "checkoutDigest": "a7173716936f507640912a0a0f71bb44d9a0c0ade1546c733253174ca56c312f",
+      "digest": "57b9681798005a09f0d0fcf625fb6986549889e0f8a408f9966d3e7bc95dee97",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/feature/vue-status"
+  },
+  "requirementsDigest": "8e7dfa58c29f047e7809452ee9b38f5ca682023b9debb549f45afd952be3baa2",
+  "routeDigest": "4d682b515005e796d530fb658b0203f87ff8e746a7dcbb5712c3fa334fcd3f40",
+  "version": 1,
+  "digest": "240743a75ad8460cc962f434cfbb861882582bc3a044123734e999677d6d9431"
+}

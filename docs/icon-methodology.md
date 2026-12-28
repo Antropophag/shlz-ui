@@ -2,7 +2,7 @@
 
 `packages/icons/normalized/manifest.json` and its normalized SVG files are the only production input for icons. They are generated from two read-only authoritative Figma exports: `shlz-design-source/raw/svg/UI Kit – Basic elements/icons/` and `shlz-design-source/raw/svg/Icons.svg`; raw remains the authority.
 
-`tools/generate.mjs` copies normalized SVG bytes without a second paint or geometry transform. The normalized layer has already classified monochrome icons (`currentColor`) and semantic/multicolor icons (preserved paints). Production emits individual SVGs, logical manifest records with variants, a sprite, runtime name lists and TypeScript name unions.
+`tools/generate.mjs` copies standalone normalized SVG bytes without a second paint or geometry transform. The normalized layer has already classified monochrome icons (`currentColor`) and semantic/multicolor icons (preserved paints). Production emits individual SVGs, logical manifest records with variants, a sprite, runtime name lists and TypeScript name unions.
 
 The framework-agnostic `.shlz-icon` host gives standalone monochrome icons the
 semantic `text-primary` foreground observed in the authoritative interface
@@ -12,6 +12,25 @@ states remain the source of their icon foreground. Preserved-paint assets stay
 external images and are not recolored by this contract.
 
 The production manifest contains 244 canonical logical icons and 250 emitted variants. The original 119 canonical icons and 125 variants remain an immutable compatibility subset. Categories come directly from the normalized manifest. Compatibility aliases are explicit in `packages/icons/compatibility-aliases.json`; they point to emitted normalized variants and are never counted as canonical icons.
+
+## Choosing a size
+
+Keep the component's documented slot. For custom layouts, use 16px for dense controls, 20px for menu rows and 24px when detail matters. These are usage recommendations, not new tokens. Prefer a matching authored variant when available. Search, Settings, Calendar and Paperclip use filled contours; do not thicken them with a global stroke. Set both dimensions on the SVG, not the button, and keep the original viewBox and accessible name.
+
+```css
+.toolbar-glyph {
+  inline-size: 16px;
+  block-size: 16px;
+}
+```
+
+Apply `class="shlz-icon toolbar-glyph"` to a plain SVG (consumer CSS after foundation), or `class="toolbar-glyph"` to `ShlzIcon`. Without a slot override both use 1em. For text-relative sizing use that fallback deliberately; do not scale the host with a transform to approximate a slot.
+
+## Small diagonal strokes
+
+At 16 CSS px and DPR 1 the authored 1.5-unit stroke on a 24-unit viewBox becomes a single physical pixel. In Chromium and Firefox, neighboring pixels on the cross diagonal can then be completely white. For the sprite only, the generator renders the two Close, two Check and eight cardinal Arrow variants, their aliases, vertical chevrons, Edit, both Link variants and both six-dot handles with a 1.501-unit stroke. This is a rasterization decision (#135), not a Figma value or design token. It applies at every size and preserves path coordinates, caps, colors and bounds of the viewBox. Standalone files do not get this adjustment. In WebKit the uncorrected 16px handles showed roughly 18 equivalent black pixels instead of 8–9. Left/right filled chevrons are not affected.
+
+Run `npx playwright test icon-raster` to inspect the DPR 1 and 2 PNGs in `test-results`. The cross check samples outside the centerline, away from endpoints and the intersection. Remove the exception if unadjusted strokes pass in the supported engines without visible regression.
 
 ## Icons.svg sheet normalization
 
