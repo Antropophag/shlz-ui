@@ -1,0 +1,59 @@
+{
+  "kind": "route",
+  "payload": {
+    "intent": "Issue #92 V33: audit Vue SSR and hydration compatibility across public components (user-delegated SSR decisions)",
+    "material": ["newCapability"],
+    "materialSignals": {
+      "deploymentSemantics": false,
+      "destructiveOrIrreversible": false,
+      "externalAutomation": false,
+      "externalEffects": false,
+      "materialAmbiguity": false,
+      "newCapability": true,
+      "permissionsOrSecurity": false,
+      "publicContract": false,
+      "publicUrlOrDomain": false,
+      "publishingOrRelease": false
+    },
+    "openSpecChange": "vue-ssr-matrix",
+    "requiredDecisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user"
+      },
+      {
+        "blocking": true,
+        "id": "source",
+        "owner": "repo"
+      },
+      {
+        "blocking": true,
+        "id": "architecture",
+        "owner": "repo"
+      },
+      {
+        "blocking": true,
+        "id": "ssr",
+        "owner": "agent"
+      }
+    ],
+    "route": "open-spec",
+    "unknown": [],
+    "wave": {
+      "evidenceKind": "audit",
+      "evidenceRisk": {
+        "independentReview": true,
+        "testFirst": false
+      },
+      "executionPath": "bounded-evidence",
+      "expectedProductionDelta": null,
+      "heavyExecution": false,
+      "number": 33,
+      "roadmapAdvance": false,
+      "workKind": "audit"
+    }
+  },
+  "version": 1,
+  "digest": "18d27a6fe1e64182482e92d91926ac0cae6e47d4a64ae71debee359fa9b1a5ae"
+}

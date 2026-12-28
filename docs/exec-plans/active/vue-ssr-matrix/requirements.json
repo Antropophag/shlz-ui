@@ -1,0 +1,38 @@
+{
+  "kind": "requirements",
+  "payload": {
+    "authorization": "pre-authorized",
+    "change": "vue-ssr-matrix",
+    "decisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "source",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "architecture",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "ssr",
+        "owner": "agent",
+        "status": "delegated"
+      }
+    ],
+    "intent": "Issue #92 V33: audit Vue SSR and hydration compatibility across public components (user-delegated SSR decisions)",
+    "revision": 1
+  },
+  "routeDigest": "18d27a6fe1e64182482e92d91926ac0cae6e47d4a64ae71debee359fa9b1a5ae",
+  "version": 1,
+  "digest": "a24e1938dff0a1c61190cf95b86ce863fa14d1d33afd15c70fc2cfea8c4f5c6c"
+}

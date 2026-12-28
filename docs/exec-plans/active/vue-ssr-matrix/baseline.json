@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "feature/vue-ssr-matrix",
+    "commit": "320420b554a9e40102918ce5eacb4b22cedf515d",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "feature/vue-ssr-matrix",
+      "headRefOid": "320420b554a9e40102918ce5eacb4b22cedf515d",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/157"
+    },
+    "repository": {
+      "checkoutDigest": "e8b198512e0014b9a46f61a94d1667a2ad72119cdc6dd61233fe6bb5780533d2",
+      "digest": "daa640519c49059a07fe019f1994a407202024d665b7ce6c3cc82f06381ee447",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/feature/vue-ssr-matrix"
+  },
+  "requirementsDigest": "a24e1938dff0a1c61190cf95b86ce863fa14d1d33afd15c70fc2cfea8c4f5c6c",
+  "routeDigest": "18d27a6fe1e64182482e92d91926ac0cae6e47d4a64ae71debee359fa9b1a5ae",
+  "version": 1,
+  "digest": "9c57dce4896ec9e39dec8e587b37a407a9218c3e06a6c364efe9d6aab38c52ab"
+}
