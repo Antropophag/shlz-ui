@@ -1,0 +1,44 @@
+{
+  "kind": "requirements",
+  "payload": {
+    "authorization": "pre-authorized",
+    "change": "vue-notification-adapter",
+    "decisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "source",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "core-contract",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "notification-api",
+        "owner": "agent",
+        "status": "delegated"
+      },
+      {
+        "blocking": true,
+        "id": "ssr-lifecycle",
+        "owner": "agent",
+        "status": "delegated"
+      }
+    ],
+    "intent": "GitHub #92 V29: Vue Notification content, actions and accessible semantics without global services",
+    "revision": 1
+  },
+  "routeDigest": "566f3487f5146d0474bc0d1be4767f12b620ed0d4bc448b88cf09410e9223090",
+  "version": 1,
+  "digest": "42e5ebab401e90609f950ade7b325e5d92f9d82626883acc6380ffd04eba94a3"
+}
