@@ -2,9 +2,7 @@
   "kind": "route",
   "payload": {
     "intent": "Issue #92 V33: audit Vue SSR and hydration compatibility across public components (user-delegated SSR decisions)",
-    "material": [
-      "newCapability"
-    ],
+    "material": ["newCapability"],
     "materialSignals": {
       "deploymentSemantics": false,
       "destructiveOrIrreversible": false,

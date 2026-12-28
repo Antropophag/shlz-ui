@@ -551,7 +551,15 @@ The adapter renders one non-interactive `.shlz-status` span and forwards only `i
 
 ## SSR and evidence
 
-Import and render with `createSSRApp` and `vue/server-renderer`; load CSS in the application browser entry. Use matching server/client props and slot content for hydration. Button and Icon render without browser globals and generate no IDs. Tooltip also renders without browser globals and uses Vue's stable ID facility to retain its trigger/surface relationship through matching hydration. Popover also renders without browser globals and preserves explicit IDs or generates stable associated IDs.
+Import and render with `createSSRApp` and `vue/server-renderer`; load CSS in the application browser entry. Use matching server/client props and slot content for hydration. Create a new application per request. This is Vue 3 compatibility evidence, not Nuxt integration or certification.
+
+The [executable matrix](../../tools/playwright-vue/ssr-matrix.spec.js) checks every runtime export of `@shlz/vue` except the non-component helper `defineTooltipProps` against component identities actually rendered by the consumer. Concurrent requests use different Popover models and explicit versus generated IDs; fresh renders must repeat each response. The browser check snapshots every server element and ID before hydration and rejects replacements, ID changes and console diagnostics. Run `npm run test:vue` for the matrix **and** the component interaction and teardown suites in `tools/playwright-vue/`.
+
+| Initial overlay input         | Server markup                                                           | Browser controller evidence                                                                                   |
+| ----------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Modal, Drawer: false or true  | Closed native dialog in both cases                                      | `dialog-scenarios.js` via Modal and Drawer specs: show a true model after mount, close and release on removal |
+| Popover: false or true        | Hidden or visible respectively; explicit or Vue-generated associated ID | `popover.spec.js`: position after mount and release handlers on removal                                       |
+| Tooltip, DropdownMenu, Select | Closed, hidden surface                                                  | `tooltip.spec.js`, `dropdown-menu.spec.js`, `select.spec.js`: browser interaction and teardown                |
 
 The small consumer in `apps/vue-consumer/` is an executable form/lifecycle example. Run `npm run generate && npm run build:packages && node apps/vue-consumer/server.mjs`, then visit localhost port 4175. This is a local development/test server, not deployment infrastructure.
 

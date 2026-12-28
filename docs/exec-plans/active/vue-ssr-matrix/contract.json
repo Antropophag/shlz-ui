@@ -1,0 +1,35 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "f2ef33c26f123470e8b26c7b5cf2b4c5f45a0af525c3b940f214d2bab95532b9",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "vue-ssr-matrix",
+        "content": "- **WHEN** fresh applications render concurrently with distinct inputs and repeat the original request in Node\n- **THEN** every public component is observed, outputs reflect only their own inputs and repeated markup is stable",
+        "id": "vue-ssr-matrix::Vue SSR compatibility matrix::Export coverage and isolated requests",
+        "name": "Export coverage and isolated requests",
+        "requirement": "Vue SSR compatibility matrix",
+        "requirementContent": "The Vue suite SHALL exercise every public component without browser globals and verify matching hydration, stable IDs, request isolation and browser-only controller lifecycle."
+      },
+      {
+        "capability": "vue-ssr-matrix",
+        "content": "- **WHEN** the server consumer hydrates with matching inputs\n- **THEN** server component roots and IDs survive without mismatch diagnostics and browser controllers operate after mount and dispose on removal",
+        "id": "vue-ssr-matrix::Vue SSR compatibility matrix::Matching browser hydration",
+        "name": "Matching browser hydration",
+        "requirement": "Vue SSR compatibility matrix",
+        "requirementContent": "The Vue suite SHALL exercise every public component without browser globals and verify matching hydration, stable IDs, request isolation and browser-only controller lifecycle."
+      },
+      {
+        "capability": "vue-ssr-matrix",
+        "content": "- **WHEN** the application renders its initial overlay models\n- **THEN** Modal and Drawer render closed even for true until browser mount, Popover reflects its model, and Tooltip, Select and DropdownMenu start closed",
+        "id": "vue-ssr-matrix::Vue SSR compatibility matrix::Overlay initialization",
+        "name": "Overlay initialization",
+        "requirement": "Vue SSR compatibility matrix",
+        "requirementContent": "The Vue suite SHALL exercise every public component without browser globals and verify matching hydration, stable IDs, request isolation and browser-only controller lifecycle."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "5fbe46828efb4451f762cb4012c04207244026f2d4b494e5b8555526a3a93366"
+}
