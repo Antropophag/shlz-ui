@@ -1,0 +1,44 @@
+{
+  "kind": "requirements",
+  "payload": {
+    "authorization": "pre-authorized",
+    "change": "vue-modal-adapter",
+    "decisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "source",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "core-contract",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "modal-api",
+        "owner": "agent",
+        "status": "delegated"
+      },
+      {
+        "blocking": true,
+        "id": "ssr-lifecycle",
+        "owner": "agent",
+        "status": "delegated"
+      }
+    ],
+    "intent": "GitHub #92 V26: controlled Vue Modal adapter over the framework-agnostic Modal controller",
+    "revision": 1
+  },
+  "routeDigest": "247f2e62f635019fe708b6c79928f49b81b54ac69c617785375d0bbf6a8eebe1",
+  "version": 1,
+  "digest": "38d2926e9250de17902ac6c7a2fdb4aa0f3c4dae4a91a10be6284eda306b7492"
+}
