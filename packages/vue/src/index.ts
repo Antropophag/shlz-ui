@@ -29,6 +29,12 @@ export {
   type TabsProps,
   type TabsVariant,
 } from "./tabs.js";
+export {
+  ShlzModal,
+  type ModalHandle,
+  type ModalProps,
+  type ModalSlots,
+} from "./modal.js";
 export { ShlzLink, type LinkProps, type LinkHandle } from "./link.js";
 export {
   ShlzStatus,
@@ -104,6 +110,12 @@ export {
   type PopoverSlots,
   type PopoverTriggerAttrs,
 } from "./popover.js";
+export {
+  ShlzTable,
+  type TableHandle,
+  type TableProps,
+  type TableSlots,
+} from "./table.js";
 
 export const ShlzIcon = defineComponent({
   name: "ShlzIcon",

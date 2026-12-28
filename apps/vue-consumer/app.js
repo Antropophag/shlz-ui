@@ -11,7 +11,9 @@ import { FileRowConsumer } from "./file-row.js";
 import { ReportingPeriod } from "./segment.js";
 import { TabsConsumer } from "./tabs.js";
 import { PaginationConsumer } from "./pagination.js";
+import { TableConsumer } from "./table.js";
 import { TooltipConsumer } from "./tooltip.js";
+import { ModalExperience } from "./modal.js";
 import { DropdownMenuConsumer } from "./dropdown-menu.js";
 import { SelectConsumer } from "./select.js";
 import { PopoverExperience } from "./popover.js";
@@ -25,7 +27,11 @@ import {
 
 const spriteUrl = "/packages/icons/dist/sprite.svg";
 
-export function createConsumer(iconSizeProbe = false, openPopover = false) {
+export function createConsumer(
+  iconSizeProbe = false,
+  openPopover = false,
+  openModal = false,
+) {
   return createSSRApp(
     defineComponent({
       setup(_, { expose }) {
@@ -66,8 +72,10 @@ export function createConsumer(iconSizeProbe = false, openPopover = false) {
         const fileRows = ref(null);
         const reportingPeriod = ref(null);
         const paginationConsumer = ref(null);
+        const tableConsumer = ref(null);
         const tooltipConsumer = ref(null);
         const popoverExperience = ref(null);
+        const modalExperience = ref(null);
         const dropdownMenu = ref(null);
         const selectConsumer = ref(null);
         expose({
@@ -83,8 +91,10 @@ export function createConsumer(iconSizeProbe = false, openPopover = false) {
           fileRows,
           reportingPeriod,
           paginationConsumer,
+          tableConsumer,
           tooltipConsumer,
           popoverExperience,
+          modalExperience,
           dropdownMenu,
           selectConsumer,
           setDraft: (value) => {
@@ -457,10 +467,15 @@ export function createConsumer(iconSizeProbe = false, openPopover = false) {
               h(FileRowConsumer, { ref: fileRows }),
               h(ReportingPeriod, { ref: reportingPeriod }),
               h(PaginationConsumer, { ref: paginationConsumer }),
+              h(TableConsumer, { ref: tableConsumer }),
               h(TooltipConsumer, { ref: tooltipConsumer }),
               h(PopoverExperience, {
                 ref: popoverExperience,
                 initiallyOpen: openPopover,
+              }),
+              h(ModalExperience, {
+                ref: modalExperience,
+                initiallyOpen: openModal,
               }),
               h(DropdownMenuConsumer, { ref: dropdownMenu }),
               h(SelectConsumer, { ref: selectConsumer }),

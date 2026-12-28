@@ -89,6 +89,17 @@ const unnamedFileAction: FileRowAction = {id:'remove',icon:{name:'trash',spriteU
 // @ts-expect-error upload/progress is not adapter API
 const fileEngine: FileRowProps = {name:'report.pdf',progress:10}; void fileEngine;
 import { ShlzPagination, type PaginationDirection, type PaginationHandle, type PaginationItem, type PaginationNavigate, type PaginationPageValue, type PaginationProps } from '@shlz/vue';
+import { ShlzTable, type TableHandle, type TableProps, type TableSlots } from '@shlz/vue';
+const tableProps = {caption:'Requests', id:'requests', class:['consumer-table'], 'data-probe':'native-table', onClick:()=>undefined} satisfies TableProps;
+const tableSlots = {head:()=>h('tr',[h('th',{scope:'col'},'Request')]),default:()=>h('tr',[h('td','One')])} satisfies TableSlots;
+h(ShlzTable, tableProps, tableSlots);
+const focusTable = (handle: TableHandle) => handle.element?.focus(); void focusTable;
+// @ts-expect-error caption is required
+h(ShlzTable, {}, tableSlots);
+// @ts-expect-error caption is plain text
+h(ShlzTable, {caption:h('strong','Requests')}, tableSlots);
+// @ts-expect-error role is adapter-owned to retain native table semantics
+const roleTable: TableProps = {...tableProps, role:'grid'}; void roleTable;
 const paginationValue: PaginationPageValue = 'last'; void paginationValue;
 const paginationItems = [{kind:'page',value:1,href:'/results?page=1'},{kind:'ellipsis',key:'tail'},{kind:'page',value:'last',href:'/results?page=last',label:'Last page'}] as const satisfies readonly PaginationItem[];
 const paginationProps = {label:'Result pages',spriteUrl:'/icons.svg',current:1,items:paginationItems,previous:{href:null,unavailableLabel:'Previous unavailable'},next:{href:'/results?page=last',label:'Next page'}} satisfies PaginationProps;
@@ -333,6 +344,21 @@ h(ShlzButton, { variant, size, disabled: false, type: 'submit' }, () => 'Save');
 const focus = (handle: ButtonHandle) => handle.element?.focus(); void focus;
 // @ts-expect-error unsupported mode
 const invalid: ButtonVariant = 'loading'; void invalid;
+import { ShlzModal, type ModalHandle, type ModalProps, type ModalSlots } from '@shlz/vue';
+const modalProps: ModalProps = { modelValue:true, title:'Review', backdropClose:true, closeLabel:'Close', onClose:value=>value.toUpperCase(), onCancel:event=>event.preventDefault(), 'onUpdate:modelValue': open=>void open };
+const modalSlots = {default:({close})=>h('button',{onClick:()=>close('ok')},'OK'), footer:({close})=>h('button',{onClick:()=>close()},'Cancel')} satisfies ModalSlots;
+const modalRef = ref<ModalHandle | null>(null);
+h(ShlzModal, {...modalProps, ref:modalRef}, modalSlots);
+modalRef.value?.dialog?.matches(':modal');
+// @ts-expect-error a model is required
+h(ShlzModal, {title:'Review'});
+// @ts-expect-error an accessible title is required
+h(ShlzModal, {modelValue:true});
+// @ts-expect-error the raw native open attribute is reserved
+const rawOpen: ModalProps = {...modalProps, open:true};
+// @ts-expect-error return values are strings
+const invalidModal: ModalProps = {...modalProps, onClose:(value:number)=>void value};
+void [rawOpen, invalidModal];
 import { ShlzDropdownMenu, type DropdownMenuHandle, type DropdownMenuProps, type DropdownMenuItem, type DropdownMenuSlots } from '@shlz/vue';
 const commands: readonly DropdownMenuItem[] = [{id:'edit',label:'Edit',current:true},{id:'delete',label:'Delete',disabled:true}];
 const dropdown: DropdownMenuProps = {label:'Actions',items:commands,onCommand:id=>id.toUpperCase(),class:'orders'};
@@ -400,7 +426,7 @@ void [ownedType, ownedExpanded, ownedControls, ownedMarker];
     String.raw`import assert from 'node:assert/strict';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
-import { ShlzButton, ShlzCheckbox, ShlzDropdownMenu, ShlzEmptyState, ShlzIcon, ShlzInput, ShlzPagination, ShlzPopover, ShlzStatus, ShlzTextarea, ShlzFileRow, ShlzTabs } from '@shlz/vue';
+import { ShlzButton, ShlzCheckbox, ShlzDropdownMenu, ShlzEmptyState, ShlzIcon, ShlzInput, ShlzModal, ShlzPagination, ShlzPopover, ShlzStatus, ShlzTextarea, ShlzFileRow, ShlzTable, ShlzTabs } from '@shlz/vue';
 const fields = () => renderToString(createSSRApp({render: () => ['first','second'].map(id => h(ShlzInput, {id,label:id,modelValue:'a&b',error:'Check', 'aria-describedby':'hint'}))}));
 const textareas = () => renderToString(createSSRApp({render: () => ['first','second'].map(id => h(ShlzTextarea, {id,label:id,modelValue:'a&b\nsecond',error:'Check', 'aria-describedby':'hint', maxlength:500}))}));
 const tabItems = [{id:'punctuation:/%',label:'Summary & status'},{id:'кириллица',label:'Доставка'},{id:'disabled',label:'Archive',disabled:true}];
@@ -414,6 +440,11 @@ for (const variant of ['underline','pill','boxed']) {
 const invalidTabs = [[[],'none','at least one item'],[[{id:'',label:'Blank id'}],'','nonblank id'],[[{id:'same',label:'One'},{id:'same',label:'Two'}],'same','duplicated'],[[{id:'blank',label:' '}],'blank','nonblank label'],[[{id:'off',label:'Off',disabled:true}],'off','enabled item'],[[{id:'one',label:'One'}],'missing','modelValue']];
 for (const [items,modelValue,message] of invalidTabs) await assert.rejects(renderToString(createSSRApp({render:()=>h(ShlzTabs,{items,modelValue,ariaLabel:'Invalid probe'})})), error => error instanceof TypeError && error.message.includes(message));
 const pagination = () => renderToString(createSSRApp({render: () => h(ShlzPagination,{label:'Result pages',spriteUrl:'/icons.svg',current:1,items:[{kind:'page',value:1,href:'/results?page=1'},{kind:'ellipsis',key:'tail'},{kind:'page',value:2,href:'/results?page=2'}],previous:{href:null,unavailableLabel:'Previous unavailable'},next:{href:'/results?page=2',label:'Next page'}})}));
+const table = () => renderToString(createSSRApp({render: () => h(ShlzTable,{caption:'Requests',class:'consumer',role:'grid',innerHTML:'unsafe'},{head:()=>h('tr',[h('th',{scope:'col'},'Request')]),default:()=>h('tr',[h('td','One')])})}));
+const tableMarkup = await table();
+assert.match(tableMarkup, /class="shlz-table-wrap" tabindex="0" role="region" aria-label="Requests"/);
+assert.match(tableMarkup, /<table class="shlz-table consumer"><caption>Requests<\/caption><thead class="shlz-table__head"><tr><th scope="col">Request<\/th><\/tr><\/thead><tbody><tr><td>One<\/td><\/tr><\/tbody><\/table>/);
+assert.doesNotMatch(tableMarkup, /role="grid"|unsafe/);
 for (const label of ['', '   ']) {
   const warnings = [];
   const app = createSSRApp({render: () => h(ShlzInput, {label, modelValue:''})});
@@ -582,6 +613,12 @@ assert.match(namedEmpty,/role="img"/); assert.match(namedEmpty,/aria-label="Empt
 const absentEmpty = await renderToString(createSSRApp({render:()=>h(ShlzEmptyState)}));
 assert.doesNotMatch(absentEmpty,/shlz-empty-state__(visual|title|description|actions)/);
 for (const modelValue of [false,true]) {
+  const modal = () => renderToString(createSSRApp({render:()=>h(ShlzModal,{modelValue,title:'Review'}, {default:()=> 'Body'})}));
+  const markup = await modal();
+  assert.equal(markup,await modal());
+  assert.match(markup,/^<dialog /);
+  assert.match(markup,/aria-labelledby="shlz-modal-[^"]+-title"/);
+  assert.doesNotMatch(markup,/ open|shlz-modal__footer|shlz-modal__close/);
   const menu = await renderToString(createSSRApp({render:()=>h(ShlzDropdownMenu,{label:'Actions',items:[{id:'edit',label:'Edit'}],disabled:modelValue})}));
   assert.match(menu,/role="menuitem"/);
   assert.equal(menu.includes(' disabled'),modelValue);

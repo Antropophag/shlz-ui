@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "intent": "GitHub #92 V28: semantic Vue Table with native row slots, reactive application rows and local horizontal overflow",
+  "route": "open-spec",
+  "openSpecChange": "vue-table-adapter",
+  "requiredDecisions": [
+    {
+      "id": "scope",
+      "owner": "user",
+      "blocking": true
+    },
+    {
+      "id": "source",
+      "owner": "repo",
+      "blocking": true
+    },
+    {
+      "id": "core-contract",
+      "owner": "repo",
+      "blocking": true
+    },
+    {
+      "id": "table-api",
+      "owner": "agent",
+      "blocking": true
+    },
+    {
+      "id": "ssr-lifecycle",
+      "owner": "agent",
+      "blocking": true
+    }
+  ],
+  "materialSignals": {
+    "newCapability": true,
+    "publishingOrRelease": false,
+    "externalEffects": false,
+    "publicUrlOrDomain": false,
+    "deploymentSemantics": false,
+    "permissionsOrSecurity": false,
+    "destructiveOrIrreversible": false,
+    "externalAutomation": false,
+    "publicContract": true,
+    "materialAmbiguity": false
+  },
+  "wave": {
+    "number": 28,
+    "expectedProductionDelta": {
+      "kind": "public-interface",
+      "description": "Export ShlzTable in @shlz/vue and exercise native table semantics, application-owned rows, SSR hydration and focusable horizontal scrolling in the Vue consumer."
+    },
+    "evidenceRisk": {
+      "testFirst": true,
+      "independentReview": true
+    }
+  }
+}

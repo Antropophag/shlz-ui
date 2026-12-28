@@ -44,6 +44,11 @@ window.serverPaginations = [
     "nav.shlz-pagination[data-component-audit-id='vue-pagination-consumer']",
   ),
 ];
+window.serverTables = [
+  ...document.querySelectorAll(
+    "table.shlz-table[data-component-audit-id='vue-table-consumer']",
+  ),
+];
 window.serverIcons = [
   ...document.querySelectorAll(
     "svg.shlz-icon:not(.shlz-pagination .shlz-pagination__icon, .shlz-file-row__visual > svg.shlz-icon, .shlz-file-row__action > svg.shlz-icon)",
@@ -58,6 +63,9 @@ window.serverTooltipTriggers = [
     ".shlz-tooltip[data-component-audit-id^='vue-tooltip-']",
   ),
 ].map((surface) => ({ surface, trigger: surface.previousElementSibling }));
+window.serverModals = [
+  ...document.querySelectorAll("dialog[data-shlz-modal]"),
+].map((node) => ({ node, id: node.id, open: node.open }));
 window.serverDropdownMenus = [
   ...document.querySelectorAll("[data-shlz-dropdown]"),
 ].map((root) => ({
@@ -84,6 +92,7 @@ window.serverPopoverState = window.serverPopovers.map((panel) => ({
 const app = createConsumer(
   searchParams.has("iconSizeProbe"),
   searchParams.has("openPopover"),
+  searchParams.has("openModal"),
 );
 const consumer = app.mount("#app");
 window.setButtonPresentation = consumer.setPresentation;
@@ -116,7 +125,9 @@ window.preferences = consumer.preferences;
 window.fileRows = consumer.fileRows;
 window.reportingPeriod = consumer.reportingPeriod;
 window.paginationConsumer = consumer.paginationConsumer;
+window.tableConsumer = consumer.tableConsumer;
 window.tooltipConsumer = consumer.tooltipConsumer;
+window.modalExperience = consumer.modalExperience;
 window.dropdownMenu = consumer.dropdownMenu;
 window.selectConsumer = consumer.selectConsumer;
 window.popoverExperience = consumer.popoverExperience;

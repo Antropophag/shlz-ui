@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "intent": "GitHub #92 V36: define and probe Vue Calendar Grid disclosure state and SSR integration only, excluding V37 adapter and component gate",
+  "route": "open-spec",
+  "openSpecChange": "vue-calendar-grid-contract",
+  "requiredDecisions": [
+    { "id": "scope", "owner": "user", "blocking": true },
+    { "id": "grid-contract", "owner": "repo", "blocking": true },
+    { "id": "state-ssr-api", "owner": "agent", "blocking": true }
+  ],
+  "materialSignals": {
+    "newCapability": false,
+    "publishingOrRelease": false,
+    "externalEffects": false,
+    "publicUrlOrDomain": false,
+    "deploymentSemantics": false,
+    "permissionsOrSecurity": false,
+    "destructiveOrIrreversible": false,
+    "externalAutomation": false,
+    "publicContract": true,
+    "materialAmbiguity": false
+  },
+  "wave": {
+    "number": 36,
+    "evidenceKind": "discovery",
+    "evidenceRisk": { "testFirst": false, "independentReview": true }
+  }
+}

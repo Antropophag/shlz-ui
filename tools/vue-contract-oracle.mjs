@@ -34,14 +34,49 @@ const {
   ShlzLink,
   ShlzTag,
   ShlzRadio,
+  ShlzModal,
   ShlzDropdownMenu,
   ShlzPopover,
   ShlzSegment,
   ShlzStatus,
   ShlzSwitch,
+  ShlzTable,
   ShlzTabs,
   ShlzTooltip,
 } = await import(pathToFileURL(resolvedModule));
+const tableCases = ["native"];
+const checkTable = async (member) => {
+  assert.ok(ShlzTable && tableCases.includes(member));
+  const html = await renderToString(
+    createSSRApp({
+      render: () =>
+        h(
+          ShlzTable,
+          {
+            caption: "Requests & changes",
+            class: "consumer-table",
+            id: "requests",
+            role: "grid",
+            innerHTML: "unsafe",
+          },
+          {
+            head: () =>
+              h("tr", { key: "head" }, [h("th", { scope: "col" }, "Request")]),
+            default: () => h("tr", { key: "request-1" }, [h("td", "One")]),
+          },
+        ),
+    }),
+  );
+  assert.match(
+    html,
+    /^<div class="shlz-table-wrap" tabindex="0" role="region" aria-label="Requests &amp; changes">/,
+  );
+  assert.match(
+    html,
+    /<table class="shlz-table consumer-table" id="requests"><caption>Requests &amp; changes<\/caption><thead class="shlz-table__head"><tr><th scope="col">Request<\/th><\/tr><\/thead><tbody><tr><td>One<\/td><\/tr><\/tbody><\/table>/,
+  );
+  assert.doesNotMatch(html, /role="grid"|unsafe/);
+};
 const badgeCases = {
   count: ["small", "medium"].flatMap((size) =>
     ["blue", "invert", "neutral"].flatMap((tone) =>
@@ -510,6 +545,49 @@ const checkLink = async (mode) => {
     assert.doesNotMatch(html, /href=|target=|tabindex=/);
   }
 };
+const checkModal = async (axis, member) => {
+  assert.ok(ShlzModal, "Missing ShlzModal export");
+  assert.ok(["modelValue", "backdropClose", "closeLabel"].includes(axis));
+  assert.ok(["true", "false"].includes(member));
+  const enabled = member === "true";
+  const props = {
+    title: "Review & confirm",
+    modelValue: axis === "modelValue" && enabled,
+    backdropClose: axis === "backdropClose" && enabled,
+    closeLabel: axis === "closeLabel" && enabled ? "Dismiss" : undefined,
+    class: "consumer",
+    id: "review",
+    open: true,
+    role: "none",
+    "aria-labelledby": "other",
+    "data-shlz-modal-backdrop-close": "",
+  };
+  const html = await renderToString(
+    createSSRApp({
+      render: () =>
+        h(ShlzModal, props, {
+          default: ({ close }) => typeof close,
+          footer: () => "Actions",
+        }),
+    }),
+  );
+  assert.match(html, /^<dialog /);
+  assert.doesNotMatch(html, / (?:open|role)(?:=| |>)|other/);
+  assert.match(html, /aria-labelledby="review-title"/);
+  assert.match(html, /id="review-title"[^>]*>Review &amp; confirm/);
+  assert.match(html, /shlz-modal__surface/);
+  assert.match(html, /shlz-modal__body">function/);
+  assert.match(html, /shlz-modal__footer">Actions/);
+  assert.match(html, /consumer/);
+  assert.equal(
+    html.includes("data-shlz-modal-backdrop-close"),
+    props.backdropClose,
+  );
+  assert.equal(
+    html.includes('aria-label="Dismiss"'),
+    Boolean(props.closeLabel),
+  );
+};
 const checkDropdownMenu = async (layout) => {
   assert.ok(ShlzDropdownMenu, "missing ShlzDropdownMenu");
   assert.ok(["default", "scrollable"].includes(layout));
@@ -954,7 +1032,8 @@ const check = async (setId, value) => {
   if (setId === "vue-button.iconOnly")
     assert.equal(html.includes("shlz-button--icon"), value === "true");
 };
-if (set?.startsWith("vue-badge."))
+if (set === "vue-table.contract") await checkTable(member);
+else if (set?.startsWith("vue-badge."))
   await checkBadge(set.slice("vue-badge.".length), member);
 else if (set?.startsWith("vue-empty-state."))
   await checkEmptyState(set.slice("vue-empty-state.".length), member);
@@ -972,6 +1051,8 @@ else if (set === "vue-avatar.variant") await checkAvatar(member);
 else if (set?.startsWith("vue-tag."))
   await checkTag(set.slice("vue-tag.".length), member);
 else if (set === "vue-link.mode") await checkLink(member);
+else if (set?.startsWith("vue-modal."))
+  await checkModal(set.slice("vue-modal.".length), member);
 else if (set === "vue-dropdown-menu.layout") await checkDropdownMenu(member);
 else if (set === "vue-popover.placement") await checkPopover(member);
 else if (set?.startsWith("vue-switch."))
@@ -989,6 +1070,7 @@ else if (set?.startsWith("vue-file-row."))
 else if (set === "vue-status.paint") await checkStatus(member);
 else if (set) await check(set, member);
 else {
+  for (const tableCase of tableCases) await checkTable(tableCase);
   for (const [mode, members] of Object.entries(badgeCases)) {
     for (const badgeMember of members) await checkBadge(mode, badgeMember);
   }
@@ -1018,6 +1100,8 @@ else {
     for (const value of values) await checkTag(key, value);
   }
   for (const mode of Object.keys(linkModes)) await checkLink(mode);
+  for (const axis of ["modelValue", "backdropClose", "closeLabel"])
+    for (const value of ["true", "false"]) await checkModal(axis, value);
   for (const layout of ["default", "scrollable"])
     await checkDropdownMenu(layout);
   for (const placement of popoverPlacements) await checkPopover(placement);

@@ -1,0 +1,25 @@
+{
+  "baselineReceiptDigest": "22b4f8dc1687dc03037bfe17b28e04912e3c7fc08cfd4f087fc75a785022d88c",
+  "contractReceiptDigest": "1a791ee545dbc84f80494fc6235fd30fda2466c76d0c4dbad42c93089d8779b5",
+  "kind": "tdd",
+  "payload": {
+    "baselineCommit": "87a6cc4bffa07ea0f25ec03ac8b8644802e7dded",
+    "candidateHead": "68f5578347e3c29996176c6858878afa6a82047c",
+    "contractDigest": "52f2629c93fb74d386cfc41834d5a53abaf2cae641ed99053805ed19d69158ed",
+    "green": {
+      "code": 0,
+      "outcome": "pass",
+      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "oracleDigest": "a4585ff2024595e6e6abb203e6240464bda4a82b8c6585802443c05ce494530d",
+    "red": {
+      "code": 1,
+      "outcome": "fail",
+      "stderrDigest": "e5cadcbcd5d8c49685419b8e7fbf8b9540ea81222bdb8456dcea0cb0d4ce3054",
+      "stdoutDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "version": 1,
+  "digest": "a5cf5390163e9b29915f2f18308ba1b7510213058b7e8481b699ad43e1f5f613"
+}
