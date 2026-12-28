@@ -28,6 +28,11 @@
       "id": "ssr-lifecycle",
       "owner": "agent",
       "blocking": true
+    },
+    {
+      "id": "snackbar-focus",
+      "owner": "agent",
+      "blocking": true
     }
   ],
   "materialSignals": {
@@ -46,7 +51,7 @@
     "number": 30,
     "expectedProductionDelta": {
       "kind": "public-interface",
-      "description": "Export ShlzSnackbar with controlled visibility, source frames, native action and close requests."
+      "description": "Export ShlzSnackbar with controlled visibility, source frames, native action and close requests. Correct Snackbar action keyboard focus contrast only."
     },
     "evidenceRisk": {
       "testFirst": true,

@@ -13,3 +13,7 @@ Use required controlled open and title, optional number (default 5), spriteUrl a
 ## Risks / Trade-offs
 
 Independent SVG paths may drift; compare all six to the archive. Static frames are decorative; essential information belongs in the title.
+
+## Accessibility decision (revision 2)
+
+Chromium measured 1:1 for the inherited action outline against the dark Snackbar (both rgb(11, 22, 35)). Use the existing inverse text token only for focus-visible Snackbar actions in the shared stylesheet. Keep ordinary Notification paint and other states unchanged. Verify the actual outline contrast and containment at desktop and narrow widths in both consumers.

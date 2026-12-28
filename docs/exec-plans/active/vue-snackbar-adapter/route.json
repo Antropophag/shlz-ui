@@ -44,6 +44,11 @@
         "blocking": true,
         "id": "ssr-lifecycle",
         "owner": "agent"
+      },
+      {
+        "blocking": true,
+        "id": "snackbar-focus",
+        "owner": "agent"
       }
     ],
     "route": "open-spec",
@@ -56,7 +61,7 @@
       },
       "executionPath": "product",
       "expectedProductionDelta": {
-        "description": "Export ShlzSnackbar with controlled visibility, source frames, native action and close requests.",
+        "description": "Export ShlzSnackbar with controlled visibility, source frames, native action and close requests. Correct Snackbar action keyboard focus contrast only.",
         "kind": "public-interface"
       },
       "heavyExecution": true,
@@ -66,5 +71,5 @@
     }
   },
   "version": 1,
-  "digest": "363d17f679f54174e833e08257d9e46bb00752d61570199105b3a35935beaf83"
+  "digest": "127f4135020cc52976aabc2def4a4d253db1a54a08d7d0044c52ddfc9e29d9c4"
 }

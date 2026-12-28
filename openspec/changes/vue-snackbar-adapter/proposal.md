@@ -20,3 +20,5 @@ None.
 ## Impact
 
 Optional Vue entry, private feedback rendering, consumer, tests and audit evidence only.
+
+- Include the shared Snackbar action focus-visible contrast correction and both consumer regressions.
