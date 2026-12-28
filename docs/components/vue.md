@@ -1,6 +1,6 @@
 # Vue adapter
 
-`@shlz/vue` is an optional, private, packable workspace. It exports `ShlzAvatar`, `ShlzBadge`, `ShlzButton`, `ShlzCheckbox`, `ShlzEmptyState`, `ShlzIcon`, `ShlzInput`, `ShlzLink`, `ShlzRadio`, `ShlzStatus`, `ShlzSwitch`, `ShlzTag` and `ShlzTextarea`; the remaining unimplemented adapters are tracked in [issue #92](https://github.com/Antropophag/shlz-ui/issues/92). It is not published to a registry. It supports Vue >=3.5.0 <3.6.0, verified with 3.5.42. No Nuxt module, auto-import integration or independent Nuxt verification is included.
+`@shlz/vue` is an optional, private, packable workspace. It exports `ShlzAvatar`, `ShlzBadge`, `ShlzButton`, `ShlzCheckbox`, `ShlzEmptyState`, `ShlzFileRow`, `ShlzIcon`, `ShlzInput`, `ShlzLink`, `ShlzRadio`, `ShlzStatus`, `ShlzSwitch`, `ShlzTag` and `ShlzTextarea`; the remaining unimplemented adapters are tracked in [issue #92](https://github.com/Antropophag/shlz-ui/issues/92). It is not published to a registry. It supports Vue >=3.5.0 <3.6.0, verified with 3.5.42. No Nuxt module, auto-import integration or independent Nuxt verification is included.
 
 ## Consumer setup
 
@@ -211,6 +211,41 @@ Use `simple`, `customize`, and `basic` only with the corresponding short, source
 
 Visual content is decorative by default. A trimmed nonblank `visualLabel` exposes the visual wrapper as one named image; in that mode, keep the slotted SVG or image itself decorative to avoid a duplicate accessible name. Put interactive controls in `actions`, not on the Empty State root. See [Empty State](empty-state.md) for the framework-neutral presentation contract.
 
+## ShlzFileRow
+
+```vue
+<script setup lang="ts">
+import { ShlzFileRow } from "@shlz/vue";
+const spriteUrl = "/assets/shlz-icons.svg";
+const remove = (id: string) => {
+  // The application owns the command and its effects.
+};
+</script>
+
+<template>
+  <ShlzFileRow
+    name="report.pdf"
+    href="/files/report.pdf"
+    meta="PDF · 2.4 MB"
+    :visual="{ kind: 'icon', name: 'file-pdf', spriteUrl }"
+    :actions="[
+      {
+        id: 'remove',
+        label: 'Remove report.pdf',
+        icon: { name: 'trash', spriteUrl },
+      },
+    ]"
+    @action="remove"
+  />
+</template>
+```
+
+`ShlzFileRow` requires a complete, nonblank `name`. A nonblank `href` makes only the filename a native anchor and passes through `target`, `rel` and `download`; an absent or blank destination renders non-focusable text. The row root remains inert. The optional `meta` is application-formatted text. A visual is either a decorative application image (`{ kind: "image", src }`) or decorative SHLZ icon (`{ kind: "icon", name, spriteUrl }`).
+
+Each ordered action requires a unique nonblank `id`, accessible `label` and icon. It renders as an independent native `type="button"` and emits `action(id, event)` once when enabled. The application owns removal, download, analytics and every other side effect. Individual actions may be disabled; there is no disabled-row, upload, progress, preview, fallback, file-type inference or whole-row activation API.
+
+A nonblank `error` selects the existing 73px error composition and describes the current filename element. Blank errors remove the message and association. The complete filename remains in the document and in `title` while CSS may ellipsize it. `FileRowHandle.element` exposes the current root and `FileRowHandle.primary` the current anchor or span. Matching SSR props preserve the server nodes during hydration. See [File Row](file-row.md) for the framework-neutral source-backed composition.
+
 ## ShlzIcon
 
 ```vue
@@ -252,4 +287,4 @@ Import and render with `createSSRApp` and `vue/server-renderer`; load CSS in the
 
 The small consumer in `apps/vue-consumer/` is an executable form/lifecycle example. Run `npm run generate && npm run build:packages && node apps/vue-consumer/server.mjs`, then visit localhost port 4175. This is a local development/test server, not deployment infrastructure.
 
-`npm run test:vue` verifies packed consumption, TypeScript, independent server renders, hydration DOM identity, native events/forms, reactive state, mount/unmount, source paints, sizes and narrow content. Vue occurrences have separate manifests `docs/component-audits/vue-avatar.json`, `docs/component-audits/vue-badge.json`, `docs/component-audits/vue-button.json`, `docs/component-audits/vue-checkbox.json`, `docs/component-audits/vue-empty-state.json`, `docs/component-audits/vue-icon.json`, `docs/component-audits/vue-input.json`, `docs/component-audits/vue-link.json`, `docs/component-audits/vue-radio.json`, `docs/component-audits/vue-status.json`, `docs/component-audits/vue-switch.json`, `docs/component-audits/vue-tag.json` and `docs/component-audits/vue-textarea.json` so existing Showcase census expectations remain scoped to their own surfaces. Parent component manifests link applicable evidence; no manifest certifies another component.
+`npm run test:vue` verifies packed consumption, TypeScript, independent server renders, hydration DOM identity, native events/forms, reactive state, mount/unmount, source paints, sizes and narrow content. Vue occurrences have separate manifests `docs/component-audits/vue-avatar.json`, `docs/component-audits/vue-badge.json`, `docs/component-audits/vue-button.json`, `docs/component-audits/vue-checkbox.json`, `docs/component-audits/vue-empty-state.json`, `docs/component-audits/vue-file-row.json`, `docs/component-audits/vue-icon.json`, `docs/component-audits/vue-input.json`, `docs/component-audits/vue-link.json`, `docs/component-audits/vue-radio.json`, `docs/component-audits/vue-status.json`, `docs/component-audits/vue-switch.json`, `docs/component-audits/vue-tag.json` and `docs/component-audits/vue-textarea.json` so existing Showcase census expectations remain scoped to their own surfaces. Parent component manifests link applicable evidence; no manifest certifies another component.

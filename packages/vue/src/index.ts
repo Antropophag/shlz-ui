@@ -46,6 +46,13 @@ export {
   type EmptyStateSlots,
   type EmptyStateVariant,
 } from "./empty-state.js";
+export {
+  ShlzFileRow,
+  type FileRowAction,
+  type FileRowHandle,
+  type FileRowProps,
+  type FileRowVisual,
+} from "./file-row.js";
 
 export const ShlzIcon = defineComponent({
   name: "ShlzIcon",

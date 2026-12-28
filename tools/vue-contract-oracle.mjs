@@ -25,6 +25,7 @@ const {
   ShlzButton,
   ShlzCheckbox,
   ShlzEmptyState,
+  ShlzFileRow,
   ShlzIcon,
   ShlzInput,
   ShlzTextarea,
@@ -160,6 +161,7 @@ const checkEmptyState = async (key, value) => {
       assert.equal(html.includes(`shlz-empty-state__${region}`), present);
   }
 };
+assert.ok(ShlzFileRow, "ShlzFileRow public export is absent");
 const fieldCases = {
   type: ["text", "email", "password", "search", "tel", "url"],
   size: ["large", "medium"],
@@ -426,6 +428,86 @@ const checkStatus = async (paint) => {
   assert.doesNotMatch(html, / role=| aria-live=| tabindex=| onClick=/);
   if (paint === "blue") assert.match(html, /&lt;По умолчанию&gt;/);
 };
+const fileRowCases = {
+  primary: ["link", "readonly"],
+  visual: ["absent", "image", "icon"],
+  meta: ["absent", "present"],
+  actions: ["none", "enabled", "disabled", "multiple"],
+  error: ["absent", "present"],
+  anchorOptions: ["absent", "present"],
+};
+const fileRowActions = (value) => {
+  if (value === "none") return [];
+  const actions = [
+    {
+      id: "remove",
+      label: "Remove report.pdf",
+      icon: { name: "trash", spriteUrl: "/sprite.svg" },
+      disabled: value === "disabled",
+    },
+  ];
+  if (value === "multiple")
+    actions.push({
+      id: "download",
+      label: "Download report.pdf",
+      icon: { name: "download", spriteUrl: "/sprite.svg" },
+      disabled: false,
+    });
+  return actions;
+};
+const fileRowProps = (key, value) => {
+  const props = { name: "report.pdf", href: "/report.pdf" };
+  if (key === "primary" && value === "readonly") props.href = "   ";
+  if (key === "visual" && value === "image")
+    props.visual = { kind: "image", src: "/preview.png" };
+  if (key === "visual" && value === "icon")
+    props.visual = { kind: "icon", name: "file-pdf", spriteUrl: "/sprite.svg" };
+  if (key === "meta" && value === "present") props.meta = "PDF · 2.4 MB";
+  if (key === "actions") props.actions = fileRowActions(value);
+  if (key === "error") props.error = value === "present" ? "Rejected" : " ";
+  if (key === "anchorOptions" && value === "present")
+    Object.assign(props, { target: "_blank", rel: "noopener", download: true });
+  return props;
+};
+const checkFileRow = async (key, value) => {
+  assert.ok(fileRowCases[key]?.includes(value));
+  const props = fileRowProps(key, value);
+  const html = await renderToString(
+    createSSRApp({ render: () => h(ShlzFileRow, props) }),
+  );
+  assert.match(html, /^<div\b[^>]*shlz-file-row/);
+  assert.match(html, /title="report.pdf"/);
+  assert.doesNotMatch(html, /^<(?:a|button)\b/);
+  const readonly = key === "primary" && value === "readonly";
+  assert.equal(/<a\b/.test(html), !readonly);
+  assert.equal(html.includes("shlz-file-row__title"), readonly);
+  if (key === "visual") {
+    assert.equal(html.includes("shlz-file-row__visual"), value !== "absent");
+    if (value === "image")
+      assert.match(html, /<img\b[^>]*\salt(?:="")?(?:\s|\/?>)/);
+    if (value === "icon") assert.match(html, /<svg\b[^>]*aria-hidden="true"/);
+  }
+  if (key === "meta")
+    assert.equal(html.includes("shlz-file-row__meta"), value === "present");
+  if (key === "actions") {
+    const expected = { none: 0, enabled: 1, disabled: 1, multiple: 2 }[value];
+    assert.equal((html.match(/type="button"/g) ?? []).length, expected);
+    assert.equal(/\sdisabled(?:[\s=>])/.test(html), value === "disabled");
+  }
+  if (key === "error") {
+    const present = value === "present";
+    assert.equal(html.includes('aria-invalid="true"'), present);
+    assert.equal(html.includes("aria-describedby="), present);
+    assert.equal(html.includes("Rejected"), present);
+  }
+  if (key === "anchorOptions") {
+    const present = value === "present";
+    assert.equal(html.includes('target="_blank"'), present);
+    assert.equal(html.includes('rel="noopener"'), present);
+    assert.doesNotMatch(html, /\sdownload="false"/);
+    assert.equal(/\sdownload(?:[\s=>])/.test(html), present);
+  }
+};
 const render = (props = {}) =>
   renderToString(
     createSSRApp({ render: () => h(ShlzButton, props, () => "Action") }),
@@ -485,6 +567,8 @@ else if (set?.startsWith("vue-radio."))
 else if (set?.startsWith("vue-checkbox."))
   await checkCheckbox(set.slice("vue-checkbox.".length), member);
 else if (set === "vue-icon.mode") await checkIcon(member);
+else if (set?.startsWith("vue-file-row."))
+  await checkFileRow(set.slice("vue-file-row.".length), member);
 else if (set === "vue-status.paint") await checkStatus(member);
 else if (set) await check(set, member);
 else {
@@ -493,6 +577,9 @@ else {
   }
   for (const [key, values] of Object.entries(emptyStateCases)) {
     for (const value of values) await checkEmptyState(key, value);
+  }
+  for (const [key, values] of Object.entries(fileRowCases)) {
+    for (const value of values) await checkFileRow(key, value);
   }
   for (const [key, values] of Object.entries(fieldCases)) {
     for (const value of values) await checkField(key, value);

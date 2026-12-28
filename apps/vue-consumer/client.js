@@ -35,7 +35,12 @@ window.serverTextareas = [...document.querySelectorAll("textarea")].map(
     description: node.getAttribute("aria-describedby"),
   }),
 );
-window.serverIcons = [...document.querySelectorAll("svg.shlz-icon")];
+window.serverFileRows = [...document.querySelectorAll(".shlz-file-row")];
+window.serverIcons = [
+  ...document.querySelectorAll(
+    "svg.shlz-icon:not(.shlz-file-row__visual > svg.shlz-icon, .shlz-file-row__action > svg.shlz-icon)",
+  ),
+];
 window.serverButton = document.querySelector("#reactive-button");
 window.serverEmptyStates = [
   ...document.querySelectorAll("[data-component-audit-id^='vue-empty-state-']"),
@@ -70,6 +75,7 @@ window.tags = consumer.tags;
 window.formNavigation = consumer.formNavigation;
 window.requestStatus = consumer.requestStatus;
 window.preferences = consumer.preferences;
+window.fileRows = consumer.fileRows;
 window.notificationSettings = consumer.notifications;
 window.emptyState = consumer.emptyState;
 window.consumerHydrated = true;

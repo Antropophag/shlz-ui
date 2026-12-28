@@ -7,6 +7,7 @@ import { NotificationSettings } from "./notifications.js";
 import { DeliveryPreferences } from "./delivery.js";
 import { TagExamples } from "./tag.js";
 import { EmptyStateExamples } from "./empty-state.js";
+import { FileRowConsumer } from "./file-row.js";
 import {
   ShlzButton,
   ShlzCheckbox,
@@ -54,6 +55,7 @@ export function createConsumer(iconSizeProbe = false) {
         const preferences = ref(null);
         const tags = ref(null);
         const emptyState = ref(null);
+        const fileRows = ref(null);
         expose({
           identities,
           badges,
@@ -63,6 +65,7 @@ export function createConsumer(iconSizeProbe = false) {
           preferences,
           tags,
           emptyState,
+          fileRows,
           setDraft: (value) => {
             draft.value = value;
           },
@@ -429,6 +432,7 @@ export function createConsumer(iconSizeProbe = false) {
                 }),
               ),
               h(DeliveryPreferences, { ref: preferences }),
+              h(FileRowConsumer, { ref: fileRows }),
               h(NotificationSettings, { ref: notifications }),
               h(EmptyStateExamples, { ref: emptyState }),
             ],

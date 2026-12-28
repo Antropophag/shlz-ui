@@ -9,7 +9,10 @@
   "docs": "docs/components/vue.md",
   "behavior": null,
   "rootSelector": ".shlz-link",
-  "legacySelectors": ["a", "[role='link']"],
+  "legacySelectors": [
+    "a:not(.shlz-file-row__primary)",
+    "[role='link']:not(.shlz-file-row__primary)"
+  ],
   "diagnosticBoundaries": ["[inert]"],
   "diagnosticOccurrenceCount": 0,
   "occurrences": [
