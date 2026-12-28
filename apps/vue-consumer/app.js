@@ -1,3 +1,4 @@
+import { SendFeedback } from "./send-feedback.js";
 import { SaveFeedback } from "./save-feedback.js";
 import { createSSRApp, defineComponent, h, ref } from "vue";
 import { ProfileIdentities } from "./identities.js";
@@ -69,6 +70,7 @@ export function createConsumer(
         const formNavigation = ref(null);
         const requestStatus = ref(null);
         const notifications = ref(null);
+        const snackbarFrame = ref(5);
         const preferences = ref(null);
         const tags = ref(null);
         const emptyState = ref(null);
@@ -89,6 +91,7 @@ export function createConsumer(
           formNavigation,
           requestStatus,
           notifications,
+          snackbarFrame,
           preferences,
           tags,
           emptyState,
@@ -491,6 +494,7 @@ export function createConsumer(
               h(NotificationSettings, { ref: notifications }),
               h(EmptyStateExamples, { ref: emptyState }),
               h(SaveFeedback, { spriteUrl }),
+              h(SendFeedback, { spriteUrl, frame: snackbarFrame.value }),
             ],
           );
       },

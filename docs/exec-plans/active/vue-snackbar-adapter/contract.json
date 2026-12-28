@@ -1,0 +1,35 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "37908edfb8f3e4c9ee8adee64ec9c76cd3c094e07530c640f56a14a183c1590e",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "adapters/vue-snackbar",
+        "content": "- **WHEN** matching inputs hydrate and the parent changes the title, number or visibility\n- **THEN** hydration preserves open roots without warnings, closed roots are absent and zero remains visible until explicitly closed, without timers, queues or services",
+        "id": "adapters/vue-snackbar::Controlled feedback::Parent changes state",
+        "name": "Parent changes state",
+        "requirement": "Controlled feedback",
+        "requirementContent": "The optional Vue entry SHALL export ShlzSnackbar with required open, title and spriteUrl, optional number 0 through 5 (default 5), escaped title, decorative source contour and content-only status or explicit alert. Only id, class, style and data attributes SHALL pass to the root."
+      },
+      {
+        "capability": "adapters/vue-snackbar",
+        "content": "- **WHEN** keyboard or pointer activates an enabled command\n- **THEN** exactly one action or close carries the native event, only close requests update:open(false) once and the parent owns removal and focus restoration",
+        "id": "adapters/vue-snackbar::Local commands::Consumer handles activation",
+        "name": "Consumer handles activation",
+        "requirement": "Local commands",
+        "requirementContent": "Nonblank actionLabel and closeLabel SHALL enable named native non-submit buttons. Disabled actions SHALL be inert."
+      },
+      {
+        "capability": "adapters/vue-snackbar",
+        "content": "- **WHEN** keyboard navigation reaches an enabled Snackbar action in plain HTML or Vue\n- **THEN** the complete visible outline contrasts at least 3:1 against the dark pill at desktop and 320px widths",
+        "id": "adapters/vue-snackbar::Visible action focus::Focus at desktop and narrow widths",
+        "name": "Focus at desktop and narrow widths",
+        "requirement": "Visible action focus",
+        "requirementContent": "Snackbar action keyboard focus SHALL contrast at least 3:1 against its surrounding surface without clipping or changing ordinary Notification paint."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "ad0c3bc4f0e8a74423a1afa3ae0785961999ac8ba255494c2224b0a42b73494e"
+}

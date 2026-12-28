@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "feature/vue-snackbar",
+    "commit": "56a04d59019e1db0faa0024b697b1ab8eb8ac72c",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "feature/vue-snackbar",
+      "headRefOid": "56a04d59019e1db0faa0024b697b1ab8eb8ac72c",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/152"
+    },
+    "repository": {
+      "checkoutDigest": "9c74e54a5981aada4f32491745a22eb68b5be62432db7cee716be7302f2688a4",
+      "digest": "7e38ed10aecb963555a509d1bc38fef347c59961276e1360c7fb6f35179837ad",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/feature/vue-snackbar"
+  },
+  "requirementsDigest": "a9c35d2cefd7e57edfca7325958179090bb0a68205aff9a98101322c7ecc6a2e",
+  "routeDigest": "127f4135020cc52976aabc2def4a4d253db1a54a08d7d0044c52ddfc9e29d9c4",
+  "version": 1,
+  "digest": "09794d84a4b8ccd85c5806495a8ffb8b499e769c8280c25388705ba29e13e9e5"
+}

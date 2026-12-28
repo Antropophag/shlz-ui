@@ -3,8 +3,9 @@ import "@fontsource/golos-text/400.css";
 import "./tabs.css";
 import { createConsumer } from "./app.js";
 
+window.serverSnackbars = [...document.querySelectorAll(".shlz-snackbar")];
 window.serverNotifications = [
-  ...document.querySelectorAll(".shlz-notification"),
+  ...document.querySelectorAll(".shlz-notification:not(.shlz-snackbar)"),
 ];
 window.serverFields = [...document.querySelectorAll("input.shlz-input")].map(
   (node) => ({
@@ -141,4 +142,7 @@ window.selectConsumer = consumer.selectConsumer;
 window.popoverExperience = consumer.popoverExperience;
 window.notificationSettings = consumer.notifications;
 window.emptyState = consumer.emptyState;
+window.setSnackbarFrame = (value) => {
+  consumer.snackbarFrame = value;
+};
 window.consumerHydrated = true;

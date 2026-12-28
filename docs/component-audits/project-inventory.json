@@ -1182,6 +1182,71 @@
       }
     },
     {
+      "canonical_name": "Vue Snackbar",
+      "category": "framework-adapters",
+      "implementation_status": "reusable",
+      "audit_status": "VERIFIED",
+      "authoritative_source": [
+        "shlz-design-source/raw/svg/UI Kit – Basic elements.zip"
+      ],
+      "production_implementation": [
+        "packages/vue/src/snackbar.ts",
+        "packages/vue/src/notification.ts",
+        "packages/styles/components/notification.css"
+      ],
+      "behavior": [],
+      "docs": [
+        "docs/components/vue.md",
+        "docs/components/notification.md",
+        "docs/component-audits/vue-snackbar.json"
+      ],
+      "executable_fixtures": [
+        "apps/vue-consumer/send-feedback.js#vue-snackbar-stress"
+      ],
+      "live_consumers": [
+        "apps/vue-consumer/send-feedback.js#vue-snackbar-send"
+      ],
+      "data_workspace_consumers": [],
+      "inert_diagnostics": [],
+      "legacy_native_implementations": [],
+      "local_alternatives": [],
+      "scope": [
+        "Controlled feedback, six decorative source frames and native commands"
+      ],
+      "known_findings": [],
+      "limitations": [
+        "Consumer owns lifetime and focus return. Browser semantics do not guarantee speech."
+      ],
+      "tests": [
+        "tools/playwright-vue/snackbar.spec.js",
+        "tools/vue-snackbar-oracle.mjs",
+        "tools/vue-package-smoke.mjs"
+      ],
+      "evidence": {
+        "source-integrity": "pass: SSR comparison with each original components/Snackbar/variants/Number=0…5.svg contour in the archive",
+        "structural-contract": "pass: SSR oracle checks escaping, filtered attributes, independent announcement and named native controls",
+        "runtime-browser": "pass: Two server roots survive hydration; pointer and keyboard activation update feedback",
+        "accessibility": "pass: Content-only status or alert, decorative frame, named native buttons and keyboard focus contrast ≥3:1",
+        "focused-visual": "pass: 384×58 dark surface, 29px radius, 40px ring and visible inverse focus outline at 1440 and 320px",
+        "consumer-integration": "pass: Undo changes title and frame to zero, then dismissal restores heading focus",
+        "responsive-content-stress": "pass: 320px viewport, unbroken Cyrillic text and disabled action at 14 and 28px"
+      },
+      "measured_counts": {
+        "executableShowcase": 0,
+        "liveConsumers": 1,
+        "dataWorkspace": 0,
+        "inertDiagnostics": 0,
+        "legacyNative": 0,
+        "localAlternatives": 0
+      },
+      "measurement": {
+        "date": "2026-12-28",
+        "surface": "apps/vue-consumer",
+        "method": "Hydrated census: one undo-send consumer, one disabled stress fixture and no inert or legacy roots.",
+        "source": "docs/component-audits/vue-snackbar.json"
+      }
+    },
+    {
       "canonical_name": "Vue Popover",
       "category": "framework-adapters",
       "implementation_status": "reusable",

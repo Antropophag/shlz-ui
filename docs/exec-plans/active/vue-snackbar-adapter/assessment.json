@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "intent": "GitHub #92 V30: controlled Vue Snackbar, explicit close and action events without timers, queues or services",
+  "route": "open-spec",
+  "openSpecChange": "vue-snackbar-adapter",
+  "requiredDecisions": [
+    {
+      "id": "scope",
+      "owner": "user",
+      "blocking": true
+    },
+    {
+      "id": "source",
+      "owner": "repo",
+      "blocking": true
+    },
+    {
+      "id": "core-contract",
+      "owner": "repo",
+      "blocking": true
+    },
+    {
+      "id": "snackbar-api",
+      "owner": "agent",
+      "blocking": true
+    },
+    {
+      "id": "ssr-lifecycle",
+      "owner": "agent",
+      "blocking": true
+    },
+    {
+      "id": "snackbar-focus",
+      "owner": "agent",
+      "blocking": true
+    }
+  ],
+  "materialSignals": {
+    "newCapability": true,
+    "publishingOrRelease": false,
+    "externalEffects": false,
+    "publicUrlOrDomain": false,
+    "deploymentSemantics": false,
+    "permissionsOrSecurity": false,
+    "destructiveOrIrreversible": false,
+    "externalAutomation": false,
+    "publicContract": true,
+    "materialAmbiguity": false
+  },
+  "wave": {
+    "number": 30,
+    "expectedProductionDelta": {
+      "kind": "public-interface",
+      "description": "Export ShlzSnackbar with controlled visibility, source frames, native action and close requests. Correct Snackbar action keyboard focus contrast only."
+    },
+    "evidenceRisk": {
+      "testFirst": true,
+      "independentReview": true
+    }
+  }
+}

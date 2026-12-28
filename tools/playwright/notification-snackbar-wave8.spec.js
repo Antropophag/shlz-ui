@@ -1,3 +1,4 @@
+import { expectSnackbarFocus } from "./snackbar-focus.js";
 import { expect, test } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import { fixtureUrl } from "./fixture-url.js";
@@ -526,3 +527,19 @@ test("Snackbar survives narrow, long and text-scaled content", async ({
   );
   materialStates.expectMaterialStates("snackbar");
 });
+
+for (const width of [1440, 320])
+  test(`Snackbar action focus contrasts and fits at ${width}px without changing Notification`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await expectSnackbarFocus(
+      page,
+      page.locator('[data-component-audit-id="snackbar-showcase-action"]'),
+    );
+    const ordinary = page.locator(
+      '[data-component-audit-id="notification-showcase-action"] .shlz-notification__action',
+    );
+    await ordinary.focus();
+    await expect(ordinary).toHaveCSS("outline-color", "rgb(11, 22, 35)");
+  });
