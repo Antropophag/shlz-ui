@@ -52,6 +52,14 @@ export const SelectConsumer = defineComponent({
                 modelValue: status.value,
                 options: options.value,
                 "data-component-audit-id": "vue-select-status",
+                "data-consumer-marker": "allowed",
+                class: "consumer-select",
+                style: { maxWidth: "360px" },
+                id: "blocked-select-id",
+                role: "application",
+                tabindex: 0,
+                "aria-label": "Blocked override",
+                onClick: () => requests.push("blocked-click"),
                 "onUpdate:modelValue": (value) => {
                   requests.push(value);
                   if (accepted.value) status.value = value;

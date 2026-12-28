@@ -251,6 +251,14 @@ const checkSelect = async (key, value) => {
       { value: "work", label: "In progress" },
     ],
     name: "status",
+    "data-probe": "allowed",
+    class: "consumer-select",
+    style: { maxWidth: "360px" },
+    id: "blocked-select-id",
+    role: "application",
+    tabindex: 0,
+    "aria-label": "Blocked override",
+    onClick: () => {},
   };
   if (key === "size") props.size = value;
   if (key === "disabled") props.disabled = value === "true";
@@ -262,6 +270,13 @@ const checkSelect = async (key, value) => {
   assert.match(html, /role="combobox"/);
   assert.match(html, /role="listbox"/);
   assert.match(html, /type="hidden"[^>]*name="status"/);
+  assert.match(html, /data-probe="allowed"/);
+  assert.match(html, /class="[^"]*consumer-select/);
+  assert.match(html, /style="[^"]*max-width:360px/);
+  assert.ok(!html.includes("blocked-select-id"));
+  assert.ok(!html.includes('role="application"'));
+  assert.ok(!html.includes('tabindex="0"'));
+  assert.ok(!html.includes("Blocked override"));
   assert.equal(html.includes("shlz-field--medium"), value === "medium");
   assert.equal(
     /\sdisabled(?:[\s=>])/.test(html),
@@ -274,6 +289,24 @@ const checkSelect = async (key, value) => {
   const displayed =
     key === "selection" && value === "selected" ? "In progress" : "Choose";
   assert.ok(html.includes(displayed));
+  if (key === "size" && value === "large") {
+    for (const options of [
+      [{ value: "work", label: "In progress" }],
+      [
+        { value: "", label: "Choose" },
+        { value: "", label: "Again" },
+      ],
+    ])
+      await assert.rejects(
+        renderToString(
+          createSSRApp({
+            render: () =>
+              h(ShlzSelect, { label: "Status", modelValue: "gone", options }),
+          }),
+        ),
+        /exactly one explicit empty option/,
+      );
+  }
 };
 const textareaCases = {
   error: ["absent", "present"],

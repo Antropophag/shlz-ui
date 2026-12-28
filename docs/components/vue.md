@@ -231,9 +231,9 @@ const options: readonly SelectOption[] = [
 </template>
 ```
 
-The application owns the string model and readonly options. Values are unique strings; labels are nonblank; an explicit empty-string option owns placeholder display and the fallback while a selected option is temporarily absent. Parent and option changes are silent. A user choice preserves the controller's bubbling native `input` then `change`; `change` requests one `update:modelValue`, and a refusing parent is restored after the Vue flush. Repeated choice remains an explicit request.
+The application owns the string model and readonly options. Values are unique strings; labels are nonblank; exactly one explicit empty-string option owns placeholder display and the fallback while a selected option is temporarily absent. Parent and option changes are silent. A user choice preserves the controller's bubbling native `input` then `change`; `change` requests one `update:modelValue`, and a refusing parent is restored after the Vue flush. Repeated choice remains an explicit request.
 
-The adapter renders the existing Select field structure, creates `SelectController` only in the browser, destroys it on unmount, and exposes `SelectHandle.trigger` plus the hidden form `input`. `name`, `form`, `disabled`, large/medium size, error presentation and root data/class/style attributes are supported. The application owns validation policy, reset, persistence and option loading. Search, multiselect, status rows, async loading and virtualization are unsupported. See [Select](select.md).
+The adapter renders the existing Select field structure, creates `SelectController` only in the browser, recreates it around option updates while preserving an open listbox and valid option focus, destroys it on unmount, and exposes `SelectHandle.trigger` plus the hidden form `input`. `name`, `form`, `disabled`, large/medium size, error presentation and root data/class/style attributes are supported. The application owns validation policy, reset, persistence and option loading. Search, multiselect, status rows, async loading and virtualization are unsupported. See [Select](select.md).
 
 ## ShlzSwitch
 

@@ -4,6 +4,7 @@ import {
   h,
   nextTick,
   onBeforeUnmount,
+  onBeforeUpdate,
   onMounted,
   onUpdated,
   ref,
@@ -19,10 +20,13 @@ export interface SelectOption {
   disabled?: boolean;
 }
 
-export type SelectProps = Omit<
-  HTMLAttributes,
-  "size" | "aria-label" | "aria-labelledby" | "aria-invalid"
-> & {
+type SelectRootAttributes = {
+  class?: HTMLAttributes["class"];
+  style?: HTMLAttributes["style"];
+  [attribute: `data-${string}`]: unknown;
+};
+
+export type SelectProps = SelectRootAttributes & {
   label: string;
   modelValue: string;
   options: readonly SelectOption[];
@@ -45,6 +49,10 @@ function validateSelect(label: string, options: readonly SelectOption[]) {
     throw new TypeError("ShlzSelect requires a nonblank label.");
   if (options.length === 0)
     throw new TypeError("ShlzSelect requires at least one option.");
+  if (options.filter((option) => option.value === "").length !== 1)
+    throw new TypeError(
+      "ShlzSelect requires exactly one explicit empty option.",
+    );
   const values = new Set<string>();
   for (const option of options) {
     if (values.has(option.value) || !option.label.trim())
@@ -88,16 +96,44 @@ const SelectImplementation = defineComponent({
     const projectedValue = () =>
       props.options.some((option) => option.value === props.modelValue)
         ? props.modelValue
-        : props.options.some((option) => option.value === "")
-          ? ""
-          : props.modelValue;
+        : "";
     const reconcile = () => controller?.setValue(projectedValue());
+    let restoreExpanded = false;
+    let restoreFocusedValue: string | undefined;
 
-    onMounted(() => {
+    const createController = () => {
       controller = new SelectController(root.value!);
       reconcile();
+      if (!restoreExpanded) return;
+      controller.open(true);
+      if (restoreFocusedValue !== undefined) {
+        const option = Array.from(
+          root.value!.querySelectorAll<HTMLElement>("[role='option']"),
+        ).find(
+          (candidate) =>
+            candidate.dataset.value === restoreFocusedValue &&
+            candidate.getAttribute("aria-disabled") !== "true",
+        );
+        option?.focus();
+      }
+      restoreExpanded = false;
+      restoreFocusedValue = undefined;
+    };
+
+    onMounted(createController);
+    onBeforeUpdate(() => {
+      restoreExpanded = controller?.expanded ?? false;
+      const active = root.value?.ownerDocument.activeElement;
+      restoreFocusedValue =
+        active instanceof HTMLElement &&
+        root.value?.contains(active) &&
+        active.matches("[role='option']")
+          ? active.dataset.value
+          : undefined;
+      controller?.destroy();
+      controller = undefined;
     });
-    onUpdated(reconcile);
+    onUpdated(createController);
     onBeforeUnmount(() => {
       controller?.destroy();
       controller = undefined;
@@ -105,7 +141,11 @@ const SelectImplementation = defineComponent({
 
     return () => {
       validateSelect(props.label, props.options);
-      const { class: className, style, ...rootAttrs } = attrs;
+      const className = attrs.class;
+      const style = attrs.style;
+      const rootAttrs = Object.fromEntries(
+        Object.entries(attrs).filter(([name]) => name.startsWith("data-")),
+      );
       const error = props.error?.trim();
       const selected = props.options.find(
         (option) => option.value === projectedValue(),

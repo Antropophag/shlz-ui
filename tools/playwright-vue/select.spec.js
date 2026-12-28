@@ -16,6 +16,13 @@ test("hydrates controlled selection and preserves accepted, repeated and refused
   expect(await page.evaluate(() => window.serverSelects.length)).toBe(3);
   const select = root(page);
   await expect(select.getByRole("combobox")).toHaveText("Новая");
+  await expect(select).toHaveAttribute("data-consumer-marker", "allowed");
+  await expect(select).toHaveClass(/consumer-select/);
+  await expect(select).toHaveCSS("max-width", "360px");
+  await expect(select).not.toHaveAttribute("id");
+  await expect(select).not.toHaveAttribute("role");
+  await expect(select).not.toHaveAttribute("tabindex");
+  await expect(select).not.toHaveAttribute("aria-label");
 
   await select.getByRole("combobox").click();
   await select.getByRole("option", { name: "В работе" }).click();
@@ -65,6 +72,37 @@ test("projects reactive options silently, restores missing values and resets app
     }),
   );
   await expect(select.getByRole("combobox")).toHaveText("Renamed work");
+
+  await select.getByRole("combobox").click();
+  await select.getByRole("option", { name: "Renamed work" }).focus();
+  await page.evaluate(() =>
+    window.selectConsumer.configure({
+      options: [
+        { value: "", label: "Choose" },
+        { value: "work", label: "Updated work" },
+        { value: "done", label: "Done" },
+      ],
+    }),
+  );
+  await expect(select.getByRole("listbox")).toBeVisible();
+  await expect(
+    select.getByRole("option", { name: "Updated work" }),
+  ).toBeFocused();
+  await page.evaluate(() =>
+    window.selectConsumer.configure({
+      options: [
+        { value: "", label: "Choose" },
+        { value: "done", label: "Done" },
+      ],
+    }),
+  );
+  await expect(select.getByRole("listbox")).toBeVisible();
+  await expect(select.getByRole("option", { name: "Choose" })).toBeFocused();
+  await select.getByRole("option", { name: "Choose" }).press("ArrowDown");
+  await expect(select.getByRole("option", { name: "Done" })).toBeFocused();
+  await select.getByRole("option", { name: "Done" }).press("Enter");
+  await expect(select.getByRole("combobox")).toHaveText("Done");
+
   await page.getByRole("button", { name: "Сбросить", exact: true }).click();
   await expect(select.getByRole("combobox")).toHaveText("Choose");
 });
