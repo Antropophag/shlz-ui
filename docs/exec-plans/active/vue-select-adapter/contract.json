@@ -1,0 +1,43 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "7f5e48cd8d2fb97e9d81693a62ba3e662b42858a20bf6535f840d55b5fe6d70b",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "adapters/vue-select",
+        "content": "- **WHEN** the parent changes the model or options\n- **THEN** the visible value, selected row and hidden form value update silently\n- **AND** an absent model temporarily projects the explicit empty option without an update event\n- **AND** restoring the option restores the visible selection",
+        "id": "adapters/vue-select::Controlled single selection::Parent projection and missing option",
+        "name": "Parent projection and missing option",
+        "requirement": "Controlled single selection",
+        "requirementContent": "`ShlzSelect` SHALL render the parent-owned string model against unique string-valued options and SHALL NOT rewrite an unmatched parent model."
+      },
+      {
+        "capability": "adapters/vue-select",
+        "content": "- **WHEN** the component is hydrated, reconfigured, reset by its application owner, disabled, or unmounted\n- **THEN** form data, focus, keyboard navigation, relationships and event counts remain correct\n- **AND** no stale controller listener survives an update or unmount",
+        "id": "adapters/vue-select::Form, accessibility and lifecycle::Consumer lifecycle",
+        "name": "Consumer lifecycle",
+        "requirement": "Form, accessibility and lifecycle",
+        "requirementContent": "The adapter SHALL preserve the core Select form, keyboard, naming, disabled and teardown contracts."
+      },
+      {
+        "capability": "adapters/vue-select",
+        "content": "- **WHEN** the focused Vue fixture is inspected at desktop and narrow widths\n- **THEN** closed, hover, focus-visible, opened, selected, disabled, error and long-label states use the established Select geometry and paint",
+        "id": "adapters/vue-select::Source-backed presentation::Focused states and stress",
+        "name": "Focused states and stress",
+        "requirement": "Source-backed presentation",
+        "requirementContent": "The adapter SHALL reuse the existing Select styles and support large/medium, error, disabled, long content and narrow viewport states without introducing design values."
+      },
+      {
+        "capability": "adapters/vue-select",
+        "content": "- **WHEN** a user selects an enabled option by pointer or keyboard\n- **THEN** one native `input`, one `update:modelValue`, and one native `change` are observed in that order\n- **AND** repeated selection remains an explicit request\n- **AND** a refusing parent is restored silently after the Vue flush",
+        "id": "adapters/vue-select::User commit boundary::Accepted, repeated and refused selection",
+        "name": "Accepted, repeated and refused selection",
+        "requirement": "User commit boundary",
+        "requirementContent": "The adapter SHALL preserve the core controller's native event order and publish one Vue model request from `change`."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "1cd37858b126c64a32c309433a70f7bb441653f5c8b99d32baba8defed368116"
+}

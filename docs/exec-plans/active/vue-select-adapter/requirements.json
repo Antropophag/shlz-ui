@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "revision": 1,
+  "intent": "GitHub #92 V25: Vue Select adapter over the framework-agnostic Select controller and merged V24 contract",
+  "route": "open-spec",
+  "openSpec": { "change": "vue-select-adapter", "status": "synthesized" },
+  "authorization": { "status": "pre-authorized" },
+  "decisions": [
+    {
+      "blocking": true,
+      "id": "scope",
+      "owner": "user",
+      "status": "resolved",
+      "provenance": "GitHub #92 V25 and the current request authorize the Select adapter episode through a separate draft PR without merge."
+    },
+    {
+      "blocking": true,
+      "id": "source",
+      "owner": "repo",
+      "status": "resolved",
+      "provenance": "shlz-design-source/raw/svg/Select.svg is authoritative; Dropdown menu.svg is the repository-approved opened-surface reference."
+    },
+    {
+      "blocking": true,
+      "id": "core-contract",
+      "owner": "repo",
+      "status": "resolved",
+      "provenance": "packages/behaviors/src/select.ts, docs/components/select.md, ADR 0009 and merged V24 change vue-select-contract establish native-compatible single selection and controlled projection."
+    },
+    {
+      "blocking": true,
+      "id": "select-api",
+      "owner": "agent",
+      "status": "delegated",
+      "provenance": "The user delegated #92 Vue adapter APIs; V24 fixes the controlled model, option identity and event ordering used here."
+    },
+    {
+      "blocking": true,
+      "id": "ssr-lifecycle",
+      "owner": "agent",
+      "status": "delegated",
+      "provenance": "The established Vue foundation requires server-safe import, deterministic matching markup, browser-only controller construction and teardown."
+    }
+  ]
+}

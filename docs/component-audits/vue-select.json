@@ -1,0 +1,107 @@
+{
+  "component": "vue-select",
+  "authoritativeSource": "shlz-design-source/raw/svg/Select.svg",
+  "referenceSources": [
+    "shlz-design-source/raw/svg/Dropdown menu.svg",
+    "docs/components/select.md",
+    "openspec/changes/vue-select-contract/specs/adapters/vue-select-integration/spec.md"
+  ],
+  "implementation": [
+    "packages/vue/src/select.ts",
+    "packages/behaviors/src/select.ts",
+    "packages/styles/components/field.css"
+  ],
+  "docs": "docs/components/vue.md",
+  "rootSelector": "[data-shlz-select][data-component-audit-id^='vue-select-']",
+  "legacySelectors": [],
+  "diagnosticBoundaries": [],
+  "occurrences": [
+    {
+      "id": "vue-select-status",
+      "kind": "live-consumer"
+    },
+    {
+      "id": "vue-select-stress",
+      "kind": "content-stress-fixture"
+    },
+    {
+      "id": "vue-select-disabled",
+      "kind": "executable-fixture"
+    }
+  ],
+  "supportedSizes": ["large", "medium"],
+  "supportedStates": [
+    "default",
+    "hover",
+    "focus",
+    "disabled",
+    "opened",
+    "selected",
+    "error"
+  ],
+  "contentStress": [
+    "long-value-ellipsis",
+    "narrow-viewport",
+    "reactive-options"
+  ],
+  "sourceClaims": [
+    {
+      "claim": "closed shell geometry, paint, typography, states and chevron",
+      "classification": "source-fact",
+      "evidence": "shlz-design-source/raw/svg/Select.svg"
+    },
+    {
+      "claim": "opened surface reuses the established Dropdown menu reference",
+      "classification": "repository-decision",
+      "evidence": "docs/components/select.md"
+    },
+    {
+      "claim": "controlled Vue projection and one update request from native change",
+      "classification": "repository-decision",
+      "evidence": "openspec/changes/vue-select-contract/specs/adapters/vue-select-integration/spec.md"
+    }
+  ],
+  "browserTests": ["tools/playwright-vue/select.spec.js"],
+  "visualSnapshots": [],
+  "evidence": {
+    "source-integrity": "pass: adapter reuses unchanged Select and Dropdown menu authority",
+    "structural-contract": "pass: typed export, SSR oracle, deterministic relationships and three classified roots",
+    "runtime-browser": "pass: controlled projection, repeated and refused commits, reactive options, reset and teardown execute in Chromium",
+    "accessibility": "pass: named combobox/listbox relationships, disabled state, Arrow/Home/End and focus return use the core controller",
+    "focused-visual": "pass: real opened state reads established medium height and listbox radius at 320px",
+    "consumer-integration": "pass: application-owned request status filter supplies options, accepts/refuses updates and owns reset",
+    "responsive-content-stress": "pass: long Cyrillic selected content remains contained at 320px"
+  },
+  "interactionEvidence": {
+    "types": {
+      "staticVisual": [
+        "pass: authoritative source and focused snapshot are classified separately"
+      ],
+      "realInteractionVisual": [
+        "pass: browser opens the real listbox before narrow snapshot and reads computed medium height"
+      ],
+      "runtimeBehavior": [
+        "pass: pointer and keyboard selection execute through SelectController"
+      ]
+    },
+    "materialStates": [
+      "closed-default",
+      "hover",
+      "focus-visible",
+      "opened",
+      "selected",
+      "disabled",
+      "error"
+    ],
+    "browserTest": "tools/playwright-vue/select.spec.js",
+    "manualStateWalk": "pass: pointer hover/open, Tab focus, Arrow/Enter selection, disabled/error and 320px long-content surfaces inspected in Chromium"
+  },
+  "acceptedDeviations": [],
+  "knownLimitations": [
+    "single-select only",
+    "explicit empty option required for placeholder and missing-value fallback",
+    "no search, multiselect, status rows, async loading or virtualization",
+    "no Nuxt-specific certification"
+  ],
+  "findings": []
+}

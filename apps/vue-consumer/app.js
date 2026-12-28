@@ -15,6 +15,7 @@ import { TableConsumer } from "./table.js";
 import { TooltipConsumer } from "./tooltip.js";
 import { ModalExperience } from "./modal.js";
 import { DropdownMenuConsumer } from "./dropdown-menu.js";
+import { SelectConsumer } from "./select.js";
 import { PopoverExperience } from "./popover.js";
 import {
   ShlzButton,
@@ -76,6 +77,7 @@ export function createConsumer(
         const popoverExperience = ref(null);
         const modalExperience = ref(null);
         const dropdownMenu = ref(null);
+        const selectConsumer = ref(null);
         expose({
           identities,
           badges,
@@ -94,6 +96,7 @@ export function createConsumer(
           popoverExperience,
           modalExperience,
           dropdownMenu,
+          selectConsumer,
           setDraft: (value) => {
             draft.value = value;
           },
@@ -475,6 +478,7 @@ export function createConsumer(
                 initiallyOpen: openModal,
               }),
               h(DropdownMenuConsumer, { ref: dropdownMenu }),
+              h(SelectConsumer, { ref: selectConsumer }),
               h(NotificationSettings, { ref: notifications }),
               h(EmptyStateExamples, { ref: emptyState }),
             ],

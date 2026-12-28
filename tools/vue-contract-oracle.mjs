@@ -28,6 +28,7 @@ const {
   ShlzFileRow,
   ShlzIcon,
   ShlzInput,
+  ShlzSelect,
   ShlzPagination,
   ShlzTextarea,
   ShlzLink,
@@ -228,6 +229,84 @@ const checkField = async (key, value) => {
   assert.equal(html.includes("aria-describedby="), value === "present");
   assert.equal(/\sdisabled(?:[\s=>])/.test(html), !!props.disabled);
   assert.equal(/\sreadonly(?:[\s=>])/.test(html), !!props.readonly);
+};
+const selectCases = {
+  size: ["large", "medium"],
+  selection: ["empty", "selected", "missing"],
+  disabled: ["false", "true"],
+  error: ["absent", "present"],
+};
+const checkSelect = async (key, value) => {
+  assert.ok(ShlzSelect && selectCases[key]?.includes(value));
+  const props = {
+    label: "Status",
+    modelValue:
+      key === "selection" && value === "selected"
+        ? "work"
+        : key === "selection" && value === "missing"
+          ? "gone"
+          : "",
+    options: [
+      { value: "", label: "Choose" },
+      { value: "work", label: "In progress" },
+    ],
+    name: "status",
+    "data-probe": "allowed",
+    class: "consumer-select",
+    style: { maxWidth: "360px" },
+    id: "blocked-select-id",
+    role: "application",
+    tabindex: 0,
+    "aria-label": "Blocked override",
+    onClick: () => {},
+  };
+  if (key === "size") props.size = value;
+  if (key === "disabled") props.disabled = value === "true";
+  if (key === "error" && value === "present") props.error = "Required";
+  const html = await renderToString(
+    createSSRApp({ render: () => h(ShlzSelect, props) }),
+  );
+  assert.match(html, /^<div\b[^>]*data-shlz-select/);
+  assert.match(html, /role="combobox"/);
+  assert.match(html, /role="listbox"/);
+  assert.match(html, /type="hidden"[^>]*name="status"/);
+  assert.match(html, /data-probe="allowed"/);
+  assert.match(html, /class="[^"]*consumer-select/);
+  assert.match(html, /style="[^"]*max-width:360px/);
+  assert.ok(!html.includes("blocked-select-id"));
+  assert.ok(!html.includes('role="application"'));
+  assert.ok(!html.includes('tabindex="0"'));
+  assert.ok(!html.includes("Blocked override"));
+  assert.equal(html.includes("shlz-field--medium"), value === "medium");
+  assert.equal(
+    /\sdisabled(?:[\s=>])/.test(html),
+    key === "disabled" && value === "true",
+  );
+  assert.equal(
+    html.includes('aria-invalid="true"'),
+    key === "error" && value === "present",
+  );
+  const displayed =
+    key === "selection" && value === "selected" ? "In progress" : "Choose";
+  assert.ok(html.includes(displayed));
+  if (key === "size" && value === "large") {
+    for (const options of [
+      [{ value: "work", label: "In progress" }],
+      [
+        { value: "", label: "Choose" },
+        { value: "", label: "Again" },
+      ],
+    ])
+      await assert.rejects(
+        renderToString(
+          createSSRApp({
+            render: () =>
+              h(ShlzSelect, { label: "Status", modelValue: "gone", options }),
+          }),
+        ),
+        /exactly one explicit empty option/,
+      );
+  }
 };
 const textareaCases = {
   error: ["absent", "present"],
@@ -995,6 +1074,8 @@ else if (set?.startsWith("vue-input."))
   await checkField(set.slice("vue-input.".length), member);
 else if (set?.startsWith("vue-textarea."))
   await checkTextarea(set.slice("vue-textarea.".length), member);
+else if (set?.startsWith("vue-select."))
+  await checkSelect(set.slice("vue-select.".length), member);
 else if (set?.startsWith("vue-tabs."))
   await checkTabs(set.slice("vue-tabs.".length), member);
 else if (set?.startsWith("vue-pagination."))
@@ -1037,6 +1118,9 @@ else {
   }
   for (const [key, values] of Object.entries(textareaCases)) {
     for (const value of values) await checkTextarea(key, value);
+  }
+  for (const [key, values] of Object.entries(selectCases)) {
+    for (const value of values) await checkSelect(key, value);
   }
   for (const [key, values] of Object.entries(tabsCases)) {
     for (const value of values) await checkTabs(key, value);

@@ -75,6 +75,13 @@ window.serverDropdownMenus = [
   id: root.querySelector('[role="menu"]').id,
 }));
 window.serverPopovers = [...document.querySelectorAll("[data-shlz-popover]")];
+window.serverSelects = [...document.querySelectorAll("[data-shlz-select]")].map(
+  (root) => ({
+    root,
+    trigger: root.querySelector('[role="combobox"]'),
+    listbox: root.querySelector('[role="listbox"]'),
+  }),
+);
 const { searchParams } = new globalThis.URL(window.location.href);
 window.serverPopoverState = window.serverPopovers.map((panel) => ({
   panel,
@@ -122,6 +129,7 @@ window.tableConsumer = consumer.tableConsumer;
 window.tooltipConsumer = consumer.tooltipConsumer;
 window.modalExperience = consumer.modalExperience;
 window.dropdownMenu = consumer.dropdownMenu;
+window.selectConsumer = consumer.selectConsumer;
 window.popoverExperience = consumer.popoverExperience;
 window.notificationSettings = consumer.notifications;
 window.emptyState = consumer.emptyState;

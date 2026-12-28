@@ -110,7 +110,7 @@
     }
   ],
   "terminologyCensus": {
-    "vueAdapterDisposition": "Five unrelated document-global references: apps/vue-consumer/client.js, tools/playwright-vue/button.spec.js, tools/playwright-vue/icon.spec.js, tools/playwright-vue/tabs.spec.js, tools/vue-package-smoke.mjs. These do not implement higher-level document or messaging compositions.",
+    "vueAdapterDisposition": "Six unrelated document-global references: apps/vue-consumer/client.js, tools/playwright-vue/button.spec.js, tools/playwright-vue/icon.spec.js, tools/playwright-vue/select.spec.js, tools/playwright-vue/tabs.spec.js, tools/vue-package-smoke.mjs. These do not implement higher-level document or messaging compositions.",
     "auditEvidencePaths": [
       "apps/showcase/src/bootstrap.js",
       "tools/playwright/showcase-loading.spec.js",
@@ -124,8 +124,8 @@
     "popoverDisposition": "tools/playwright/popover.spec.js and tools/playwright-vue/popover.spec.js use the DOM document for close controls and dismissal events, not document upload.",
     "vueCalendarGridProbeDisposition": "tools/playwright-vue/calendar-grid-contract.spec.js uses the DOM document for hydration and teardown, not a document or upload composition.",
     "vueSelectProbeDisposition": "tools/playwright-vue/select-probe.js uses the DOM document to mount the test host, not a document or upload composition.",
-    "unrelatedTerminologyPathCount": 99,
-    "totalPathCount": 120,
+    "unrelatedTerminologyPathCount": 100,
+    "totalPathCount": 121,
     "classification": "generic upload, document, drag/drop, and attachment terminology outside the audit evidence and primitive dependency ledgers is unrelated to a higher-level runtime composition; the contrast matrix helper adds one unrelated DOM document reference, and tools/at/{contracts,runtime,settings,workflows}.mjs plus tools/tests/screen-reader-settings.test.mjs add five test-only terminology paths; rounded-control alignment is test-only audit evidence, and its pixel/DOM helper adds one unrelated document terminology path; compact attachment composition adds scoped File Row styles, usage guidance and executable evidence, without introducing a higher-level runtime family; Table transfer adds DOM document references in table-cells.js, wave3.js, table-cells.spec.js and table-contract-oracle.mjs; these are table-only terminology, not upload/document compositions. The PR 91 table-review-oracle.mjs adds one table-only DOM document reference; the Vue Textarea adapter adds one unrelated document-global/form reference without introducing an upload or document composition; the independently inventoried Vue Badge adapter adds one unrelated document reference without introducing an upload/document composition."
   },
   "supportedSizes": ["source-sheets-only"],
