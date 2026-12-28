@@ -5,7 +5,8 @@
     "shlz-design-source/raw/svg/Pagination (1).svg",
     "shlz-design-source/raw/svg/Pagination (2).svg",
     "docs/components/pagination-source.md",
-    "docs/components/pagination.md"
+    "docs/components/pagination.md",
+    "docs/component-audits/vue-pagination.json"
   ],
   "implementation": ["packages/styles/components/pagination.css"],
   "behavior": null,

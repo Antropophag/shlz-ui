@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "revision": 1,
+  "intent": "GitHub #92 V20: typed Vue Pagination over the existing native-link contract",
+  "route": "open-spec",
+  "openSpec": {
+    "change": "vue-pagination-adapter",
+    "status": "synthesized"
+  },
+  "authorization": {
+    "status": "pre-authorized"
+  },
+  "decisions": [
+    {
+      "blocking": true,
+      "id": "scope",
+      "owner": "user",
+      "status": "resolved"
+    },
+    {
+      "blocking": true,
+      "id": "source",
+      "owner": "repo",
+      "status": "resolved"
+    },
+    {
+      "blocking": true,
+      "id": "core-contract",
+      "owner": "repo",
+      "status": "resolved"
+    },
+    {
+      "blocking": true,
+      "id": "pagination-interface",
+      "owner": "agent",
+      "status": "delegated"
+    },
+    {
+      "blocking": true,
+      "id": "evidence",
+      "owner": "repo",
+      "status": "resolved"
+    }
+  ]
+}

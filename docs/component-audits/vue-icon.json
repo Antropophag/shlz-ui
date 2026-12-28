@@ -8,9 +8,9 @@
   "implementation": ["packages/vue/src/index.ts"],
   "behavior": null,
   "docs": "docs/components/vue.md",
-  "rootSelector": "svg.shlz-icon:not(.shlz-file-row__visual > svg.shlz-icon, .shlz-file-row__action > svg.shlz-icon)",
+  "rootSelector": "svg.shlz-icon:not(.shlz-pagination .shlz-pagination__icon, .shlz-file-row__visual > svg.shlz-icon, .shlz-file-row__action > svg.shlz-icon)",
   "legacySelectors": [
-    "svg:not(.shlz-segment__icon, .shlz-empty-state svg, .shlz-file-row__visual > svg.shlz-icon, .shlz-file-row__action > svg.shlz-icon)",
+    "svg:not(.shlz-pagination .shlz-pagination__icon, .shlz-segment__icon, .shlz-empty-state svg, .shlz-file-row__visual > svg.shlz-icon, .shlz-file-row__action > svg.shlz-icon)",
     "img:not(.shlz-empty-state img, .shlz-avatar > .shlz-avatar__icon, .shlz-avatar > .shlz-avatar__image, .shlz-file-row__visual > img)"
   ],
   "diagnosticBoundaries": ["[inert]"],

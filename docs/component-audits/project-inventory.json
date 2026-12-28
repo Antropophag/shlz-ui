@@ -23,6 +23,63 @@
   ],
   "families": [
     {
+      "canonical_name": "Vue Pagination",
+      "category": "framework-adapters",
+      "implementation_status": "reusable",
+      "audit_status": "VERIFIED",
+      "authoritative_source": ["shlz-design-source/raw/svg/Pagination.svg"],
+      "production_implementation": [
+        "packages/vue/src/pagination.ts",
+        "packages/styles/components/pagination.css"
+      ],
+      "behavior": [],
+      "docs": [
+        "docs/components/vue.md",
+        "docs/component-audits/vue-pagination.json"
+      ],
+      "executable_fixtures": [],
+      "live_consumers": ["apps/vue-consumer/app.js#vue-pagination-consumer"],
+      "data_workspace_consumers": [],
+      "inert_diagnostics": [],
+      "legacy_native_implementations": [],
+      "local_alternatives": [],
+      "scope": [
+        "ShlzPagination: application-owned ordered windows and URLs, native link navigation, reactive boundaries, SSR and 40px wrapping"
+      ],
+      "known_findings": [],
+      "limitations": [
+        "No totals model, window generator, router, result loading, page-size controls, compact/large variants or automatic collapse."
+      ],
+      "tests": [
+        "tools/playwright-vue/pagination.spec.js",
+        "tools/vue-contract-oracle.mjs",
+        "tools/vue-package-smoke.mjs"
+      ],
+      "evidence": {
+        "source-integrity": "pass: Pagination.svg was re-attested read-only as the exact 20-variant 40x40 authority",
+        "structural-contract": "pass: packed smoke and every declared Pagination closed-set oracle member passed; known-bad adapter was rejected",
+        "runtime-browser": "pass: final focused browser execution covered native navigation, interception, reactive boundaries and remount teardown; adjacent Icon and Link occurrence guards passed with nested Pagination roots present",
+        "accessibility": "pass: named nav, one current link, native Tab/Enter and disabled non-links passed",
+        "focused-visual": "pass: source-backed 40px geometry and inspected state captures passed; disabled color is #EEF0F4",
+        "consumer-integration": "pass: hydrated application-owned Vue consumer passed first/middle/last and lifecycle coverage",
+        "responsive-content-stress": "pass: 240px consumer wrapped whole items into two rows without overflow at 1440px and 320px viewports"
+      },
+      "measured_counts": {
+        "executableShowcase": 0,
+        "liveConsumers": 1,
+        "dataWorkspace": 0,
+        "inertDiagnostics": 0,
+        "legacyNative": 0,
+        "localAlternatives": 0
+      },
+      "measurement": {
+        "date": "2026-12-28",
+        "surface": "apps/vue-consumer",
+        "method": "One classified hydrated Vue Pagination live-consumer root; focused browser rerun plus component-cropped manual walk and exhaustive finite-set oracle.",
+        "source": "tools/playwright-vue/pagination.spec.js"
+      }
+    },
+    {
       "canonical_name": "Vue Tabs",
       "category": "framework-adapters",
       "implementation_status": "reusable",

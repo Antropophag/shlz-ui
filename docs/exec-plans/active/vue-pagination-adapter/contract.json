@@ -1,0 +1,99 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "e9379849f2a486cd35ed590f7b1ddf1fc235ca3f4f42c6beedf8f245e4332225",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "adapters/vue-pagination",
+        "content": "- **WHEN** a user focuses and activates an available page or direction\n- **THEN** native link keyboard, URL, modifier-click, and browser behavior remain available without a library router or click suppression",
+        "id": "adapters/vue-pagination::Native accessible navigation::Navigate with native links",
+        "name": "Navigate with native links",
+        "requirement": "Native accessible navigation",
+        "requirementContent": "The adapter SHALL render a named navigation landmark containing native anchors for all available page and direction destinations. It SHALL render unavailable directions as non-link, non-focusable content with `aria-disabled=\"true\"` and the supplied visually hidden unavailable text. Direction icons SHALL be decorative and use the public SHLZ icon sprite."
+      },
+      {
+        "capability": "adapters/vue-pagination",
+        "content": "- **WHEN** an available destination receives a click\n- **THEN** the adapter emits one `navigate` event identifying page, previous, or next, its `href`, the page value when applicable, and the original `MouseEvent`; navigation remains uncancelled unless the consumer calls `preventDefault()` on that event",
+        "id": "adapters/vue-pagination::Native accessible navigation::Observe or intercept navigation",
+        "name": "Observe or intercept navigation",
+        "requirement": "Native accessible navigation",
+        "requirementContent": "The adapter SHALL render a named navigation landmark containing native anchors for all available page and direction destinations. It SHALL render unavailable directions as non-link, non-focusable content with `aria-disabled=\"true\"` and the supplied visually hidden unavailable text. Direction icons SHALL be decorative and use the public SHLZ icon sprite."
+      },
+      {
+        "capability": "adapters/vue-pagination",
+        "content": "- **WHEN** reactive props change an available previous or next direction to unavailable\n- **THEN** the former anchor is replaced by the disabled non-link contract, emits no navigation event, and is absent from the tab order",
+        "id": "adapters/vue-pagination::Native accessible navigation::Reach a boundary",
+        "name": "Reach a boundary",
+        "requirement": "Native accessible navigation",
+        "requirementContent": "The adapter SHALL render a named navigation landmark containing native anchors for all available page and direction destinations. It SHALL render unavailable directions as non-link, non-focusable content with `aria-disabled=\"true\"` and the supplied visually hidden unavailable text. Direction icons SHALL be decorative and use the public SHLZ icon sprite."
+      },
+      {
+        "capability": "adapters/vue-pagination",
+        "content": "- **WHEN** the available width cannot contain the supplied window on one row\n- **THEN** whole items wrap without clipping or hidden horizontal overflow and the adapter does not alter the application-owned window",
+        "id": "adapters/vue-pagination::Source-backed presentation and stress behavior::Fit a narrow consumer",
+        "name": "Fit a narrow consumer",
+        "requirement": "Source-backed presentation and stress behavior",
+        "requirementContent": "The adapter SHALL use the existing framework-neutral Pagination classes and one source-backed 40 px item size without adding compact, large, single-line, or automatic-collapse modes."
+      },
+      {
+        "capability": "adapters/vue-pagination",
+        "content": "- **WHEN** the page window contains default, current, ellipsis, available-direction, and disabled-direction items\n- **THEN** their markup selects the existing source-backed styles and decorative arrow assets without introducing new design values",
+        "id": "adapters/vue-pagination::Source-backed presentation and stress behavior::Render supported states",
+        "name": "Render supported states",
+        "requirement": "Source-backed presentation and stress behavior",
+        "requirementContent": "The adapter SHALL use the existing framework-neutral Pagination classes and one source-backed 40 px item size without adding compact, large, single-line, or automatic-collapse modes."
+      },
+      {
+        "capability": "adapters/vue-pagination",
+        "content": "- **WHEN** matching Pagination props are rendered on the server and hydrated in a browser\n- **THEN** the existing root is retained without hydration warnings and subsequent native navigation emits exactly one event",
+        "id": "adapters/vue-pagination::Stable reactive and server rendering::Hydrate Pagination",
+        "name": "Hydrate Pagination",
+        "requirement": "Stable reactive and server rendering",
+        "requirementContent": "The adapter SHALL derive its output only from current props, expose its root navigation element, and support server-safe import, server rendering, and hydration without browser-global access or retained internal page state."
+      },
+      {
+        "capability": "adapters/vue-pagination",
+        "content": "- **WHEN** the consumer repeatedly mounts and unmounts the adapter\n- **THEN** no page state or event listener survives an unmount",
+        "id": "adapters/vue-pagination::Stable reactive and server rendering::Remount Pagination",
+        "name": "Remount Pagination",
+        "requirement": "Stable reactive and server rendering",
+        "requirementContent": "The adapter SHALL derive its output only from current props, expose its root navigation element, and support server-safe import, server rendering, and hydration without browser-global access or retained internal page state."
+      },
+      {
+        "capability": "adapters/vue-pagination",
+        "content": "- **WHEN** the application replaces the current value, ordered items, direction states, labels, or destinations\n- **THEN** the rendered list, current marker, accessible names, links, and boundary elements reflect only the latest props without duplicate listeners",
+        "id": "adapters/vue-pagination::Stable reactive and server rendering::Update the page model",
+        "name": "Update the page model",
+        "requirement": "Stable reactive and server rendering",
+        "requirementContent": "The adapter SHALL derive its output only from current props, expose its root navigation element, and support server-safe import, server rendering, and hydration without browser-global access or retained internal page state."
+      },
+      {
+        "capability": "adapters/vue-pagination",
+        "content": "- **WHEN** a caller supplies a valid page window and direction states\n- **THEN** the packed public types accept string or numeric page values, page destinations, keyed ellipses, available directions, and unavailable directions",
+        "id": "adapters/vue-pagination::Typed application-owned page model::Packed type contract",
+        "name": "Packed type contract",
+        "requirement": "Typed application-owned page model",
+        "requirementContent": "`@shlz/vue` SHALL export `ShlzPagination` with a required nonblank landmark label, icon sprite URL, current page value, ordered page-or-ellipsis items, and previous and next direction states. A page item SHALL contain a string or numeric value and a nonempty `href`; an ellipsis SHALL contain no destination; an available direction SHALL contain a nonempty `href` and accessible label; an unavailable direction SHALL contain visually hidden unavailable text and no destination. The application SHALL own page values, item order, window calculation, URLs, totals, routing, and result state."
+      },
+      {
+        "capability": "adapters/vue-pagination",
+        "content": "- **WHEN** a caller omits the landmark label or sprite URL, gives an ellipsis an `href`, gives an unavailable direction an `href`, omits a page destination, or supplies totals in place of an ordered window\n- **THEN** the packed public types reject that usage",
+        "id": "adapters/vue-pagination::Typed application-owned page model::Reject unsupported ownership",
+        "name": "Reject unsupported ownership",
+        "requirement": "Typed application-owned page model",
+        "requirementContent": "`@shlz/vue` SHALL export `ShlzPagination` with a required nonblank landmark label, icon sprite URL, current page value, ordered page-or-ellipsis items, and previous and next direction states. A page item SHALL contain a string or numeric value and a nonempty `href`; an ellipsis SHALL contain no destination; an available direction SHALL contain a nonempty `href` and accessible label; an unavailable direction SHALL contain visually hidden unavailable text and no destination. The application SHALL own page values, item order, window calculation, URLs, totals, routing, and result state."
+      },
+      {
+        "capability": "adapters/vue-pagination",
+        "content": "- **WHEN** the application supplies ordered pages and keyed ellipses with exactly one page value equal to the current value\n- **THEN** the adapter renders one list item per supplied item in that order, hides ellipses from assistive technology, and marks exactly the matching destination with `aria-current=\"page\"`",
+        "id": "adapters/vue-pagination::Typed application-owned page model::Render the supplied window",
+        "name": "Render the supplied window",
+        "requirement": "Typed application-owned page model",
+        "requirementContent": "`@shlz/vue` SHALL export `ShlzPagination` with a required nonblank landmark label, icon sprite URL, current page value, ordered page-or-ellipsis items, and previous and next direction states. A page item SHALL contain a string or numeric value and a nonempty `href`; an ellipsis SHALL contain no destination; an available direction SHALL contain a nonempty `href` and accessible label; an unavailable direction SHALL contain visually hidden unavailable text and no destination. The application SHALL own page values, item order, window calculation, URLs, totals, routing, and result state."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "547790b2c320ce468ccddf1ce26eefb9bc09569c87eb90267992458e7ee54066"
+}

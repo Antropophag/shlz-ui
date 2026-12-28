@@ -28,6 +28,7 @@ const {
   ShlzFileRow,
   ShlzIcon,
   ShlzInput,
+  ShlzPagination,
   ShlzTextarea,
   ShlzLink,
   ShlzTag,
@@ -317,6 +318,60 @@ const checkTabs = async (key, value) => {
   assert.equal(html.includes(`shlz-tabs--${variant}`), variant !== "underline");
   assert.equal(/\sdisabled(?:[\s=>])/.test(html), secondDisabled);
   assert.doesNotMatch(html, /TabsController|data-shlz-tabs/);
+};
+const paginationCases = {
+  window: ["first", "middle", "last"],
+  direction: ["available", "unavailable"],
+  value: ["number", "string"],
+  item: ["page", "ellipsis"],
+};
+const checkPagination = async (key, value) => {
+  assert.ok(ShlzPagination && paginationCases[key]?.includes(value));
+  const stringValue = key === "value" && value === "string";
+  const windowPages = { first: 1, middle: 2, last: 3 };
+  let current = key === "window" ? windowPages[value] : 1;
+  if (stringValue) current = "2";
+  const items =
+    key === "item" && value === "ellipsis"
+      ? [
+          { kind: "page", value: current, href: "/results?page=current" },
+          { kind: "ellipsis", key: "tail" },
+        ]
+      : [1, 2, 3].map((page) => ({
+          kind: "page",
+          value: stringValue ? String(page) : page,
+          href: `/results?page=${page}`,
+        }));
+  const unavailable = { href: null, unavailableLabel: "Unavailable" };
+  const available = { href: "/results?page=2", label: "Next page" };
+  const html = await renderToString(
+    createSSRApp({
+      render: () =>
+        h(ShlzPagination, {
+          label: "Result pages",
+          spriteUrl: "/icons.svg",
+          current,
+          items,
+          previous: unavailable,
+          next:
+            key === "direction" && value === "unavailable"
+              ? unavailable
+              : available,
+        }),
+    }),
+  );
+  assert.match(html, /^<nav\b[^>]*shlz-pagination/);
+  assert.match(html, /aria-label="Result pages"/);
+  assert.equal((html.match(/aria-current="page"/g) ?? []).length, 1);
+  assert.equal(
+    (html.match(/aria-disabled="true"/g) ?? []).length,
+    key === "direction" && value === "unavailable" ? 2 : 1,
+  );
+  assert.equal(
+    html.includes("shlz-pagination__item--ellipsis"),
+    key === "item" && value === "ellipsis",
+  );
+  assert.match(html, /icons\.svg#shlz-icon-arrow-(left|right)-md/);
 };
 const avatarCases = ["text", "image", "icon"].flatMap((kind) =>
   [24, 32, 40, 64].map((size) => `${kind}-${size}`),
@@ -739,6 +794,8 @@ else if (set?.startsWith("vue-textarea."))
   await checkTextarea(set.slice("vue-textarea.".length), member);
 else if (set?.startsWith("vue-tabs."))
   await checkTabs(set.slice("vue-tabs.".length), member);
+else if (set?.startsWith("vue-pagination."))
+  await checkPagination(set.slice("vue-pagination.".length), member);
 else if (set === "vue-avatar.variant") await checkAvatar(member);
 else if (set?.startsWith("vue-tag."))
   await checkTag(set.slice("vue-tag.".length), member);
@@ -774,6 +831,9 @@ else {
   }
   for (const [key, values] of Object.entries(tabsCases)) {
     for (const value of values) await checkTabs(key, value);
+  }
+  for (const [key, values] of Object.entries(paginationCases)) {
+    for (const value of values) await checkPagination(key, value);
   }
   for (const variant of avatarCases) await checkAvatar(variant);
   for (const [key, values] of Object.entries(tagCases)) {

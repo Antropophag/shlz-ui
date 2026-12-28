@@ -68,6 +68,15 @@ export {
   type FileRowProps,
   type FileRowVisual,
 } from "./file-row.js";
+export {
+  ShlzPagination,
+  type PaginationDirection,
+  type PaginationHandle,
+  type PaginationItem,
+  type PaginationNavigate,
+  type PaginationPageValue,
+  type PaginationProps,
+} from "./pagination.js";
 
 export const ShlzIcon = defineComponent({
   name: "ShlzIcon",

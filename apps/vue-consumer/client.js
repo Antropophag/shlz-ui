@@ -39,9 +39,14 @@ window.serverTextareas = [...document.querySelectorAll("textarea")].map(
   }),
 );
 window.serverFileRows = [...document.querySelectorAll(".shlz-file-row")];
+window.serverPaginations = [
+  ...document.querySelectorAll(
+    "nav.shlz-pagination[data-component-audit-id='vue-pagination-consumer']",
+  ),
+];
 window.serverIcons = [
   ...document.querySelectorAll(
-    "svg.shlz-icon:not(.shlz-file-row__visual > svg.shlz-icon, .shlz-file-row__action > svg.shlz-icon)",
+    "svg.shlz-icon:not(.shlz-pagination .shlz-pagination__icon, .shlz-file-row__visual > svg.shlz-icon, .shlz-file-row__action > svg.shlz-icon)",
   ),
 ];
 window.serverButton = document.querySelector("#reactive-button");
@@ -81,6 +86,7 @@ window.requestStatus = consumer.requestStatus;
 window.preferences = consumer.preferences;
 window.fileRows = consumer.fileRows;
 window.reportingPeriod = consumer.reportingPeriod;
+window.paginationConsumer = consumer.paginationConsumer;
 window.notificationSettings = consumer.notifications;
 window.emptyState = consumer.emptyState;
 window.consumerHydrated = true;
