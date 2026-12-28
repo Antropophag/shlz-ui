@@ -12,10 +12,13 @@ export async function runDialogLifecycleOracle({
   suppliedIdentity = process.argv[3],
 }) {
   const root = path.resolve(import.meta.dirname, "..");
-  const entry = await realpath(
-    target ? path.resolve(target) : path.join(root, defaultEntry),
-  );
-  assert.ok(entry.startsWith(root));
+  // The harness passes the checkout directory for GREEN and a file for RED.
+  const candidate = await realpath(target ?? root);
+  const entry =
+    candidate === root
+      ? await realpath(path.join(root, defaultEntry))
+      : candidate;
+  assert.ok(entry.startsWith(root + path.sep));
   assert.equal(suppliedIdentity ?? identity, identity);
   const probe = path.join(root, `${identity}-probe.js`);
   const [result] = await build({
