@@ -20,6 +20,7 @@ window.serverBadges = [
     '[data-component-audit-id^="vue-badge-"].shlz-badge, [data-component-audit-id^="vue-badge-"].shlz-badge-dot',
   ),
 ];
+window.serverPersonTags = [...document.querySelectorAll(".shlz-person-tag")];
 window.serverTags = [...document.querySelectorAll("#tag-examples .shlz-tag")];
 window.serverTabs = [...document.querySelectorAll(".shlz-tabs")];
 window.serverLinks = [...document.querySelectorAll(".shlz-link")];
@@ -125,6 +126,7 @@ window.agreementForm = {
 };
 window.identities = consumer.identities;
 window.badges = consumer.badges;
+window.recipients = consumer.recipients;
 window.tags = consumer.tags;
 window.tabs = consumer.tabs;
 window.formNavigation = consumer.formNavigation;

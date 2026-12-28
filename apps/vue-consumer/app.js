@@ -1,3 +1,4 @@
+import { Recipients } from "./person-tag.js";
 import { SendFeedback } from "./send-feedback.js";
 import { SaveFeedback } from "./save-feedback.js";
 import { createSSRApp, defineComponent, h, ref } from "vue";
@@ -72,6 +73,7 @@ export function createConsumer(
         const notifications = ref(null);
         const snackbarFrame = ref(5);
         const preferences = ref(null);
+        const recipients = ref(null);
         const tags = ref(null);
         const emptyState = ref(null);
         const fileRows = ref(null);
@@ -93,6 +95,7 @@ export function createConsumer(
           notifications,
           snackbarFrame,
           preferences,
+          recipients,
           tags,
           emptyState,
           fileRows,
@@ -493,6 +496,7 @@ export function createConsumer(
               h(SelectConsumer, { ref: selectConsumer }),
               h(NotificationSettings, { ref: notifications }),
               h(EmptyStateExamples, { ref: emptyState }),
+              h(Recipients, { ref: recipients }),
               h(SaveFeedback, { spriteUrl }),
               h(SendFeedback, { spriteUrl, frame: snackbarFrame.value }),
             ],

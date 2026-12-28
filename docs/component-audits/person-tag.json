@@ -60,7 +60,7 @@
     "accessibility": "pass: decorative avatar avoids duplicate naming and remove names the person",
     "focused-visual": "pass: image, initials, long-name, action and disabled paint are computed locally",
     "consumer-integration": "pass: Showcase removable Person Tag updates real DOM state",
-    "responsive-content-stress": "pass: label ellipsizes while avatar/action remain fixed in a narrow root"
+    "responsive-content-stress": "pass: 160px root truncates the name without overflow; 24px portrait and keyboard-focusable 24px native action retain their dimensions"
   },
   "interactionEvidence": {
     "types": {

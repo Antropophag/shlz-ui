@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "feature/vue-person-tag",
+    "commit": "ca40c5af543b01999b005415ceef6de23fdbfc18",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "feature/vue-person-tag",
+      "headRefOid": "ca40c5af543b01999b005415ceef6de23fdbfc18",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/153"
+    },
+    "repository": {
+      "checkoutDigest": "be5e4ba4b3a51da590f09c9435b538556a7ab72891c6ae7c208fe545a6acedc6",
+      "digest": "41f56f653ae140e6c54b4728aa117c7efa157726f440e01612147d669ea64c0e",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/feature/vue-person-tag"
+  },
+  "requirementsDigest": "6f47560d1314407f55ec41d92f807291cb9853abf416199c7f777311c193764c",
+  "routeDigest": "bd7acc67d9904c59f721143aaad628e912524a40222be602e46533c51e35532c",
+  "version": 1,
+  "digest": "2cc61fc570b83e10b064b95da67d7283c824f4bec099576de09d864fdaab3203"
+}

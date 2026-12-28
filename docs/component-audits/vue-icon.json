@@ -11,7 +11,7 @@
   "rootSelector": "svg.shlz-icon:not(.shlz-pagination .shlz-pagination__icon, .shlz-file-row__visual > svg.shlz-icon, .shlz-file-row__action > svg.shlz-icon, .shlz-notification__icon > svg.shlz-icon, .shlz-notification__close > svg.shlz-icon)",
   "legacySelectors": [
     "svg:not(.shlz-snackbar .shlz-notification__source-countdown > svg, .shlz-pagination .shlz-pagination__icon, .shlz-segment__icon, .shlz-select__chevron, .shlz-empty-state svg, .shlz-file-row__visual > svg.shlz-icon, .shlz-file-row__action > svg.shlz-icon, .shlz-notification__icon > svg.shlz-icon, .shlz-notification__close > svg.shlz-icon)",
-    "img:not(.shlz-empty-state img, .shlz-avatar > .shlz-avatar__icon, .shlz-avatar > .shlz-avatar__image, .shlz-file-row__visual > img)"
+    "img:not(.shlz-empty-state img, .shlz-avatar > .shlz-avatar__icon, .shlz-avatar > .shlz-avatar__image, .shlz-file-row__visual > img, .shlz-person-tag[data-component-audit-id^='vue-person-tag-'] > img.shlz-tag__avatar, .shlz-person-tag[data-component-audit-id^='vue-person-tag-'] > .shlz-tag__remove > img.shlz-tag__icon)"
   ],
   "diagnosticBoundaries": ["[inert]"],
   "diagnosticOccurrenceCount": 0,

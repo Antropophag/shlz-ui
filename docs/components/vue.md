@@ -600,3 +600,19 @@ Nonblank `actionLabel` and `closeLabel` enable separate native non-submit button
 ```
 
 `number` selects a decorative source contour (0–5, default 5). Zero is visible; no countdown, timeout, queue or service runs. Put meaningful information in the title. The shared Snackbar action uses the inverse token for keyboard focus: the ordinary current-color outline was indistinguishable from the dark pill (1:1). This accessibility decision does not change ordinary Notification.
+
+## Person Tag (V14)
+
+`ShlzPersonTag` / `PersonTagProps` reuse [Person Tag](person-tag.md), not generic Tag variants. Supply a visible `name` and `avatarSrc` (portrait or fallback URL). The adjacent text identifies the person, so both images are decorative. Root attributes: `id`, `class`, `style`, `data-*`.
+
+```vue
+<ShlzPersonTag
+  v-if="recipient"
+  :name="recipient.name"
+  :avatar-src="recipient.photo"
+  :remove="{ label: `Удалить: ${recipient.name}`, iconSrc: closeUrl }"
+  @remove="removeRecipient"
+/>
+```
+
+Serve `close-remove.svg` as `closeUrl`. Omit `remove` for static display; blank label or icon URL also suppresses the button. `remove.disabled` disables the native command. `remove` emits the original `MouseEvent`; the parent updates membership and restores focus. No lookup, selection, implicit removal or controller.
