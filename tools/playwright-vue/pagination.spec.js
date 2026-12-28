@@ -82,6 +82,9 @@ test("preserves native Tab, Enter, normal and modifier navigation observation", 
     if (reachedPrevious) break;
   }
   expect(reachedPrevious).toBe(true);
+  await expect(previous).toHaveCSS("outline-style", "solid");
+  await expect(previous).toHaveCSS("outline-width", "2px");
+  await expect(previous).toHaveCSS("outline-color", "rgb(37, 61, 152)");
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/#results-page-5$/);
   const pageSeven = root(page).getByRole("link", { name: "7", exact: true });
@@ -134,6 +137,24 @@ test("uses source-backed 40px states and wraps whole items at 240px", async ({
   page,
 }) => {
   const pagination = root(page);
+  await configure(page, { cancel: true });
+  for (const name of ["7", "Previous page", "Next page"]) {
+    const link = pagination.getByRole("link", { name, exact: true });
+    await page.mouse.move(0, 0);
+    await expect(link).toHaveCSS("color", "rgb(147, 156, 165)");
+    await link.hover();
+    await expect(link).toHaveCSS("color", "rgb(37, 61, 152)");
+    await expect(link).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    await expect(link).toHaveCSS("border-color", "rgb(209, 216, 223)");
+    await page.mouse.down();
+    try {
+      await expect(link).toHaveCSS("background-color", "rgb(223, 226, 240)");
+      await expect(link).toHaveCSS("border-color", "rgb(223, 226, 240)");
+      await expect(link).toHaveCSS("color", "rgb(37, 61, 152)");
+    } finally {
+      await page.mouse.up();
+    }
+  }
   const items = pagination.locator(".shlz-pagination__item");
   for (const item of await items.all()) {
     const box = await item.boundingBox();

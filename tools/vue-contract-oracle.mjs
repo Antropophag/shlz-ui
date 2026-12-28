@@ -328,13 +328,9 @@ const paginationCases = {
 const checkPagination = async (key, value) => {
   assert.ok(ShlzPagination && paginationCases[key]?.includes(value));
   const stringValue = key === "value" && value === "string";
-  const current = stringValue
-    ? "2"
-    : key === "window" && value === "last"
-      ? 3
-      : key === "window" && value === "middle"
-        ? 2
-        : 1;
+  const windowPages = { first: 1, middle: 2, last: 3 };
+  let current = key === "window" ? windowPages[value] : 1;
+  if (stringValue) current = "2";
   const items =
     key === "item" && value === "ellipsis"
       ? [

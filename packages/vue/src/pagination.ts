@@ -45,11 +45,7 @@ const isDevelopment =
     }
   ).process?.env?.NODE_ENV !== "production";
 
-function validate(props: PaginationProps) {
-  if (!isDevelopment) return;
-  const problems: string[] = [];
-  if (!props.label.trim()) problems.push("label must not be blank");
-  if (!props.spriteUrl.trim()) problems.push("spriteUrl must not be blank");
+function validateItems(props: PaginationProps, problems: string[]) {
   const identities = new Set<string>();
   let currentMatches = 0;
   for (const item of props.items) {
@@ -71,6 +67,14 @@ function validate(props: PaginationProps) {
     problems.push(
       `current must match exactly one page; found ${currentMatches}`,
     );
+}
+
+function validate(props: PaginationProps) {
+  if (!isDevelopment) return;
+  const problems: string[] = [];
+  if (!props.label.trim()) problems.push("label must not be blank");
+  if (!props.spriteUrl.trim()) problems.push("spriteUrl must not be blank");
+  validateItems(props, problems);
   for (const [name, direction] of [
     ["previous", props.previous],
     ["next", props.next],
@@ -213,11 +217,15 @@ const PaginationImplementation = defineComponent({
   },
 });
 
-export const ShlzPagination = PaginationImplementation as unknown as {
-  new (): Omit<InstanceType<typeof PaginationImplementation>, "$props"> & {
-    $props: PaginationProps &
-      VNodeProps & {
-        onNavigate?: (payload: PaginationNavigate) => void;
-      };
-  } & PaginationHandle;
-};
+type PaginationInstance = Omit<
+  InstanceType<typeof PaginationImplementation>,
+  "$props"
+> & {
+  $props: PaginationProps &
+    VNodeProps & {
+      onNavigate?: (payload: PaginationNavigate) => void;
+    };
+} & PaginationHandle;
+
+export const ShlzPagination =
+  PaginationImplementation as unknown as new () => PaginationInstance;
