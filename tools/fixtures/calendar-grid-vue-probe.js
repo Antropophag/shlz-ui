@@ -48,13 +48,7 @@ const grid = {
           "data-component-audit-id": "calendar-grid-vue-probe",
           "on:shlz:calendar-grid-disclosure": request,
         },
-        [
-          h(
-            "table",
-            { "aria-label": "Delivery" },
-            slots.default({ isExpanded }),
-          ),
-        ],
+        slots.default({ isExpanded }),
       );
   },
 };
@@ -108,7 +102,12 @@ function content(isExpanded, label) {
 }
 
 export function createProbe(expandedIds) {
-  const state = reactive({ expandedIds, label: "Design", accept: true });
+  const state = reactive({
+    expandedIds,
+    tableLabel: "Delivery",
+    label: "Design",
+    accept: true,
+  });
   const requests = [];
   function onDisclosure(detail) {
     requests.push(detail);
@@ -123,7 +122,12 @@ export function createProbe(expandedIds) {
         grid,
         { expandedIds: state.expandedIds, onDisclosure },
         {
-          default: ({ isExpanded }) => content(isExpanded, state.label),
+          default: ({ isExpanded }) =>
+            h(
+              "table",
+              { "aria-label": state.tableLabel },
+              content(isExpanded, state.label),
+            ),
         },
       ),
   });

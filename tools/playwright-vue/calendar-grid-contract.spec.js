@@ -50,12 +50,15 @@ test("isolated Vue SSR requests project opposite pairs before any browser enhanc
 }) => {
   const inputs = [["details"], ["extra"]];
   const hosts = inputs.map(createProbe);
+  hosts[1].state.tableLabel = "Release plan";
   const responses = await Promise.all(
     hosts.map(({ app }) => renderToString(app)),
   );
   for (const [index, markup] of responses.entries()) {
     await page.setContent(markup);
-    await expect(page.getByRole("table", { name: "Delivery" })).toBeVisible();
+    await expect(page.getByRole("table")).toHaveAccessibleName(
+      index === 0 ? "Delivery" : "Release plan",
+    );
     await expect(page.locator("th#period")).toHaveAttribute(
       "scope",
       "colgroup",
@@ -127,7 +130,11 @@ test("hydrates in place, reconciles disclosure requests and disposes the control
   await checkState(page, ["details", "extra"], [row, cell]);
   await page.evaluate(() => {
     window.probe.state.label = "Engineering";
+    window.probe.state.tableLabel = "Engineering deliveries";
   });
+  await expect(page.getByRole("table")).toHaveAccessibleName(
+    "Engineering deliveries",
+  );
   await expect(page.getByRole("button", { name: "Engineering" })).toBeVisible();
   await checkState(page, ["details", "extra"], [row, cell]);
 
