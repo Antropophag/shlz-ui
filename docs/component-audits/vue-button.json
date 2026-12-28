@@ -7,7 +7,7 @@
   "docs": "docs/components/vue.md",
   "rootSelector": "[data-component-audit-id^='button-vue-']",
   "legacySelectors": [
-    ".shlz-button:not([data-shlz-tooltip-trigger], button[data-shlz-popover-trigger]:has(+ [data-shlz-popover][data-component-audit-id^='vue-popover-']), [data-shlz-popover][data-component-audit-id^='vue-popover-'] > .shlz-popover__body > button[data-vue-popover-done])"
+    ".shlz-button:not([data-component-audit-id^='vue-dropdown-menu-'] > button.shlz-dropdown__trigger, [data-shlz-tooltip-trigger], button[data-shlz-popover-trigger]:has(+ [data-shlz-popover][data-component-audit-id^='vue-popover-']), [data-shlz-popover][data-component-audit-id^='vue-popover-'] > .shlz-popover__body > button[data-vue-popover-done])"
   ],
   "diagnosticBoundaries": ["[inert]"],
   "occurrences": [

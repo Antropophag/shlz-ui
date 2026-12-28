@@ -58,6 +58,14 @@ window.serverTooltipTriggers = [
     ".shlz-tooltip[data-component-audit-id^='vue-tooltip-']",
   ),
 ].map((surface) => ({ surface, trigger: surface.previousElementSibling }));
+window.serverDropdownMenus = [
+  ...document.querySelectorAll("[data-shlz-dropdown]"),
+].map((root) => ({
+  root,
+  trigger: root.querySelector("button"),
+  menu: root.querySelector('[role="menu"]'),
+  id: root.querySelector('[role="menu"]').id,
+}));
 window.serverPopovers = [...document.querySelectorAll("[data-shlz-popover]")];
 const { searchParams } = new globalThis.URL(window.location.href);
 window.serverPopoverState = window.serverPopovers.map((panel) => ({
@@ -102,6 +110,7 @@ window.fileRows = consumer.fileRows;
 window.reportingPeriod = consumer.reportingPeriod;
 window.paginationConsumer = consumer.paginationConsumer;
 window.tooltipConsumer = consumer.tooltipConsumer;
+window.dropdownMenu = consumer.dropdownMenu;
 window.popoverExperience = consumer.popoverExperience;
 window.notificationSettings = consumer.notifications;
 window.emptyState = consumer.emptyState;

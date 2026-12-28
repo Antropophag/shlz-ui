@@ -1,0 +1,44 @@
+{
+  "kind": "requirements",
+  "payload": {
+    "authorization": "pre-authorized",
+    "change": "vue-dropdown-menu-adapter",
+    "decisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "source",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "core-contract",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "dropdown-menu-api",
+        "owner": "agent",
+        "status": "delegated"
+      },
+      {
+        "blocking": true,
+        "id": "ssr-lifecycle",
+        "owner": "agent",
+        "status": "delegated"
+      }
+    ],
+    "intent": "GitHub #92 V23: Vue Dropdown Menu adapter over the framework-agnostic Dropdown Menu controller",
+    "revision": 1
+  },
+  "routeDigest": "54300e880edfdd41cb1c7c3a563bb296feca5eaee53b9ed5111f5f8ce3afadc0",
+  "version": 1,
+  "digest": "3b0849f7b46a2d6bdaf2befaffa022024d2374ee2921f9dbee1f64db83534903"
+}
