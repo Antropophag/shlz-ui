@@ -632,12 +632,12 @@ for (const modelValue of [false,true]) {
   assert.match(markup,/^<dialog /);
   assert.match(markup,/aria-labelledby="shlz-modal-[^"]+-title"/);
   assert.doesNotMatch(markup,/ open|shlz-modal__footer|shlz-modal__close/);
-  const drawer = () => renderToString(createSSRApp({render:()=>h(ShlzDrawer,{modelValue,title:'Filters'}, {default:()=> 'Body'})}));
+  const drawer = () => renderToString(createSSRApp({render:()=>h(ShlzDrawer,{modelValue,title:'Filters','aria-modal':'false'}, {default:()=> 'Body'})}));
   const drawerMarkup = await drawer();
   assert.equal(drawerMarkup,await drawer());
   assert.match(drawerMarkup,/^<dialog /);
   assert.match(drawerMarkup,/aria-labelledby="shlz-drawer-[^"]+-title"/);
-  assert.doesNotMatch(drawerMarkup,/ open|shlz-drawer__footer|shlz-drawer__close/);
+  assert.doesNotMatch(drawerMarkup,/ open|aria-modal|shlz-drawer__footer|shlz-drawer__close/);
   const menu = await renderToString(createSSRApp({render:()=>h(ShlzDropdownMenu,{label:'Actions',items:[{id:'edit',label:'Edit'}],disabled:modelValue})}));
   assert.match(menu,/role="menuitem"/);
   assert.equal(menu.includes(' disabled'),modelValue);

@@ -59,6 +59,7 @@ test("hydrates closed markup with stable names and only mounts initial true as d
       { id: "drawer-terms-dialog", open: false, retained: true },
     ]);
     await state(page, { drawer: initial, open: initial, events: [] });
+    expect(await review(page).getAttribute("aria-modal")).toBeNull();
   }
   await expect(review(page)).toHaveAccessibleName("Проверка заказа");
   expect(errors).toEqual([]);
