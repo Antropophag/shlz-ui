@@ -10,6 +10,7 @@ import { NotificationSettings } from "./notifications.js";
 import { DeliveryPreferences } from "./delivery.js";
 import { TagExamples } from "./tag.js";
 import { EmptyStateExamples } from "./empty-state.js";
+import { DocumentList } from "./document-row.js";
 import { FileRowConsumer } from "./file-row.js";
 import { ReportingPeriod } from "./segment.js";
 import { TabsConsumer } from "./tabs.js";
@@ -76,6 +77,7 @@ export function createConsumer(
         const recipients = ref(null);
         const tags = ref(null);
         const emptyState = ref(null);
+        const documentList = ref(null);
         const fileRows = ref(null);
         const reportingPeriod = ref(null);
         const paginationConsumer = ref(null);
@@ -98,6 +100,7 @@ export function createConsumer(
           recipients,
           tags,
           emptyState,
+          documentList,
           fileRows,
           reportingPeriod,
           paginationConsumer,
@@ -475,6 +478,7 @@ export function createConsumer(
                 }),
               ),
               h(DeliveryPreferences, { ref: preferences }),
+              h(DocumentList, { ref: documentList }),
               h(FileRowConsumer, { ref: fileRows }),
               h(ReportingPeriod, { ref: reportingPeriod }),
               h(PaginationConsumer, { ref: paginationConsumer }),

@@ -11,7 +11,7 @@
   "rootSelector": ".shlz-tooltip[data-component-audit-id^='vue-tooltip-']",
   "legacySelectors": [
     ".shlz-tooltip",
-    "[title]:not(.shlz-file-row[data-component-audit-id^='vue-file-row-'] > .shlz-file-row__content > :is(a.shlz-file-row__primary, span.shlz-file-row__title))"
+    "[title]:not(.shlz-document-row[data-component-audit-id^='vue-document-row-'] > .shlz-document-row__content > a.shlz-document-row__title, .shlz-file-row[data-component-audit-id^='vue-file-row-'] > .shlz-file-row__content > :is(a.shlz-file-row__primary, span.shlz-file-row__title))"
   ],
   "diagnosticBoundaries": ["[inert]"],
   "diagnosticOccurrenceCount": 0,

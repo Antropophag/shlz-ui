@@ -1,0 +1,43 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "03ec832e2584019069d33189311bca31d3091fe0a2e3398fb6ec53b5c48c0671",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "adapters/vue-document-row",
+        "content": "- **WHEN** a document becomes compact with a long name at 240px\n- **THEN** modification text is omitted, the title truncates with its full title attribute and the visual and command columns remain stable",
+        "id": "adapters/vue-document-row::Document composition::Compact narrow list",
+        "name": "Compact narrow list",
+        "requirement": "Document composition",
+        "requirementContent": "The Vue package SHALL export ShlzDocumentRow with typed rich and compact content, a decorative image, a native full-name title link and metadata. It SHALL NOT provide upload, error or row activation APIs."
+      },
+      {
+        "capability": "adapters/vue-document-row",
+        "content": "- **WHEN** a rich document is server rendered and hydrated\n- **THEN** the existing nodes retain the link, metadata and modification text without duplicate accessible graphics",
+        "id": "adapters/vue-document-row::Document composition::Rich row hydrates",
+        "name": "Rich row hydrates",
+        "requirement": "Document composition",
+        "requirementContent": "The Vue package SHALL export ShlzDocumentRow with typed rich and compact content, a decorative image, a native full-name title link and metadata. It SHALL NOT provide upload, error or row activation APIs."
+      },
+      {
+        "capability": "adapters/vue-document-row",
+        "content": "- **WHEN** the action is disabled or omitted\n- **THEN** keyboard traversal skips it and the title remains navigable",
+        "id": "adapters/vue-document-row::Independent command::Disabled or absent command",
+        "name": "Disabled or absent command",
+        "requirement": "Independent command",
+        "requirementContent": "The row SHALL support one optional named native button emitting action(id, MouseEvent) following V16 and SHALL leave navigation to the title link."
+      },
+      {
+        "capability": "adapters/vue-document-row",
+        "content": "- **WHEN** focus moves from the title to the enabled command and Space is pressed\n- **THEN** one command reaches the application without navigating",
+        "id": "adapters/vue-document-row::Independent command::Keyboard command",
+        "name": "Keyboard command",
+        "requirement": "Independent command",
+        "requirementContent": "The row SHALL support one optional named native button emitting action(id, MouseEvent) following V16 and SHALL leave navigation to the title link."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "fa00df8516b613300a48678963d3c1b2f381ea56aa8fecabd007efc60494f48f"
+}

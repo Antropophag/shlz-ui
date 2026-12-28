@@ -1,0 +1,50 @@
+{
+  "kind": "requirements",
+  "payload": {
+    "authorization": "pre-authorized",
+    "change": "vue-document-row-adapter",
+    "decisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "source",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "architecture",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "document-row-api",
+        "owner": "agent",
+        "status": "delegated"
+      },
+      {
+        "blocking": true,
+        "id": "command-ownership",
+        "owner": "agent",
+        "status": "delegated"
+      },
+      {
+        "blocking": true,
+        "id": "ssr",
+        "owner": "agent",
+        "status": "delegated"
+      }
+    ],
+    "intent": "Issue #92 V17: typed Vue Document Row for rich and compact document metadata, native primary navigation, and application-owned commands",
+    "revision": 1
+  },
+  "routeDigest": "b7de99750d695d6ffc9ceb8d996bcd1534be13ed7bd7165f01a923f47dcfeaa7",
+  "version": 1,
+  "digest": "259cefdba2da0a77c96c07e330304e2616bc0d40cfa71c9f4ae9cf6cc122f7ba"
+}

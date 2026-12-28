@@ -229,3 +229,8 @@ export { ShlzNotification, type NotificationProps } from "./notification.js";
 
 export { ShlzSnackbar, type SnackbarProps } from "./snackbar.js";
 export { ShlzPersonTag, type PersonTagProps } from "./person-tag.js";
+export {
+  ShlzDocumentRow,
+  type DocumentRowProps,
+  type DocumentRowHandle,
+} from "./document-row.js";

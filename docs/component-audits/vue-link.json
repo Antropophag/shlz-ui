@@ -10,7 +10,7 @@
   "behavior": null,
   "rootSelector": ".shlz-link",
   "legacySelectors": [
-    "a:not(.shlz-pagination .shlz-pagination__item, .shlz-file-row__primary)",
+    "a:not(.shlz-document-row[data-component-audit-id^='vue-document-row-'] > .shlz-document-row__content > a.shlz-document-row__title, .shlz-pagination .shlz-pagination__item, .shlz-file-row__primary)",
     "[role='link']:not(.shlz-file-row__primary)"
   ],
   "diagnosticBoundaries": ["[inert]"],

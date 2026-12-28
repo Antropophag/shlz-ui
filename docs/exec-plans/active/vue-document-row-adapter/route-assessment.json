@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "intent": "Issue #92 V17: typed Vue Document Row for rich and compact document metadata, native primary navigation, and application-owned commands",
+  "route": "open-spec",
+  "openSpecChange": "vue-document-row-adapter",
+  "requiredDecisions": [
+    { "id": "scope", "owner": "user", "blocking": true },
+    { "id": "source", "owner": "repo", "blocking": true },
+    { "id": "architecture", "owner": "repo", "blocking": true },
+    { "id": "document-row-api", "owner": "agent", "blocking": true },
+    { "id": "command-ownership", "owner": "agent", "blocking": true },
+    { "id": "ssr", "owner": "agent", "blocking": true }
+  ],
+  "materialSignals": {
+    "newCapability": true,
+    "publishingOrRelease": false,
+    "externalEffects": false,
+    "publicUrlOrDomain": false,
+    "deploymentSemantics": false,
+    "permissionsOrSecurity": false,
+    "destructiveOrIrreversible": false,
+    "externalAutomation": false,
+    "publicContract": true,
+    "materialAmbiguity": false
+  },
+  "wave": {
+    "number": 17,
+    "expectedProductionDelta": {
+      "kind": "public-interface",
+      "description": "Export ShlzDocumentRow and exercise native primary navigation, reactive document content, and application-owned a single trailing command in the Vue consumer."
+    },
+    "evidenceRisk": {
+      "testFirst": true,
+      "independentReview": true
+    }
+  }
+}

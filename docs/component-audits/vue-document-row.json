@@ -1,0 +1,102 @@
+{
+  "component": "vue-document-row",
+  "authoritativeSource": "shlz-design-source/raw/svg/Documents.svg",
+  "referenceSources": [
+    "docs/components/document-row.md",
+    "openspec/changes/vue-document-row-adapter/specs/adapters/vue-document-row/spec.md"
+  ],
+  "implementation": [
+    "packages/vue/src/document-row.ts",
+    "packages/styles/components/document-row.css"
+  ],
+  "docs": "docs/components/vue.md",
+  "behavior": null,
+  "rootSelector": ".shlz-document-row",
+  "legacySelectors": [],
+  "diagnosticBoundaries": ["[inert]"],
+  "diagnosticOccurrenceCount": 0,
+  "occurrences": [
+    {
+      "id": "vue-document-row-consumer",
+      "kind": "live-consumer"
+    },
+    {
+      "id": "vue-document-row-stress",
+      "kind": "content-stress-fixture"
+    },
+    {
+      "id": "vue-document-row-compact",
+      "kind": "executable-fixture"
+    }
+  ],
+  "supportedSizes": ["compact", "metadata-rich", "fluid-width"],
+  "supportedStates": ["default", "hover", "focus-within", "disabled-action"],
+  "contentStress": ["long-title", "240px-container", "no-action"],
+  "sourceClaims": [
+    {
+      "claim": "title and metadata signatures reuse observed Documents typography and canonical file assets",
+      "classification": "derived-pattern",
+      "evidence": "shlz-design-source/raw/svg/Documents.svg"
+    },
+    {
+      "claim": "Document Row is a separate SHLZ extension with compact and metadata-rich list compositions",
+      "classification": "repository-decision",
+      "evidence": "docs/components/document-row.md"
+    },
+    {
+      "claim": "title link and trailing action own activation; the root is not clickable",
+      "classification": "repository-decision",
+      "evidence": "docs/components/document-row.md"
+    }
+  ],
+  "browserTests": ["tools/playwright-vue/document-row.spec.js"],
+  "visualSnapshots": [],
+  "evidence": {
+    "source-integrity": "pass: Documents.svg SHA-256 b2be2ccea150ae49fb8363eae648bede428cace071d9783ce30f15c9c338bfdb checked for provenance only; the list geometry is an SHLZ extension, not a Figma specimen",
+    "structural-contract": "pass: Vue build, packed declarations and SSR smoke, standalone oracle rejects the non-link adapter",
+    "runtime-browser": "pass: three hydrated roots, reactive pin and unpin commands, native navigation and disabled traversal",
+    "accessibility": "pass: native title and labelled command, decorative image and icon, keyboard traversal and 4.5:1 minimum text contrast at rest, pointer-down and focus",
+    "focused-visual": "pass: inspected real 320px and 1440px captures; 44px image, 40px command column, #F4F6F9 hover and complete 2px focus ring after removing action clipping",
+    "consumer-integration": "pass: application owns pin state and replaces the command, Space and Enter emit one click each",
+    "responsive-content-stress": "pass: 240px compact Cyrillic filename truncates without losing its full title, 320px page has no horizontal overflow"
+  },
+  "observedCounts": {
+    "classifiedRoots": 3,
+    "liveConsumers": 1,
+    "fixtures": 1,
+    "contentStressFixtures": 1,
+    "unclassified": 0,
+    "inertDiagnostics": 0
+  },
+  "findings": [],
+  "acceptedDeviations": [],
+  "completionBoundary": "Component-level VERIFIED means the evidence declared by this manifest passed. Candidate-wide review, conformance, CI and delivery remain a separate final gate under docs/component-audits/manifest-contract.md and the approved OpenSpec change.",
+  "knownLimitations": [
+    "Applications own safe URLs, file loading, formatting and action effects.",
+    "Upload, preview, progress, fallback and whole-row activation are outside the adapter contract."
+  ],
+  "interactionEvidence": {
+    "types": {
+      "staticVisual": [
+        "pass: rich and compact rows, disabled star and truncated narrow title inspected"
+      ],
+      "realInteractionVisual": [
+        "pass: white to #F4F6F9 hover and pointer-down, keyboard focus rings on title and command"
+      ],
+      "runtimeBehavior": [
+        "pass: Tab and Shift+Tab skip disabled action, Space pins, Enter unpins and link Enter navigates"
+      ]
+    },
+    "materialStates": [
+      "hover",
+      "pointer-down",
+      "title-focus-visible",
+      "action-focus-visible",
+      "disabled-action",
+      "compact",
+      "narrow-long-content"
+    ],
+    "browserTest": "tools/playwright-vue/document-row.spec.js",
+    "manualStateWalk": "pass: inspected 320px rest, hover, down, Tab command, Shift+Tab link, and 1440px list. Rechecked unclipped ring and faded disabled star after correction. Space and Enter recorded pin and unpin."
+  }
+}

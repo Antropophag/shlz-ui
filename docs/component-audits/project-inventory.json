@@ -387,6 +387,69 @@
       "delivery_boundary": "Component-specific VERIFIED evidence is complete; final change conformance, review, CI, and delivery are evaluated separately and do not alter this component audit verdict."
     },
     {
+      "canonical_name": "Vue Document Row",
+      "category": "framework-adapters",
+      "implementation_status": "reusable",
+      "audit_status": "VERIFIED",
+      "authoritative_source": ["shlz-design-source/raw/svg/Documents.svg"],
+      "production_implementation": [
+        "packages/vue/src/document-row.ts",
+        "packages/styles/components/document-row.css"
+      ],
+      "behavior": [],
+      "docs": [
+        "docs/components/vue.md",
+        "docs/component-audits/vue-document-row.json"
+      ],
+      "executable_fixtures": [
+        "apps/vue-consumer/document-row.js#vue-document-row-compact",
+        "apps/vue-consumer/document-row.js#vue-document-row-stress"
+      ],
+      "live_consumers": [
+        "apps/vue-consumer/document-row.js#vue-document-row-consumer"
+      ],
+      "data_workspace_consumers": [],
+      "inert_diagnostics": [],
+      "legacy_native_implementations": [],
+      "local_alternatives": [],
+      "scope": [
+        "ShlzDocumentRow: rich and compact documents, native title, decorative file asset and one optional application command"
+      ],
+      "known_findings": [],
+      "limitations": [
+        "Applications own safe URLs, file loading, formatting and action effects.",
+        "Upload, preview, progress, fallback and whole-row activation are outside the adapter contract."
+      ],
+      "tests": [
+        "tools/playwright-vue/document-row.spec.js",
+        "tools/vue-document-row-oracle.mjs",
+        "tools/vue-package-smoke.mjs"
+      ],
+      "evidence": {
+        "source-integrity": "pass: Documents.svg SHA-256 b2be2ccea150ae49fb8363eae648bede428cace071d9783ce30f15c9c338bfdb checked for provenance only; the list geometry is an SHLZ extension, not a Figma specimen",
+        "structural-contract": "pass: Vue build, packed declarations and SSR smoke, standalone oracle rejects the non-link adapter",
+        "runtime-browser": "pass: three hydrated roots, reactive pin and unpin commands, native navigation and disabled traversal",
+        "accessibility": "pass: native title and labelled command, decorative image and icon, keyboard traversal and 4.5:1 minimum text contrast at rest, pointer-down and focus",
+        "focused-visual": "pass: inspected real 320px and 1440px captures; 44px image, 40px command column, #F4F6F9 hover and complete 2px focus ring after removing action clipping",
+        "consumer-integration": "pass: application owns pin state and replaces the command, Space and Enter emit one click each",
+        "responsive-content-stress": "pass: 240px compact Cyrillic filename truncates without losing its full title, 320px page has no horizontal overflow"
+      },
+      "measured_counts": {
+        "executableShowcase": 2,
+        "liveConsumers": 1,
+        "dataWorkspace": 0,
+        "inertDiagnostics": 0,
+        "legacyNative": 0,
+        "localAlternatives": 0
+      },
+      "measurement": {
+        "date": "2026-12-29",
+        "surface": "apps/vue-consumer/document-row.js",
+        "method": "Hydrated census: three Vue Document Row roots, one live report, one compact fixture, one narrow stress fixture, no inert or unclassified roots.",
+        "source": "docs/component-audits/vue-document-row.json"
+      }
+    },
+    {
       "canonical_name": "Vue File Row",
       "category": "framework-adapters",
       "implementation_status": "reusable",
