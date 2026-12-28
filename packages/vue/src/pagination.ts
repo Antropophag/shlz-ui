@@ -1,4 +1,11 @@
-import { defineComponent, h, ref, type PropType, type VNodeProps } from "vue";
+import {
+  defineComponent,
+  h,
+  ref,
+  type HTMLAttributes,
+  type PropType,
+  type VNodeProps,
+} from "vue";
 
 import { ShlzIcon } from "./index.js";
 
@@ -16,7 +23,11 @@ export type PaginationItem =
 export type PaginationDirection =
   { href: string; label: string } | { href: null; unavailableLabel: string };
 
-export interface PaginationProps {
+export interface PaginationProps extends Pick<
+  HTMLAttributes,
+  "id" | "class" | "style"
+> {
+  [attribute: `data-${string}`]: string | number | boolean | undefined;
   label: string;
   spriteUrl: string;
   current: PaginationPageValue;

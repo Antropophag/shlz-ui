@@ -90,7 +90,10 @@ import { ShlzPagination, type PaginationDirection, type PaginationHandle, type P
 const paginationValue: PaginationPageValue = 'last'; void paginationValue;
 const paginationItems = [{kind:'page',value:1,href:'/results?page=1'},{kind:'ellipsis',key:'tail'},{kind:'page',value:'last',href:'/results?page=last',label:'Last page'}] as const satisfies readonly PaginationItem[];
 const paginationProps = {label:'Result pages',spriteUrl:'/icons.svg',current:1,items:paginationItems,previous:{href:null,unavailableLabel:'Previous unavailable'},next:{href:'/results?page=last',label:'Next page'}} satisfies PaginationProps;
-h(ShlzPagination, paginationProps);
+const paginationRoot = {...paginationProps, id:'pager', class:['results'], style:{margin:0}, 'data-section':'results'} satisfies PaginationProps;
+h(ShlzPagination, paginationRoot);
+// @ts-expect-error the nav name is owned by label
+const paginationNameOverride: PaginationProps = {...paginationProps, 'aria-label':'Override'}; void paginationNameOverride;
 const focusPagination = (handle: PaginationHandle) => handle.element?.focus(); void focusPagination;
 const observePagination = (payload: PaginationNavigate) => { payload.event.preventDefault(); if (payload.kind === 'page') String(payload.value); }; void observePagination;
 // @ts-expect-error totals and window generation are application-owned
