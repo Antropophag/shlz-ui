@@ -3,6 +3,9 @@ import "@fontsource/golos-text/400.css";
 import "./tabs.css";
 import { createConsumer } from "./app.js";
 
+window.serverNotifications = [
+  ...document.querySelectorAll(".shlz-notification"),
+];
 window.serverFields = [...document.querySelectorAll("input.shlz-input")].map(
   (node) => ({
     node,
@@ -51,7 +54,7 @@ window.serverTables = [
 ];
 window.serverIcons = [
   ...document.querySelectorAll(
-    "svg.shlz-icon:not(.shlz-pagination .shlz-pagination__icon, .shlz-file-row__visual > svg.shlz-icon, .shlz-file-row__action > svg.shlz-icon)",
+    "svg.shlz-icon:not(.shlz-pagination .shlz-pagination__icon, .shlz-file-row__visual > svg.shlz-icon, .shlz-file-row__action > svg.shlz-icon, .shlz-notification__icon > svg.shlz-icon, .shlz-notification__close > svg.shlz-icon)",
   ),
 ];
 window.serverButton = document.querySelector("#reactive-button");

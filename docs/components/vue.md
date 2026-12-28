@@ -560,3 +560,24 @@ The small consumer in `apps/vue-consumer/` is an executable form/lifecycle examp
 ### Drawer
 
 `ShlzDrawer` is the controlled Vue 3 adapter for the existing right-side native Drawer. It reuses the established dialog lifecycle: `modelValue` owns requested visibility, native dismissal emits `update:modelValue(false)`, `cancel` remains preventable, and `close` reports the native return value. The default and footer slots receive `close(value?)`; the exposed handle contains the native `dialog`. `backdropClose` is opt-in. The component is server-safe and attaches `DrawerController` only after mount.
+
+## Notification
+
+Use `ShlzNotification` and `NotificationProps` from `@shlz/vue` with the existing [Notification styles](notification.md). Supply a meaningful nonblank `title` and the public icon `spriteUrl`. `message` is optional text. `checkmark` displays a decorative icon. `paint` (`default`, `danger`, `light`) does not imply urgency. The text alone has `role="status"` unless `announcement="alert"` is explicitly selected for urgent feedback. No extra live region is needed. Actual announcements depend on assistive technology; initial SSR content may not be announced.
+
+```vue
+<ShlzNotification
+  v-if="failed"
+  title="Не удалось сохранить профиль"
+  :sprite-url="spriteUrl"
+  paint="danger"
+  announcement="alert"
+  action-label="Повторить"
+  :action-disabled="saving"
+  close-label="Закрыть сообщение"
+  @action="retrySave"
+  @close="dismissAndRestoreFocus"
+/>
+```
+
+Nonblank `actionLabel` and `closeLabel` enable separate native non-submit buttons. Each emits `action` or `close` with the original click event; `actionDisabled` disables retry. Only `id`, `class`, `style` and `data-*` fall through. The parent owns removal, focus return, placement, lifetime and business actions. No service, queue or timer is installed.

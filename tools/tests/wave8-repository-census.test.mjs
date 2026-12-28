@@ -16,8 +16,13 @@ const executableExtensions = new Set([
   ".php",
 ]);
 const feedbackMarkup =
-  /shlz-(?:notification|snackbar)|data-(?:notification|snackbar)/;
+  /ShlzNotification|shlz-(?:notification|snackbar)|data-(?:notification|snackbar)/;
 const classifiedFiles = new Set([
+  "apps/vue-consumer/client.js",
+  "apps/vue-consumer/save-feedback.js",
+  "packages/vue/src/index.ts",
+  "packages/vue/src/notification.ts",
+  "tools/fixtures/vue-notification-bad.mjs",
   "apps/showcase/src/comment-feed-showcase.js",
   "apps/showcase/src/component-docs.js",
   "apps/showcase/src/fidelity.js",

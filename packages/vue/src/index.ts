@@ -224,3 +224,5 @@ export const ShlzButton = ButtonImplementation as unknown as {
     $props: ButtonProps & VNodeProps;
   } & ButtonHandle;
 };
+
+export { ShlzNotification, type NotificationProps } from "./notification.js";

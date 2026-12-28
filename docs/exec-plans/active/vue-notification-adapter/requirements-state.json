@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "revision": 1,
+  "intent": "GitHub #92 V29: Vue Notification content, actions and accessible semantics without global services",
+  "route": "open-spec",
+  "openSpec": {
+    "change": "vue-notification-adapter",
+    "status": "synthesized"
+  },
+  "authorization": {
+    "status": "pre-authorized"
+  },
+  "decisions": [
+    {
+      "blocking": true,
+      "id": "scope",
+      "owner": "user",
+      "status": "resolved",
+      "provenance": "User authorized autonomous V29 only for #92, excluding V30 and services."
+    },
+    {
+      "blocking": true,
+      "id": "source",
+      "owner": "repo",
+      "status": "resolved",
+      "provenance": "Verified shlz-design-source/raw/svg/Notification.svg and docs/components/notification-source.md."
+    },
+    {
+      "blocking": true,
+      "id": "core-contract",
+      "owner": "repo",
+      "status": "resolved",
+      "provenance": "packages/styles/components/notification.css and apps/showcase/src/notification-consumer.js establish native controls and consumer ownership."
+    },
+    {
+      "blocking": true,
+      "id": "notification-api",
+      "owner": "agent",
+      "status": "delegated",
+      "provenance": "User delegated API decisions for #92 V29."
+    },
+    {
+      "blocking": true,
+      "id": "ssr-lifecycle",
+      "owner": "agent",
+      "status": "delegated",
+      "provenance": "User delegated API; Vue foundation requires SSR and stable hydration without global state."
+    }
+  ]
+}

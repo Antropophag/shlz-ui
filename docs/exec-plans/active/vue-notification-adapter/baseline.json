@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "feature/vue-notification",
+    "commit": "ea25088c69ed6c80b9eefaed72d6cbe88a625c8d",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "feature/vue-notification",
+      "headRefOid": "ea25088c69ed6c80b9eefaed72d6cbe88a625c8d",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/151"
+    },
+    "repository": {
+      "checkoutDigest": "2383cb291488f059f5ef077d8ea536a905e83057309ab5f3f45f5b582eb1599c",
+      "digest": "7183b4afb296c21290dfe15a186f7b3830fb483a7871aadd13c0df0e33e2d50e",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/feature/vue-notification"
+  },
+  "requirementsDigest": "42e5ebab401e90609f950ade7b325e5d92f9d82626883acc6380ffd04eba94a3",
+  "routeDigest": "566f3487f5146d0474bc0d1be4767f12b620ed0d4bc448b88cf09410e9223090",
+  "version": 1,
+  "digest": "220ebd5ea2b1acdf76060c6b09d6e58639323ab4ccf73aa9f51b6d9e372f4a1a"
+}

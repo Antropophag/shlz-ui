@@ -1120,6 +1120,68 @@
       }
     },
     {
+      "canonical_name": "Vue Notification",
+      "category": "framework-adapters",
+      "implementation_status": "reusable",
+      "audit_status": "VERIFIED",
+      "authoritative_source": ["shlz-design-source/raw/svg/Notification.svg"],
+      "production_implementation": [
+        "packages/vue/src/notification.ts",
+        "packages/styles/components/notification.css"
+      ],
+      "behavior": [],
+      "docs": [
+        "docs/components/vue.md",
+        "docs/components/notification.md",
+        "docs/component-audits/vue-notification.json"
+      ],
+      "executable_fixtures": [
+        "apps/vue-consumer/save-feedback.js#vue-notification-stress"
+      ],
+      "live_consumers": [
+        "apps/vue-consumer/save-feedback.js#vue-notification-save"
+      ],
+      "data_workspace_consumers": [],
+      "inert_diagnostics": [],
+      "legacy_native_implementations": [],
+      "local_alternatives": [],
+      "scope": [
+        "Contextual feedback, content-only live semantics and native local actions"
+      ],
+      "known_findings": [],
+      "limitations": [
+        "Consumer owns lifetime and focus return. Browser semantics do not guarantee speech."
+      ],
+      "tests": [
+        "tools/playwright-vue/notification.spec.js",
+        "tools/vue-notification-oracle.mjs",
+        "tools/vue-package-smoke.mjs"
+      ],
+      "evidence": {
+        "source-integrity": "pass: Read original Notification.svg and retained the source and CSS unchanged",
+        "structural-contract": "pass: SSR oracle checks escaping, filtered attributes, independent announcement and named native controls",
+        "runtime-browser": "pass: Two server roots survive hydration; pointer and keyboard activation update feedback",
+        "accessibility": "pass: Content-only status/alert, hidden icons, named controls, disabled action, Tab and visible focus",
+        "focused-visual": "pass: Measured 384×58 error and success surfaces with 29px radius and rendered sprite geometry",
+        "consumer-integration": "pass: Profile retry updates state once; dismissal returns focus to the heading",
+        "responsive-content-stress": "pass: 320px viewport, unbroken Cyrillic message and action, 14px and 21px text without horizontal clipping"
+      },
+      "measured_counts": {
+        "executableShowcase": 0,
+        "liveConsumers": 1,
+        "dataWorkspace": 0,
+        "inertDiagnostics": 0,
+        "legacyNative": 0,
+        "localAlternatives": 0
+      },
+      "measurement": {
+        "date": "2026-12-28",
+        "surface": "apps/vue-consumer",
+        "method": "Hydrated census: one profile save consumer, one disabled stress fixture and no inert or legacy roots.",
+        "source": "docs/component-audits/vue-notification.json"
+      }
+    },
+    {
       "canonical_name": "Vue Popover",
       "category": "framework-adapters",
       "implementation_status": "reusable",
