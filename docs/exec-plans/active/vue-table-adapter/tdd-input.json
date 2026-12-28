@@ -1,0 +1,22 @@
+{
+  "candidateHead": "68f5578347e3c29996176c6858878afa6a82047c",
+  "contract": "docs/exec-plans/active/vue-table-adapter/contract.json",
+  "baseline": "docs/exec-plans/active/vue-table-adapter/baseline.json",
+  "oracle": {
+    "command": [
+      "node",
+      "tools/vue-contract-oracle.mjs",
+      "{target}",
+      "vue-table.contract",
+      "native"
+    ],
+    "redTarget": {
+      "kind": "known-bad-adapter",
+      "path": "tools/tests/fixtures/vue-table-known-bad.mjs"
+    },
+    "greenTarget": {
+      "kind": "candidate",
+      "commit": "68f5578347e3c29996176c6858878afa6a82047c"
+    }
+  }
+}
