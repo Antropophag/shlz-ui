@@ -23,6 +23,70 @@
   ],
   "families": [
     {
+      "canonical_name": "Vue Dropdown Menu",
+      "category": "framework-adapters",
+      "implementation_status": "reusable",
+      "audit_status": "VERIFIED",
+      "authoritative_source": ["shlz-design-source/raw/svg/Dropdown menu.svg"],
+      "production_implementation": [
+        "packages/vue/src/dropdown-menu.ts",
+        "packages/behaviors/src/dropdown.ts",
+        "packages/styles/components/dropdown.css"
+      ],
+      "behavior": ["packages/behaviors/src/dropdown.ts"],
+      "docs": [
+        "docs/components/vue.md",
+        "docs/components/dropdown-menu.md",
+        "docs/component-audits/vue-dropdown-menu.json"
+      ],
+      "executable_fixtures": [
+        "apps/vue-consumer/dropdown-menu.js#vue-dropdown-menu-reactive",
+        "apps/vue-consumer/dropdown-menu.js#vue-dropdown-menu-reports"
+      ],
+      "live_consumers": [
+        "apps/vue-consumer/dropdown-menu.js#vue-dropdown-menu-order"
+      ],
+      "data_workspace_consumers": [],
+      "inert_diagnostics": [],
+      "legacy_native_implementations": [],
+      "local_alternatives": [],
+      "scope": [
+        "200px native command menu with keyboard and focus return, reactive items, 340px scrolling composition, SSR hydration and teardown"
+      ],
+      "known_findings": [],
+      "limitations": [
+        "Default and scrollable command menu only. No controlled expansion, wide/search composition, collision placement, typeahead, submenus, selection or interactive slot children."
+      ],
+      "tests": [
+        "tools/playwright-vue/dropdown-menu.spec.js",
+        "tools/vue-contract-oracle.mjs",
+        "tools/vue-package-smoke.mjs"
+      ],
+      "evidence": {
+        "source-integrity": "pass: original Dropdown menu.svg has 63 rows at 200×40 including eight #EEF0F4 rows, plus seven 216×40 rows; SVG is unchanged",
+        "structural-contract": "pass: packed types and server rendering, 8/9 item layout boundary and invalid identity oracle, classified roots and stable hydration",
+        "runtime-browser": "pass: eight focused tests cover navigation, activation, dismissal, live replacement, stale nodes, three remounts and scroll",
+        "accessibility": "pass: named native controls, disabled exclusion, Home/End, wrapping, Escape and command focus return, outside pointer and native Tab order",
+        "focused-visual": "pass: real 200×36 trigger, 200×140 three-row menu, 12px corners, 40px rows, hover, pressed, current, focus-visible and disabled paints with enabled contrast checks",
+        "consumer-integration": "pass: order archive and restore replace commands, emit archive then restore once each and do not submit the form",
+        "responsive-content-stress": "pass: wrapped Cyrillic label at 320px, 14 commands, 340px shell, real 320px scroller to final command, empty and unavailable updates"
+      },
+      "measured_counts": {
+        "executableShowcase": 0,
+        "liveConsumers": 1,
+        "dataWorkspace": 0,
+        "inertDiagnostics": 0,
+        "legacyNative": 0,
+        "localAlternatives": 0
+      },
+      "measurement": {
+        "date": "2026-12-28",
+        "surface": "apps/vue-consumer",
+        "method": "Observed 3 roots: one live order consumer, one reactive lifecycle fixture and one scrolling stress fixture. Zero inert diagnostics, unclassified or legacy substitutes.",
+        "source": "docs/component-audits/vue-dropdown-menu.json"
+      }
+    },
+    {
       "canonical_name": "Vue Tooltip",
       "category": "framework-adapters",
       "implementation_status": "reusable",

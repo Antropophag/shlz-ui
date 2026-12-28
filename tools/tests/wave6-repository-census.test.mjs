@@ -34,6 +34,7 @@ const classifiedFiles = new Set([
   "packages/behaviors/src/dropdown.ts",
   "packages/behaviors/src/popover.ts",
   "packages/behaviors/src/tooltip.ts",
+  "packages/vue/src/dropdown-menu.ts",
   "packages/vue/src/popover.ts",
   "packages/vue/src/tooltip.ts",
   "tools/fixtures/plain-html.html",

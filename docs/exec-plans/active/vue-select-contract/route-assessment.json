@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "intent": "GitHub #92 V24: decide and probe controlled Vue selection, option replacement and event feedback with the existing SelectController; no V25 adapter",
+  "route": "open-spec",
+  "openSpecChange": "vue-select-contract",
+  "requiredDecisions": [
+    { "id": "scope", "owner": "user", "blocking": true },
+    { "id": "core-contract", "owner": "repo", "blocking": true },
+    { "id": "selection-api", "owner": "agent", "blocking": true }
+  ],
+  "materialSignals": {
+    "newCapability": false,
+    "publishingOrRelease": false,
+    "externalEffects": false,
+    "publicUrlOrDomain": false,
+    "deploymentSemantics": false,
+    "permissionsOrSecurity": false,
+    "destructiveOrIrreversible": false,
+    "externalAutomation": false,
+    "publicContract": true,
+    "materialAmbiguity": false
+  },
+  "wave": {
+    "number": 24,
+    "evidenceKind": "discovery",
+    "evidenceRisk": { "testFirst": false, "independentReview": false }
+  }
+}
