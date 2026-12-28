@@ -5,6 +5,7 @@
     "docs/components/modal.md",
     "docs/adr/0007-native-dialog-overlays.md"
   ],
+  "adapterEvidence": ["docs/component-audits/vue-modal.json"],
   "implementation": [
     "packages/styles/components/modal.css",
     "packages/behaviors/src/modal.ts"

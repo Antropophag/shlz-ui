@@ -12,6 +12,8 @@ import { ReportingPeriod } from "./segment.js";
 import { TabsConsumer } from "./tabs.js";
 import { PaginationConsumer } from "./pagination.js";
 import { TooltipConsumer } from "./tooltip.js";
+import { ModalExperience } from "./modal.js";
+import { DropdownMenuConsumer } from "./dropdown-menu.js";
 import { PopoverExperience } from "./popover.js";
 import {
   ShlzButton,
@@ -23,7 +25,11 @@ import {
 
 const spriteUrl = "/packages/icons/dist/sprite.svg";
 
-export function createConsumer(iconSizeProbe = false, openPopover = false) {
+export function createConsumer(
+  iconSizeProbe = false,
+  openPopover = false,
+  openModal = false,
+) {
   return createSSRApp(
     defineComponent({
       setup(_, { expose }) {
@@ -66,6 +72,8 @@ export function createConsumer(iconSizeProbe = false, openPopover = false) {
         const paginationConsumer = ref(null);
         const tooltipConsumer = ref(null);
         const popoverExperience = ref(null);
+        const modalExperience = ref(null);
+        const dropdownMenu = ref(null);
         expose({
           identities,
           badges,
@@ -81,6 +89,8 @@ export function createConsumer(iconSizeProbe = false, openPopover = false) {
           paginationConsumer,
           tooltipConsumer,
           popoverExperience,
+          modalExperience,
+          dropdownMenu,
           setDraft: (value) => {
             draft.value = value;
           },
@@ -456,6 +466,11 @@ export function createConsumer(iconSizeProbe = false, openPopover = false) {
                 ref: popoverExperience,
                 initiallyOpen: openPopover,
               }),
+              h(ModalExperience, {
+                ref: modalExperience,
+                initiallyOpen: openModal,
+              }),
+              h(DropdownMenuConsumer, { ref: dropdownMenu }),
               h(NotificationSettings, { ref: notifications }),
               h(EmptyStateExamples, { ref: emptyState }),
             ],

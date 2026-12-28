@@ -23,6 +23,70 @@
   ],
   "families": [
     {
+      "canonical_name": "Vue Dropdown Menu",
+      "category": "framework-adapters",
+      "implementation_status": "reusable",
+      "audit_status": "VERIFIED",
+      "authoritative_source": ["shlz-design-source/raw/svg/Dropdown menu.svg"],
+      "production_implementation": [
+        "packages/vue/src/dropdown-menu.ts",
+        "packages/behaviors/src/dropdown.ts",
+        "packages/styles/components/dropdown.css"
+      ],
+      "behavior": ["packages/behaviors/src/dropdown.ts"],
+      "docs": [
+        "docs/components/vue.md",
+        "docs/components/dropdown-menu.md",
+        "docs/component-audits/vue-dropdown-menu.json"
+      ],
+      "executable_fixtures": [
+        "apps/vue-consumer/dropdown-menu.js#vue-dropdown-menu-reactive",
+        "apps/vue-consumer/dropdown-menu.js#vue-dropdown-menu-reports"
+      ],
+      "live_consumers": [
+        "apps/vue-consumer/dropdown-menu.js#vue-dropdown-menu-order"
+      ],
+      "data_workspace_consumers": [],
+      "inert_diagnostics": [],
+      "legacy_native_implementations": [],
+      "local_alternatives": [],
+      "scope": [
+        "200px native command menu with keyboard and focus return, reactive items, 340px scrolling composition, SSR hydration and teardown"
+      ],
+      "known_findings": [],
+      "limitations": [
+        "Default and scrollable command menu only. No controlled expansion, wide/search composition, collision placement, typeahead, submenus, selection or interactive slot children."
+      ],
+      "tests": [
+        "tools/playwright-vue/dropdown-menu.spec.js",
+        "tools/vue-contract-oracle.mjs",
+        "tools/vue-package-smoke.mjs"
+      ],
+      "evidence": {
+        "source-integrity": "pass: original Dropdown menu.svg has 63 rows at 200×40 including eight #EEF0F4 rows, plus seven 216×40 rows; SVG is unchanged",
+        "structural-contract": "pass: packed types and server rendering, 8/9 item layout boundary and invalid identity oracle, classified roots and stable hydration",
+        "runtime-browser": "pass: eight focused tests cover navigation, activation, dismissal, live replacement, stale nodes, three remounts and scroll",
+        "accessibility": "pass: named native controls, disabled exclusion, Home/End, wrapping, Escape and command focus return, outside pointer and native Tab order",
+        "focused-visual": "pass: real 200×36 trigger, 200×140 three-row menu, 12px corners, 40px rows, hover, pressed, current, focus-visible and disabled paints with enabled contrast checks",
+        "consumer-integration": "pass: order archive and restore replace commands, emit archive then restore once each and do not submit the form",
+        "responsive-content-stress": "pass: wrapped Cyrillic label at 320px, 14 commands, 340px shell, real 320px scroller to final command, empty and unavailable updates"
+      },
+      "measured_counts": {
+        "executableShowcase": 0,
+        "liveConsumers": 1,
+        "dataWorkspace": 0,
+        "inertDiagnostics": 0,
+        "legacyNative": 0,
+        "localAlternatives": 0
+      },
+      "measurement": {
+        "date": "2026-12-28",
+        "surface": "apps/vue-consumer",
+        "method": "Observed 3 roots: one live order consumer, one reactive lifecycle fixture and one scrolling stress fixture. Zero inert diagnostics, unclassified or legacy substitutes.",
+        "source": "docs/component-audits/vue-dropdown-menu.json"
+      }
+    },
+    {
       "canonical_name": "Vue Tooltip",
       "category": "framework-adapters",
       "implementation_status": "reusable",
@@ -804,6 +868,68 @@
         "surface": "apps/vue-consumer",
         "method": "Six hydrated native checkboxes: one controlled Agreement consumer, five size/state/content fixtures, no unclassified roots.",
         "source": "tools/playwright-vue/checkbox.spec.js"
+      }
+    },
+    {
+      "canonical_name": "Vue Modal",
+      "category": "framework-adapters",
+      "implementation_status": "reusable",
+      "audit_status": "VERIFIED",
+      "authoritative_source": ["shlz-design-source/raw/svg/Modal.svg"],
+      "production_implementation": [
+        "packages/vue/src/modal.ts",
+        "packages/styles/components/modal.css",
+        "packages/behaviors/src/modal.ts"
+      ],
+      "behavior": ["packages/behaviors/src/modal.ts"],
+      "docs": [
+        "docs/components/vue.md",
+        "docs/components/modal.md",
+        "docs/component-audits/vue-modal.json"
+      ],
+      "executable_fixtures": [
+        "apps/vue-consumer/modal.js#vue-modal-terms-stress"
+      ],
+      "live_consumers": ["apps/vue-consumer/modal.js#vue-modal-order-consumer"],
+      "data_workspace_consumers": [],
+      "inert_diagnostics": [],
+      "legacy_native_implementations": [],
+      "local_alternatives": [],
+      "scope": [
+        "Controlled structured native dialog with named content, form and cancel lifecycle, focus, SSR/hydration and disposal"
+      ],
+      "known_findings": [],
+      "limitations": [
+        "Structured Modal only. Native dialog support is required. No compact status presets, nested/concurrent dialogs, global enhancement or portals."
+      ],
+      "tests": [
+        "tools/playwright-vue/modal.spec.js",
+        "tools/vue-contract-oracle.mjs",
+        "tools/vue-modal-lifecycle-oracle.mjs",
+        "tools/vue-package-smoke.mjs"
+      ],
+      "evidence": {
+        "source-integrity": "pass: inspected Modal.svg directly; the structured and four compact surfaces remain unchanged",
+        "structural-contract": "pass: packed types and server-only rendering for initial true and false, reserved attribute oracle and generated id isolation",
+        "runtime-browser": "pass: eight Chromium flows exercise hydration, controlled acceptance and refusal, native form return values, cancellation, marked and scoped dismissal, backdrop, rapid reopen and disposal",
+        "accessibility": "pass: named native modal, autofocus, inert background, keyboard navigation, preventable Escape and eligible versus disabled focus restoration",
+        "focused-visual": "pass: real open surface is 572px wide, white with 16px corners and two shadows; 56px header, 24px inset, 32px close, 60px footer, focus-visible ring and active text contrast checked",
+        "consumer-integration": "pass: order submission accepts one false request and close:send, updates the application and clears the native result on reopening",
+        "responsive-content-stress": "pass: at 320×480 the 304×464 surface stays inset by 8px; long Cyrillic body scrolls locally between stable header and footer"
+      },
+      "measured_counts": {
+        "executableShowcase": 0,
+        "liveConsumers": 1,
+        "dataWorkspace": 0,
+        "inertDiagnostics": 0,
+        "legacyNative": 0,
+        "localAlternatives": 0
+      },
+      "measurement": {
+        "date": "2026-12-28",
+        "surface": "apps/vue-consumer",
+        "method": "Hydrated census: one order consumer and one long-content fixture, no unclassified native dialog or inert diagnostic.",
+        "source": "docs/component-audits/vue-modal.json"
       }
     },
     {

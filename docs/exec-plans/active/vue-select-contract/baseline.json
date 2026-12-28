@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "feature/vue-select-contract",
+    "commit": "68ebeb1b3ae76d00feefa14f14df3a68f2ad59c2",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "feature/vue-select-contract",
+      "headRefOid": "68ebeb1b3ae76d00feefa14f14df3a68f2ad59c2",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/143"
+    },
+    "repository": {
+      "checkoutDigest": "2df07fc40428f483d50d47c0456b60da7f8c73c7064e545f5346c30b06989eeb",
+      "digest": "e153cd58bbe1bdfe69e863e8f84e6693a7b64933a69097bf344888f980b8d602",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/feature/vue-select-contract"
+  },
+  "requirementsDigest": "86878887f11db4b277f59c079326a282f306d4af9ae7b39793c63ce41d6eb60e",
+  "routeDigest": "6c5fb03517abf8733b11caa10a15a8bec39e354be74e8b0542ee75dbcc329f2e",
+  "version": 1,
+  "digest": "cc134d79939be6e5b1f196891271d43ae3e47ec0fdb5da14ed1dfecc63295291"
+}
