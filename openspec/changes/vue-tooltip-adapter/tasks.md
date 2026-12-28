@@ -14,5 +14,5 @@
 
 - [x] 3.1 Inventory all Vue Tooltip occurrences, add/update the Vue Tooltip manifest, project inventory and occurrence guard, and verify exact executable/live/diagnostic/legacy counts remain classified independently from core Tooltip.
 - [x] 3.2 Capture real-interaction focused visual/accessibility evidence for the source-backed surface, typography, caret, keyboard relationship, long multiline content, narrow viewport and edge shift; verify the authoritative SVG remains unchanged.
-- [ ] 3.3 Run focused Vue/package/core Tooltip regressions and applicable aggregate checks with logs, then record exact results, manual state walk, limitations, CI and review-thread state.
-- [ ] 3.4 Run independent Standards and Spec review, address actionable findings, and create candidate-bound contract, validation, review, conformance and delivery receipts before reporting only the Vue Tooltip component complete.
+- [x] 3.3 Run focused Vue/package/core Tooltip regressions and applicable aggregate checks with logs, then record exact results, manual state walk, limitations, CI and review-thread state.
+- [x] 3.4 Run independent Standards and Spec review, address actionable findings, and create candidate-bound contract, validation, review, conformance and delivery receipts before reporting only the Vue Tooltip component complete.
