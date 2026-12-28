@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "revision": 1,
+  "intent": "GitHub #92 V19: add a controlled Vue Tabs adapter over the existing source-backed Tabs contract and prove selection, focus, reactive updates, SSR hydration, and teardown.",
+  "route": "open-spec",
+  "openSpec": {
+    "change": "vue-tabs-adapter",
+    "status": "synthesized"
+  },
+  "authorization": {
+    "status": "pre-authorized"
+  },
+  "decisions": [
+    {
+      "id": "scope",
+      "owner": "user",
+      "blocking": true,
+      "status": "resolved",
+      "provenance": "GitHub #92 V19 and the delegated batch limit work to one Tabs adapter planning and implementation episode."
+    },
+    {
+      "id": "source",
+      "owner": "repo",
+      "blocking": true,
+      "status": "resolved",
+      "provenance": "AGENTS.md and shlz-design-source/raw/svg/Tabs.svg establish the read-only original SVG as visual authority; docs/components/tabs.md records the transferred contract."
+    },
+    {
+      "id": "architecture",
+      "owner": "repo",
+      "blocking": true,
+      "status": "resolved",
+      "provenance": "AGENTS.md and docs/architecture.md require Vue to remain an optional adapter over framework-neutral styles and behavior."
+    },
+    {
+      "id": "tabs-api",
+      "owner": "agent",
+      "blocking": true,
+      "status": "delegated",
+      "provenance": "The user explicitly delegated public API decisions for the Vue queue; the exact controlled interface is synthesized in adapters/vue-tabs."
+    },
+    {
+      "id": "controller-ownership",
+      "owner": "agent",
+      "blocking": true,
+      "status": "delegated",
+      "provenance": "The delegated design decision assigns DOM selection/focus state to Vue and excludes TabsController attachment to prevent competing owners."
+    },
+    {
+      "id": "ssr",
+      "owner": "repo",
+      "blocking": true,
+      "status": "resolved",
+      "provenance": "GitHub #92 V00 and existing Vue package contracts require server-safe import, deterministic render/hydration, browser-only interaction, and cleanup."
+    },
+    {
+      "id": "evidence",
+      "owner": "repo",
+      "blocking": true,
+      "status": "resolved",
+      "provenance": "AGENTS.md plus docs/component-audit-workflow.md require independent census, source, runtime, accessibility, visual, consumer, stress, lifecycle, review, and delivery evidence."
+    }
+  ]
+}

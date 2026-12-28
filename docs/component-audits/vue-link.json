@@ -10,8 +10,8 @@
   "behavior": null,
   "rootSelector": ".shlz-link",
   "legacySelectors": [
-    "a:not(.shlz-pagination .shlz-pagination__item)",
-    "[role='link']"
+    "a:not(.shlz-pagination .shlz-pagination__item, .shlz-file-row__primary)",
+    "[role='link']:not(.shlz-file-row__primary)"
   ],
   "diagnosticBoundaries": ["[inert]"],
   "diagnosticOccurrenceCount": 0,

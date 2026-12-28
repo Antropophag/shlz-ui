@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "feature/vue-file-row",
+    "commit": "e4f3af5599d6ad2dc5683abeb4e3610453b2adad",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "feature/vue-file-row",
+      "headRefOid": "e4f3af5599d6ad2dc5683abeb4e3610453b2adad",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/129"
+    },
+    "repository": {
+      "checkoutDigest": "bbbc43336a4cafea3bc3eae2f71b05523e4e527842f8af507ef3a5a3e5bcb01e",
+      "digest": "33944872cee567e28032c9d642d7c18cd676c0e9041eda929c676749d3de46a7",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/feature/vue-file-row"
+  },
+  "requirementsDigest": "217e03ef17547b97a90a82baa058c61300daac29e3ffa2261817b12fb08cc713",
+  "routeDigest": "b6aacd044a69301ce68dada687526683e473782958feb9ee145122bc02319d19",
+  "version": 1,
+  "digest": "d5cf3d631042801553d5bb4f3e91b5a126b74b7e146475bcc443e78cfe7d45ad"
+}

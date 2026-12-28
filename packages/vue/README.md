@@ -13,6 +13,8 @@ Render inside `.shlz-scope`. `ShlzButton` accepts `variant` (neutral/primary/tex
 
 `ShlzTextarea` applies the same controlled string, visible-label and application-owned error/reset conventions to multiline plain text. Native textarea attributes such as `maxlength`, `readonly`, `disabled`, `rows` and `wrap` pass through. Counters and auto-grow are not included. `TextareaHandle.element` exposes the native textarea.
 
+`ShlzSegment` renders a controlled, same-name native radio group from a non-empty `options` tuple. Supply nonblank `label`, `name`, option values and visible labels; `modelValue` is a string or `null`. Sizes are `small`, `medium` (default) and `large`. The browser owns radio keyboard behavior, constraint validation and form data; the application owns the selected value, option replacement, persistence and responsive placement. Optional icons use an application-owned `@shlz/icons` sprite URL and remain decorative. `SegmentHandle.element` exposes the root fieldset.
+
 `ShlzIcon` accepts a typed `name`, an application-owned same-origin `spriteUrl` for `@shlz/icons/sprite.svg` and an optional `label`. Without a nonblank label the icon is decorative. Name the parent button instead of its icon. No loading state, model, Nuxt module or publication workflow is included. Matching-input SSR/hydration is supported. Vue and SHLZ styles are peers. See `docs/components/vue.md` in the repository for the consumer contract and evidence.
 
 The prop type rejects `iconOnly: true` with `size: "xs"`. JavaScript inputs combining them render the supported `sm` icon-only size, including SSR and reactive updates.

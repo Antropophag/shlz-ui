@@ -1,0 +1,44 @@
+{
+  "kind": "requirements",
+  "payload": {
+    "authorization": "pre-authorized",
+    "change": "vue-tag-adapter",
+    "decisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "source",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "architecture",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "tag-interface",
+        "owner": "agent",
+        "status": "delegated"
+      },
+      {
+        "blocking": true,
+        "id": "ssr-and-evidence",
+        "owner": "agent",
+        "status": "delegated"
+      }
+    ],
+    "intent": "GitHub #92 V13: typed non-interactive Vue Tag adapter for filled and outlined metadata labels",
+    "revision": 1
+  },
+  "routeDigest": "43aad80098d24450c6e596d0d4a07d287798f22ff279d60d0e6090482d2ba5c6",
+  "version": 1,
+  "digest": "5fff46501350888c5115748ca283ee53e8758c825150f06a83b138a8bc3ac0e5"
+}

@@ -1,0 +1,59 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "89ee4917974db865e1dbd397ec71e700c4b3542127f116c0c5d3e15947263f88",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "adapters/vue-status",
+        "content": "- **WHEN** the adapter is evaluated for delivery\n- **THEN** packed types/SSR, runtime reactivity, accessibility semantics, focused paint/geometry, long-content stress, source integrity, occurrence classification, and one application-owned Vue consumer are each recorded with exact scope and results",
+        "id": "adapters/vue-status::Component-specific evidence::Focused component gate",
+        "name": "Focused component gate",
+        "requirement": "Component-specific evidence",
+        "requirementContent": "The change SHALL classify the Vue fixture and live consumer Status roots and SHALL preserve the existing framework-neutral Status occurrences and evidence independently."
+      },
+      {
+        "capability": "adapters/vue-status",
+        "content": "- **WHEN** all nine paint families, including long text, are rendered on the server and hydrated with matching props\n- **THEN** Vue retains the server roots without hydration warnings and subsequent prop updates remain reactive",
+        "id": "adapters/vue-status::Stable SSR and hydration::Hydrate the paint matrix",
+        "name": "Hydrate the paint matrix",
+        "requirement": "Stable SSR and hydration",
+        "requirementContent": "The adapter SHALL be importable without browser globals and SHALL produce matching server and client markup for matching inputs."
+      },
+      {
+        "capability": "adapters/vue-status",
+        "content": "- **WHEN** a long translated label renders in a narrow consumer composition\n- **THEN** the adapter preserves the complete text and existing 30px pill contract without inventing truncation, wrapping, tooltip, or responsive behavior",
+        "id": "adapters/vue-status::Static text semantics and consumer ownership::Long application text",
+        "name": "Long application text",
+        "requirement": "Static text semantics and consumer ownership",
+        "requirementContent": "The adapter SHALL render a non-interactive text-bearing status without an implicit role, live region, business-state meaning, action, or event contract. It SHALL forward only consumer `id`, `class`, `style`, and `data-*` attributes to the root. The consumer SHALL own domain vocabulary, localization, status-to-paint mapping, transitions, and any surrounding live announcement."
+      },
+      {
+        "capability": "adapters/vue-status",
+        "content": "- **WHEN** a Status renders application-owned text\n- **THEN** the text remains in normal reading order, its meaning does not depend on paint, and the root is not focusable or announced as an implicit live region",
+        "id": "adapters/vue-status::Static text semantics and consumer ownership::Plain visible status",
+        "name": "Plain visible status",
+        "requirement": "Static text semantics and consumer ownership",
+        "requirementContent": "The adapter SHALL render a non-interactive text-bearing status without an implicit role, live region, business-state meaning, action, or event contract. It SHALL forward only consumer `id`, `class`, `style`, and `data-*` attributes to the root. The consumer SHALL own domain vocabulary, localization, status-to-paint mapping, transitions, and any surrounding live announcement."
+      },
+      {
+        "capability": "adapters/vue-status",
+        "content": "- **WHEN** a caller uses a supported paint and string text or reads the exposed element\n- **THEN** the packed public types accept the usage, while rejecting an unsupported paint or non-string text",
+        "id": "adapters/vue-status::Typed Status presentation::Packed type checking",
+        "name": "Packed type checking",
+        "requirement": "Typed Status presentation",
+        "requirementContent": "`@shlz/vue` SHALL export `ShlzStatus`, `StatusProps`, `StatusPaint`, and `StatusHandle`. `StatusProps` SHALL require a string `text` and SHALL accept an optional `paint` of `blue`, `green`, `bright-green`, `source-blue`, `orange`, `purple`, `cyan`, `pink`, or `neutral`; omitted `paint` SHALL render the default blue family. `StatusHandle.element` SHALL expose the rendered `HTMLSpanElement`."
+      },
+      {
+        "capability": "adapters/vue-status",
+        "content": "- **WHEN** the parent changes `text` or `paint`\n- **THEN** the same Status root presents exactly the current text and corresponding source-backed paint family",
+        "id": "adapters/vue-status::Typed Status presentation::Reactive replacement",
+        "name": "Reactive replacement",
+        "requirement": "Typed Status presentation",
+        "requirementContent": "`@shlz/vue` SHALL export `ShlzStatus`, `StatusProps`, `StatusPaint`, and `StatusHandle`. `StatusProps` SHALL require a string `text` and SHALL accept an optional `paint` of `blue`, `green`, `bright-green`, `source-blue`, `orange`, `purple`, `cyan`, `pink`, or `neutral`; omitted `paint` SHALL render the default blue family. `StatusHandle.element` SHALL expose the rendered `HTMLSpanElement`."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "a5aa0e04834a7c00ff5f25b47a885af66d510874159a80c5a5afd9c3b706068c"
+}

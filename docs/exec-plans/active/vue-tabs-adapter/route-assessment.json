@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "intent": "GitHub #92 V19: add a controlled Vue Tabs adapter over the existing source-backed Tabs contract and prove selection, focus, reactive updates, SSR hydration, and teardown.",
+  "route": "open-spec",
+  "openSpecChange": "vue-tabs-adapter",
+  "requiredDecisions": [
+    { "id": "scope", "owner": "user", "blocking": true },
+    { "id": "source", "owner": "repo", "blocking": true },
+    { "id": "architecture", "owner": "repo", "blocking": true },
+    { "id": "tabs-api", "owner": "agent", "blocking": true },
+    { "id": "controller-ownership", "owner": "agent", "blocking": true },
+    { "id": "ssr", "owner": "repo", "blocking": true },
+    { "id": "evidence", "owner": "repo", "blocking": true }
+  ],
+  "materialSignals": {
+    "newCapability": true,
+    "publishingOrRelease": false,
+    "externalEffects": false,
+    "publicUrlOrDomain": false,
+    "deploymentSemantics": false,
+    "permissionsOrSecurity": false,
+    "destructiveOrIrreversible": false,
+    "externalAutomation": false,
+    "publicContract": true,
+    "materialAmbiguity": false
+  },
+  "wave": {
+    "number": 19,
+    "expectedProductionDelta": {
+      "kind": "public-interface",
+      "description": "Export ShlzTabs from @shlz/vue and exercise its controlled selection, keyboard focus, reactive items, SSR hydration, and remount lifecycle in the Vue consumer."
+    },
+    "evidenceRisk": {
+      "testFirst": true,
+      "independentReview": true
+    }
+  }
+}

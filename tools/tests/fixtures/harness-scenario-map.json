@@ -1,6 +1,22 @@
 {
   "version": 1,
   "mappings": {
+    "harness/review-sources::Supported review sources::Compatibility": {
+      "status": "preserved",
+      "target": "harness/receipt-workflow"
+    },
+    "harness/review-sources::Supported review sources::Invalid provenance": {
+      "status": "preserved",
+      "target": "harness/receipt-workflow"
+    },
+    "harness/review-sources::Supported review sources::Pi reports": {
+      "status": "preserved",
+      "target": "harness/receipt-workflow"
+    },
+    "harness/review-sources::Supported review sources::Stale or incomplete review": {
+      "status": "preserved",
+      "target": "harness/receipt-workflow"
+    },
     "harness/change-aware-validation::Change-aware validation ladder::Documentation-only change avoids browser tests": {
       "status": "revised",
       "target": "harness/receipt-workflow",

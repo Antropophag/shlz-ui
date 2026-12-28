@@ -30,7 +30,7 @@ for (const probe of [false, true]) {
         () => window.serverIcons.filter((node) => node.isConnected).length,
       ),
     ).toBe(inventory.occurrences.length);
-    const buttons = page.locator("button:has(svg)");
+    const buttons = page.locator("button.shlz-button:has(svg.shlz-icon)");
     const names = ["Add", "Add large", "Leading", "Trailing"];
     if (probe) names.unshift("Run action");
     await expect(buttons).toHaveCount(names.length);
@@ -86,13 +86,41 @@ test("search geometry matches the plain sprite at 320px and labels update withou
       "/packages/icons/dist/sprite.svg#shlz-icon-search",
     );
     svg.append(use);
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", "Search");
     node.after(svg);
     await new Promise((resolve) => window.requestAnimationFrame(resolve));
     const box = svg.getBBox();
+    const slots = [16, 20, 24].map((size) => {
+      svg.style.inlineSize = svg.style.blockSize = `${size}px`;
+      const { width, height } = svg.getBoundingClientRect();
+      return [
+        width,
+        height,
+        svg.getAttribute("viewBox"),
+        svg.getAttribute("aria-label"),
+      ];
+    });
     svg.remove();
-    return [box.x, box.y, box.width, box.height];
+    return { ink: [box.x, box.y, box.width, box.height], slots };
   });
-  expect(initial.ink).toEqual(reference);
+  expect(initial.ink).toEqual(reference.ink);
+  expect(reference.slots).toEqual(
+    [16, 20, 24].map((size) => [size, size, "0 0 24 24", "Search"]),
+  );
+  for (const size of [16, 20, 24]) {
+    await page.evaluate(
+      (px) => window.setIconProps({ style: { inlineSize: px, blockSize: px } }),
+      `${size}px`,
+    );
+    await expect
+      .poll(geometry)
+      .toEqual({ ...initial, width: size, height: size });
+    await expect(icon).toHaveAccessibleName("Search");
+    await expect(icon).toHaveAttribute("viewBox", "0 0 24 24");
+  }
+  await page.evaluate(() => window.setIconProps({ style: undefined }));
+  await expect.poll(geometry).toEqual(initial);
   const label = "Длинная подпись поиска ".repeat(12).trim();
   await page.evaluate((value) => window.setIconProps({ label: value }), label);
   await expect(icon).toHaveAccessibleName(label);
