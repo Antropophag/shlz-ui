@@ -67,11 +67,14 @@ export const EmptyStateExamples = defineComponent({
     );
     const visualLabel = ref("");
     const actions = ref(0);
+    const retries = ref(0);
+    const retry = ref(false);
     const root = ref(null);
 
     expose({
       configure: (next) => {
         if ("visible" in next) visible.value = next.visible;
+        if ("retry" in next) retry.value = next.retry;
         if ("variant" in next) variant.value = next.variant;
         if ("headingLevel" in next) headingLevel.value = next.headingLevel;
         if ("description" in next) description.value = next.description;
@@ -79,6 +82,7 @@ export const EmptyStateExamples = defineComponent({
       },
       read: () => ({
         actions: actions.value,
+        retries: retries.value,
         connected: root.value?.element?.isConnected ?? false,
         element: root.value?.element ?? null,
       }),
@@ -118,6 +122,18 @@ export const EmptyStateExamples = defineComponent({
         },
       );
 
+    const actionSlot = (label, counter) => () =>
+      h(
+        ShlzButton,
+        {
+          "data-component-audit-id": "button-vue-empty-state-results",
+          onClick: () => counter.value++,
+        },
+        () => label,
+      );
+    const resetAction = actionSlot("Сбросить условия", actions);
+    const retryAction = actionSlot("Повторить поиск", retries);
+
     return () =>
       h("section", { id: "vue-empty-state-examples" }, [
         h("h2", "Vue Empty State"),
@@ -148,15 +164,7 @@ export const EmptyStateExamples = defineComponent({
               ...(description.value
                 ? { description: () => description.value }
                 : {}),
-              actions: () =>
-                h(
-                  ShlzButton,
-                  {
-                    "data-component-audit-id": "button-vue-empty-state-results",
-                    onClick: () => actions.value++,
-                  },
-                  () => "Сбросить условия",
-                ),
+              actions: retry.value ? retryAction : resetAction,
             },
           ),
       ]);

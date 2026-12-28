@@ -78,6 +78,19 @@ test("application controls mount and one nested native action activation", async
   ).toBe(true);
   await results(page).getByRole("button", { name: "Сбросить условия" }).click();
   expect(await page.evaluate(() => window.emptyState.read().actions)).toBe(1);
+  await configure(page, { retry: true });
+  await expect(
+    results(page).getByRole("button", { name: "Сбросить условия" }),
+  ).toHaveCount(0);
+  const retry = results(page).getByRole("button", { name: "Повторить поиск" });
+  await expect(retry).toBeVisible();
+  await retry.press("Enter");
+  expect(
+    await page.evaluate(() => {
+      const { actions, retries } = window.emptyState.read();
+      return { actions, retries };
+    }),
+  ).toEqual({ actions: 1, retries: 1 });
   await configure(page, { visible: false });
   await expect(results(page)).toHaveCount(0);
   expect(await page.evaluate(() => window.emptyState.read().connected)).toBe(
