@@ -1,7 +1,7 @@
 ## 1. Review provenance
 
-- [ ] 1.1 Demonstrate the Pi rejection and implement source and identity validation without weakening independent axes.
-- [ ] 1.2 Document Pi session provenance and verify positive, negative and legacy regression cases.
+- [x] 1.1 Demonstrate the Pi rejection and implement source and identity validation without weakening independent axes.
+- [x] 1.2 Document Pi session provenance and verify positive, negative and legacy regression cases.
 
 ## 2. Validation
 
