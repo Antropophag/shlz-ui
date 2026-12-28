@@ -424,7 +424,7 @@
       "evidence": {
         "source-integrity": "pass: unchanged original Documents.svg re-inspected at SHA-256 b2be2ccea150ae49fb8363eae648bede428cace071d9783ce30f15c9c338bfdb",
         "structural-contract": "pass: package build, packed declarations/SSR smoke and symmetric candidate/known-bad oracle",
-        "runtime-browser": "pass: all four File Row cases passed within the 40-test Vue integration run; after the shared Icon census repair, the affected focused integration set passed 18/18 with four hydrated roots, native branches, exact enabled/disabled command behavior, replacement and remount",
+        "runtime-browser": "pass: four File Row cases passed; focused integration rerun passed 18/18 after the shared Icon census repair, with four hydrated roots, native branches, enabled and disabled commands, replacement and remount",
         "accessibility": "pass: inert root, native semantics and naming, decorative graphics, keyboard focus and disabled suppression",
         "focused-visual": "pass: measured 55/38/73px geometry and real #F4F6F9 hover paint; nine state-walk captures inspected",
         "consumer-integration": "pass: application attachment flow exercised replacement, command effect, teardown and remount",

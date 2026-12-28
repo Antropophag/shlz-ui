@@ -27,7 +27,9 @@ window.serverTextareas = [...document.querySelectorAll("textarea")].map(
 );
 window.serverFileRows = [...document.querySelectorAll(".shlz-file-row")];
 window.serverIcons = [
-  ...document.querySelectorAll("svg.shlz-icon:not(.shlz-file-row *)"),
+  ...document.querySelectorAll(
+    "svg.shlz-icon:not(.shlz-file-row__visual > svg.shlz-icon, .shlz-file-row__action > svg.shlz-icon)",
+  ),
 ];
 window.serverButton = document.querySelector("#reactive-button");
 const app = createConsumer(

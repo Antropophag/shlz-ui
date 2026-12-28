@@ -69,7 +69,7 @@
   "evidence": {
     "source-integrity": "pass: re-inspected unchanged original Documents.svg (SHA-256 b2be2ccea150ae49fb8363eae648bede428cace071d9783ce30f15c9c338bfdb); source contains 230x55 radius-12 default/hover bodies and 38x38 visuals",
     "structural-contract": "pass: package build, packed public type/SSR smoke and the 15-member candidate oracle passed; the symmetric known-bad target was rejected for the absent ShlzFileRow export",
-    "runtime-browser": "pass: all four File Row cases passed within the 40-test Vue integration run; after the two unrelated Icon-census failures were repaired, the affected focused integration set passed 18/18 and retained four hydrated server roots, replaced native branches, exact enabled/disabled command behavior, changing errors and remount without stale listeners",
+    "runtime-browser": "pass: all four File Row cases passed; the focused integration rerun passed 18/18 after the Icon census repair, with four retained server roots, native branch replacement, enabled and disabled commands, changing errors and remount without stale listeners",
     "accessibility": "pass: focused browser coverage proved an inert root, native link/text/button semantics, decorative graphics, visible keyboard focus and disabled suppression",
     "focused-visual": "pass: measured 55px body, 38px visual, 73px error composition and real hover #F4F6F9 paint; all nine state-walk captures were visually inspected",
     "consumer-integration": "pass: the application-owned attachment flow reacted to replacement, command effects, teardown and remount in the focused browser run",
