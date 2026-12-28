@@ -1,0 +1,51 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "6738f947cd6a82ccf3a0b27a7529c97718f1e9a347711d3431d0676749a766c4",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "adapters/vue-calendar-grid-integration",
+        "content": "- **WHEN** Vue hydrates server markup with matching consumer inputs\n- **THEN** it retains the table, controls, targets and disclosure state without a hydration diagnostic or disclosure notification",
+        "id": "adapters/vue-calendar-grid-integration::Consumer-authored server projection::Hydrate the same input",
+        "name": "Hydrate the same input",
+        "requirement": "Consumer-authored server projection",
+        "requirementContent": "The integration SHALL take parent-owned `expandedIds: readonly string[]` and expose `isExpanded(id)` by membership to the consumer's default slot. The consumer SHALL own the native table, row/date/item content, temporal and unavailable classification, and one native disclosure button per globally unique, stable target ID. For each row or cell pair the same membership SHALL drive `aria-expanded` and inverse target `hidden` on server and client. Import and server rendering MUST NOT require browser globals, construct a controller or share mutable request state."
+      },
+      {
+        "capability": "adapters/vue-calendar-grid-integration",
+        "content": "- **WHEN** two requests render the same grid with opposite row and cell membership\n- **THEN** each response contains its own expanded and collapsed pairs with stable IDs and native table header associations",
+        "id": "adapters/vue-calendar-grid-integration::Consumer-authored server projection::Independent server requests",
+        "name": "Independent server requests",
+        "requirement": "Consumer-authored server projection",
+        "requirementContent": "The integration SHALL take parent-owned `expandedIds: readonly string[]` and expose `isExpanded(id)` by membership to the consumer's default slot. The consumer SHALL own the native table, row/date/item content, temporal and unavailable classification, and one native disclosure button per globally unique, stable target ID. For each row or cell pair the same membership SHALL drive `aria-expanded` and inverse target `hidden` on server and client. Import and server rendering MUST NOT require browser globals, construct a controller or share mutable request state."
+      },
+      {
+        "capability": "adapters/vue-calendar-grid-integration",
+        "content": "- **WHEN** a parent accepts a row request and ignores a cell request\n- **THEN** each activation produces one matching request, the row follows the acceptance and both sides of the cell pair return to their prior state",
+        "id": "adapters/vue-calendar-grid-integration::Controlled disclosure lifecycle::Accept and decline native requests",
+        "name": "Accept and decline native requests",
+        "requirement": "Controlled disclosure lifecycle",
+        "requirementContent": "The integration SHALL attach one existing Calendar Grid controller on browser mount and destroy it before unmount. Each own-root `shlz:calendar-grid-disclosure` notification SHALL yield exactly one `disclosure` request carrying `{ kind: 'row' | 'cell', id: string, expanded: boolean }`. After Vue settles, the latest parent input SHALL determine the button and target state, including on rejection without a parent render. Projection MUST NOT dispatch further requests or change unrelated pairs."
+      },
+      {
+        "capability": "adapters/vue-calendar-grid-integration",
+        "content": "- **WHEN** a retained disclosure button is activated on the detached grid after unmount\n- **THEN** no controller mutation, notification or request occurs",
+        "id": "adapters/vue-calendar-grid-integration::Controlled disclosure lifecycle::Dispose the host",
+        "name": "Dispose the host",
+        "requirement": "Controlled disclosure lifecycle",
+        "requirementContent": "The integration SHALL attach one existing Calendar Grid controller on browser mount and destroy it before unmount. Each own-root `shlz:calendar-grid-disclosure` notification SHALL yield exactly one `disclosure` request carrying `{ kind: 'row' | 'cell', id: string, expanded: boolean }`. After Vue settles, the latest parent input SHALL determine the button and target state, including on rejection without a parent render. Projection MUST NOT dispatch further requests or change unrelated pairs."
+      },
+      {
+        "capability": "adapters/vue-calendar-grid-integration",
+        "content": "- **WHEN** the parent changes expansion or unrelated table content after hydration\n- **THEN** row and cell DOM reflect the supplied membership without native notifications or Vue requests",
+        "id": "adapters/vue-calendar-grid-integration::Controlled disclosure lifecycle::Parent writes and rerenders",
+        "name": "Parent writes and rerenders",
+        "requirement": "Controlled disclosure lifecycle",
+        "requirementContent": "The integration SHALL attach one existing Calendar Grid controller on browser mount and destroy it before unmount. Each own-root `shlz:calendar-grid-disclosure` notification SHALL yield exactly one `disclosure` request carrying `{ kind: 'row' | 'cell', id: string, expanded: boolean }`. After Vue settles, the latest parent input SHALL determine the button and target state, including on rejection without a parent render. Projection MUST NOT dispatch further requests or change unrelated pairs."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "a0f4f249d6f72aba0bb426fb91a86c68fcf0a160cc031ce1d150c3fce489b8e9"
+}

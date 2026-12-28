@@ -194,6 +194,7 @@ test("Calendar Grid census is independently classified from Date Picker", async 
   assert.deepEqual(matches.sort(), [
     "apps/showcase/src/calendar-grid-showcase.js",
     "packages/behaviors/src/calendar-grid.ts",
+    "tools/fixtures/calendar-grid-vue-probe.js",
     "tools/fixtures/calendar-grid.html",
   ]);
   const manifest = JSON.parse(
@@ -205,6 +206,7 @@ test("Calendar Grid census is independently classified from Date Picker", async 
       "calendar-grid-showcase-source",
       "calendar-grid-data-workspace",
       "calendar-grid-plain-html",
+      "calendar-grid-vue-probe",
     ],
   );
 });

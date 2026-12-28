@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "feature/vue-calendar-grid-contract",
+    "commit": "df065353e4d738b1fcee6491836f861fbbbb6c3c",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "feature/vue-calendar-grid-contract",
+      "headRefOid": "df065353e4d738b1fcee6491836f861fbbbb6c3c",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/145"
+    },
+    "repository": {
+      "checkoutDigest": "879e738dbc54fb2088dfbac030670a5623110b0eddc4f238df74d014195500b7",
+      "digest": "a8a5a22fa1591f270f674013b53d0c751f3db1a307d8038cf5f2131603fbe84d",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/feature/vue-calendar-grid-contract"
+  },
+  "requirementsDigest": "9473b9219762f8a105d3cd8e525d2421550f3946482b054ea48bdcde15457674",
+  "routeDigest": "3827aeb8620f186fa04ac1b209ea2522acf6bf503ce0782e9c50b52be7f5af8e",
+  "version": 1,
+  "digest": "50a8a9295995deec3c5204e516d2553cf88a0e593ae538d69ad5071a83ccb322"
+}
