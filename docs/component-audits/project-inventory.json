@@ -544,7 +544,7 @@
       ],
       "evidence": {
         "source-integrity": "pass: original Segment.svg hash 66a00e02c28f99bc44f0922256460da50babd7bb8aa664e20b4f368e6511e5e4 re-inspected with no worktree change",
-        "structural-contract": "pass: packed public types, server-safe import and SSR markup passed; the clean pre-integration Vue rerun passed 41/41 tests, including all 5/5 Vue Segment cases",
+        "structural-contract": "pass: packed public types, server-safe import and SSR markup passed; the integrated Vue suite passed 59/59 tests, including all 5/5 Vue Segment cases",
         "runtime-browser": "pass: Chromium covered pointer, Space, Arrow, exact event cardinality, disabled activation, replacement, hydration and remount",
         "accessibility": "pass: singular names, decorative icon semantics, keyboard focus, disabled enforcement and required validity passed",
         "focused-visual": "pass: eleven captures inspected; measured 26/33/41px groups and real selected, focus-visible and disabled presentation",

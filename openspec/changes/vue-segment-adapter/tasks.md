@@ -16,6 +16,6 @@
 
 ## 4. Audit integration and delivery gates
 
-- [ ] 4.1 Create/update the Vue Segment audit manifest and project census, classify every repository occurrence and substitute, connect the shared occurrence guard, record exact observed counts plus manual pointer/Tab/Arrow/Space/disabled/narrow state walk, and verify zero unclassified roots.
+- [x] 4.1 Create/update the Vue Segment audit manifest and project census, classify every repository occurrence and substitute, connect the shared occurrence guard, record exact observed counts plus manual pointer/Tab/Arrow/Space/disabled/narrow state walk, and verify zero unclassified roots.
 - [ ] 4.2 Run focused adapter checks, framework-neutral Segment regressions, package build/pack, applicable aggregate and cross-browser checks, and strict OpenSpec validation; save full logs outside the repository and record exact pass/failure/limitation results.
 - [ ] 4.3 Run independent Standards and Spec reviews in fresh contexts, address actionable findings, then create contract, TDD, validation, review, conformance, draft-PR, and delivery receipts for one coherent candidate; verify the remote head, draft state, CI, review threads, and component-specific status without merging.

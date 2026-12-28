@@ -200,4 +200,12 @@ test("source geometry, real states and narrow content remain bounded", async ({
   expect(
     await stress.evaluate((node) => node.getBoundingClientRect().right),
   ).toBeLessThanOrEqual(320);
+  for (const scale of ["100%", "200%"]) {
+    await page.evaluate((size) => {
+      document.documentElement.style.fontSize = size;
+    }, scale);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(320);
+  }
 });

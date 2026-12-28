@@ -46,17 +46,17 @@
   "visualSnapshots": [],
   "evidence": {
     "source-integrity": "pass: original Segment.svg hash 66a00e02c28f99bc44f0922256460da50babd7bb8aa664e20b4f368e6511e5e4 was re-inspected and the worktree contains no source-file change",
-    "structural-contract": "pass: packed public types, server-safe import and SSR markup passed; the clean pre-integration Vue rerun passed 41/41 tests, including all 5/5 Vue Segment cases",
+    "structural-contract": "pass: packed public types, server-safe import and SSR markup passed; the integrated Vue suite passed 59/59 tests, including all 5/5 Vue Segment cases",
     "runtime-browser": "pass: Chromium exercised pointer, Space, Arrow, exact native/model event sequences, option replacement and remount",
     "accessibility": "pass: singular group and option names, decorative icon semantics, native keyboard focus, disabled enforcement and required validity passed",
     "focused-visual": "pass: inspected eleven component-local captures; measured 26/33/41px groups and real selected, focus-visible and disabled presentation",
     "consumer-integration": "pass: five server-rendered groups survived hydration and the application-owned ReportingPeriod consumer retained one stable audit root",
-    "responsive-content-stress": "pass: the 320px unbroken-label fixture stayed within its 180px container and viewport without horizontal overflow"
+    "responsive-content-stress": "pass: the 320px unbroken-label fixture stayed within its 180px container; the example matrix scrolls locally and the page remains 320px wide at 100% and 200% root text"
   },
   "interactionEvidence": {
     "types": {
       "staticVisual": [
-        "pass: inspected all eleven 18-walk captures at 1440px and 320px"
+        "pass: inspected all eleven Segment state captures at 1440px and 320px"
       ],
       "realInteractionVisual": [
         "pass: real pointer and keyboard selection, focus-visible outline, disabled option and disabled group presentation were captured and inspected"

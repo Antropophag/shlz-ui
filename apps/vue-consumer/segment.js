@@ -67,7 +67,7 @@ export const ReportingPeriod = defineComponent({
           {
             id: "segment-size-matrix",
             style:
-              "display:grid;gap:12px;justify-items:start;margin-block:16px",
+              "display:grid;gap:12px;justify-items:start;margin-block:16px;overflow-x:auto;padding-block:4px",
           },
           ["small", "medium", "large"].map((size) =>
             h(ShlzSegment, {
