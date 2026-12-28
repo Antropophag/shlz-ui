@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "feature/vue-92-next",
+    "commit": "4e6c8f1670f39e2bffd71a43c3f1229649d3f144",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "feature/vue-92-next",
+      "headRefOid": "4e6c8f1670f39e2bffd71a43c3f1229649d3f144",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/142"
+    },
+    "repository": {
+      "checkoutDigest": "0ace14071be0256176977409e0039c2d73580ebd160f6a805e03bdede7fb2a75",
+      "digest": "637e46e2a1e7c184710c4061a93e5eab38c5db17dd1053eb29690e1909f775f5",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/feature/vue-92-next"
+  },
+  "requirementsDigest": "3b0849f7b46a2d6bdaf2befaffa022024d2374ee2921f9dbee1f64db83534903",
+  "routeDigest": "54300e880edfdd41cb1c7c3a563bb296feca5eaee53b9ed5111f5f8ce3afadc0",
+  "version": 1,
+  "digest": "2af3600c5b7e274d76756ec9e1143f860f09436053dca0dce9b1f7b97a5bc1b4"
+}

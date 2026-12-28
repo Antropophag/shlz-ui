@@ -1,6 +1,6 @@
 # Vue adapter
 
-`@shlz/vue` is an optional, private, packable workspace. It exports `ShlzAvatar`, `ShlzBadge`, `ShlzButton`, `ShlzCheckbox`, `ShlzEmptyState`, `ShlzFileRow`, `ShlzIcon`, `ShlzInput`, `ShlzLink`, `ShlzPagination`, `ShlzPopover`, `ShlzRadio`, `ShlzSegment`, `ShlzStatus`, `ShlzSwitch`, `ShlzTable`, `ShlzTabs`, `ShlzTag`, `ShlzTextarea` and `ShlzTooltip`; the remaining unimplemented adapters are tracked in [issue #92](https://github.com/Antropophag/shlz-ui/issues/92). It is not published to a registry. It supports Vue >=3.5.0 <3.6.0, verified with 3.5.42. No Nuxt module, auto-import integration or independent Nuxt verification is included.
+`@shlz/vue` is an optional, private, packable workspace. It exports `ShlzAvatar`, `ShlzBadge`, `ShlzButton`, `ShlzCheckbox`, `ShlzDropdownMenu`, `ShlzEmptyState`, `ShlzFileRow`, `ShlzIcon`, `ShlzInput`, `ShlzLink`, `ShlzModal`, `ShlzPagination`, `ShlzPopover`, `ShlzRadio`, `ShlzSegment`, `ShlzStatus`, `ShlzSwitch`, `ShlzTable`, `ShlzTabs`, `ShlzTag`, `ShlzTextarea` and `ShlzTooltip`; the remaining unimplemented adapters are tracked in [issue #92](https://github.com/Antropophag/shlz-ui/issues/92). It is not published to a registry. It supports Vue >=3.5.0 <3.6.0, verified with 3.5.42. No Nuxt module, auto-import integration or independent Nuxt verification is included.
 
 ## Consumer setup
 
@@ -385,6 +385,71 @@ Each ordered action requires a unique nonblank `id`, accessible `label` and icon
 
 A nonblank `error` selects the existing 73px error composition and describes the current filename element. Blank errors remove the message and association. The complete filename remains in the document and in `title` while CSS may ellipsize it. `FileRowHandle.element` exposes the current root and `FileRowHandle.primary` the current anchor or span. Matching SSR props preserve the server nodes during hydration. See [File Row](file-row.md) for the framework-neutral source-backed composition.
 
+## ShlzModal
+
+## ShlzDropdownMenu
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { ShlzModal } from "@shlz/vue";
+
+const open = ref(false);
+const result = ref("");
+</script>
+
+<template>
+  <button type="button" @click="open = true">Review order</button>
+  <ShlzModal
+    v-model="open"
+    title="Review order"
+    close-label="Close"
+    @close="result = $event"
+  >
+    Confirm the delivery details.
+    <template #footer="{ close }">
+      <button type="button" autofocus @click="close()">Cancel</button>
+      <button type="button" @click="close('send')">Send</button>
+    </template>
+  </ShlzModal>
+</template>
+```
+
+`ModalProps` requires `modelValue: boolean` and a nonblank `title`. A stable `id` is optional (otherwise generated); the heading uses the dialog id plus `-title`. `closeLabel` adds a named close control. `backdropClose` allows a pointer gesture entirely outside the surface; the default is off. Both `ModalSlots` (default body and optional footer) receive `close(value?: string)`. Native `method="dialog"` forms and `data-shlz-modal-close` controls work unchanged.
+
+The parent opens the dialog. A completed user dismissal requests `update:modelValue(false)` once and `close` reports the string return value (empty unless supplied). Parent-driven closure also reports `close`, without a model edit. Rejecting a request reopens after the Vue update; use `@cancel.prevent` to veto native Escape before dismissal instead. Unmount closes silently. The browser manages initial focus, background inertness and keyboard containment. Open from a focused launcher for eligible focus return, and use `autofocus` on a safe action.
+
+Both initial states render closed on the server. After hydration, the existing [Modal](modal.md) controller opens a true model with `showModal()`. `ModalHandle.dialog` is a nullable native reference. Ordinary attributes, styles, classes and listeners reach the dialog; its native visibility, semantics, naming and controller markers are reserved. Do not bind `open`, call native visibility methods, attach declarative triggers or run global enhancement over this subtree. Only the structured composition is supported, with short headings/actions and a scrollable body. No compact status API, concurrent or nested dialogs, teleport or Nuxt integration is implied.
+import { ShlzDropdownMenu, type DropdownMenuItem } from "@shlz/vue";
+
+const actions: readonly DropdownMenuItem[] = [
+{ id: "archive", label: "В архив" },
+{ id: "delete", label: "Удалить", disabled: true },
+];
+const archived = ref(false);
+function run(id: string) {
+if (id === "archive") archived.value = true;
+}
+</script>
+
+<template>
+  <ShlzDropdownMenu
+    label="Заказ"
+    :items="actions"
+    :disabled="archived"
+    @command="run"
+  >
+    <template #item="{ item }">{{ item.label }}</template>
+  </ShlzDropdownMenu>
+</template>
+```
+
+This is a [command menu](dropdown-menu.md), not Select. `DropdownMenuProps` requires `label` and readonly `items`. Every command needs a stable unique string `id` and text `label`. Blank names, blank IDs and duplicate IDs throw `TypeError`. `disabled` on an item excludes it from navigation and activation; `current` is optional `aria-current` metadata, not selection. The trigger is disabled when `disabled` is true or no commands are enabled. The optional `DropdownMenuSlots.item` slot receives `{ item }` for non-interactive content only; `item.label` remains the accessible name. Native attributes/listeners target the wrapper; `DropdownMenuHandle` exposes `trigger` and `menu` elements.
+
+The shared controller owns temporary expansion, not a `v-model`. Enter, Space and ArrowDown open at the first enabled command; ArrowUp opens at the last. Arrows wrap; Home and End reach the boundaries. Escape and activation return focus to the trigger. Tab and outside pointer close without trapping focus. Each enabled activation emits `command` with the string ID once. Keep application work in that listener. Updating the list retains a focused enabled identity or focuses the first enabled replacement. An unavailable menu closes without emitting.
+
+Supply matching SSR and client input. The menu starts closed, enhances after mount and tears down on unmount. Do not initialize a separate controller. The adapter uses the existing 200px surface with a 340px scrollable shell above eight commands. Allow room below the trigger and wrap long labels. Wide/search variants, separators, interactive slot children, nested menus, typeahead and collision placement are not supported.
+
 ## ShlzPopover
 
 ```vue
@@ -458,4 +523,4 @@ Import and render with `createSSRApp` and `vue/server-renderer`; load CSS in the
 
 The small consumer in `apps/vue-consumer/` is an executable form/lifecycle example. Run `npm run generate && npm run build:packages && node apps/vue-consumer/server.mjs`, then visit localhost port 4175. This is a local development/test server, not deployment infrastructure.
 
-`npm run test:vue` verifies packed consumption, TypeScript, independent server renders, hydration DOM identity, native events/forms, reactive state, mount/unmount, source paints, sizes and narrow content. Vue occurrences have separate manifests `docs/component-audits/vue-avatar.json`, `docs/component-audits/vue-badge.json`, `docs/component-audits/vue-button.json`, `docs/component-audits/vue-checkbox.json`, `docs/component-audits/vue-empty-state.json`, `docs/component-audits/vue-file-row.json`, `docs/component-audits/vue-icon.json`, `docs/component-audits/vue-input.json`, `docs/component-audits/vue-link.json`, `docs/component-audits/vue-pagination.json`, `docs/component-audits/vue-popover.json`, `docs/component-audits/vue-radio.json`, `docs/component-audits/vue-segment.json`, `docs/component-audits/vue-status.json`, `docs/component-audits/vue-switch.json`, `docs/component-audits/vue-tabs.json`, `docs/component-audits/vue-tag.json`, `docs/component-audits/vue-textarea.json` and `docs/component-audits/vue-tooltip.json` so existing Showcase census expectations remain scoped to their own surfaces. Parent component manifests link applicable evidence; no manifest certifies another component.
+`npm run test:vue` verifies packed consumption, TypeScript, independent server renders, hydration DOM identity, native events/forms, reactive state, mount/unmount, source paints, sizes and narrow content. Vue occurrences have separate manifests `docs/component-audits/vue-avatar.json`, `docs/component-audits/vue-badge.json`, `docs/component-audits/vue-button.json`, `docs/component-audits/vue-checkbox.json`, `docs/component-audits/vue-dropdown-menu.json`, `docs/component-audits/vue-empty-state.json`, `docs/component-audits/vue-file-row.json`, `docs/component-audits/vue-icon.json`, `docs/component-audits/vue-input.json`, `docs/component-audits/vue-link.json`, `docs/component-audits/vue-pagination.json`, `docs/component-audits/vue-popover.json`, `docs/component-audits/vue-radio.json`, `docs/component-audits/vue-segment.json`, `docs/component-audits/vue-status.json`, `docs/component-audits/vue-switch.json`, `docs/component-audits/vue-tabs.json`, `docs/component-audits/vue-tag.json`, `docs/component-audits/vue-textarea.json` and `docs/component-audits/vue-tooltip.json` so existing Showcase census expectations remain scoped to their own surfaces. Parent component manifests link applicable evidence; no manifest certifies another component.

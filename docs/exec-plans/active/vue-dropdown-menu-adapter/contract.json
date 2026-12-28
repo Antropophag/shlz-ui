@@ -1,0 +1,83 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "05d76590b817d53756bc0d80806fa8d389d79ad10230c40f918d0af4e3a7a9c3",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "adapters/vue-dropdown-menu",
+        "content": "- **WHEN** an enabled command is activated by pointer, Enter or Space, or Escape dismisses the menu\n- **THEN** it closes with focus returned to the trigger and only activation emits a command",
+        "id": "adapters/vue-dropdown-menu::Controller-owned interaction and application commands::Activation and dismissal",
+        "name": "Activation and dismissal",
+        "requirement": "Controller-owned interaction and application commands",
+        "requirementContent": "The adapter SHALL use the existing Dropdown controller for opening, navigation, focus return and dismissal. Only enabled command activation SHALL emit `command` once with its current string ID. The application owns resulting state; the adapter SHALL NOT submit forms or implement application actions."
+      },
+      {
+        "capability": "adapters/vue-dropdown-menu",
+        "content": "- **WHEN** Enter, Space or ArrowDown opens the menu, or ArrowUp opens it from the trigger\n- **THEN** focus goes to the first enabled command or respectively the last, arrows wrap, Home and End reach enabled boundaries and disabled commands are skipped",
+        "id": "adapters/vue-dropdown-menu::Controller-owned interaction and application commands::Keyboard and focus",
+        "name": "Keyboard and focus",
+        "requirement": "Controller-owned interaction and application commands",
+        "requirementContent": "The adapter SHALL use the existing Dropdown controller for opening, navigation, focus return and dismissal. Only enabled command activation SHALL emit `command` once with its current string ID. The application owns resulting state; the adapter SHALL NOT submit forms or implement application actions."
+      },
+      {
+        "capability": "adapters/vue-dropdown-menu",
+        "content": "- **WHEN** pointer activation toggles the trigger, an outside pointer dismisses the menu or Tab leaves the trigger or commands\n- **THEN** the menu follows that interaction without an emitted command, focus trapping or forced outside focus return",
+        "id": "adapters/vue-dropdown-menu::Controller-owned interaction and application commands::Pointer and Tab",
+        "name": "Pointer and Tab",
+        "requirement": "Controller-owned interaction and application commands",
+        "requirementContent": "The adapter SHALL use the existing Dropdown controller for opening, navigation, focus return and dismissal. Only enabled command activation SHALL emit `command` once with its current string ID. The application owns resulting state; the adapter SHALL NOT submit forms or implement application actions."
+      },
+      {
+        "capability": "adapters/vue-dropdown-menu",
+        "content": "- **WHEN** multiple menus hydrate and one is repeatedly unmounted while open and remounted\n- **THEN** server nodes and unique associations survive hydration without warnings, detached controls are inert and the next mount has exactly one active interaction path",
+        "id": "adapters/vue-dropdown-menu::Lifecycle and visual integration::Independent instances and teardown",
+        "name": "Independent instances and teardown",
+        "requirement": "Lifecycle and visual integration",
+        "requirementContent": "The adapter SHALL render a closed menu without browser globals, hydrate stable native associations, attach only on mount and destroy on unmount. It SHALL preserve the existing 200px default surface, 40px minimum rows and source-backed scrolling composition for more than eight commands."
+      },
+      {
+        "capability": "adapters/vue-dropdown-menu",
+        "content": "- **WHEN** the Vue application opens the menu, hovers, presses, focuses and disables items, then renders long labels and many commands in a narrow viewport\n- **THEN** real states use shared paint and geometry, current presentation remains independent of activation, and the 340px shell scrolls to the final command without horizontal overflow for wrapping text",
+        "id": "adapters/vue-dropdown-menu::Lifecycle and visual integration::Source and stress evidence",
+        "name": "Source and stress evidence",
+        "requirement": "Lifecycle and visual integration",
+        "requirementContent": "The adapter SHALL render a closed menu without browser globals, hydrate stable native associations, attach only on mount and destroy on unmount. It SHALL preserve the existing 200px default surface, 40px minimum rows and source-backed scrolling composition for more than eight commands."
+      },
+      {
+        "capability": "adapters/vue-dropdown-menu",
+        "content": "- **WHEN** commands reorder, or a focused command is removed or disabled while open\n- **THEN** focus follows the same enabled ID if present and otherwise moves to the first enabled command; navigation and activation use the latest data",
+        "id": "adapters/vue-dropdown-menu::Reactive command content::Focused command changes",
+        "name": "Focused command changes",
+        "requirement": "Reactive command content",
+        "requirementContent": "The adapter SHALL update labels, availability, order, current metadata and item slot content without recreating the trigger or menu, emitting synthetic commands or closing a usable open menu."
+      },
+      {
+        "capability": "adapters/vue-dropdown-menu",
+        "content": "- **WHEN** disabled becomes true or the list is empty or entirely disabled\n- **THEN** the menu closes and the trigger is disabled until available again; ordinary updates do not pull focus from outside",
+        "id": "adapters/vue-dropdown-menu::Reactive command content::No usable commands",
+        "name": "No usable commands",
+        "requirement": "Reactive command content",
+        "requirementContent": "The adapter SHALL update labels, availability, order, current metadata and item slot content without recreating the trigger or menu, emitting synthetic commands or closing a usable open menu."
+      },
+      {
+        "capability": "adapters/vue-dropdown-menu",
+        "content": "- **WHEN** commands are rendered inside a form\n- **THEN** a named type=button trigger controls a named menu with native type=button menuitems outside sequential tab order, disabled items have native and ARIA disabled state, current is metadata only, and custom presentation preserves each accessible name",
+        "id": "adapters/vue-dropdown-menu::Typed command interface::Native semantics",
+        "name": "Native semantics",
+        "requirement": "Typed command interface",
+        "requirementContent": "`@shlz/vue` SHALL export `ShlzDropdownMenu`, `DropdownMenuProps`, `DropdownMenuItem`, `DropdownMenuSlots` and `DropdownMenuHandle`. Required `label` and readonly `items` SHALL provide the trigger name and commands with string `id`, `label` and optional boolean `disabled`, `current`. Optional `disabled` disables the trigger. Native attributes and listeners SHALL target the single root. The optional `item` slot receives `{ item }` for non-interactive presentation. The handle exposes native `trigger` and `menu`. There SHALL be no selected value or open model."
+      },
+      {
+        "capability": "adapters/vue-dropdown-menu",
+        "content": "- **WHEN** a packed consumer checks the interface and its `onCommand` listener\n- **THEN** typed commands, slots and refs are accepted, missing labels and numeric IDs are rejected, and blank labels, blank or duplicate command IDs throw TypeError at render",
+        "id": "adapters/vue-dropdown-menu::Typed command interface::Packed and invalid inputs",
+        "name": "Packed and invalid inputs",
+        "requirement": "Typed command interface",
+        "requirementContent": "`@shlz/vue` SHALL export `ShlzDropdownMenu`, `DropdownMenuProps`, `DropdownMenuItem`, `DropdownMenuSlots` and `DropdownMenuHandle`. Required `label` and readonly `items` SHALL provide the trigger name and commands with string `id`, `label` and optional boolean `disabled`, `current`. Optional `disabled` disables the trigger. Native attributes and listeners SHALL target the single root. The optional `item` slot receives `{ item }` for non-interactive presentation. The handle exposes native `trigger` and `menu`. There SHALL be no selected value or open model."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "97b98494c4219f62e7f86220bc7ba237f3339c150b7b1a23d7f7927d181f5b7f"
+}

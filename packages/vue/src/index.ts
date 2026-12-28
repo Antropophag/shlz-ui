@@ -29,6 +29,12 @@ export {
   type TabsProps,
   type TabsVariant,
 } from "./tabs.js";
+export {
+  ShlzModal,
+  type ModalHandle,
+  type ModalProps,
+  type ModalSlots,
+} from "./modal.js";
 export { ShlzLink, type LinkProps, type LinkHandle } from "./link.js";
 export {
   ShlzStatus,
@@ -59,6 +65,13 @@ export {
   type TextareaProps,
   type TextareaHandle,
 } from "./textarea.js";
+export {
+  ShlzDropdownMenu,
+  type DropdownMenuHandle,
+  type DropdownMenuItem,
+  type DropdownMenuProps,
+  type DropdownMenuSlots,
+} from "./dropdown-menu.js";
 export {
   ShlzEmptyState,
   type EmptyStateHandle,

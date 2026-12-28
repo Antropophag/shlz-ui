@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "revision": 1,
+  "intent": "GitHub #92 V24: decide and probe controlled Vue selection, option replacement and event feedback with the existing SelectController; no V25 adapter",
+  "route": "open-spec",
+  "openSpec": {
+    "change": "vue-select-contract",
+    "status": "synthesized"
+  },
+  "authorization": {
+    "status": "pre-authorized"
+  },
+  "decisions": [
+    {
+      "id": "scope",
+      "owner": "user",
+      "blocking": true,
+      "status": "resolved",
+      "provenance": "User authorizes autonomous GitHub #92 V24 through a separate unmerged draft PR, excluding V25."
+    },
+    {
+      "id": "core-contract",
+      "owner": "repo",
+      "blocking": true,
+      "status": "resolved",
+      "provenance": "docs/components/select.md and packages/behaviors/src/select.ts define matching, hidden input events and controller ownership; V04 sets the string model convention."
+    },
+    {
+      "id": "selection-api",
+      "owner": "agent",
+      "blocking": true,
+      "status": "delegated",
+      "provenance": "User explicitly delegates the Vue API decision; adapters/vue-select-integration records the selected projection and update policy."
+    }
+  ]
+}

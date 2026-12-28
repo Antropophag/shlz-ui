@@ -16,7 +16,12 @@
   "occurrences": [
     { "id": "calendar-grid-showcase-source", "kind": "executable-fixture" },
     { "id": "calendar-grid-data-workspace", "kind": "live-consumer" },
-    { "id": "calendar-grid-plain-html", "kind": "executable-fixture" }
+    { "id": "calendar-grid-plain-html", "kind": "executable-fixture" },
+    {
+      "id": "calendar-grid-vue-probe",
+      "kind": "executable-fixture",
+      "probeOnly": true
+    }
   ],
   "supportedSizes": ["container-bounded", "bounded-non-virtualized-matrix"],
   "supportedStates": [

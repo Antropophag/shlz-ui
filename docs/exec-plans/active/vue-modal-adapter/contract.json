@@ -1,0 +1,73 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "a19d32e190612c8ebb04bbf33d6b7a284d2f507c752dc0ecbab618940ce38d8c",
+    "failureInvariants": [
+      {
+        "concern": "state-machine",
+        "id": "modal-reconcile",
+        "scenarioId": "adapters/vue-modal::Controlled native lifecycle::Reject and reopen"
+      }
+    ],
+    "scenarios": [
+      {
+        "capability": "adapters/vue-modal",
+        "content": "- **WHEN** the consumer opens at desktop and at 320px with long body content\n- **THEN** the source-backed surface, visible keyboard focus and readable text are retained, the body scrolls locally and the header and footer remain usable within the viewport",
+        "id": "adapters/vue-modal::Accessible source-backed consumer::Review long content",
+        "name": "Review long content",
+        "requirement": "Accessible source-backed consumer",
+        "requirementContent": "A hydrated Vue consumer SHALL demonstrate an application-owned decision, native autofocus, keyboard containment, inert background, focus return and real open-state visual evidence with the existing responsive structured Modal CSS."
+      },
+      {
+        "capability": "adapters/vue-modal",
+        "content": "- **WHEN** the pointer starts or finishes inside the surface, or backdrop dismissal is off\n- **THEN** the dialog stays open; only a complete exterior gesture with dismissal enabled closes it",
+        "id": "adapters/vue-modal::Controlled native lifecycle::Backdrop opt in",
+        "name": "Backdrop opt in",
+        "requirement": "Controlled native lifecycle",
+        "requirementContent": "The adapter SHALL use the native Modal behavior for modal opening, focus, cancellation, form dismissal, marked close controls, optional `backdropClose` and teardown. It SHALL synchronously forward `cancel` with the original event, report `close` once with the completed return value, and emit `update:modelValue(false)` once per completed user close while the model remains true. Prop changes SHALL NOT emit model edits. A dismissed dialog SHALL reconcile to the latest model after Vue updates."
+      },
+      {
+        "capability": "adapters/vue-modal",
+        "content": "- **WHEN** Escape is prevented, then allowed, or the user completes a dialog form, a marked control or scoped close\n- **THEN** prevention leaves the dialog open with no close or model edit, and each completed dismissal reports its own return value, requests false once and restores eligible launcher focus on acceptance",
+        "id": "adapters/vue-modal::Controlled native lifecycle::Native cancellation and dismissal",
+        "name": "Native cancellation and dismissal",
+        "requirement": "Controlled native lifecycle",
+        "requirementContent": "The adapter SHALL use the native Modal behavior for modal opening, focus, cancellation, form dismissal, marked close controls, optional `backdropClose` and teardown. It SHALL synchronously forward `cancel` with the original event, report `close` once with the completed return value, and emit `update:modelValue(false)` once per completed user close while the model remains true. Prop changes SHALL NOT emit model edits. A dismissed dialog SHALL reconcile to the latest model after Vue updates."
+      },
+      {
+        "capability": "adapters/vue-modal",
+        "content": "- **WHEN** a parent ignores a dismissal request or rapidly toggles false and true across updates\n- **THEN** the same dialog returns to the modal top layer, with fresh return value and no duplicate model request or stale close affecting the next cycle\n\n<!-- failure-invariant: modal-reconcile concern=state-machine -->",
+        "id": "adapters/vue-modal::Controlled native lifecycle::Reject and reopen",
+        "name": "Reject and reopen",
+        "requirement": "Controlled native lifecycle",
+        "requirementContent": "The adapter SHALL use the native Modal behavior for modal opening, focus, cancellation, form dismissal, marked close controls, optional `backdropClose` and teardown. It SHALL synchronously forward `cancel` with the original event, report `close` once with the completed return value, and emit `update:modelValue(false)` once per completed user close while the model remains true. Prop changes SHALL NOT emit model edits. A dismissed dialog SHALL reconcile to the latest model after Vue updates."
+      },
+      {
+        "capability": "adapters/vue-modal",
+        "content": "- **WHEN** the parent removes an open dialog and mounts another\n- **THEN** the old dialog closes without component notifications, background interaction returns and the replacement handles events exactly once",
+        "id": "adapters/vue-modal::Controlled native lifecycle::Remove and remount",
+        "name": "Remove and remount",
+        "requirement": "Controlled native lifecycle",
+        "requirementContent": "The adapter SHALL use the native Modal behavior for modal opening, focus, cancellation, form dismissal, marked close controls, optional `backdropClose` and teardown. It SHALL synchronously forward `cancel` with the original event, report `close` once with the completed return value, and emit `update:modelValue(false)` once per completed user close while the model remains true. Prop changes SHALL NOT emit model edits. A dismissed dialog SHALL reconcile to the latest model after Vue updates."
+      },
+      {
+        "capability": "adapters/vue-modal",
+        "content": "- **WHEN** a caller server-renders closed or initially open state with generated or explicit id\n- **THEN** markup is closed without a DOM dependency and hydration retains the same named nodes without mismatch, entering the top layer only for an open model after mount",
+        "id": "adapters/vue-modal::Typed native Modal composition::Render and hydrate both initial states",
+        "name": "Render and hydrate both initial states",
+        "requirement": "Typed native Modal composition",
+        "requirementContent": "The optional Vue package SHALL export `ShlzModal`, `ModalProps`, `ModalSlots` and `ModalHandle`. Required `modelValue: boolean` and `title: string` SHALL drive a named structured native dialog with a direct surface, heading, body, optional named `closeLabel` button, and optional footer. Default and footer slots SHALL receive `close(value?: string)`. The instance SHALL expose a readonly nullable `dialog` reference. The adapter SHALL preserve ordinary attributes, classes, styles and listeners without allowing raw open, role, naming or controller attribute overrides."
+      },
+      {
+        "capability": "adapters/vue-modal",
+        "content": "- **WHEN** the parent changes title, slots, close label and forwarded attributes\n- **THEN** the live dialog reflects those changes without replacing the dialog or altering its open state",
+        "id": "adapters/vue-modal::Typed native Modal composition::Update structured content",
+        "name": "Update structured content",
+        "requirement": "Typed native Modal composition",
+        "requirementContent": "The optional Vue package SHALL export `ShlzModal`, `ModalProps`, `ModalSlots` and `ModalHandle`. Required `modelValue: boolean` and `title: string` SHALL drive a named structured native dialog with a direct surface, heading, body, optional named `closeLabel` button, and optional footer. Default and footer slots SHALL receive `close(value?: string)`. The instance SHALL expose a readonly nullable `dialog` reference. The adapter SHALL preserve ordinary attributes, classes, styles and listeners without allowing raw open, role, naming or controller attribute overrides."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "2d66fb667e574ad68818fa0d9f08e7ea690719c192ab27f03a3e09aa6cb70b94"
+}

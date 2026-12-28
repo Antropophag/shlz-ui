@@ -1,0 +1,127 @@
+{
+  "component": "vue-dropdown-menu",
+  "authoritativeSource": "shlz-design-source/raw/svg/Dropdown menu.svg",
+  "referenceSources": [
+    "docs/components/dropdown-menu.md",
+    "docs/components/dropdown-source.md",
+    "openspec/changes/vue-dropdown-menu-adapter/specs/adapters/vue-dropdown-menu/spec.md"
+  ],
+  "implementation": [
+    "packages/vue/src/dropdown-menu.ts",
+    "packages/styles/components/dropdown.css"
+  ],
+  "behavior": "packages/behaviors/src/dropdown.ts",
+  "docs": "docs/components/vue.md",
+  "rootSelector": "[data-component-audit-id^='vue-dropdown-menu-']",
+  "legacySelectors": [
+    ".shlz-dropdown",
+    "[data-shlz-dropdown]",
+    "[role=\"menu\"]"
+  ],
+  "diagnosticBoundaries": ["[inert]"],
+  "diagnosticOccurrenceCount": 0,
+  "occurrences": [
+    {
+      "id": "vue-dropdown-menu-order",
+      "kind": "live-consumer"
+    },
+    {
+      "id": "vue-dropdown-menu-reactive",
+      "kind": "executable-fixture"
+    },
+    {
+      "id": "vue-dropdown-menu-reports",
+      "kind": "content-stress-fixture"
+    }
+  ],
+  "supportedSizes": ["200px-menu", "40px-minimum-item", "340px-scrollable"],
+  "supportedStates": [
+    "closed",
+    "opened",
+    "trigger-hover",
+    "trigger-active",
+    "trigger-focus-visible",
+    "trigger-disabled",
+    "item-current",
+    "item-hover",
+    "item-active",
+    "item-focus-visible",
+    "item-disabled",
+    "scroll-boundary"
+  ],
+  "contentStress": [
+    "long wrapped Cyrillic command",
+    "14 commands",
+    "empty and all disabled lists",
+    "320px viewport"
+  ],
+  "sourceClaims": [
+    {
+      "claim": "menu surfaces are predominantly 200px wide with a separate 216px family and 40px rows",
+      "classification": "source-fact",
+      "evidence": "shlz-design-source/raw/svg/Dropdown menu.svg"
+    },
+    {
+      "claim": "the 340px composition contains a real 320px scroll region and a decorative source-backed 6 by 80 scrollbar",
+      "classification": "repository-decision",
+      "evidence": "docs/components/dropdown-source.md"
+    },
+    {
+      "claim": "menu semantics are limited to command sets with native button menuitems",
+      "classification": "repository-decision",
+      "evidence": "docs/components/dropdown-menu.md"
+    }
+  ],
+  "browserTests": ["tools/playwright-vue/dropdown-menu.spec.js"],
+  "visualSnapshots": [],
+  "evidence": {
+    "source-integrity": "pass: original Dropdown menu.svg has 63 rows at 200×40 including eight #EEF0F4 rows, plus seven 216×40 rows; SVG is unchanged",
+    "structural-contract": "pass: packed types and server rendering, 8/9 item layout boundary and invalid identity oracle, classified roots and stable hydration",
+    "runtime-browser": "pass: eight focused tests cover navigation, activation, dismissal, live replacement, stale nodes, three remounts and scroll",
+    "accessibility": "pass: named native controls, disabled exclusion, Home/End, wrapping, Escape and command focus return, outside pointer and native Tab order",
+    "focused-visual": "pass: real 200×36 trigger, 200×140 three-row menu, 12px corners, 40px rows, hover, pressed, current, focus-visible and disabled paints with enabled contrast checks",
+    "consumer-integration": "pass: order archive and restore replace commands, emit archive then restore once each and do not submit the form",
+    "responsive-content-stress": "pass: wrapped Cyrillic label at 320px, 14 commands, 340px shell, real 320px scroller to final command, empty and unavailable updates"
+  },
+  "interactionEvidence": {
+    "types": {
+      "staticVisual": [
+        "Original surface, row and scrollbar geometry inspected; no forced-state helpers."
+      ],
+      "realInteractionVisual": [
+        "Real trigger hover, pointer-down and focus return; opened shell; item hover, pressed, focus, current and disabled paint; native scrolling."
+      ],
+      "runtimeBehavior": [
+        "Native activation, focus recovery during replacement, outside dismissal, keyboard order, detached controls and repeated remount."
+      ]
+    },
+    "materialStates": [
+      "opened",
+      "trigger-hover",
+      "trigger-active",
+      "trigger-focus-visible",
+      "trigger-disabled",
+      "item-current",
+      "item-hover",
+      "item-active",
+      "item-focus-visible",
+      "item-disabled",
+      "scroll-boundary"
+    ],
+    "browserTest": "tools/playwright-vue/dropdown-menu.spec.js",
+    "manualStateWalk": "pass: inspected 1440px hover, down, item active, ArrowUp/Home, Escape, Space/Enter, Tab to reports and disabled trigger, then 320px wrapped label and End to report 14."
+  },
+  "acceptedDeviations": [],
+  "findings": [],
+  "knownLimitations": [
+    "Default and scrollable command menu only. No controlled expansion, wide/search composition, collision placement, typeahead, submenus, selection or interactive slot children."
+  ],
+  "observedCounts": {
+    "classifiedRoots": 3,
+    "liveConsumers": 1,
+    "fixtures": 1,
+    "contentStressFixtures": 1,
+    "unclassified": 0,
+    "inertDiagnostics": 0
+  }
+}

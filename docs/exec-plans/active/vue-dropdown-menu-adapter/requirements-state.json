@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "revision": 1,
+  "intent": "GitHub #92 V23: Vue Dropdown Menu adapter over the framework-agnostic Dropdown Menu controller",
+  "route": "open-spec",
+  "openSpec": {
+    "change": "vue-dropdown-menu-adapter",
+    "status": "synthesized"
+  },
+  "authorization": {
+    "status": "pre-authorized"
+  },
+  "decisions": [
+    {
+      "blocking": true,
+      "id": "scope",
+      "owner": "user",
+      "status": "resolved",
+      "provenance": "GitHub #92 V23 delegation limits this episode to the Dropdown Menu adapter and authorizes autonomous implementation after planning."
+    },
+    {
+      "blocking": true,
+      "id": "source",
+      "owner": "repo",
+      "status": "resolved",
+      "provenance": "shlz-design-source/raw/svg/Dropdown menu.svg verified directly; docs/components/dropdown-menu.md separates source facts from repository decisions."
+    },
+    {
+      "blocking": true,
+      "id": "core-contract",
+      "owner": "repo",
+      "status": "resolved",
+      "provenance": "packages/behaviors/src/dropdown.ts, packages/styles/components/dropdown.css and docs/component-audits/dropdown-menu.json establish the reusable controller, visual contract and existing occurrences."
+    },
+    {
+      "blocking": true,
+      "id": "dropdown-menu-api",
+      "owner": "agent",
+      "status": "delegated",
+      "provenance": "User explicitly delegated Vue adapter API decisions for #92 V23; synthesized in adapters/vue-dropdown-menu."
+    },
+    {
+      "blocking": true,
+      "id": "ssr-lifecycle",
+      "owner": "agent",
+      "status": "delegated",
+      "provenance": "The issue delegates adapter API and the established Vue foundation requires server-safe import, stable hydration and browser-only controller lifecycle."
+    }
+  ]
+}
