@@ -53,6 +53,11 @@ window.serverButton = document.querySelector("#reactive-button");
 window.serverEmptyStates = [
   ...document.querySelectorAll("[data-component-audit-id^='vue-empty-state-']"),
 ];
+window.serverTooltipTriggers = [
+  ...document.querySelectorAll(
+    ".shlz-tooltip[data-component-audit-id^='vue-tooltip-']",
+  ),
+].map((surface) => ({ surface, trigger: surface.previousElementSibling }));
 const app = createConsumer(
   new globalThis.URL(window.location.href).searchParams.has("iconSizeProbe"),
 );
@@ -87,6 +92,7 @@ window.preferences = consumer.preferences;
 window.fileRows = consumer.fileRows;
 window.reportingPeriod = consumer.reportingPeriod;
 window.paginationConsumer = consumer.paginationConsumer;
+window.tooltipConsumer = consumer.tooltipConsumer;
 window.notificationSettings = consumer.notifications;
 window.emptyState = consumer.emptyState;
 window.consumerHydrated = true;

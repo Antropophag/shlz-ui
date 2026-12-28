@@ -11,6 +11,7 @@ import { FileRowConsumer } from "./file-row.js";
 import { ReportingPeriod } from "./segment.js";
 import { TabsConsumer } from "./tabs.js";
 import { PaginationConsumer } from "./pagination.js";
+import { TooltipConsumer } from "./tooltip.js";
 import {
   ShlzButton,
   ShlzCheckbox,
@@ -62,6 +63,7 @@ export function createConsumer(iconSizeProbe = false) {
         const fileRows = ref(null);
         const reportingPeriod = ref(null);
         const paginationConsumer = ref(null);
+        const tooltipConsumer = ref(null);
         expose({
           identities,
           badges,
@@ -75,6 +77,7 @@ export function createConsumer(iconSizeProbe = false) {
           fileRows,
           reportingPeriod,
           paginationConsumer,
+          tooltipConsumer,
           setDraft: (value) => {
             draft.value = value;
           },
@@ -445,6 +448,7 @@ export function createConsumer(iconSizeProbe = false) {
               h(FileRowConsumer, { ref: fileRows }),
               h(ReportingPeriod, { ref: reportingPeriod }),
               h(PaginationConsumer, { ref: paginationConsumer }),
+              h(TooltipConsumer, { ref: tooltipConsumer }),
               h(NotificationSettings, { ref: notifications }),
               h(EmptyStateExamples, { ref: emptyState }),
             ],

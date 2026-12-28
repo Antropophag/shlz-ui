@@ -15,18 +15,20 @@ try {
   run(["run", "build:packages"]);
   const tarballs = path.join(dir, "tarballs");
   mkdirSync(tarballs);
-  const targets = ["tokens", "styles", "icons", "vue"].map((name) => {
-    const packed = JSON.parse(
-      run(
-        ["pack", "--json", "--pack-destination", tarballs],
-        path.join(root, "packages", name),
-      ),
-    );
-    return path.join(
-      tarballs,
-      (Array.isArray(packed) ? packed[0] : Object.values(packed)[0]).filename,
-    );
-  });
+  const targets = ["tokens", "styles", "icons", "behaviors", "vue"].map(
+    (name) => {
+      const packed = JSON.parse(
+        run(
+          ["pack", "--json", "--pack-destination", tarballs],
+          path.join(root, "packages", name),
+        ),
+      );
+      return path.join(
+        tarballs,
+        (Array.isArray(packed) ? packed[0] : Object.values(packed)[0]).filename,
+      );
+    },
+  );
   writeFileSync(
     path.join(dir, "package.json"),
     JSON.stringify({ private: true, type: "module" }),
@@ -114,6 +116,17 @@ const paginationUnavailableHref: PaginationDirection = {href:null,unavailableLab
 const paginationMissingLabel: PaginationDirection = {href:'/results?page=2'}; void paginationMissingLabel;
 import { ShlzRadio, type RadioProps, type RadioHandle } from '@shlz/vue';
 import { ShlzSegment, type SegmentProps, type SegmentOption, type SegmentIcon, type SegmentSize, type SegmentHandle } from '@shlz/vue';
+import { ShlzTooltip, defineTooltipProps, type TooltipPlacement, type TooltipProps } from '@shlz/vue';
+const tooltipLiteral = defineTooltipProps({content:'Hint',openDelay:0,closeDelay:100,offset:8.5});
+h(ShlzTooltip, tooltipLiteral, {default:()=>h('button', 'Open')});
+// @ts-expect-error negative open delay
+defineTooltipProps({content:'Hint',openDelay:-1});
+// @ts-expect-error negative close delay
+defineTooltipProps({content:'Hint',closeDelay:-1});
+// @ts-expect-error negative offset
+defineTooltipProps({content:'Hint',offset:-0.5});
+declare const runtimeDelay: number;
+defineTooltipProps({content:'Hint',openDelay:runtimeDelay});
 import { ShlzSwitch, type SwitchProps, type SwitchHandle } from '@shlz/vue';
 import { ShlzLink, type LinkProps, type LinkHandle } from '@shlz/vue';
 import { ShlzAvatar, type AvatarContent, type AvatarProps } from '@shlz/vue';
@@ -236,6 +249,16 @@ const missingSegmentValue: Segment = { ...segment, options:[{label:'Missing'}] }
 const missingSegmentLabel: Segment = { ...segment, options:[{value:'missing'}] }; void missingSegmentLabel;
 // @ts-expect-error icons require both a name and sprite URL
 const incompleteSegmentIcon: Segment = { ...segment, options:[{value:'month',label:'Month',icon:{name:'calendar-interface'}}] }; void incompleteSegmentIcon;
+const tooltipPlacement: TooltipPlacement = 'bottom-start';
+const tooltipProps: TooltipProps = { content:'Сохранить изменения', placement:tooltipPlacement, openDelay:400, closeDelay:100, offset:8, multiline:false };
+h(ShlzTooltip, tooltipProps, { default: () => h('button', 'Native') });
+h(ShlzTooltip, { content:'Сохранить изменения', placement:'bottom-start' }, { default: () => h(ShlzButton, () => 'Сохранить') });
+// @ts-expect-error content is required
+h(ShlzTooltip, {}, { default: () => h('button', 'Missing content') });
+// @ts-expect-error content is plain text
+h(ShlzTooltip, { content:h('strong', 'Rich') }, { default: () => h('button', 'Rich content') });
+// @ts-expect-error placement is a closed set
+h(ShlzTooltip, { content:'Wrong placement', placement:'center' }, { default: () => h('button', 'Wrong placement') });
 type Choice = InstanceType<typeof ShlzCheckbox>['$props'];
 const choice: Choice = { modelValue: false, label: 'Agreement', name: 'agreement', value: 'yes', size: 'medium', indeterminate: true, 'onUpdate:modelValue': value => !value, onChange: event => event.preventDefault() };
 const typedChoice: CheckboxProps = choice; h(ShlzCheckbox, typedChoice);
@@ -361,7 +384,7 @@ assert.equal(new Set(links).size, 2);
 for (const id of links) assert.ok(markup.includes('id="'+id+'"'));
 assert.match(markup, /value="a&amp;b"/);
 assert.match(markup, /aria-invalid="true"/);
-import { ShlzRadio, ShlzSwitch, ShlzLink, ShlzAvatar, ShlzBadge, ShlzTag, ShlzSegment } from '@shlz/vue';
+import { ShlzRadio, ShlzSwitch, ShlzLink, ShlzAvatar, ShlzBadge, ShlzTag, ShlzSegment, ShlzTooltip } from '@shlz/vue';
 const renderAvatar = (content,label) => renderToString(createSSRApp({render:()=>h(ShlzAvatar,{content,label,role:'button',tabindex:0})}));
 const marker = await renderAvatar({kind:'text',text:'A&B'},' Anna ');
 assert.match(marker,/shlz-avatar--32/); assert.match(marker,/aria-label="Anna"/); assert.match(marker,/A&amp;B/);
@@ -434,6 +457,26 @@ assert.equal((segmentChosen.match(/form="report-form"/g) ?? []).length, 3);
 assert.match(segmentChosen, /aria-hidden="true"/);
 assert.match(segmentChosen, /href="\/icons.svg#shlz-icon-calendar-interface"/);
 assert.doesNotMatch(segmentEmpty, /checked/);
+const renderTooltip = () => renderToString(createSSRApp({render:()=>h(ShlzTooltip,{content:'A & B',placement:'bottom-start',openDelay:25,closeDelay:10,offset:12,multiline:true},{default:()=>h(ShlzButton,()=> 'Save')})}));
+for (const key of ['openDelay','closeDelay','offset']) {
+  const warnings = [];
+  const app = createSSRApp({render:()=>h(ShlzTooltip,{content:'Hint',[key]:-1},{default:()=>h('button','Trigger')})});
+  app.config.warnHandler = warning => warnings.push(warning);
+  await renderToString(app);
+  assert.ok(warnings.some(warning => warning.includes('custom validator') && warning.includes(key)));
+}
+const firstTooltip = await renderTooltip();
+const secondTooltip = await renderTooltip();
+assert.equal(firstTooltip, secondTooltip);
+assert.match(firstTooltip, /data-shlz-tooltip-trigger="shlz-tooltip-/);
+assert.match(firstTooltip, /data-shlz-tooltip-placement="bottom-start"/);
+assert.match(firstTooltip, /data-shlz-tooltip-open-delay="25"/);
+assert.match(firstTooltip, /data-shlz-tooltip-close-delay="10"/);
+assert.match(firstTooltip, /data-shlz-tooltip-offset="12"/);
+assert.match(firstTooltip, /role="tooltip"/);
+assert.match(firstTooltip, /shlz-tooltip--multiline/);
+assert.match(firstTooltip, /A &amp; B/);
+assert.match(firstTooltip, /shlz-tooltip__arrow/);
 const checkboxes = () => renderToString(createSSRApp({render: () => ['first','second'].map((id, index) => h(ShlzCheckbox, {id,label:id,modelValue:index === 1,indeterminate:index === 0,size:index === 0 ? 'medium' : 'large'}))}));
 const checkboxMarkup = await checkboxes();
 assert.equal(checkboxMarkup, await checkboxes());

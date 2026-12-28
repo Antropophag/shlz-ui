@@ -1,0 +1,44 @@
+{
+  "kind": "requirements",
+  "payload": {
+    "authorization": "pre-authorized",
+    "change": "vue-tooltip-adapter",
+    "decisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "source",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "architecture",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "tooltip-api",
+        "owner": "agent",
+        "status": "delegated"
+      },
+      {
+        "blocking": true,
+        "id": "ssr-lifecycle",
+        "owner": "agent",
+        "status": "delegated"
+      }
+    ],
+    "intent": "Issue #92 V21: Vue Tooltip adapter over the framework-agnostic controller",
+    "revision": 1
+  },
+  "routeDigest": "08a3066fafedeb23dc1e86e5817823e2d7b1275a50285e84e53c9088c1db7669",
+  "version": 1,
+  "digest": "a610c352ef7578ff3b6ad4cb78603d706c194ea2398a03cc7cd4e809c4c3ef8b"
+}

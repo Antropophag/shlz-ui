@@ -1,0 +1,83 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "8e4d8388366da034e5076c2ea2bf5828be8516d017aa9e134bf7596d0b21590e",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "adapters/vue-tooltip",
+        "content": "- **WHEN** the adapter is evaluated for delivery\n- **THEN** packed types/build, SSR/hydration, real focus and hover, Escape, reactive updates, teardown/remount, accessibility, focused source-backed visual state, narrow/long-content stress, occurrence guard, plain HTML regression, and one Vue consumer composition are recorded with exact observed counts and unresolved limitations",
+        "id": "adapters/vue-tooltip::Component-specific evidence::Completion gate",
+        "name": "Completion gate",
+        "requirement": "Component-specific evidence",
+        "requirementContent": "The Vue Tooltip occurrence SHALL be independently classified and verified without changing the completion status of the framework-neutral Tooltip or another Vue adapter."
+      },
+      {
+        "capability": "adapters/vue-tooltip",
+        "content": "- **WHEN** keyboard focus opens the tooltip, the user presses Escape, and then focuses the trigger again\n- **THEN** the surface opens with one Tooltip-owned description reference, closes immediately on Escape, and can reopen without duplicated references or handlers",
+        "id": "adapters/vue-tooltip::Framework-neutral interaction ownership::Keyboard lifecycle",
+        "name": "Keyboard lifecycle",
+        "requirement": "Framework-neutral interaction ownership",
+        "requirementContent": "The adapter SHALL delegate interaction and positioning to the existing framework-neutral Tooltip controller. Focus or pointer hover SHALL open after the configured delay, leave or blur SHALL close after the configured delay when neither trigger nor surface retains pointer/focus ownership, and Escape SHALL close the currently active tooltip. The description relationship SHALL include pre-existing trigger description IDs while open and remove only the Tooltip-owned ID when closed."
+      },
+      {
+        "capability": "adapters/vue-tooltip",
+        "content": "- **WHEN** pointer hover opens the tooltip and the pointer crosses from trigger to tooltip surface\n- **THEN** the pending close is cancelled without making the surface focusable or interactive",
+        "id": "adapters/vue-tooltip::Framework-neutral interaction ownership::Pointer gap bridge",
+        "name": "Pointer gap bridge",
+        "requirement": "Framework-neutral interaction ownership",
+        "requirementContent": "The adapter SHALL delegate interaction and positioning to the existing framework-neutral Tooltip controller. Focus or pointer hover SHALL open after the configured delay, leave or blur SHALL close after the configured delay when neither trigger nor surface retains pointer/focus ownership, and Escape SHALL close the currently active tooltip. The description relationship SHALL include pre-existing trigger description IDs while open and remove only the Tooltip-owned ID when closed."
+      },
+      {
+        "capability": "adapters/vue-tooltip",
+        "content": "- **WHEN** content, placement, timing, offset, or multiline changes while mounted, including placement, offset, or content while open\n- **THEN** the current surface reflects the new values and an open surface is repositioned without emitting application events or replacing the trigger",
+        "id": "adapters/vue-tooltip::Framework-neutral interaction ownership::Reactive controller inputs",
+        "name": "Reactive controller inputs",
+        "requirement": "Framework-neutral interaction ownership",
+        "requirementContent": "The adapter SHALL delegate interaction and positioning to the existing framework-neutral Tooltip controller. Focus or pointer hover SHALL open after the configured delay, leave or blur SHALL close after the configured delay when neither trigger nor surface retains pointer/focus ownership, and Escape SHALL close the currently active tooltip. The description relationship SHALL include pre-existing trigger description IDs while open and remove only the Tooltip-owned ID when closed."
+      },
+      {
+        "capability": "adapters/vue-tooltip",
+        "content": "- **WHEN** server markup hydrates with matching props and trigger content\n- **THEN** the existing trigger and tooltip surface nodes are retained without hydration warnings and behavior attaches only in the browser",
+        "id": "adapters/vue-tooltip::SSR-safe and leak-free lifecycle::Matching hydration",
+        "name": "Matching hydration",
+        "requirement": "SSR-safe and leak-free lifecycle",
+        "requirementContent": "The adapter SHALL import and server-render without browser globals, render a stable hidden surface and linkage identifier, attach exactly one controller after hydration, and destroy it before unmount or before replacing an incompatible trigger root. Repeated mount and unmount SHALL leave no Tooltip-owned description, timers, positioning observers, active-Escape ownership, or document listeners."
+      },
+      {
+        "capability": "adapters/vue-tooltip",
+        "content": "- **WHEN** an open or pending tooltip unmounts and another tooltip subsequently handles focus or Escape\n- **THEN** the removed instance has no visible surface, description reference, pending callback, observer, or active ownership and the remaining tooltip behaves once",
+        "id": "adapters/vue-tooltip::SSR-safe and leak-free lifecycle::Unmount while active",
+        "name": "Unmount while active",
+        "requirement": "SSR-safe and leak-free lifecycle",
+        "requirementContent": "The adapter SHALL import and server-render without browser globals, render a stable hidden surface and linkage identifier, attach exactly one controller after hydration, and destroy it before unmount or before replacing an incompatible trigger root. Repeated mount and unmount SHALL leave no Tooltip-owned description, timers, positioning observers, active-Escape ownership, or document listeners."
+      },
+      {
+        "capability": "adapters/vue-tooltip",
+        "content": "- **WHEN** a caller supplies an unsupported placement, negative delay or offset, non-string content, missing trigger, or multiple trigger children\n- **THEN** the packed public interface rejects statically representable misuse and development runtime validation warns for invalid slot shape or blank content",
+        "id": "adapters/vue-tooltip::Typed trigger and description composition::Packed type checking",
+        "name": "Packed type checking",
+        "requirement": "Typed trigger and description composition",
+        "requirementContent": "`@shlz/vue` SHALL export `ShlzTooltip` with a required nonblank string `content`, an exactly-one-child default trigger slot, optional `placement` (`top`, `top-start`, `top-end`, `right`, `right-start`, `right-end`, `bottom`, `bottom-start`, `bottom-end`, `left`, `left-start`, or `left-end`), non-negative `openDelay`, `closeDelay`, and `offset`, and a boolean `multiline`. Defaults SHALL be top, 400 ms, 100 ms, 8 px, and single-line respectively. The adapter SHALL preserve the trigger's element type, content, attributes, listeners, and native semantics while rendering a sibling, non-focusable `role=\"tooltip\"` surface with one decorative arrow. The tooltip text SHALL remain application-owned and SHALL contain no interactive controls."
+      },
+      {
+        "capability": "adapters/vue-tooltip",
+        "content": "- **WHEN** the caller selects any supported placement, non-negative timing and offset, or multiline content\n- **THEN** the corresponding controller inputs and wrapping style update without replacing the trigger or creating an interactive tooltip surface",
+        "id": "adapters/vue-tooltip::Typed trigger and description composition::Render configured content",
+        "name": "Render configured content",
+        "requirement": "Typed trigger and description composition",
+        "requirementContent": "`@shlz/vue` SHALL export `ShlzTooltip` with a required nonblank string `content`, an exactly-one-child default trigger slot, optional `placement` (`top`, `top-start`, `top-end`, `right`, `right-start`, `right-end`, `bottom`, `bottom-start`, `bottom-end`, `left`, `left-start`, or `left-end`), non-negative `openDelay`, `closeDelay`, and `offset`, and a boolean `multiline`. Defaults SHALL be top, 400 ms, 100 ms, 8 px, and single-line respectively. The adapter SHALL preserve the trigger's element type, content, attributes, listeners, and native semantics while rendering a sibling, non-focusable `role=\"tooltip\"` surface with one decorative arrow. The tooltip text SHALL remain application-owned and SHALL contain no interactive controls."
+      },
+      {
+        "capability": "adapters/vue-tooltip",
+        "content": "- **WHEN** a caller renders one native or single-root SHLZ Vue trigger and nonblank content without optional props\n- **THEN** the trigger keeps its semantics and listeners, and a hidden source-styled top tooltip exists with the default timing and offset contract",
+        "id": "adapters/vue-tooltip::Typed trigger and description composition::Render supported defaults",
+        "name": "Render supported defaults",
+        "requirement": "Typed trigger and description composition",
+        "requirementContent": "`@shlz/vue` SHALL export `ShlzTooltip` with a required nonblank string `content`, an exactly-one-child default trigger slot, optional `placement` (`top`, `top-start`, `top-end`, `right`, `right-start`, `right-end`, `bottom`, `bottom-start`, `bottom-end`, `left`, `left-start`, or `left-end`), non-negative `openDelay`, `closeDelay`, and `offset`, and a boolean `multiline`. Defaults SHALL be top, 400 ms, 100 ms, 8 px, and single-line respectively. The adapter SHALL preserve the trigger's element type, content, attributes, listeners, and native semantics while rendering a sibling, non-focusable `role=\"tooltip\"` surface with one decorative arrow. The tooltip text SHALL remain application-owned and SHALL contain no interactive controls."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "38054783da38d26293bb109fb0233d668734f4db9eda9acdd1c0be1d46057e5e"
+}

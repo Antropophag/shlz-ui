@@ -47,6 +47,12 @@ export {
   type SegmentSize,
   type SegmentHandle,
 } from "./segment.js";
+export {
+  ShlzTooltip,
+  defineTooltipProps,
+  type TooltipPlacement,
+  type TooltipProps,
+} from "./tooltip.js";
 export { ShlzInput, type InputProps, type InputHandle } from "./input.js";
 export {
   ShlzTextarea,

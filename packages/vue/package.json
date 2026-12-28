@@ -15,6 +15,7 @@
     }
   },
   "dependencies": {
+    "@shlz/behaviors": "0.1.0",
     "@shlz/icons": "0.1.0"
   },
   "peerDependencies": {
