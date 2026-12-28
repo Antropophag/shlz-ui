@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "feature/vue-popover",
+    "commit": "def55a4f0a06f0e8285ae4e37e6c6b78ddadac03",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "feature/vue-popover",
+      "headRefOid": "def55a4f0a06f0e8285ae4e37e6c6b78ddadac03",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/134"
+    },
+    "repository": {
+      "checkoutDigest": "2320360c41088a99519f0b7e31fd34f3f56278a0369c972057c533ab6d852cc9",
+      "digest": "bc925a67295804785f2dcf0f134831502ec6cec026fcc6c77f5ff888d6914fa5",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/feature/vue-popover"
+  },
+  "requirementsDigest": "bd785138e8963f797f1f0409d4d6e5042d219e12defa24a5c9f64b6faa29f1cf",
+  "routeDigest": "64a454ac9eadfa716d6eb75119e605586c1bd6634d23c3196b94ff395dcef6f8",
+  "version": 1,
+  "digest": "24e904d7484f672099363b8902a7c2c6df08586a9fd1cf8c9242c641e719ff00"
+}

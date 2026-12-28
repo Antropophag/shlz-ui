@@ -20,7 +20,13 @@ export class PopoverController {
   #cleanupPositioning?: () => void;
   #destroyed = false;
 
-  constructor(trigger: HTMLButtonElement) {
+  readonly #onExpandedChange?: (expanded: boolean) => void;
+
+  constructor(
+    trigger: HTMLButtonElement,
+    options: { onExpandedChange?: (expanded: boolean) => void } = {},
+  ) {
+    this.#onExpandedChange = options.onExpandedChange;
     const popoverId = trigger.dataset.shlzPopoverTrigger;
     const popover = popoverId
       ? trigger.ownerDocument.getElementById(popoverId)
@@ -59,15 +65,17 @@ export class PopoverController {
       this.popover,
       () => void this.updatePosition(),
     );
+    this.#onExpandedChange?.(true);
   }
 
   close({ restoreFocus = false } = {}): void {
-    if (!this.expanded) return;
+    if (this.#destroyed || !this.expanded) return;
     this.#cleanupPositioning?.();
     this.#cleanupPositioning = undefined;
     this.trigger.setAttribute("aria-expanded", "false");
     this.popover.hidden = true;
     setActiveFloating(this.trigger.ownerDocument, this, false);
+    this.#onExpandedChange?.(false);
     if (restoreFocus) this.trigger.focus();
   }
 

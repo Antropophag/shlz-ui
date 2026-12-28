@@ -33,6 +33,7 @@ const {
   ShlzLink,
   ShlzTag,
   ShlzRadio,
+  ShlzPopover,
   ShlzSegment,
   ShlzStatus,
   ShlzSwitch,
@@ -462,6 +463,54 @@ const checkLink = async (mode) => {
     assert.doesNotMatch(html, /href=|target=|tabindex=/);
   }
 };
+const popoverPlacements = new Set([
+  "top",
+  "top-start",
+  "top-end",
+  "right",
+  "right-start",
+  "right-end",
+  "bottom",
+  "bottom-start",
+  "bottom-end",
+  "left",
+  "left-start",
+  "left-end",
+]);
+const checkPopover = async (placement) => {
+  assert.ok(ShlzPopover && popoverPlacements.has(placement));
+  const panelId = `oracle-popover-${placement}`;
+  const html = await renderToString(
+    createSSRApp({
+      render: () =>
+        h(
+          ShlzPopover,
+          {
+            modelValue: true,
+            panelId,
+            placement,
+            offset: 8,
+            role: "region",
+            "aria-label": `${placement} actions`,
+          },
+          {
+            trigger: ({ expanded }) => `Expanded: ${expanded}`,
+            default: ({ close }) =>
+              h("button", { type: "button", onClick: close }, "Close"),
+          },
+        ),
+    }),
+  );
+  assert.match(html, /^<!--\[--><button\b/);
+  assert.match(html, new RegExp(`aria-controls="${panelId}"`));
+  assert.match(html, /aria-expanded="true"/);
+  assert.match(html, new RegExp(`id="${panelId}"`));
+  assert.match(html, new RegExp(`data-shlz-popover-placement="${placement}"`));
+  assert.match(html, /data-shlz-popover-offset="8"/);
+  assert.match(html, /data-shlz-popover(?:=""|(?=[\s>]))/);
+  assert.match(html, /shlz-popover__arrow/);
+  assert.doesNotMatch(html, /\shidden(?:[\s=>])/);
+};
 const switchCases = {
   size: ["medium", "small"],
   modelValue: ["true", "false"],
@@ -832,6 +881,7 @@ else if (set === "vue-avatar.variant") await checkAvatar(member);
 else if (set?.startsWith("vue-tag."))
   await checkTag(set.slice("vue-tag.".length), member);
 else if (set === "vue-link.mode") await checkLink(member);
+else if (set === "vue-popover.placement") await checkPopover(member);
 else if (set?.startsWith("vue-switch."))
   await checkSwitch(set.slice("vue-switch.".length), member);
 else if (set?.startsWith("vue-radio."))
@@ -873,6 +923,7 @@ else {
     for (const value of values) await checkTag(key, value);
   }
   for (const mode of Object.keys(linkModes)) await checkLink(mode);
+  for (const placement of popoverPlacements) await checkPopover(placement);
   for (const [key, values] of Object.entries(switchCases)) {
     for (const value of values) await checkSwitch(key, value);
   }

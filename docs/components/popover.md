@@ -90,6 +90,8 @@ controllers[0].destroy();
 public behavior contract. A descendant marked `data-shlz-popover-close` closes
 the surface and restores trigger focus.
 
+Direct callers can use `new PopoverController(trigger, { onExpandedChange })` to observe changes. The callback receives the new boolean after the DOM and active surface state change, including when destroying an open controller. Initialization, disabled activation and repeated requests for the current state emit nothing. The one-argument constructor remains valid.
+
 Enhancement is idempotent per trigger. Direct construction replaces prior
 trigger ownership. If consumers programmatically leave multiple Popovers open,
 only the most recently opened surface owns Escape; another Escape can then

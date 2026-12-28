@@ -1,6 +1,6 @@
 # Vue adapter
 
-`@shlz/vue` is an optional, private, packable workspace. It exports `ShlzAvatar`, `ShlzBadge`, `ShlzButton`, `ShlzCheckbox`, `ShlzEmptyState`, `ShlzFileRow`, `ShlzIcon`, `ShlzInput`, `ShlzLink`, `ShlzPagination`, `ShlzRadio`, `ShlzSegment`, `ShlzStatus`, `ShlzSwitch`, `ShlzTabs`, `ShlzTag`, `ShlzTextarea` and `ShlzTooltip`; the remaining unimplemented adapters are tracked in [issue #92](https://github.com/Antropophag/shlz-ui/issues/92). It is not published to a registry. It supports Vue >=3.5.0 <3.6.0, verified with 3.5.42. No Nuxt module, auto-import integration or independent Nuxt verification is included.
+`@shlz/vue` is an optional, private, packable workspace. It exports `ShlzAvatar`, `ShlzBadge`, `ShlzButton`, `ShlzCheckbox`, `ShlzEmptyState`, `ShlzFileRow`, `ShlzIcon`, `ShlzInput`, `ShlzLink`, `ShlzPagination`, `ShlzPopover`, `ShlzRadio`, `ShlzSegment`, `ShlzStatus`, `ShlzSwitch`, `ShlzTabs`, `ShlzTag`, `ShlzTextarea` and `ShlzTooltip`; the remaining unimplemented adapters are tracked in [issue #92](https://github.com/Antropophag/shlz-ui/issues/92). It is not published to a registry. It supports Vue >=3.5.0 <3.6.0, verified with 3.5.42. No Nuxt module, auto-import integration or independent Nuxt verification is included.
 
 ## Consumer setup
 
@@ -359,6 +359,38 @@ Each ordered action requires a unique nonblank `id`, accessible `label` and icon
 
 A nonblank `error` selects the existing 73px error composition and describes the current filename element. Blank errors remove the message and association. The complete filename remains in the document and in `title` while CSS may ellipsize it. `FileRowHandle.element` exposes the current root and `FileRowHandle.primary` the current anchor or span. Matching SSR props preserve the server nodes during hydration. See [File Row](file-row.md) for the framework-neutral source-backed composition.
 
+## ShlzPopover
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { ShlzPopover } from "@shlz/vue";
+const open = ref(false);
+</script>
+
+<template>
+  <ShlzPopover v-model="open" placement="bottom-start" aria-label="Actions">
+    <template #trigger="{ expanded }">
+      {{ expanded ? "Close actions" : "Open actions" }}
+    </template>
+    <template #default="{ close }">
+      <header class="shlz-popover__header">Actions</header>
+      <div class="shlz-popover__body shlz-popover__body--fluid">
+        <button type="button" @click="close">Done</button>
+      </div>
+    </template>
+  </ShlzPopover>
+</template>
+```
+
+`ShlzPopover` requires a controlled boolean `v-model`. The parent owns durable open state; trigger activation, Escape, outside pointer dismissal, a descendant `data-shlz-popover-close` control and the slot `close` command request one model update. Parent prop reconciliation is silent. Escape and explicit close restore trigger focus; outside dismissal does not. Opening leaves focus on the native trigger.
+
+The adapter renders one native `button type="button"` followed by one non-modal panel. `triggerAttrs` targets the button but cannot replace its type, disabled state, association, expanded state or controller marker. Fallthrough attributes target the panel, so the consumer owns its optional role and accessible name. The adapter does not add dialog semantics, move or trap focus, teleport the panel or provide Tooltip behavior.
+
+Placements are `top`, `top-start`, `top-end`, `right`, `right-start`, `right-end`, `bottom`, `bottom-start`, `bottom-end`, `left`, `left-start` and `left-end`; the default is `bottom`. Offset defaults to 8 and must be finite and non-negative. The arrow is enabled by default. `PopoverHandle` exposes only the current native `trigger` and `panel` elements. Use an explicit `panelId` when the application needs one; otherwise the adapter generates a hydration-stable association.
+
+Load the shared Popover styles and keep server/client props and slot structure equal during hydration. Initially open SSR markup is visible but receives browser-owned positioning only after mount. The application owns focus entry, nested coordination and persistence. See [Popover](popover.md) for the framework-neutral behavior and appearance contract.
+
 ## ShlzIcon
 
 ```vue
@@ -396,8 +428,8 @@ The adapter renders one non-interactive `.shlz-status` span and forwards only `i
 
 ## SSR and evidence
 
-Import and render with `createSSRApp` and `vue/server-renderer`; load CSS in the application browser entry. Use matching server/client props and slot content for hydration. Button and Icon render without browser globals and generate no IDs. Tooltip also renders without browser globals and uses Vue's stable ID facility to retain its trigger/surface relationship through matching hydration.
+Import and render with `createSSRApp` and `vue/server-renderer`; load CSS in the application browser entry. Use matching server/client props and slot content for hydration. Button and Icon render without browser globals and generate no IDs. Tooltip also renders without browser globals and uses Vue's stable ID facility to retain its trigger/surface relationship through matching hydration. Popover also renders without browser globals and preserves explicit IDs or generates stable associated IDs.
 
 The small consumer in `apps/vue-consumer/` is an executable form/lifecycle example. Run `npm run generate && npm run build:packages && node apps/vue-consumer/server.mjs`, then visit localhost port 4175. This is a local development/test server, not deployment infrastructure.
 
-`npm run test:vue` verifies packed consumption, TypeScript, independent server renders, hydration DOM identity, native events/forms, reactive state, mount/unmount, source paints, sizes and narrow content. Vue occurrences have separate manifests `docs/component-audits/vue-avatar.json`, `docs/component-audits/vue-badge.json`, `docs/component-audits/vue-button.json`, `docs/component-audits/vue-checkbox.json`, `docs/component-audits/vue-empty-state.json`, `docs/component-audits/vue-file-row.json`, `docs/component-audits/vue-icon.json`, `docs/component-audits/vue-input.json`, `docs/component-audits/vue-link.json`, `docs/component-audits/vue-pagination.json`, `docs/component-audits/vue-radio.json`, `docs/component-audits/vue-segment.json`, `docs/component-audits/vue-status.json`, `docs/component-audits/vue-switch.json`, `docs/component-audits/vue-tabs.json`, `docs/component-audits/vue-tag.json`, `docs/component-audits/vue-textarea.json` and `docs/component-audits/vue-tooltip.json` so existing Showcase census expectations remain scoped to their own surfaces. Parent component manifests link applicable evidence; no manifest certifies another component.
+`npm run test:vue` verifies packed consumption, TypeScript, independent server renders, hydration DOM identity, native events/forms, reactive state, mount/unmount, source paints, sizes and narrow content. Vue occurrences have separate manifests `docs/component-audits/vue-avatar.json`, `docs/component-audits/vue-badge.json`, `docs/component-audits/vue-button.json`, `docs/component-audits/vue-checkbox.json`, `docs/component-audits/vue-empty-state.json`, `docs/component-audits/vue-file-row.json`, `docs/component-audits/vue-icon.json`, `docs/component-audits/vue-input.json`, `docs/component-audits/vue-link.json`, `docs/component-audits/vue-pagination.json`, `docs/component-audits/vue-popover.json`, `docs/component-audits/vue-radio.json`, `docs/component-audits/vue-segment.json`, `docs/component-audits/vue-status.json`, `docs/component-audits/vue-switch.json`, `docs/component-audits/vue-tabs.json`, `docs/component-audits/vue-tag.json`, `docs/component-audits/vue-textarea.json` and `docs/component-audits/vue-tooltip.json` so existing Showcase census expectations remain scoped to their own surfaces. Parent component manifests link applicable evidence; no manifest certifies another component.

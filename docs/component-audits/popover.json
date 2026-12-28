@@ -5,6 +5,7 @@
     "docs/components/popover.md",
     "docs/adr/0006-floating-positioning-engine.md"
   ],
+  "adapterEvidence": ["docs/component-audits/vue-popover.json"],
   "implementation": ["packages/styles/components/popover.css"],
   "behavior": "packages/behaviors/src/popover.ts",
   "docs": "docs/components/popover.md",

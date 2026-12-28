@@ -83,6 +83,14 @@ export {
   type PaginationPageValue,
   type PaginationProps,
 } from "./pagination.js";
+export {
+  ShlzPopover,
+  type PopoverHandle,
+  type PopoverPlacement,
+  type PopoverProps,
+  type PopoverSlots,
+  type PopoverTriggerAttrs,
+} from "./popover.js";
 
 export const ShlzIcon = defineComponent({
   name: "ShlzIcon",

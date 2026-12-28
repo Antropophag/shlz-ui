@@ -12,6 +12,7 @@ import { ReportingPeriod } from "./segment.js";
 import { TabsConsumer } from "./tabs.js";
 import { PaginationConsumer } from "./pagination.js";
 import { TooltipConsumer } from "./tooltip.js";
+import { PopoverExperience } from "./popover.js";
 import {
   ShlzButton,
   ShlzCheckbox,
@@ -22,7 +23,7 @@ import {
 
 const spriteUrl = "/packages/icons/dist/sprite.svg";
 
-export function createConsumer(iconSizeProbe = false) {
+export function createConsumer(iconSizeProbe = false, openPopover = false) {
   return createSSRApp(
     defineComponent({
       setup(_, { expose }) {
@@ -64,6 +65,7 @@ export function createConsumer(iconSizeProbe = false) {
         const reportingPeriod = ref(null);
         const paginationConsumer = ref(null);
         const tooltipConsumer = ref(null);
+        const popoverExperience = ref(null);
         expose({
           identities,
           badges,
@@ -78,6 +80,7 @@ export function createConsumer(iconSizeProbe = false) {
           reportingPeriod,
           paginationConsumer,
           tooltipConsumer,
+          popoverExperience,
           setDraft: (value) => {
             draft.value = value;
           },
@@ -449,6 +452,10 @@ export function createConsumer(iconSizeProbe = false) {
               h(ReportingPeriod, { ref: reportingPeriod }),
               h(PaginationConsumer, { ref: paginationConsumer }),
               h(TooltipConsumer, { ref: tooltipConsumer }),
+              h(PopoverExperience, {
+                ref: popoverExperience,
+                initiallyOpen: openPopover,
+              }),
               h(NotificationSettings, { ref: notifications }),
               h(EmptyStateExamples, { ref: emptyState }),
             ],

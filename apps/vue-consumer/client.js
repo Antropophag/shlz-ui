@@ -58,8 +58,17 @@ window.serverTooltipTriggers = [
     ".shlz-tooltip[data-component-audit-id^='vue-tooltip-']",
   ),
 ].map((surface) => ({ surface, trigger: surface.previousElementSibling }));
+window.serverPopovers = [...document.querySelectorAll("[data-shlz-popover]")];
+const { searchParams } = new globalThis.URL(window.location.href);
+window.serverPopoverState = window.serverPopovers.map((panel) => ({
+  panel,
+  trigger: panel.previousElementSibling,
+  id: panel.id,
+  hidden: panel.hidden,
+}));
 const app = createConsumer(
-  new globalThis.URL(window.location.href).searchParams.has("iconSizeProbe"),
+  searchParams.has("iconSizeProbe"),
+  searchParams.has("openPopover"),
 );
 const consumer = app.mount("#app");
 window.setButtonPresentation = consumer.setPresentation;
@@ -93,6 +102,7 @@ window.fileRows = consumer.fileRows;
 window.reportingPeriod = consumer.reportingPeriod;
 window.paginationConsumer = consumer.paginationConsumer;
 window.tooltipConsumer = consumer.tooltipConsumer;
+window.popoverExperience = consumer.popoverExperience;
 window.notificationSettings = consumer.notifications;
 window.emptyState = consumer.emptyState;
 window.consumerHydrated = true;

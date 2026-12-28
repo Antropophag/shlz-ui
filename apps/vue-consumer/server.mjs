@@ -15,11 +15,14 @@ const vite = await createViteServer({
 const server = createHttpServer((request, response) => {
   vite.middlewares(request, response, async () => {
     try {
+      const { searchParams } = new globalThis.URL(
+        request.url,
+        "http://127.0.0.1",
+      );
       const markup = await renderToString(
         createConsumer(
-          new globalThis.URL(request.url, "http://127.0.0.1").searchParams.has(
-            "iconSizeProbe",
-          ),
+          searchParams.has("iconSizeProbe"),
+          searchParams.has("openPopover"),
         ),
       );
       const html = await vite.transformIndexHtml(
