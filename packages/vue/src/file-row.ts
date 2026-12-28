@@ -3,6 +3,8 @@ import {
   h,
   ref,
   useId,
+  type AriaAttributes,
+  type HTMLAttributes,
   type PropType,
   type VNodeProps,
 } from "vue";
@@ -20,7 +22,11 @@ export interface FileRowAction {
   disabled?: boolean;
 }
 
-export interface FileRowProps {
+export interface FileRowProps
+  extends
+    Pick<HTMLAttributes, "id" | "class" | "style">,
+    Omit<AriaAttributes, "aria-invalid"> {
+  [attribute: `data-${string}`]: string | number | boolean | undefined;
   name: string;
   href?: string | null;
   meta?: string;

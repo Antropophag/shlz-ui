@@ -72,7 +72,9 @@ const typedMultiline: TextareaProps = multiline; h(ShlzTextarea, typedMultiline)
 const focusTextarea = (handle: TextareaHandle) => handle.element?.focus(); void focusTextarea;
 const fileVisual: FileRowVisual = {kind:'icon',name:'file-pdf',spriteUrl:'/icons.svg'};
 const fileActions: readonly FileRowAction[] = [{id:'remove',label:'Remove report.pdf',icon:{name:'trash',spriteUrl:'/icons.svg'}}];
-const fileRow: FileRowProps = {name:'report.pdf',href:'/report.pdf',meta:'PDF · 2.4 MB',visual:fileVisual,actions:fileActions,download:true};
+const fileRow: FileRowProps = {name:'report.pdf',href:'/report.pdf',meta:'PDF · 2.4 MB',visual:fileVisual,actions:fileActions,download:true,id:'attachment',class:'report',style:{maxWidth:'30rem'},'data-component-audit-id':'report-file','aria-describedby':'report-help'};
+// @ts-expect-error error owns the invalid state
+const invalidFileState: FileRowProps = {name:'report.pdf','aria-invalid':true}; void invalidFileState;
 h(ShlzFileRow,{...fileRow,onAction:(id:string,event:MouseEvent)=>[id,event.type]});
 declare const fileRowHandle: FileRowHandle;
 fileRowHandle.element?.focus(); fileRowHandle.primary?.focus();
