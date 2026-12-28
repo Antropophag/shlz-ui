@@ -1,3 +1,4 @@
+import { SaveFeedback } from "./save-feedback.js";
 import { createSSRApp, defineComponent, h, ref } from "vue";
 import { ProfileIdentities } from "./identities.js";
 import { BadgeExamples } from "./badge.js";
@@ -489,6 +490,7 @@ export function createConsumer(
               h(SelectConsumer, { ref: selectConsumer }),
               h(NotificationSettings, { ref: notifications }),
               h(EmptyStateExamples, { ref: emptyState }),
+              h(SaveFeedback, { spriteUrl }),
             ],
           );
       },

@@ -305,6 +305,13 @@ h(ShlzIcon, search);
 const unknownIcon: IconProps = { name: 'not-an-shlz-icon', spriteUrl: '/icons.svg' }; void unknownIcon;
 // @ts-expect-error the application supplies the sprite URL
 const missingSprite: IconProps = { name: 'search' }; void missingSprite;
+import { ShlzNotification, type NotificationProps } from '@shlz/vue';
+const feedback:NotificationProps={title:'Saved',spriteUrl:'/sprite.svg',onClose:event=>event.preventDefault()};
+h(ShlzNotification,feedback);
+// @ts-expect-error announcement policy is closed
+const invalidFeedback:NotificationProps={...feedback,announcement:'polite'};void invalidFeedback;
+// @ts-expect-error visible title required
+h(ShlzNotification,{spriteUrl:'/sprite.svg'});
 type PublicStatus = InstanceType<typeof ShlzStatus>['$props'];
 const statusPaint: StatusPaint = 'bright-green';
 const status: PublicStatus = { text: 'Выполнено', paint: statusPaint };
@@ -440,6 +447,8 @@ void [ownedType, ownedExpanded, ownedControls, ownedMarker];
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
 import { ShlzButton, ShlzCheckbox, ShlzDrawer, ShlzDropdownMenu, ShlzEmptyState, ShlzIcon, ShlzInput, ShlzModal, ShlzPagination, ShlzPopover, ShlzStatus, ShlzTextarea, ShlzFileRow, ShlzTable, ShlzTabs } from '@shlz/vue';
+import {ShlzNotification} from '@shlz/vue';
+assert.match(await renderToString(h(ShlzNotification,{title:'Saved',spriteUrl:'/sprite.svg'})),/role="status"/);
 const fields = () => renderToString(createSSRApp({render: () => ['first','second'].map(id => h(ShlzInput, {id,label:id,modelValue:'a&b',error:'Check', 'aria-describedby':'hint'}))}));
 const textareas = () => renderToString(createSSRApp({render: () => ['first','second'].map(id => h(ShlzTextarea, {id,label:id,modelValue:'a&b\nsecond',error:'Check', 'aria-describedby':'hint', maxlength:500}))}));
 const tabItems = [{id:'punctuation:/%',label:'Summary & status'},{id:'кириллица',label:'Доставка'},{id:'disabled',label:'Archive',disabled:true}];

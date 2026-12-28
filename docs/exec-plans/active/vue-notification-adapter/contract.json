@@ -1,0 +1,27 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "bb4b04674c44ce342e4a06ee9f7d72c2d6668a3ecdbe2fd4575968a50eec1c7a",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "adapters/vue-notification",
+        "content": "- **WHEN** an enabled action or close control is activated by keyboard or pointer\n- **THEN** exactly one corresponding action or close event carries the native event, disabled actions remain inert, and the consumer owns removal, focus return and lifetime without a global service",
+        "id": "adapters/vue-notification::Announcement and commands::Consumer handles activation",
+        "name": "Consumer handles activation",
+        "requirement": "Announcement and commands",
+        "requirementContent": "The component SHALL use status by default or explicit alert on content only independently of paint, forward only id/class/style/data attributes to the root and render named native non-submit controls only for nonblank labels."
+      },
+      {
+        "capability": "adapters/vue-notification",
+        "content": "- **WHEN** matching inputs render on server and hydrate\n- **THEN** roots persist without warnings and reactive changes update visible feedback, preserving long content at narrow widths",
+        "id": "adapters/vue-notification::Local notification::Reactive feedback",
+        "name": "Reactive feedback",
+        "requirement": "Local notification",
+        "requirementContent": "The optional Vue entry SHALL export ShlzNotification with required title, optional message, default/danger/light paint, optional decorative checkmark and optional actionLabel, actionDisabled and closeLabel. The component SHALL render escaped text using existing Notification classes without core changes."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "d36baeb86156f441abae14bc79a41f6a982f7bf7fae40fc9f6ebd134d6ea3eca"
+}

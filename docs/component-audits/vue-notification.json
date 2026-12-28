@@ -1,0 +1,105 @@
+{
+  "component": "vue-notification",
+  "authoritativeSource": "shlz-design-source/raw/svg/Notification.svg",
+  "referenceSources": [
+    "docs/components/notification-source.md",
+    "docs/components/notification.md"
+  ],
+  "implementation": [
+    "packages/vue/src/notification.ts",
+    "packages/styles/components/notification.css"
+  ],
+  "docs": "docs/components/vue.md",
+  "behavior": null,
+  "rootSelector": ".shlz-notification",
+  "legacySelectors": [],
+  "diagnosticBoundaries": ["[inert]"],
+  "diagnosticOccurrenceCount": 0,
+  "occurrences": [
+    {
+      "id": "vue-notification-save",
+      "kind": "live-consumer"
+    },
+    {
+      "id": "vue-notification-stress",
+      "kind": "content-stress-fixture"
+    }
+  ],
+  "supportedSizes": ["384x58-source-minimum", "container-bounded"],
+  "supportedStates": [
+    "default",
+    "danger",
+    "light",
+    "action",
+    "close",
+    "focus-visible",
+    "disabled"
+  ],
+  "contentStress": [
+    "Unbroken Cyrillic message and action at 320px with 150% font scale"
+  ],
+  "sourceClaims": [
+    {
+      "classification": "source-fact",
+      "claim": "384×58 surfaces with 29px pill radius",
+      "evidence": "shlz-design-source/raw/svg/Notification.svg"
+    },
+    {
+      "classification": "repository-decision",
+      "claim": "status or alert applies to content only, independently of paint",
+      "evidence": "docs/components/vue.md"
+    }
+  ],
+  "browserTests": ["tools/playwright-vue/notification.spec.js"],
+  "visualSnapshots": [],
+  "evidence": {
+    "source-integrity": "pass: Read original Notification.svg and retained the source and CSS unchanged",
+    "structural-contract": "pass: SSR oracle checks escaping, filtered attributes, independent announcement and named native controls",
+    "runtime-browser": "pass: Two server roots survive hydration; pointer and keyboard activation update feedback",
+    "accessibility": "pass: Content-only status/alert, hidden icons, named controls, disabled action, Tab and visible focus",
+    "focused-visual": "pass: Measured 384×58 error and success surfaces with 29px radius and rendered sprite geometry",
+    "consumer-integration": "pass: Profile retry updates state once; dismissal returns focus to the heading",
+    "responsive-content-stress": "pass: 320px viewport, unbroken Cyrillic message and action, 14px and 21px text without horizontal clipping"
+  },
+  "interactionEvidence": {
+    "types": {
+      "staticVisual": [
+        "pass: 1440px and 320px widths, error, success and light stress surfaces"
+      ],
+      "realInteractionVisual": [
+        "pass: pointer down on retry retains muted background; keyboard focus shows a 2px outline"
+      ],
+      "runtimeBehavior": [
+        "pass: Enter, Space, pointer activation and application-owned focus return"
+      ]
+    },
+    "materialStates": [
+      "default",
+      "danger",
+      "light",
+      "action",
+      "close",
+      "focus-visible",
+      "disabled",
+      "hover",
+      "active",
+      "long-content",
+      "narrow-layout",
+      "text-scale"
+    ],
+    "browserTest": "tools/playwright-vue/notification.spec.js",
+    "manualStateWalk": "pass: independent Chromium walk at 1440/320px measured error and success 384×58/272×58, danger rgb(204,31,31) to dark rgb(11,22,35), light stress 384×142/272×196. Pointer down matched :active with rgb(238,240,244); release retried once, Space dismissed and focused the profile heading."
+  },
+  "findings": [],
+  "acceptedDeviations": [],
+  "knownLimitations": [
+    "Consumer owns lifetime and focus return. Browser semantics do not guarantee speech."
+  ],
+  "observedCounts": {
+    "classifiedRoots": 2,
+    "liveConsumers": 1,
+    "fixtures": 1,
+    "unclassified": 0,
+    "inertDiagnostics": 0
+  }
+}
