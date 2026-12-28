@@ -30,6 +30,12 @@ export {
   type TabsVariant,
 } from "./tabs.js";
 export {
+  ShlzDrawer,
+  type DrawerHandle,
+  type DrawerProps,
+  type DrawerSlots,
+} from "./drawer.js";
+export {
   ShlzModal,
   type ModalHandle,
   type ModalProps,

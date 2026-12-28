@@ -63,6 +63,9 @@ window.serverTooltipTriggers = [
     ".shlz-tooltip[data-component-audit-id^='vue-tooltip-']",
   ),
 ].map((surface) => ({ surface, trigger: surface.previousElementSibling }));
+window.serverDrawers = [
+  ...document.querySelectorAll("dialog[data-shlz-drawer]"),
+].map((node) => ({ node, id: node.id, open: node.open }));
 window.serverModals = [
   ...document.querySelectorAll("dialog[data-shlz-modal]"),
 ].map((node) => ({ node, id: node.id, open: node.open }));
@@ -93,6 +96,7 @@ const app = createConsumer(
   searchParams.has("iconSizeProbe"),
   searchParams.has("openPopover"),
   searchParams.has("openModal"),
+  searchParams.has("openDrawer"),
 );
 const consumer = app.mount("#app");
 window.setButtonPresentation = consumer.setPresentation;
@@ -128,6 +132,7 @@ window.paginationConsumer = consumer.paginationConsumer;
 window.tableConsumer = consumer.tableConsumer;
 window.tooltipConsumer = consumer.tooltipConsumer;
 window.modalExperience = consumer.modalExperience;
+window.drawerExperience = consumer.drawerExperience;
 window.dropdownMenu = consumer.dropdownMenu;
 window.selectConsumer = consumer.selectConsumer;
 window.popoverExperience = consumer.popoverExperience;
