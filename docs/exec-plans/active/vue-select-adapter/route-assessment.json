@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "intent": "GitHub #92 V25: Vue Select adapter over the framework-agnostic Select controller and merged V24 contract",
+  "route": "open-spec",
+  "openSpecChange": "vue-select-adapter",
+  "requiredDecisions": [
+    { "id": "scope", "owner": "user", "blocking": true },
+    { "id": "source", "owner": "repo", "blocking": true },
+    { "id": "core-contract", "owner": "repo", "blocking": true },
+    { "id": "select-api", "owner": "agent", "blocking": true },
+    { "id": "ssr-lifecycle", "owner": "agent", "blocking": true }
+  ],
+  "materialSignals": {
+    "newCapability": true,
+    "publishingOrRelease": false,
+    "externalEffects": false,
+    "publicUrlOrDomain": false,
+    "deploymentSemantics": false,
+    "permissionsOrSecurity": false,
+    "destructiveOrIrreversible": false,
+    "externalAutomation": false,
+    "publicContract": true,
+    "materialAmbiguity": false
+  },
+  "wave": {
+    "number": 25,
+    "expectedProductionDelta": {
+      "kind": "public-interface",
+      "description": "Export ShlzSelect with controlled single-selection, native form events, reactive options, keyboard interaction, consumer evidence and SSR-safe controller lifecycle."
+    },
+    "evidenceRisk": { "testFirst": true, "independentReview": true }
+  }
+}
