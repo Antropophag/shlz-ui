@@ -33,10 +33,41 @@ test("public Vue exports render in isolated server requests", async () => {
   expect(await render(true)).toBe(open);
 });
 
+function readClosedOverlays(page) {
+  return page.evaluate(() => {
+    const closed = (root, trigger, panel) =>
+      [...document.querySelectorAll(root)].map(
+        (node) =>
+          node.querySelector(trigger).getAttribute("aria-expanded") ===
+            "false" && node.querySelector(panel).hidden,
+      );
+    return {
+      select: closed(
+        "[data-shlz-select]",
+        '[role="combobox"]',
+        '[role="listbox"]',
+      ),
+      dropdown: closed("[data-shlz-dropdown]", "button", '[role="menu"]'),
+      tooltip: [...document.querySelectorAll('[role="tooltip"]')].map(
+        (surface) => surface.hidden,
+      ),
+    };
+  });
+}
+
+function expectClosedOverlays(states) {
+  for (const [component, instances] of Object.entries(states)) {
+    expect(instances.length, component).toBeGreaterThan(0);
+    expect(instances, component).toEqual(instances.map(() => true));
+  }
+}
+
 test("matching hydration retains server elements and IDs", async ({ page }) => {
   const errors = collectHydrationErrors(page);
+  let serverOverlays;
   await page.route("**/apps/vue-consumer/client.js", async (route) => {
     await page.waitForFunction(() => document.readyState !== "loading");
+    serverOverlays = await readClosedOverlays(page);
     await page.evaluate(() => {
       window.serverElements = [...document.querySelectorAll("#app *")].map(
         (node) => ({ node, id: node.id }),
@@ -46,6 +77,8 @@ test("matching hydration retains server elements and IDs", async ({ page }) => {
   });
   await page.goto("/");
   await page.waitForFunction(() => window.consumerHydrated);
+  expectClosedOverlays(serverOverlays);
+  expectClosedOverlays(await readClosedOverlays(page));
   const changes = await page.evaluate(() => {
     if (!window.serverElements.length) throw new Error("Empty SSR consumer");
     return window.serverElements
