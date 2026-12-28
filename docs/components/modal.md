@@ -29,6 +29,8 @@ decisions because a static SVG cannot establish interaction.
 | UNKNOWN  | Responsive width, minimum/maximum height and long-content scrolling                                                               | Only fixed specimens are shown                                                                  |
 | UNKNOWN  | Semantic meaning and names of the four compact visual variants                                                                    | Text is outlined and no variant metadata is embedded                                            |
 
+The optional [Vue structured Modal adapter](vue.md#shlzmodal) owns its own controller. Do not enhance Vue-owned dialogs a second time.
+
 ## HTML contract
 
 ```html

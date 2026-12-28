@@ -2,10 +2,7 @@
   "kind": "route",
   "payload": {
     "intent": "GitHub #92 V26: controlled Vue Modal adapter over the framework-agnostic Modal controller",
-    "material": [
-      "newCapability",
-      "publicContract"
-    ],
+    "material": ["newCapability", "publicContract"],
     "materialSignals": {
       "deploymentSemantics": false,
       "destructiveOrIrreversible": false,

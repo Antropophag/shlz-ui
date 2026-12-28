@@ -33,6 +33,7 @@ const {
   ShlzLink,
   ShlzTag,
   ShlzRadio,
+  ShlzModal,
   ShlzPopover,
   ShlzSegment,
   ShlzStatus,
@@ -463,6 +464,49 @@ const checkLink = async (mode) => {
     assert.doesNotMatch(html, /href=|target=|tabindex=/);
   }
 };
+const checkModal = async (axis, member) => {
+  assert.ok(ShlzModal, "Missing ShlzModal export");
+  assert.ok(["modelValue", "backdropClose", "closeLabel"].includes(axis));
+  assert.ok(["true", "false"].includes(member));
+  const enabled = member === "true";
+  const props = {
+    title: "Review & confirm",
+    modelValue: axis === "modelValue" && enabled,
+    backdropClose: axis === "backdropClose" && enabled,
+    closeLabel: axis === "closeLabel" && enabled ? "Dismiss" : undefined,
+    class: "consumer",
+    id: "review",
+    open: true,
+    role: "none",
+    "aria-labelledby": "other",
+    "data-shlz-modal-backdrop-close": "",
+  };
+  const html = await renderToString(
+    createSSRApp({
+      render: () =>
+        h(ShlzModal, props, {
+          default: ({ close }) => typeof close,
+          footer: () => "Actions",
+        }),
+    }),
+  );
+  assert.match(html, /^<dialog /);
+  assert.doesNotMatch(html, / (?:open|role)(?:=| |>)|other/);
+  assert.match(html, /aria-labelledby="review-title"/);
+  assert.match(html, /id="review-title"[^>]*>Review &amp; confirm/);
+  assert.match(html, /shlz-modal__surface/);
+  assert.match(html, /shlz-modal__body">function/);
+  assert.match(html, /shlz-modal__footer">Actions/);
+  assert.match(html, /consumer/);
+  assert.equal(
+    html.includes("data-shlz-modal-backdrop-close"),
+    props.backdropClose,
+  );
+  assert.equal(
+    html.includes('aria-label="Dismiss"'),
+    Boolean(props.closeLabel),
+  );
+};
 const popoverPlacements = new Set([
   "top",
   "top-start",
@@ -881,6 +925,8 @@ else if (set === "vue-avatar.variant") await checkAvatar(member);
 else if (set?.startsWith("vue-tag."))
   await checkTag(set.slice("vue-tag.".length), member);
 else if (set === "vue-link.mode") await checkLink(member);
+else if (set?.startsWith("vue-modal."))
+  await checkModal(set.slice("vue-modal.".length), member);
 else if (set === "vue-popover.placement") await checkPopover(member);
 else if (set?.startsWith("vue-switch."))
   await checkSwitch(set.slice("vue-switch.".length), member);
@@ -923,6 +969,8 @@ else {
     for (const value of values) await checkTag(key, value);
   }
   for (const mode of Object.keys(linkModes)) await checkLink(mode);
+  for (const axis of ["modelValue", "backdropClose", "closeLabel"])
+    for (const value of ["true", "false"]) await checkModal(axis, value);
   for (const placement of popoverPlacements) await checkPopover(placement);
   for (const [key, values] of Object.entries(switchCases)) {
     for (const value of values) await checkSwitch(key, value);

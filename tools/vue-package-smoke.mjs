@@ -333,6 +333,21 @@ h(ShlzButton, { variant, size, disabled: false, type: 'submit' }, () => 'Save');
 const focus = (handle: ButtonHandle) => handle.element?.focus(); void focus;
 // @ts-expect-error unsupported mode
 const invalid: ButtonVariant = 'loading'; void invalid;
+import { ShlzModal, type ModalHandle, type ModalProps, type ModalSlots } from '@shlz/vue';
+const modalProps: ModalProps = { modelValue:true, title:'Review', backdropClose:true, closeLabel:'Close', onClose:value=>value.toUpperCase(), onCancel:event=>event.preventDefault(), 'onUpdate:modelValue': open=>void open };
+const modalSlots = {default:({close})=>h('button',{onClick:()=>close('ok')},'OK'), footer:({close})=>h('button',{onClick:()=>close()},'Cancel')} satisfies ModalSlots;
+const modalRef = ref<ModalHandle | null>(null);
+h(ShlzModal, {...modalProps, ref:modalRef}, modalSlots);
+modalRef.value?.dialog?.matches(':modal');
+// @ts-expect-error a model is required
+h(ShlzModal, {title:'Review'});
+// @ts-expect-error an accessible title is required
+h(ShlzModal, {modelValue:true});
+// @ts-expect-error the raw native open attribute is reserved
+const rawOpen: ModalProps = {...modalProps, open:true};
+// @ts-expect-error return values are strings
+const invalidModal: ModalProps = {...modalProps, onClose:(value:number)=>void value};
+void [rawOpen, invalidModal];
 import { ShlzPopover, type PopoverHandle, type PopoverPlacement, type PopoverProps, type PopoverSlots, type PopoverTriggerAttrs } from '@shlz/vue';
 const placements: PopoverPlacement[] = ['top','top-start','top-end','right','right-start','right-end','bottom','bottom-start','bottom-end','left','left-start','left-end'];
 const triggerAttrs: PopoverTriggerAttrs = { class:'shlz-button', 'aria-label':'Actions', onClick:()=>undefined };
@@ -387,7 +402,7 @@ void [ownedType, ownedExpanded, ownedControls, ownedMarker];
     String.raw`import assert from 'node:assert/strict';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
-import { ShlzButton, ShlzCheckbox, ShlzEmptyState, ShlzIcon, ShlzInput, ShlzPagination, ShlzPopover, ShlzStatus, ShlzTextarea, ShlzFileRow, ShlzTabs } from '@shlz/vue';
+import { ShlzButton, ShlzCheckbox, ShlzEmptyState, ShlzIcon, ShlzInput, ShlzModal, ShlzPagination, ShlzPopover, ShlzStatus, ShlzTextarea, ShlzFileRow, ShlzTabs } from '@shlz/vue';
 const fields = () => renderToString(createSSRApp({render: () => ['first','second'].map(id => h(ShlzInput, {id,label:id,modelValue:'a&b',error:'Check', 'aria-describedby':'hint'}))}));
 const textareas = () => renderToString(createSSRApp({render: () => ['first','second'].map(id => h(ShlzTextarea, {id,label:id,modelValue:'a&b\nsecond',error:'Check', 'aria-describedby':'hint', maxlength:500}))}));
 const tabItems = [{id:'punctuation:/%',label:'Summary & status'},{id:'кириллица',label:'Доставка'},{id:'disabled',label:'Archive',disabled:true}];
@@ -569,6 +584,12 @@ assert.match(namedEmpty,/role="img"/); assert.match(namedEmpty,/aria-label="Empt
 const absentEmpty = await renderToString(createSSRApp({render:()=>h(ShlzEmptyState)}));
 assert.doesNotMatch(absentEmpty,/shlz-empty-state__(visual|title|description|actions)/);
 for (const modelValue of [false,true]) {
+  const modal = () => renderToString(createSSRApp({render:()=>h(ShlzModal,{modelValue,title:'Review'}, {default:()=> 'Body'})}));
+  const markup = await modal();
+  assert.equal(markup,await modal());
+  assert.match(markup,/^<dialog /);
+  assert.match(markup,/aria-labelledby="shlz-modal-[^"]+-title"/);
+  assert.doesNotMatch(markup,/ open|shlz-modal__footer|shlz-modal__close/);
   const popover = await renderToString(createSSRApp({render:()=>h(ShlzPopover,{modelValue,panelId:'ssr-'+modelValue,role:'region'},{trigger:({expanded})=>'Expanded: '+expanded,default:({close})=>h('button',{onClick:close},'Close')})}));
   assert.match(popover,new RegExp('aria-controls="ssr-'+modelValue+'"'));
   assert.match(popover,new RegExp('aria-expanded="'+modelValue+'"'));

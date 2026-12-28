@@ -807,6 +807,68 @@
       }
     },
     {
+      "canonical_name": "Vue Modal",
+      "category": "framework-adapters",
+      "implementation_status": "reusable",
+      "audit_status": "VERIFIED",
+      "authoritative_source": ["shlz-design-source/raw/svg/Modal.svg"],
+      "production_implementation": [
+        "packages/vue/src/modal.ts",
+        "packages/styles/components/modal.css",
+        "packages/behaviors/src/modal.ts"
+      ],
+      "behavior": ["packages/behaviors/src/modal.ts"],
+      "docs": [
+        "docs/components/vue.md",
+        "docs/components/modal.md",
+        "docs/component-audits/vue-modal.json"
+      ],
+      "executable_fixtures": [
+        "apps/vue-consumer/modal.js#vue-modal-terms-stress"
+      ],
+      "live_consumers": ["apps/vue-consumer/modal.js#vue-modal-order-consumer"],
+      "data_workspace_consumers": [],
+      "inert_diagnostics": [],
+      "legacy_native_implementations": [],
+      "local_alternatives": [],
+      "scope": [
+        "Controlled structured native dialog with named content, form and cancel lifecycle, focus, SSR/hydration and disposal"
+      ],
+      "known_findings": [],
+      "limitations": [
+        "Structured Modal only. Native dialog support is required. No compact status presets, nested/concurrent dialogs, global enhancement or portals."
+      ],
+      "tests": [
+        "tools/playwright-vue/modal.spec.js",
+        "tools/vue-contract-oracle.mjs",
+        "tools/vue-modal-lifecycle-oracle.mjs",
+        "tools/vue-package-smoke.mjs"
+      ],
+      "evidence": {
+        "source-integrity": "pass: inspected Modal.svg directly; the structured and four compact surfaces remain unchanged",
+        "structural-contract": "pass: packed types and server-only rendering for initial true and false, reserved attribute oracle and generated id isolation",
+        "runtime-browser": "pass: eight Chromium flows exercise hydration, controlled acceptance and refusal, native form return values, cancellation, marked and scoped dismissal, backdrop, rapid reopen and disposal",
+        "accessibility": "pass: named native modal, autofocus, inert background, keyboard navigation, preventable Escape and eligible versus disabled focus restoration",
+        "focused-visual": "pass: real open surface is 572px wide, white with 16px corners and two shadows; 56px header, 24px inset, 32px close, 60px footer, focus-visible ring and active text contrast checked",
+        "consumer-integration": "pass: order submission accepts one false request and close:send, updates the application and clears the native result on reopening",
+        "responsive-content-stress": "pass: at 320×480 the 304×464 surface stays inset by 8px; long Cyrillic body scrolls locally between stable header and footer"
+      },
+      "measured_counts": {
+        "executableShowcase": 0,
+        "liveConsumers": 1,
+        "dataWorkspace": 0,
+        "inertDiagnostics": 0,
+        "legacyNative": 0,
+        "localAlternatives": 0
+      },
+      "measurement": {
+        "date": "2026-12-28",
+        "surface": "apps/vue-consumer",
+        "method": "Hydrated census: one order consumer and one long-content fixture, no unclassified native dialog or inert diagnostic.",
+        "source": "docs/component-audits/vue-modal.json"
+      }
+    },
+    {
       "canonical_name": "Vue Popover",
       "category": "framework-adapters",
       "implementation_status": "reusable",
