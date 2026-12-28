@@ -20,7 +20,7 @@ const grid = {
     onMounted(() => {
       controller = new CalendarGridController(root.value);
     });
-    onBeforeUnmount(() => controller.destroy());
+    onBeforeUnmount(() => controller?.destroy());
 
     async function request(event) {
       if (event.target !== root.value) return;
