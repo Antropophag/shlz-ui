@@ -1,0 +1,3 @@
+- [ ] 1. Add keyboard, SSR and removal coverage.
+- [ ] 2. Compose existing adapters and inventory live occurrences.
+- [ ] 3. Validate integrated consumer and census.

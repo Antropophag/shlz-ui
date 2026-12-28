@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "revision": 1,
+  "intent": "Issue #92 V32: Vue nested order overlays with Escape ownership, focus return and removal",
+  "route": "open-spec",
+  "openSpec": {
+    "change": "vue-overlay-consumer",
+    "status": "synthesized"
+  },
+  "authorization": {
+    "status": "pre-authorized"
+  },
+  "decisions": [
+    {
+      "blocking": true,
+      "id": "scope",
+      "owner": "user",
+      "status": "resolved"
+    },
+    {
+      "blocking": true,
+      "id": "source",
+      "owner": "repo",
+      "status": "resolved"
+    },
+    {
+      "blocking": true,
+      "id": "architecture",
+      "owner": "repo",
+      "status": "resolved"
+    },
+    {
+      "blocking": true,
+      "id": "overlay-composition",
+      "owner": "agent",
+      "status": "delegated"
+    },
+    {
+      "blocking": true,
+      "id": "focus-ownership",
+      "owner": "agent",
+      "status": "delegated"
+    },
+    {
+      "blocking": true,
+      "id": "ssr",
+      "owner": "agent",
+      "status": "delegated"
+    }
+  ]
+}
