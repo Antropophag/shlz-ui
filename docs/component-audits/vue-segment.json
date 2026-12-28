@@ -1,0 +1,87 @@
+{
+  "component": "vue-segment",
+  "authoritativeSource": "shlz-design-source/raw/svg/Segment.svg",
+  "referenceSources": [
+    "docs/components/segment-source.md",
+    "docs/components/segment.md"
+  ],
+  "implementation": [
+    "packages/vue/src/segment.ts",
+    "packages/styles/components/segment.css"
+  ],
+  "docs": "docs/components/vue.md",
+  "behavior": null,
+  "rootSelector": "fieldset.shlz-segment",
+  "legacySelectors": [".shlz-segment"],
+  "diagnosticBoundaries": ["[inert]"],
+  "diagnosticOccurrenceCount": 0,
+  "occurrences": [
+    { "id": "vue-segment-reporting-period", "kind": "live-consumer" },
+    { "id": "vue-segment-matrix-small", "kind": "executable-fixture" },
+    { "id": "vue-segment-matrix-medium", "kind": "executable-fixture" },
+    { "id": "vue-segment-matrix-large", "kind": "executable-fixture" },
+    { "id": "vue-segment-content-stress", "kind": "content-stress-fixture" }
+  ],
+  "supportedSizes": ["small-26", "medium-33", "large-41"],
+  "supportedStates": ["selected", "unselected", "focus-visible", "disabled"],
+  "contentStress": ["long-unbroken-label", "icon-and-text", "narrow-container"],
+  "sourceClaims": [
+    {
+      "classification": "source-fact",
+      "claim": "Segmented-Group 424:36756 records six size-by-icon variants at 26, 33 and 41px outer heights, and Segmented-Item 424:36728 records 18, 25 and 33px items with no selected-disabled source combination",
+      "evidence": "shlz-design-source/raw/svg/Segment.svg"
+    },
+    {
+      "classification": "repository-decision",
+      "claim": "Production width remains content-driven and does not promote the specimen widths into equal-width tokens",
+      "evidence": "docs/components/segment.md"
+    },
+    {
+      "classification": "repository-decision",
+      "claim": "Vue preserves the native same-name radio contract and consumer-owned controlled value",
+      "evidence": "openspec/changes/vue-segment-adapter/specs/adapters/vue-segment/spec.md"
+    }
+  ],
+  "browserTests": ["tools/playwright-vue/segment.spec.js"],
+  "visualSnapshots": [],
+  "evidence": {
+    "source-integrity": "pass: original Segment.svg hash 66a00e02c28f99bc44f0922256460da50babd7bb8aa664e20b4f368e6511e5e4 was re-inspected and the worktree contains no source-file change",
+    "structural-contract": "pass: packed public types, server-safe import and SSR markup passed; the integrated Vue suite passed 59/59 tests, including all 5/5 Vue Segment cases",
+    "runtime-browser": "pass: Chromium exercised pointer, Space, Arrow, exact native/model event sequences, option replacement and remount",
+    "accessibility": "pass: singular group and option names, decorative icon semantics, native keyboard focus, disabled enforcement and required validity passed",
+    "focused-visual": "pass: inspected eleven component-local captures; measured 26/33/41px groups and real selected, focus-visible and disabled presentation",
+    "consumer-integration": "pass: five server-rendered groups survived hydration and the application-owned ReportingPeriod consumer retained one stable audit root",
+    "responsive-content-stress": "pass: the 320px unbroken-label fixture stayed within its 180px container; the example matrix scrolls locally and the page remains 320px wide at 100% and 200% root text"
+  },
+  "interactionEvidence": {
+    "types": {
+      "staticVisual": [
+        "pass: inspected all eleven Segment state captures at 1440px and 320px"
+      ],
+      "realInteractionVisual": [
+        "pass: real pointer and keyboard selection, focus-visible outline, disabled option and disabled group presentation were captured and inspected"
+      ],
+      "runtimeBehavior": [
+        "pass: focused Chromium run covered pointer, Space, Arrow, disabled activation, required validity, replacement, hydration and remount"
+      ]
+    },
+    "materialStates": ["selected", "unselected", "focus-visible", "disabled"],
+    "browserTest": "tools/playwright-vue/segment.spec.js",
+    "manualStateWalk": "pass: hover and pointer down retained transparent fill and #0B1623 text; release selected the option with white fill and #253D98 text. Checked Tab into the checked radio, Arrow, Space, focus-visible, disabled option/group, required-empty, replacement, remount, three sizes and 320px stress."
+  },
+  "observedCounts": {
+    "classifiedRoots": 5,
+    "liveConsumers": 1,
+    "fixtures": 4,
+    "unclassified": 0,
+    "inertDiagnostics": 0
+  },
+  "findings": [],
+  "acceptedDeviations": [],
+  "knownLimitations": [
+    "Tabs, navigation, commands, multi-selection, equal-width layout and responsive overflow are outside this adapter.",
+    "The consumer owns option data, selected value, persistence, submission and responsive placement.",
+    "The source has no selected-disabled combination; disabled-group evidence proves native enforcement but does not promote that paint as a source-backed state.",
+    "The 320px unbroken label remains bounded but wraps aggressively; no readability, wrapping-policy or responsive-fallback claim is made."
+  ]
+}

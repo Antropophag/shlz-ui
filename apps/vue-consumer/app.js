@@ -1,8 +1,17 @@
 import { createSSRApp, defineComponent, h, ref } from "vue";
 import { ProfileIdentities } from "./identities.js";
+import { BadgeExamples } from "./badge.js";
 import { FormNavigation } from "./navigation.js";
+import { RequestStatus } from "./status.js";
 import { NotificationSettings } from "./notifications.js";
 import { DeliveryPreferences } from "./delivery.js";
+import { TagExamples } from "./tag.js";
+import { EmptyStateExamples } from "./empty-state.js";
+import { FileRowConsumer } from "./file-row.js";
+import { ReportingPeriod } from "./segment.js";
+import { TabsConsumer } from "./tabs.js";
+import { PaginationConsumer } from "./pagination.js";
+import { TooltipConsumer } from "./tooltip.js";
 import { PopoverExperience } from "./popover.js";
 import {
   ShlzButton,
@@ -44,15 +53,33 @@ export function createConsumer(iconSizeProbe = false) {
           agreement.value = false;
         };
         const identities = ref(null);
+        const badges = ref(null);
+        const tabs = ref(null);
         const formNavigation = ref(null);
+        const requestStatus = ref(null);
         const notifications = ref(null);
         const preferences = ref(null);
+        const tags = ref(null);
+        const emptyState = ref(null);
+        const fileRows = ref(null);
+        const reportingPeriod = ref(null);
+        const paginationConsumer = ref(null);
+        const tooltipConsumer = ref(null);
         const popoverExperience = ref(null);
         expose({
           identities,
+          badges,
+          tabs,
           formNavigation,
+          requestStatus,
           notifications,
           preferences,
+          tags,
+          emptyState,
+          fileRows,
+          reportingPeriod,
+          paginationConsumer,
+          tooltipConsumer,
           popoverExperience,
           setDraft: (value) => {
             draft.value = value;
@@ -102,9 +129,17 @@ export function createConsumer(iconSizeProbe = false) {
               style: "max-width:720px;margin:24px auto;padding:16px",
             },
             [
-              h("h1", "Vue form consumer"),
+              h(
+                "h1",
+                { style: { overflowWrap: "anywhere" } },
+                "Vue form consumer",
+              ),
               h(ProfileIdentities, { ref: identities }),
+              h(TagExamples, { ref: tags }),
               h(FormNavigation, { ref: formNavigation }),
+              h(RequestStatus, { ref: requestStatus }),
+              h(BadgeExamples, { ref: badges }),
+              h(TabsConsumer, { ref: tabs }),
               h(ShlzIcon, {
                 ...iconProps.value,
                 "data-component-audit-id": "icon-vue-search",
@@ -413,8 +448,13 @@ export function createConsumer(iconSizeProbe = false) {
                 }),
               ),
               h(DeliveryPreferences, { ref: preferences }),
+              h(FileRowConsumer, { ref: fileRows }),
+              h(ReportingPeriod, { ref: reportingPeriod }),
+              h(PaginationConsumer, { ref: paginationConsumer }),
+              h(TooltipConsumer, { ref: tooltipConsumer }),
               h(PopoverExperience, { ref: popoverExperience }),
               h(NotificationSettings, { ref: notifications }),
+              h(EmptyStateExamples, { ref: emptyState }),
             ],
           );
       },

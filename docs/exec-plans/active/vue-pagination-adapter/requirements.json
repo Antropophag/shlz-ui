@@ -1,0 +1,44 @@
+{
+  "kind": "requirements",
+  "payload": {
+    "authorization": "pre-authorized",
+    "change": "vue-pagination-adapter",
+    "decisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "source",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "core-contract",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "pagination-interface",
+        "owner": "agent",
+        "status": "delegated"
+      },
+      {
+        "blocking": true,
+        "id": "evidence",
+        "owner": "repo",
+        "status": "resolved"
+      }
+    ],
+    "intent": "GitHub #92 V20: typed Vue Pagination over the existing native-link contract",
+    "revision": 1
+  },
+  "routeDigest": "689c317276d99f070eb416357ef686302785e6445a2111de7b6fe6061680a360",
+  "version": 1,
+  "digest": "9e0d73c8dadd3fee7cd797d947ec49b690695bb5cb5006668877b814df898302"
+}

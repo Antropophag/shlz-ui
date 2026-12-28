@@ -6,7 +6,7 @@
   "behavior": null,
   "docs": "docs/components/vue.md",
   "rootSelector": "[data-component-audit-id^='button-vue-']",
-  "legacySelectors": [".shlz-button"],
+  "legacySelectors": [".shlz-button:not([data-shlz-tooltip-trigger])"],
   "diagnosticBoundaries": ["[inert]"],
   "occurrences": [
     {
@@ -20,6 +20,18 @@
     {
       "id": "button-vue-stress",
       "kind": "content-stress-fixture"
+    },
+    {
+      "id": "button-vue-empty-state-customize",
+      "kind": "executable-fixture"
+    },
+    {
+      "id": "button-vue-empty-state-basic",
+      "kind": "executable-fixture"
+    },
+    {
+      "id": "button-vue-empty-state-results",
+      "kind": "live-consumer"
     }
   ],
   "supportedSizes": ["large-40", "medium-32", "small-26"],

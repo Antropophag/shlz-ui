@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "intent": "GitHub #92 V20: typed Vue Pagination over the existing native-link contract",
+  "route": "open-spec",
+  "openSpecChange": "vue-pagination-adapter",
+  "requiredDecisions": [
+    { "id": "scope", "owner": "user", "blocking": true },
+    { "id": "source", "owner": "repo", "blocking": true },
+    { "id": "core-contract", "owner": "repo", "blocking": true },
+    { "id": "pagination-interface", "owner": "agent", "blocking": true },
+    { "id": "evidence", "owner": "repo", "blocking": true }
+  ],
+  "materialSignals": {
+    "newCapability": true,
+    "publishingOrRelease": false,
+    "externalEffects": false,
+    "publicUrlOrDomain": false,
+    "deploymentSemantics": false,
+    "permissionsOrSecurity": false,
+    "destructiveOrIrreversible": false,
+    "externalAutomation": false,
+    "publicContract": true,
+    "materialAmbiguity": false
+  },
+  "wave": {
+    "number": 20,
+    "expectedProductionDelta": {
+      "kind": "public-interface",
+      "description": "Export a typed ShlzPagination that renders an application-owned page window as native links and proves reactive boundary navigation in the Vue consumer."
+    },
+    "evidenceRisk": {
+      "testFirst": true,
+      "independentReview": true
+    }
+  }
+}

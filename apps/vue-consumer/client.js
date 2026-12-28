@@ -1,5 +1,6 @@
 import "@shlz/styles/shlz.css";
 import "@fontsource/golos-text/400.css";
+import "./tabs.css";
 import { createConsumer } from "./app.js";
 
 window.serverFields = [...document.querySelectorAll("input.shlz-input")].map(
@@ -10,11 +11,23 @@ window.serverFields = [...document.querySelectorAll("input.shlz-input")].map(
   }),
 );
 window.serverAvatars = [...document.querySelectorAll(".shlz-avatar")];
+window.serverBadges = [
+  ...document.querySelectorAll(
+    '[data-component-audit-id^="vue-badge-"].shlz-badge, [data-component-audit-id^="vue-badge-"].shlz-badge-dot',
+  ),
+];
+window.serverTags = [...document.querySelectorAll("#tag-examples .shlz-tag")];
+window.serverTabs = [...document.querySelectorAll(".shlz-tabs")];
 window.serverLinks = [...document.querySelectorAll(".shlz-link")];
+window.serverStatuses = [...document.querySelectorAll(".shlz-status")];
+window.serverRequestStatus = document.querySelector(
+  '[data-component-audit-id="vue-status-request"]',
+);
 window.serverSwitches = [
   ...document.querySelectorAll("input.shlz-switch__input"),
 ];
 window.serverRadios = [...document.querySelectorAll("input.shlz-radio")];
+window.serverSegments = [...document.querySelectorAll("fieldset.shlz-segment")];
 window.serverCheckboxes = [
   ...document.querySelectorAll("input.shlz-checkbox"),
 ].map((node) => ({ node, checked: node.checked }));
@@ -25,8 +38,26 @@ window.serverTextareas = [...document.querySelectorAll("textarea")].map(
     description: node.getAttribute("aria-describedby"),
   }),
 );
-window.serverIcons = [...document.querySelectorAll("svg.shlz-icon")];
+window.serverFileRows = [...document.querySelectorAll(".shlz-file-row")];
+window.serverPaginations = [
+  ...document.querySelectorAll(
+    "nav.shlz-pagination[data-component-audit-id='vue-pagination-consumer']",
+  ),
+];
+window.serverIcons = [
+  ...document.querySelectorAll(
+    "svg.shlz-icon:not(.shlz-pagination .shlz-pagination__icon, .shlz-file-row__visual > svg.shlz-icon, .shlz-file-row__action > svg.shlz-icon)",
+  ),
+];
 window.serverButton = document.querySelector("#reactive-button");
+window.serverEmptyStates = [
+  ...document.querySelectorAll("[data-component-audit-id^='vue-empty-state-']"),
+];
+window.serverTooltipTriggers = [
+  ...document.querySelectorAll(
+    ".shlz-tooltip[data-component-audit-id^='vue-tooltip-']",
+  ),
+].map((surface) => ({ surface, trigger: surface.previousElementSibling }));
 window.serverPopovers = [...document.querySelectorAll("[data-shlz-popover]")];
 const app = createConsumer(
   new globalThis.URL(window.location.href).searchParams.has("iconSizeProbe"),
@@ -53,8 +84,17 @@ window.agreementForm = {
   read: consumer.readAgreement,
 };
 window.identities = consumer.identities;
+window.badges = consumer.badges;
+window.tags = consumer.tags;
+window.tabs = consumer.tabs;
 window.formNavigation = consumer.formNavigation;
+window.requestStatus = consumer.requestStatus;
 window.preferences = consumer.preferences;
+window.fileRows = consumer.fileRows;
+window.reportingPeriod = consumer.reportingPeriod;
+window.paginationConsumer = consumer.paginationConsumer;
+window.tooltipConsumer = consumer.tooltipConsumer;
 window.popoverExperience = consumer.popoverExperience;
 window.notificationSettings = consumer.notifications;
+window.emptyState = consumer.emptyState;
 window.consumerHydrated = true;

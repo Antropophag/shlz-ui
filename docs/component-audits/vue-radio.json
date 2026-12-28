@@ -9,7 +9,10 @@
   "docs": "docs/components/vue.md",
   "behavior": null,
   "rootSelector": "input.shlz-radio",
-  "legacySelectors": ["input[type='radio']", "[role='radio']"],
+  "legacySelectors": [
+    "input[type='radio']:not(.shlz-segment__input)",
+    "[role='radio']"
+  ],
   "diagnosticBoundaries": ["[inert]"],
   "diagnosticOccurrenceCount": 0,
   "occurrences": [

@@ -883,42 +883,58 @@ test("production validation derives candidate/runtime-bound outcome proof", asyn
   );
 });
 
-test("independent review keeps Standards and Spec distinct and candidate-bound", () => {
-  const axis = (runtimeId) => ({
-    runtimeId,
-    runtimeSource: "codex-exec-jsonl",
-    outcome: "pass",
-    candidateHead: candidate,
-    contractDigest: contractReceipt.payload.contractDigest,
-  });
-  assert.equal(
-    review({
+const passingReview = (runtimeId, runtimeSource) => ({
+  runtimeId,
+  runtimeSource,
+  outcome: "pass",
+  candidateHead: candidate,
+  contractDigest: contractReceipt.payload.contractDigest,
+});
+
+for (const source of ["pi-jsonl", "codex-exec-jsonl"]) {
+  test(`review-source:${source} preserves independent axes and rejects invalid evidence`, () => {
+    const standards = passingReview("standards", source);
+    const spec = passingReview("spec", source);
+    const input = {
       contractReceipt,
       candidateHead: candidate,
-      standards: axis("standards"),
-      spec: axis("spec"),
-    }).payload.spec.outcome,
-    "pass",
-  );
+      standards,
+      spec,
+    };
+    const { payload } = review(input);
+    assert.deepEqual(payload.standards, standards);
+    assert.deepEqual(payload.spec, spec);
+    assert.throws(() => review({ ...input, spec: standards }), /distinct/);
+    for (const invalid of [
+      undefined,
+      { ...spec, runtimeSource: undefined },
+      { ...spec, runtimeSource: "unknown" },
+      { ...spec, outcome: "fail" },
+      { ...spec, candidateHead: "c".repeat(40) },
+      { ...spec, contractDigest: "stale" },
+      ...[undefined, null, 123, {}, "", "  ", " spec", "spec "].map(
+        (runtimeId) => ({ ...spec, runtimeId }),
+      ),
+    ]) {
+      assert.throws(
+        () => review({ ...input, spec: invalid }),
+        /incomplete or stale/,
+      );
+    }
+  });
+}
+
+test("review sources cannot disguise a reused session ID", () => {
+  const input = {
+    contractReceipt,
+    candidateHead: candidate,
+    standards: passingReview("first", "pi-jsonl"),
+    spec: passingReview("second", "codex-exec-jsonl"),
+  };
+  assert.deepEqual(review(input).payload.spec, input.spec);
   assert.throws(
-    () =>
-      review({
-        contractReceipt,
-        candidateHead: candidate,
-        standards: axis("same"),
-        spec: axis("same"),
-      }),
+    () => review({ ...input, spec: { ...input.spec, runtimeId: "first" } }),
     /distinct/,
-  );
-  assert.throws(
-    () =>
-      review({
-        contractReceipt,
-        candidateHead: candidate,
-        standards: axis("standards"),
-        spec: { ...axis("spec"), candidateHead: "c".repeat(40) },
-      }),
-    /stale/,
   );
 });
 

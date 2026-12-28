@@ -1,0 +1,26 @@
+{
+  "kind": "requirements",
+  "payload": {
+    "authorization": "pre-authorized",
+    "change": "pi-review-receipts",
+    "decisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "independence",
+        "owner": "repo",
+        "status": "resolved"
+      }
+    ],
+    "intent": "Accept Pi JSONL review session identities for independent Standards and Spec receipts, preserving legacy sources and candidate binding",
+    "revision": 1
+  },
+  "routeDigest": "d2640745d43543900b3c83b88f12d214a1865bfabff9083be86ab6407dc4d3ea",
+  "version": 1,
+  "digest": "06c552dce6a45981c11716c2f7ff038dbf46c22298bf6eeeda33b641fb32996a"
+}

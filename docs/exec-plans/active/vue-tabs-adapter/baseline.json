@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "feature/vue-tabs",
+    "commit": "41dcd15d605fbf22fc8e993d11e82b19da8605c0",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "feature/vue-tabs",
+      "headRefOid": "41dcd15d605fbf22fc8e993d11e82b19da8605c0",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/131"
+    },
+    "repository": {
+      "checkoutDigest": "685f35a143649dd46ea671fe007de991ae554945b22b47f1b8f9c64363afdba7",
+      "digest": "5d4fd8c77ff3b2c11a9c6382eaf3e87630a4380a9aaf97f3ce14cbd10ae0a200",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/feature/vue-tabs"
+  },
+  "requirementsDigest": "25e428c0b5aadbd4342532ce786a8353bea0db57e8bd1e5cf499dbf53491622f",
+  "routeDigest": "db76ccd35a0d5529e1c0d80abd6198901f0df280ab7396f3a5e89d148aa6e0f6",
+  "version": 1,
+  "digest": "d30c18b3f1dd363fd7a68ab01f0ad555c7a49966156c9db3cd7697adee98a54c"
+}

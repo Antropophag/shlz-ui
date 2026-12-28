@@ -23,6 +23,361 @@
   ],
   "families": [
     {
+      "canonical_name": "Vue Tooltip",
+      "category": "framework-adapters",
+      "implementation_status": "reusable",
+      "audit_status": "VERIFIED",
+      "authoritative_source": ["shlz-design-source/raw/svg/Tooltip.svg"],
+      "production_implementation": [
+        "packages/vue/src/tooltip.ts",
+        "packages/behaviors/src/tooltip.ts",
+        "packages/styles/components/tooltip.css"
+      ],
+      "behavior": ["packages/behaviors/src/tooltip.ts"],
+      "docs": [
+        "docs/components/vue.md",
+        "docs/component-audits/vue-tooltip.json"
+      ],
+      "executable_fixtures": [
+        "apps/vue-consumer/tooltip.js#vue-tooltip-native"
+      ],
+      "live_consumers": ["apps/vue-consumer/tooltip.js#vue-tooltip-save"],
+      "data_workspace_consumers": [],
+      "inert_diagnostics": [],
+      "legacy_native_implementations": [],
+      "local_alternatives": [],
+      "scope": [
+        "Twelve placements, focus and hover delays, pointer-gap bridge, Escape ownership, reactive plain-text content and configuration, SSR hydration and teardown"
+      ],
+      "known_findings": [],
+      "limitations": [
+        "One native or single-root attribute-forwarding trigger; plain non-interactive text only; no directive, teleport, controlled-open state or touch-only activation."
+      ],
+      "tests": [
+        "tools/playwright-vue/tooltip.spec.js",
+        "tools/vue-contract-oracle.mjs",
+        "tools/vue-package-smoke.mjs"
+      ],
+      "evidence": {
+        "source-integrity": "Tooltip.svg SHA-256 dd46298b3f80605a71369e51d3cb71e721958ec4bb13cb66f6a85dd084b22594; eight 100x37 radius-8 #0B1623 surfaces re-attested",
+        "structural-contract": "packed types, server-safe import, SSR and isolated requests passed; candidate oracle 12/12 accepted and known-bad 12/12 rejected",
+        "runtime-browser": "The integrated Vue suite passed 77/77, including all 6 Tooltip tests. The four File Row title attributes are checked as full filenames, not Tooltip triggers",
+        "accessibility": "native semantics, description preservation, focus, Escape/reopen, active ownership and real-open contrast passed",
+        "focused-visual": "Six fresh 320px/1440px interaction captures inspected; source-backed paint, typography, radius, padding, caret, Escape-closed state and viewport positioning passed",
+        "consumer-integration": "hydrated live ShlzButton consumer and native fixture retained server nodes without hydration errors",
+        "responsive-content-stress": "Long Cyrillic multiline top-end stayed in bounds; reactive right-end/20px offset placed the 100px surface at x=185 within the 320px viewport"
+      },
+      "measured_counts": {
+        "executableShowcase": 0,
+        "liveConsumers": 1,
+        "dataWorkspace": 0,
+        "inertDiagnostics": 0,
+        "legacyNative": 0,
+        "localAlternatives": 0
+      },
+      "measurement": {
+        "date": "2026-12-28",
+        "surface": "apps/vue-consumer",
+        "method": "One live SHLZ Button trigger and one native executable fixture classified; 2 roots observed with zero unclassified or inert diagnostic occurrences.",
+        "source": "docs/component-audits/vue-tooltip.json"
+      }
+    },
+    {
+      "canonical_name": "Vue Pagination",
+      "category": "framework-adapters",
+      "implementation_status": "reusable",
+      "audit_status": "VERIFIED",
+      "authoritative_source": ["shlz-design-source/raw/svg/Pagination.svg"],
+      "production_implementation": [
+        "packages/vue/src/pagination.ts",
+        "packages/styles/components/pagination.css"
+      ],
+      "behavior": [],
+      "docs": [
+        "docs/components/vue.md",
+        "docs/component-audits/vue-pagination.json"
+      ],
+      "executable_fixtures": [],
+      "live_consumers": ["apps/vue-consumer/app.js#vue-pagination-consumer"],
+      "data_workspace_consumers": [],
+      "inert_diagnostics": [],
+      "legacy_native_implementations": [],
+      "local_alternatives": [],
+      "scope": [
+        "ShlzPagination: application-owned ordered windows and URLs, native link navigation, reactive boundaries, SSR and 40px wrapping"
+      ],
+      "known_findings": [],
+      "limitations": [
+        "No totals model, window generator, router, result loading, page-size controls, compact/large variants or automatic collapse."
+      ],
+      "tests": [
+        "tools/playwright-vue/pagination.spec.js",
+        "tools/vue-contract-oracle.mjs",
+        "tools/vue-package-smoke.mjs"
+      ],
+      "evidence": {
+        "source-integrity": "pass: Pagination.svg was re-attested read-only as the exact 20-variant 40x40 authority",
+        "structural-contract": "pass: packed smoke and every declared Pagination closed-set oracle member passed; known-bad adapter was rejected",
+        "runtime-browser": "pass: final focused browser execution covered native navigation, interception, reactive boundaries and remount teardown; adjacent Icon and Link occurrence guards passed with nested Pagination roots present",
+        "accessibility": "pass: named nav, one current link, native Tab/Enter and disabled non-links passed",
+        "focused-visual": "pass: source-backed 40px geometry and inspected state captures passed; disabled color is #EEF0F4",
+        "consumer-integration": "pass: hydrated application-owned Vue consumer passed first/middle/last and lifecycle coverage",
+        "responsive-content-stress": "pass: 240px consumer wrapped whole items into two rows without overflow at 1440px and 320px viewports"
+      },
+      "measured_counts": {
+        "executableShowcase": 0,
+        "liveConsumers": 1,
+        "dataWorkspace": 0,
+        "inertDiagnostics": 0,
+        "legacyNative": 0,
+        "localAlternatives": 0
+      },
+      "measurement": {
+        "date": "2026-12-28",
+        "surface": "apps/vue-consumer",
+        "method": "One classified hydrated Vue Pagination live-consumer root; focused browser rerun plus component-cropped manual walk and exhaustive finite-set oracle.",
+        "source": "tools/playwright-vue/pagination.spec.js"
+      }
+    },
+    {
+      "canonical_name": "Vue Tabs",
+      "category": "framework-adapters",
+      "implementation_status": "reusable",
+      "audit_status": "VERIFIED",
+      "authoritative_source": ["shlz-design-source/raw/svg/Tabs.svg"],
+      "production_implementation": [
+        "packages/vue/src/tabs.ts",
+        "packages/styles/components/tabs.css"
+      ],
+      "behavior": ["packages/vue/src/tabs.ts"],
+      "docs": ["docs/components/vue.md", "docs/component-audits/vue-tabs.json"],
+      "executable_fixtures": [
+        "apps/vue-consumer/tabs.js#vue-tabs-underline",
+        "apps/vue-consumer/tabs.js#vue-tabs-pill",
+        "apps/vue-consumer/tabs.js#vue-tabs-boxed-stress"
+      ],
+      "live_consumers": ["apps/vue-consumer/tabs.js#vue-tabs-order"],
+      "data_workspace_consumers": [],
+      "inert_diagnostics": [],
+      "legacy_native_implementations": [],
+      "local_alternatives": [],
+      "scope": [
+        "Controlled underline, pill and boxed tabs with native button semantics, scoped panels, SSR and automatic horizontal activation"
+      ],
+      "known_findings": [],
+      "limitations": [
+        "Overflow, wrapping, routing, persistence, asynchronous data and lazy panel mounting remain consumer-owned.",
+        "The captured 320px fixture visibly overflows/clips its tab row under the consumer-owned overflow policy."
+      ],
+      "tests": [
+        "tools/playwright-vue/tabs.spec.js",
+        "tools/vue-contract-oracle.mjs",
+        "tools/vue-package-smoke.mjs"
+      ],
+      "evidence": {
+        "source-integrity": "pass: original Tabs.svg was re-inspected read-only; it contains four 61px underline variants, four 40px pill variants, and six 39px boxed Select/State variants; the adapter adds no style values",
+        "structural-contract": "pass: captured packed consumer reports types, server-safe import, deterministic SSR, invalid-input rejection, and isolated requests passing",
+        "runtime-browser": "pass: the integrated Vue suite passed 66/66 tests including seven Tabs cases; five framework-neutral Tabs checks passed",
+        "accessibility": "pass: captured browser evidence verifies naming, unique scoped relationships, native disabled buttons, roving focus, and accessible custom labels",
+        "focused-visual": "pass: the strengthened focused Tabs rerun passed 7/7 and verified 61px, 40px, and 39px geometry plus selected, inactive, real-hover, disabled and ArrowRight focus-visible paint for all three variants",
+        "consumer-integration": "pass: live controlled order consumer retained its hydrated root and remounted with one response per interaction",
+        "responsive-content-stress": "pass: the consumer scrolls the tab list locally. The 272px root ends at x=296 on a 320px viewport. Home/End reach both ends without page overflow at 100% and 200% root text"
+      },
+      "measured_counts": {
+        "executableShowcase": 3,
+        "liveConsumers": 1,
+        "dataWorkspace": 0,
+        "inertDiagnostics": 0,
+        "legacyNative": 0,
+        "localAlternatives": 0
+      },
+      "measurement": {
+        "date": "2026-12-28",
+        "surface": "apps/vue-consumer",
+        "method": "Captured runtime census found four classified roots: one live controlled consumer and three executable fixtures, with no unclassified, diagnostic, legacy, or local alternatives.",
+        "source": "tools/playwright-vue/tabs.spec.js"
+      },
+      "delivery_boundary": "Component-specific VERIFIED evidence is complete; final change conformance, review, CI, and delivery are evaluated separately and do not alter this component audit verdict."
+    },
+    {
+      "canonical_name": "Vue File Row",
+      "category": "framework-adapters",
+      "implementation_status": "reusable",
+      "audit_status": "VERIFIED",
+      "authoritative_source": ["shlz-design-source/raw/svg/Documents.svg"],
+      "production_implementation": [
+        "packages/vue/src/file-row.ts",
+        "packages/styles/components/file-row.css"
+      ],
+      "behavior": [],
+      "docs": [
+        "docs/components/vue.md",
+        "docs/component-audits/vue-file-row.json"
+      ],
+      "executable_fixtures": [
+        "apps/vue-consumer/file-row.js#vue-file-row-readonly",
+        "apps/vue-consumer/file-row.js#vue-file-row-actions",
+        "apps/vue-consumer/file-row.js#vue-file-row-stress"
+      ],
+      "live_consumers": ["apps/vue-consumer/file-row.js#vue-file-row-consumer"],
+      "data_workspace_consumers": [],
+      "inert_diagnostics": [],
+      "legacy_native_implementations": [],
+      "local_alternatives": [],
+      "scope": [
+        "ShlzFileRow: native filename link or read-only text, decorative visual, metadata, independent native actions, changing error association and SSR"
+      ],
+      "known_findings": [],
+      "limitations": [
+        "Applications own safe URLs, file loading, formatting and action effects. Upload, preview, progress, fallback and whole-row activation are outside the adapter contract."
+      ],
+      "tests": [
+        "tools/playwright-vue/file-row.spec.js",
+        "tools/vue-contract-oracle.mjs",
+        "tools/vue-package-smoke.mjs"
+      ],
+      "evidence": {
+        "source-integrity": "pass: unchanged original Documents.svg re-inspected at SHA-256 b2be2ccea150ae49fb8363eae648bede428cace071d9783ce30f15c9c338bfdb",
+        "structural-contract": "pass: package build, packed declarations/SSR smoke and symmetric candidate/known-bad oracle",
+        "runtime-browser": "pass: four File Row cases passed; focused integration rerun passed 18/18 after the shared Icon census repair, with four hydrated roots, native branches, enabled and disabled commands, replacement and remount",
+        "accessibility": "pass: inert root, native semantics and naming, decorative graphics, keyboard focus and disabled suppression",
+        "focused-visual": "pass: measured 55/38/73px geometry and real #F4F6F9 hover paint; nine state-walk captures inspected",
+        "consumer-integration": "pass: application attachment flow exercised replacement, command effect, teardown and remount",
+        "responsive-content-stress": "pass: 220px long filename ellipsized at 320px with actions contained and zero document overflow"
+      },
+      "measured_counts": {
+        "executableShowcase": 3,
+        "liveConsumers": 1,
+        "dataWorkspace": 0,
+        "inertDiagnostics": 0,
+        "legacyNative": 0,
+        "localAlternatives": 0
+      },
+      "measurement": {
+        "date": "2026-12-28",
+        "surface": "apps/vue-consumer/file-row.js",
+        "method": "Focused hydrated browser census classified four Vue File Row roots: one live application attachment consumer, two executable fixtures and one content-stress fixture; no unclassified or inert diagnostic roots were observed.",
+        "source": "docs/component-audits/vue-file-row.json"
+      }
+    },
+    {
+      "canonical_name": "Vue Badge",
+      "category": "framework-adapters",
+      "implementation_status": "reusable",
+      "audit_status": "VERIFIED",
+      "authoritative_source": ["shlz-design-source/raw/svg/Bage.svg"],
+      "production_implementation": [
+        "packages/vue/src/badge.ts",
+        "packages/styles/components/status-badge.css"
+      ],
+      "behavior": [],
+      "docs": [
+        "docs/components/vue.md",
+        "docs/component-audits/vue-badge.json"
+      ],
+      "executable_fixtures": ["apps/vue-consumer/badge.js#badge-matrix"],
+      "live_consumers": [
+        "apps/vue-consumer/badge.js#badge-live-composition",
+        "apps/vue-consumer/badge.js#badge-parent-control"
+      ],
+      "data_workspace_consumers": [],
+      "inert_diagnostics": [],
+      "legacy_native_implementations": [],
+      "local_alternatives": [],
+      "scope": [
+        "small/medium count in blue/invert/neutral compact and regular forms; blue/neutral dots; named and contextual counts"
+      ],
+      "known_findings": [],
+      "limitations": [
+        "Application owns count formatting, localization, business meaning and announcements."
+      ],
+      "tests": [
+        "tools/playwright-vue/badge.spec.js",
+        "tools/vue-contract-oracle.mjs",
+        "tools/vue-package-smoke.mjs"
+      ],
+      "evidence": {
+        "source-integrity": "pass: source and token assertions, Bage.svg blob verified",
+        "structural-contract": "pass: packed declarations and SSR",
+        "runtime-browser": "pass: reactive count/dot updates and hydration",
+        "accessibility": "pass: named and contextual counts, decorative dots",
+        "focused-visual": "pass: painted count and dot geometries",
+        "consumer-integration": "pass: two live consumer roots",
+        "responsive-content-stress": "pass: narrow and three-character counts"
+      },
+      "measured_counts": {
+        "executableShowcase": 14,
+        "liveConsumers": 2,
+        "dataWorkspace": 0,
+        "inertDiagnostics": 0,
+        "legacyNative": 0,
+        "localAlternatives": 0
+      },
+      "measurement": {
+        "date": "2026-12-27",
+        "surface": "apps/vue-consumer",
+        "method": "Sixteen classified hydrated roots; no unclassified occurrences.",
+        "source": "docs/component-audits/vue-badge.json"
+      }
+    },
+    {
+      "canonical_name": "Vue Status",
+      "category": "framework-adapters",
+      "implementation_status": "reusable",
+      "audit_status": "VERIFIED",
+      "authoritative_source": ["shlz-design-source/raw/svg/Status.svg"],
+      "production_implementation": [
+        "packages/vue/src/status.ts",
+        "packages/styles/components/status-badge.css"
+      ],
+      "behavior": [],
+      "docs": [
+        "docs/components/vue.md",
+        "docs/component-audits/vue-status.json"
+      ],
+      "executable_fixtures": ["apps/vue-consumer/status.js#status-matrix"],
+      "live_consumers": ["apps/vue-consumer/status.js#request-status"],
+      "data_workspace_consumers": [],
+      "inert_diagnostics": [],
+      "legacy_native_implementations": [],
+      "local_alternatives": [],
+      "scope": [
+        "Nine source-backed paint families, default blue, reactive text/paint, static semantics, SSR and long labels"
+      ],
+      "known_findings": [],
+      "limitations": [
+        "Consumer owns business meaning, localization, paint mapping, transitions, announcements and narrow containment."
+      ],
+      "tests": [
+        "tools/playwright-vue/status.spec.js",
+        "tools/vue-contract-oracle.mjs",
+        "tools/vue-package-smoke.mjs"
+      ],
+      "evidence": {
+        "source-integrity": "pass: integration unit run retained Status source-paint and approved foreground assertions",
+        "structural-contract": "pass: packed declarations, server-safe import and SSR",
+        "runtime-browser": "pass: ten server roots survived hydration and reactive replacement",
+        "accessibility": "pass: plain span semantics, complete text, filtered live-role attributes and nine-paint contrast",
+        "focused-visual": "pass: nine paint families and 30px geometry in Chromium",
+        "consumer-integration": "pass: application-owned request status retained its root and reflected current props",
+        "responsive-content-stress": "pass: complete long label remained scroll-contained at 320px"
+      },
+      "measured_counts": {
+        "executableShowcase": 9,
+        "liveConsumers": 1,
+        "dataWorkspace": 0,
+        "inertDiagnostics": 0,
+        "legacyNative": 0,
+        "localAlternatives": 0
+      },
+      "measurement": {
+        "date": "2026-12-27",
+        "surface": "apps/vue-consumer",
+        "method": "Nine paint fixtures and one application-owned request status verified by packed, focused Chromium, and completed manual static/content inspection.",
+        "source": "docs/component-audits/vue-status.json"
+      }
+    },
+    {
       "canonical_name": "Vue Avatar",
       "category": "framework-adapters",
       "implementation_status": "reusable",
@@ -73,6 +428,69 @@
         "surface": "apps/vue-consumer",
         "method": "Twelve named fixtures and one decorative profile, no unclassified roots.",
         "source": "tools/playwright-vue/avatar.spec.js"
+      }
+    },
+    {
+      "canonical_name": "Vue Tag",
+      "category": "framework-adapters",
+      "implementation_status": "reusable",
+      "audit_status": "VERIFIED",
+      "authoritative_source": ["shlz-design-source/raw/svg/Tag.svg"],
+      "production_implementation": [
+        "packages/vue/src/tag.ts",
+        "packages/styles/components/tag.css"
+      ],
+      "behavior": [],
+      "docs": ["docs/components/vue.md", "docs/component-audits/vue-tag.json"],
+      "executable_fixtures": [
+        "apps/vue-consumer/tag.js#vue-tag-filled",
+        "apps/vue-consumer/tag.js#vue-tag-outlined",
+        "apps/vue-consumer/tag.js#vue-tag-long-label",
+        "apps/vue-consumer/tag.js#vue-tag-narrow"
+      ],
+      "live_consumers": ["apps/vue-consumer/tag.js#vue-tag-reactive"],
+      "data_workspace_consumers": [],
+      "inert_diagnostics": [],
+      "legacy_native_implementations": [],
+      "local_alternatives": [],
+      "scope": [
+        "ShlzTag only; filled and outlined text-only presentation",
+        "30px minimum block size with content-owned inline size",
+        "SSR/hydration, reactive slot and variant, long and narrow content"
+      ],
+      "known_findings": [],
+      "limitations": [
+        "Visible concise text is consumer-owned; rich or interactive slot content is unsupported.",
+        "Person Tag, icons, removal, selection, semantic colors, disabled states, truncation and controllers are outside this adapter.",
+        "The pointer-down PNG is horizontally cropped and the 320px section PNG clips the final Tag bottom; measured DOM/paint evidence and dedicated full-state captures remain the proof for those claims."
+      ],
+      "tests": [
+        "tools/playwright-vue/tag.spec.js",
+        "tools/vue-contract-oracle.mjs",
+        "tools/vue-package-smoke.mjs"
+      ],
+      "evidence": {
+        "source-integrity": "pass: Tag.svg directly re-inspected at SHA-256 f94bea181b7233687bab38a3c1d48bcf9b9dba235c1194356558310c49cdf1e4; source-family regression passed",
+        "structural-contract": "pass: packed types, server-safe import, SSR, four-member GREEN oracle and discriminating known-bad RED",
+        "runtime-browser": "pass: integrated 46-test Vue run includes four focused Tag tests; walk reports zero hydration errors, zero hostile calls and three clean mount cycles",
+        "accessibility": "pass: native unfocusable spans, filtered hostile semantics and zero Tag stops among 18 keyboard stops",
+        "focused-visual": "pass: source-backed paint, 30px wide-state geometry, padding, radius and typography",
+        "consumer-integration": "pass: reactive text/variant changes and repeated conditional mount",
+        "responsive-content-stress": "pass: content-owned width and 160x56 narrow wrapping with zero section overflow at 320px"
+      },
+      "measured_counts": {
+        "executableShowcase": 0,
+        "liveConsumers": 1,
+        "dataWorkspace": 0,
+        "inertDiagnostics": 0,
+        "legacyNative": 0,
+        "localAlternatives": 0
+      },
+      "measurement": {
+        "date": "2026-12-28",
+        "surface": "apps/vue-consumer",
+        "method": "Five classified roots: one live consumer, two executable fixtures and two content-stress fixtures; no unclassified, inert diagnostic or legacy/native substitute roots.",
+        "source": "docs/component-audits/vue-tag.json"
       }
     },
     {
@@ -257,6 +675,72 @@
         "surface": "apps/vue-consumer",
         "method": "Three delivery options and two backup fixtures across two hydrated groups, zero unclassified roots.",
         "source": "tools/playwright-vue/radio.spec.js"
+      }
+    },
+    {
+      "canonical_name": "Vue Segment",
+      "category": "framework-adapters",
+      "implementation_status": "reusable",
+      "audit_status": "VERIFIED",
+      "authoritative_source": ["shlz-design-source/raw/svg/Segment.svg"],
+      "production_implementation": [
+        "packages/vue/src/segment.ts",
+        "packages/styles/components/segment.css"
+      ],
+      "behavior": [],
+      "docs": [
+        "docs/components/vue.md",
+        "docs/component-audits/vue-segment.json"
+      ],
+      "executable_fixtures": [
+        "apps/vue-consumer/segment.js#vue-segment-matrix-small",
+        "apps/vue-consumer/segment.js#vue-segment-matrix-medium",
+        "apps/vue-consumer/segment.js#vue-segment-matrix-large",
+        "apps/vue-consumer/segment.js#vue-segment-content-stress"
+      ],
+      "live_consumers": [
+        "apps/vue-consumer/segment.js#vue-segment-reporting-period"
+      ],
+      "data_workspace_consumers": [],
+      "inert_diagnostics": [],
+      "legacy_native_implementations": [],
+      "local_alternatives": [],
+      "scope": [
+        "Source-backed 26px, 33px and 41px native-radio groups with text, decorative icons, controlled selection, disabled states and content stress"
+      ],
+      "known_findings": [],
+      "limitations": [
+        "Application owns option data, selected value, persistence, submission and responsive placement; tabs, navigation, multi-selection, equal-width layout and responsive overflow are excluded.",
+        "Segment.svg has no selected-disabled combination; disabled-group evidence proves native enforcement but does not promote that paint as source-backed.",
+        "The 320px unbroken label remains bounded but wraps aggressively; no readability, wrapping-policy or responsive-fallback claim is made."
+      ],
+      "tests": [
+        "tools/playwright-vue/segment.spec.js",
+        "tools/vue-contract-oracle.mjs",
+        "tools/vue-package-smoke.mjs"
+      ],
+      "evidence": {
+        "source-integrity": "pass: original Segment.svg hash 66a00e02c28f99bc44f0922256460da50babd7bb8aa664e20b4f368e6511e5e4 re-inspected with no worktree change",
+        "structural-contract": "pass: packed public types, server-safe import and SSR markup passed; the integrated Vue suite passed 59/59 tests, including all 5/5 Vue Segment cases",
+        "runtime-browser": "pass: Chromium covered pointer, Space, Arrow, exact event cardinality, disabled activation, replacement, hydration and remount",
+        "accessibility": "pass: singular names, decorative icon semantics, keyboard focus, disabled enforcement and required validity passed",
+        "focused-visual": "pass: eleven captures inspected; measured 26/33/41px groups and real selected, focus-visible and disabled presentation",
+        "consumer-integration": "pass: five server roots survived hydration and ReportingPeriod retained one classified live-consumer root",
+        "responsive-content-stress": "pass: the 320px unbroken-label fixture stayed inside its 180px container and viewport"
+      },
+      "measured_counts": {
+        "executableShowcase": 4,
+        "liveConsumers": 1,
+        "dataWorkspace": 0,
+        "inertDiagnostics": 0,
+        "legacyNative": 0,
+        "localAlternatives": 0
+      },
+      "measurement": {
+        "date": "2026-12-28",
+        "surface": "apps/vue-consumer",
+        "method": "Five classified hydrated roots and zero unclassified roots passed the shared guard. All five focused tests passed; the manual walk confirmed stable hover/down paint and selection on release.",
+        "source": "tools/playwright-vue/segment.spec.js"
       }
     },
     {
@@ -458,6 +942,71 @@
         "surface": "apps/vue-consumer",
         "method": "Five hydrated native textareas: one controlled Comment consumer, two external state fixtures and two adjacent error fixtures, no unclassified roots.",
         "source": "tools/playwright-vue/textarea.spec.js"
+      }
+    },
+    {
+      "canonical_name": "Vue Empty State",
+      "category": "framework-adapters",
+      "implementation_status": "reusable",
+      "audit_status": "VERIFIED",
+      "authoritative_source": [
+        "shlz-design-source/raw/svg/UI Kit – Basic elements.zip"
+      ],
+      "production_implementation": [
+        "packages/vue/src/empty-state.ts",
+        "packages/styles/components/empty-state.css"
+      ],
+      "behavior": [],
+      "docs": [
+        "docs/components/vue.md",
+        "docs/component-audits/vue-empty-state.json"
+      ],
+      "executable_fixtures": [
+        "apps/vue-consumer/empty-state.js#vue-empty-state-simple",
+        "apps/vue-consumer/empty-state.js#vue-empty-state-customize",
+        "apps/vue-consumer/empty-state.js#vue-empty-state-basic"
+      ],
+      "live_consumers": [
+        "apps/vue-consumer/empty-state.js#vue-empty-state-results"
+      ],
+      "data_workspace_consumers": [],
+      "inert_diagnostics": [],
+      "legacy_native_implementations": [],
+      "local_alternatives": [],
+      "scope": [
+        "Fluid, Simple, Customize and Basic compositions; optional named regions; heading levels 2–6; decorative and named visuals"
+      ],
+      "known_findings": [],
+      "limitations": [
+        "Application owns visibility, content, illustration descendants, announcements and nested actions."
+      ],
+      "tests": [
+        "tools/playwright-vue/empty-state.spec.js",
+        "tools/vue-contract-oracle.mjs",
+        "tools/vue-package-smoke.mjs"
+      ],
+      "evidence": {
+        "source-integrity": "pass: the authoritative ZIP was re-read directly; Simple, Customize and Basic entries match nodes 76:6246, 58:8307 and 58:8366 and report no extraction errors",
+        "structural-contract": "pass: the focused rerun reports packed Vue types, server-safe import, SSR and isolated requests passed, and the four Empty State browser cases passed",
+        "runtime-browser": "pass: the captured walk retained all four SSR roots, reactively replaced variant, heading, visual mode and optional description, and unmounted/remounted the live consumer without browser errors",
+        "accessibility": "pass: the captured walk proves h3/h4 semantics, decorative visual suppression, one trimmed named image, optional paragraph removal and visible native keyboard focus",
+        "focused-visual": "pass: the captured walk measured Simple 220x67, Customize 159x136.5 and Basic 167x262 with the expected region order; all three screenshots were visually inspected",
+        "consumer-integration": "pass: the captured walk proves one pointer activation, one keyboard activation, application-owned unmount and a connected remount",
+        "responsive-content-stress": "pass: at 320px and 200% root text, the visible consumer heading wraps, the fluid root measures 272px and full document scrollWidth is 320px"
+      },
+      "measured_counts": {
+        "executableShowcase": 3,
+        "liveConsumers": 1,
+        "dataWorkspace": 0,
+        "inertDiagnostics": 0,
+        "legacyNative": 0,
+        "localAlternatives": 0
+      },
+      "measurement": {
+        "date": "2026-12-28",
+        "surface": "apps/vue-consumer",
+        "method": "Focused occurrence guard and captured V15 state walk: three executable source fixtures, one live consumer, zero unclassified or inert Vue occurrences.",
+        "source": "tools/playwright-vue/empty-state.spec.js"
       }
     },
     {
