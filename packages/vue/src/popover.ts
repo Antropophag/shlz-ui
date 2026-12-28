@@ -128,7 +128,7 @@ const PopoverImplementation = defineComponent({
     };
 
     const close = () => {
-      if (!controller || !controller.expanded) return;
+      if (!controller?.expanded) return;
       controller.close({ restoreFocus: true });
     };
 
@@ -210,10 +210,14 @@ const PopoverImplementation = defineComponent({
   },
 });
 
+type PopoverInstance = Omit<
+  InstanceType<typeof PopoverImplementation>,
+  "$props"
+> & {
+  $props: PopoverProps & VNodeProps;
+  $slots: PopoverSlots;
+} & PopoverHandle;
+
 export const ShlzPopover =
-  PopoverImplementation as typeof PopoverImplementation & {
-    new (): Omit<InstanceType<typeof PopoverImplementation>, "$props"> & {
-      $props: PopoverProps & VNodeProps;
-      $slots: PopoverSlots;
-    } & PopoverHandle;
-  };
+  PopoverImplementation as typeof PopoverImplementation &
+    (new () => PopoverInstance);

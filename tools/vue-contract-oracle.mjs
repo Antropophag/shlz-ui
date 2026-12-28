@@ -463,7 +463,7 @@ const checkLink = async (mode) => {
     assert.doesNotMatch(html, /href=|target=|tabindex=/);
   }
 };
-const popoverPlacements = [
+const popoverPlacements = new Set([
   "top",
   "top-start",
   "top-end",
@@ -476,9 +476,9 @@ const popoverPlacements = [
   "left",
   "left-start",
   "left-end",
-];
+]);
 const checkPopover = async (placement) => {
-  assert.ok(ShlzPopover && popoverPlacements.includes(placement));
+  assert.ok(ShlzPopover && popoverPlacements.has(placement));
   const panelId = `oracle-popover-${placement}`;
   const html = await renderToString(
     createSSRApp({

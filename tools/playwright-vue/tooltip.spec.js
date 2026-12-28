@@ -59,9 +59,15 @@ test("focus delay, Escape, reopen and existing descriptions remain independent",
   const trigger = save(page);
   const id = await trigger.getAttribute("data-shlz-tooltip-trigger");
   const surface = page.locator(`#${id}`);
+  // Keep the 30 ms delay independent of browser round trips on the combined fixture page.
+  const start = new Date("2026-01-01T00:00:00Z");
+  await page.clock.install({ time: start });
+  await page.clock.pauseAt(new Date(start.getTime() + 1000));
   await trigger.focus();
-  await page.waitForTimeout(10);
+  await page.clock.runFor(29);
   await expect(surface).toBeHidden();
+  await page.clock.runFor(1);
+  await page.clock.resume();
   await expect(surface).toBeVisible();
   await expect(trigger).toHaveAttribute(
     "aria-describedby",
