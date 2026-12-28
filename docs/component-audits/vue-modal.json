@@ -8,12 +8,13 @@
   ],
   "implementation": [
     "packages/vue/src/modal.ts",
+    "packages/vue/src/internal/dialog-component.ts",
     "packages/styles/components/modal.css"
   ],
   "behavior": "packages/behaviors/src/modal.ts",
   "docs": "docs/components/vue.md",
   "rootSelector": "[data-component-audit-id^='vue-modal-']",
-  "legacySelectors": ["dialog", ".shlz-modal__surface"],
+  "legacySelectors": ["dialog[data-shlz-modal]", ".shlz-modal__surface"],
   "diagnosticBoundaries": ["[inert]"],
   "diagnosticOccurrenceCount": 0,
   "occurrences": [

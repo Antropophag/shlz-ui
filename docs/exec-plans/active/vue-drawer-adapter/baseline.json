@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "feature/vue-drawer-v27",
+    "commit": "48905e7f99d69967be34cf8618f1ef4668314f7a",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "feature/vue-drawer-v27",
+      "headRefOid": "48905e7f99d69967be34cf8618f1ef4668314f7a",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/149"
+    },
+    "repository": {
+      "checkoutDigest": "ffe4b3272c699c2e5e9a76efaee9f2fbc079cabac21b9ae3875e9a2067966415",
+      "digest": "291ee996a0d73d4a706bc5f13d354e0ec7aac9042238523833793ed9141c9dd4",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/feature/vue-drawer-v27"
+  },
+  "requirementsDigest": "44a93ab8a65d858827df33a4805e7055c990aa087e5b3291601a8d72d1c5d2f4",
+  "routeDigest": "114804e81b8fd7f80f9c866ee452d73e2ba4bfeaeefcb9579b47ee67efe51f3a",
+  "version": 1,
+  "digest": "62c394e4579e722c36e15293e778aa9b23a979ebf0964629195a7c271ba3cdf1"
+}

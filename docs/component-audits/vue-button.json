@@ -39,7 +39,12 @@
     { "id": "button-vue-order-cancel", "kind": "live-consumer" },
     { "id": "button-vue-order-send", "kind": "live-consumer" },
     { "id": "button-vue-terms", "kind": "executable-fixture" },
-    { "id": "button-vue-terms-done", "kind": "executable-fixture" }
+    { "id": "button-vue-terms-done", "kind": "executable-fixture" },
+    { "id": "button-vue-drawer-review-order", "kind": "live-consumer" },
+    { "id": "button-vue-drawer-order-cancel", "kind": "live-consumer" },
+    { "id": "button-vue-drawer-order-send", "kind": "live-consumer" },
+    { "id": "button-vue-drawer-terms", "kind": "executable-fixture" },
+    { "id": "button-vue-drawer-terms-done", "kind": "executable-fixture" }
   ],
   "supportedSizes": ["large-40", "medium-32", "small-26"],
   "supportedStates": [
@@ -120,7 +125,7 @@
       "text-disabled"
     ],
     "browserTest": "tools/playwright-vue/button.spec.js",
-    "manualStateWalk": "pass: separate interactive browser walk inspected pointer-down computed paints, Tab/focus, Enter/Space count, disabled state and desktop/320px screenshots; 22 rendered buttons in 3 classified roots, 4 icon children; review follow-up at 320px: invalid icon-only xs rendered 32x32, reactive md rendered 40x40 and label xs retained 26px height, with no conflicting modifiers"
+    "manualStateWalk": "pass: separate interactive browser walk inspected pointer-down computed paints, Tab/focus, Enter/Space count, disabled state and desktop/320px screenshots; the original Button-only walk covered 22 buttons in 3 roots; the current integrated census is asserted against observedCounts; review follow-up at 320px: invalid icon-only xs rendered 32x32, reactive md rendered 40x40 and label xs retained 26px height, with no conflicting modifiers"
   },
   "acceptedDeviations": [],
   "findings": [],
@@ -131,8 +136,8 @@
     "Icon-only xs is rejected by TypeScript; untyped JavaScript inputs use sm (32px)."
   ],
   "observedCounts": {
-    "buttons": 22,
-    "classifiedRoots": 3,
+    "buttons": 35,
+    "classifiedRoots": 16,
     "unclassified": 0,
     "inertDiagnostics": 0,
     "iconChildren": 4

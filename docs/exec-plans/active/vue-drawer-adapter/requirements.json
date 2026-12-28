@@ -1,0 +1,56 @@
+{
+  "kind": "requirements",
+  "payload": {
+    "authorization": "pre-authorized",
+    "change": "vue-drawer-adapter",
+    "decisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "source",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "core-contract",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "drawer-api",
+        "owner": "agent",
+        "status": "delegated"
+      },
+      {
+        "blocking": true,
+        "id": "ssr-lifecycle",
+        "owner": "agent",
+        "status": "delegated"
+      },
+      {
+        "blocking": true,
+        "id": "shared-private-seams",
+        "owner": "user",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "drawer-browser-evidence",
+        "owner": "user",
+        "status": "resolved"
+      }
+    ],
+    "intent": "GitHub #92 V27 follow-up: remove Modal/Drawer duplication through private shared Vue lifecycle and evidence infrastructure while preserving public contracts",
+    "revision": 2
+  },
+  "routeDigest": "114804e81b8fd7f80f9c866ee452d73e2ba4bfeaeefcb9579b47ee67efe51f3a",
+  "version": 1,
+  "digest": "44a93ab8a65d858827df33a4805e7055c990aa087e5b3291601a8d72d1c5d2f4"
+}

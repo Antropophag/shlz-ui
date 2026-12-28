@@ -103,3 +103,5 @@ mobile full-width layout are DECISIONs. The isolated source specimen has four
 placements remain UNKNOWN and unsupported.
 Drawer-in-Modal, Modal-in-Drawer, concurrent modal drawers, portals, non-modal
 drawers, and left/top/bottom placement remain explicit non-goals.
+
+The optional Vue adapter is `ShlzDrawer` from `@shlz/vue`; it preserves this native dialog and right-side-only contract while leaving visibility controlled by the consumer.

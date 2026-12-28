@@ -411,7 +411,7 @@
     ],
     "primitiveDependencyPathCount": 45,
     "vueCalendarGridProbeDisposition": "tools/fixtures/calendar-grid-vue-probe.js and tools/playwright-vue/calendar-grid-contract.spec.js handle and verify disclosure events, not messaging, history or planner UI.",
-    "vueModalDisposition": "Local dialog event terminology in packages/vue/src/modal.ts, apps/vue-consumer/modal.js, tools/playwright-vue/modal.spec.js and tools/vue-modal-lifecycle-oracle.mjs does not introduce a messaging or planner surface.",
+    "vueModalDisposition": "Modal and Drawer share dialog event handling in the Vue dialog component, consumer, browser checks and lifecycle oracle. These local events do not introduce a messaging or planner surface.",
     "vueSelectProbeDisposition": "tools/playwright-vue/select-probe.js and tools/playwright-vue/select-contract.spec.js record and assert Select event order, not messaging, history or planner UI.",
     "vueDropdownMenuDisposition": "packages/vue/src/dropdown-menu.ts and apps/vue-consumer/dropdown-menu.js use native keyboard, click and form event parameters only, not planner or messaging compositions.",
     "unrelatedTerminologyPathCount": 103,
