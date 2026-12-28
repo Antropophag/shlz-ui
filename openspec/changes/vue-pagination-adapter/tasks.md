@@ -16,4 +16,4 @@
 
 ## 4. Completion
 
-- [ ] 4.1 Run independent Standards and Spec review, address actionable findings, then create contract, TDD, validation, review, conformance, draft-PR, and delivery receipts bound to one candidate; verify required CI, remote head, draft state, review threads, exact observed counts, and component-specific handoff before claiming V20 complete.
+- [x] 4.1 Run independent Standards and Spec review, address actionable findings, then create contract, TDD, validation, review, conformance, draft-PR, and delivery receipts bound to one candidate; verify required CI, remote head, draft state, review threads, exact observed counts, and component-specific handoff before claiming V20 complete.
