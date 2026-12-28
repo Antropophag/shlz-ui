@@ -13,7 +13,7 @@ test.beforeEach(async ({ page }) => {
 test("hydrates controlled selection and preserves accepted, repeated and refused commits", async ({
   page,
 }) => {
-  expect(await page.evaluate(() => window.serverSelects.length)).toBe(3);
+  expect(await page.evaluate(() => window.serverSelects.length)).toBe(4);
   const select = root(page);
   await expect(select.getByRole("combobox")).toHaveText("Новая");
   await expect(select).toHaveAttribute("data-consumer-marker", "allowed");

@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "feature/vue-form-consumer",
+    "commit": "e5749836a7ef03253b58ab7c0199b3087b8b0f27",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "feature/vue-form-consumer",
+      "headRefOid": "e5749836a7ef03253b58ab7c0199b3087b8b0f27",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/155"
+    },
+    "repository": {
+      "checkoutDigest": "ecba004cc826d5c651f115988d142df94588f22cbe56432dc95b42cebc1847a6",
+      "digest": "7307df0ac219f475d6b7d7d1893949f72f601f8e63c6a7fe19a00a807663b6ef",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/feature/vue-form-consumer"
+  },
+  "requirementsDigest": "9af110e8022093aaf58748004c33208071cdd065b53dbb018fe84840cfe87175",
+  "routeDigest": "aea0c5b958df9cd3ea563caf1242e0e20bf879b3622f523805981f6ead0b7547",
+  "version": 1,
+  "digest": "d20e93ca6f6b6bce95fd0d2c0b5b6daef29f337f85e3171e359c40e2e2eebaef"
+}

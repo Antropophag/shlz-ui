@@ -1,3 +1,4 @@
+import { RequestForm } from "./request-form.js";
 import { Recipients } from "./person-tag.js";
 import { SendFeedback } from "./send-feedback.js";
 import { SaveFeedback } from "./save-feedback.js";
@@ -503,6 +504,7 @@ export function createConsumer(
               h(Recipients, { ref: recipients }),
               h(SaveFeedback, { spriteUrl }),
               h(SendFeedback, { spriteUrl, frame: snackbarFrame.value }),
+              h(RequestForm),
             ],
           );
       },

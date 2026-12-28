@@ -18,6 +18,7 @@
   "diagnosticBoundaries": ["[inert]"],
   "diagnosticOccurrenceCount": 0,
   "occurrences": [
+    { "id": "vue-input-request", "kind": "live-consumer" },
     { "id": "vue-input-draft", "kind": "live-consumer" },
     { "id": "vue-input-reference", "kind": "executable-fixture" },
     { "id": "vue-input-unavailable", "kind": "executable-fixture" },
@@ -83,8 +84,8 @@
     "manualStateWalk": "pass: at 320px checked pointer hover/down, Tab to Run action, Shift+Tab back, Space and Enter submit, 540-character Cyrillic draft without page overflow, 32px invalid border and disabled opacity 0.5"
   },
   "observedCounts": {
-    "classifiedRoots": 5,
-    "liveConsumers": 1,
+    "classifiedRoots": 6,
+    "liveConsumers": 2,
     "fixtures": 4,
     "unclassified": 0,
     "inertDiagnostics": 0

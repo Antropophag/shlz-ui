@@ -1,0 +1,35 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "0f5648d154f28711eab87caba83af4a1b0f6b318ec07fb876679a1e746334721",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "consumers/vue-form",
+        "content": "- **WHEN** the user hides the destination, submits, and restores it\n- **THEN** the absent control is omitted from submission and the remounted Select retains its draft and supports keyboard selection",
+        "id": "consumers/vue-form::Application request form::Conditional destination",
+        "name": "Conditional destination",
+        "requirement": "Application request form",
+        "requirementContent": "The Vue consumer SHALL compose ShlzInput, ShlzSelect and ShlzButton in an SSR native form with application-owned state and no network submission."
+      },
+      {
+        "capability": "consumers/vue-form",
+        "content": "- **WHEN** a user edits the subject, chooses a destination and submits by keyboard after hydration\n- **THEN** the server controls are retained and the local result contains the successful values without navigation",
+        "id": "consumers/vue-form::Application request form::Hydrated keyboard submission",
+        "name": "Hydrated keyboard submission",
+        "requirement": "Application request form",
+        "requirementContent": "The Vue consumer SHALL compose ShlzInput, ShlzSelect and ShlzButton in an SSR native form with application-owned state and no network submission."
+      },
+      {
+        "capability": "consumers/vue-form",
+        "content": "- **WHEN** destinations change to long labels on a narrow screen and the user resets\n- **THEN** the replacement selection fits the form and reset restores initial values, options and visibility and clears the result",
+        "id": "consumers/vue-form::Application request form::Refresh and reset",
+        "name": "Refresh and reset",
+        "requirement": "Application request form",
+        "requirementContent": "The Vue consumer SHALL compose ShlzInput, ShlzSelect and ShlzButton in an SSR native form with application-owned state and no network submission."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "6764ec61048a75e33fc35e3ad9bbffde56c1bc71affbacb9a74084a3766c6d27"
+}
