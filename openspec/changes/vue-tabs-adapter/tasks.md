@@ -15,5 +15,5 @@
 
 ## 4. Validation and delivery
 
-- [ ] 4.1 Run focused Vue package, packed consumer, SSR, browser, accessibility, visual, core Tabs regression, and audit checks, then `npm run check`; inspect snapshots and save concise results/limitations in the validation and contract receipts.
-- [ ] 4.2 Run independent Standards and Spec reviews, resolve all scope-local findings, create conformance and delivery receipts, and verify an open draft PR at the planned head with CI/review-thread state reported; leave merge and package publication to the user.
+- [x] 4.1 Run focused Vue package, packed consumer, SSR, browser, accessibility, visual, core Tabs regression, and audit checks, then `npm run check`; inspect snapshots and save concise results/limitations in the validation and contract receipts.
+- [x] 4.2 Run independent Standards and Spec reviews, resolve all scope-local findings, create conformance and delivery receipts, and verify an open draft PR at the planned head with CI/review-thread state reported; leave merge and package publication to the user.
