@@ -108,12 +108,10 @@ const SegmentImplementation = defineComponent({
 
     return () => {
       const { class: className, style, ...native } = attrs;
-      const sizeClass =
-        props.size === "small"
-          ? "shlz-segment--sm"
-          : props.size === "large"
-            ? "shlz-segment--lg"
-            : undefined;
+      const sizeClass = {
+        "shlz-segment--sm": props.size === "small",
+        "shlz-segment--lg": props.size === "large",
+      };
 
       return h(
         "fieldset",
