@@ -67,7 +67,7 @@
         "pass: 1440px and 320px widths, error, success and light stress surfaces"
       ],
       "realInteractionVisual": [
-        "pass: pointer down on retry retains muted background; keyboard focus shows a 2px outline"
+        "pass: real hover, pointer down and keyboard focus retain the muted retry background; active text contrast ≥4.5:1; keyboard focus shows a 2px outline"
       ],
       "runtimeBehavior": [
         "pass: Enter, Space, pointer activation and application-owned focus return"
