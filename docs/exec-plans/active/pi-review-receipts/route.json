@@ -1,0 +1,36 @@
+{
+  "kind": "route",
+  "payload": {
+    "intent": "Accept Pi JSONL review session identities for independent Standards and Spec receipts, preserving legacy sources and candidate binding",
+    "material": ["newCapability", "publicContract"],
+    "materialSignals": {
+      "deploymentSemantics": false,
+      "destructiveOrIrreversible": false,
+      "externalAutomation": false,
+      "externalEffects": false,
+      "materialAmbiguity": false,
+      "newCapability": true,
+      "permissionsOrSecurity": false,
+      "publicContract": true,
+      "publicUrlOrDomain": false,
+      "publishingOrRelease": false
+    },
+    "openSpecChange": "pi-review-receipts",
+    "requiredDecisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user"
+      },
+      {
+        "blocking": true,
+        "id": "independence",
+        "owner": "repo"
+      }
+    ],
+    "route": "open-spec",
+    "unknown": []
+  },
+  "version": 1,
+  "digest": "d2640745d43543900b3c83b88f12d214a1865bfabff9083be86ab6407dc4d3ea"
+}
