@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "revision": 1,
+  "intent": "Issue #92 V33: audit Vue SSR and hydration compatibility across public components (user-delegated SSR decisions)",
+  "route": "open-spec",
+  "openSpec": {
+    "change": "vue-ssr-matrix",
+    "status": "synthesized"
+  },
+  "authorization": {
+    "status": "pre-authorized"
+  },
+  "decisions": [
+    {
+      "blocking": true,
+      "id": "scope",
+      "owner": "user",
+      "status": "resolved"
+    },
+    {
+      "blocking": true,
+      "id": "source",
+      "owner": "repo",
+      "status": "resolved"
+    },
+    {
+      "blocking": true,
+      "id": "architecture",
+      "owner": "repo",
+      "status": "resolved"
+    },
+    {
+      "blocking": true,
+      "id": "ssr",
+      "owner": "agent",
+      "status": "delegated"
+    }
+  ]
+}
