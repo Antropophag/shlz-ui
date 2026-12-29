@@ -1,0 +1,51 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "2b5fa77e490b91e542be2f7ecca8e7174dc040f88ed17d77d8131e1959ce7c20",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "adapters/vue-date-picker-integration",
+        "content": "- **WHEN** the first valid range field commits against an empty peer\n- **THEN** the picker requests null and retains the editable endpoint if the parent remains null, allowing the second field to complete the range",
+        "id": "adapters/vue-date-picker-integration::Controlled date-only requests::Field draft",
+        "name": "Field draft",
+        "requirement": "Controlled date-only requests",
+        "requirementContent": "The Vue boundary SHALL take `mode: \"single\"` with `modelValue: string` (Gregorian YYYY-MM-DD or empty string) or `mode: \"range\"` with `modelValue: { start: string; end: string } | null` (ordered ISO endpoints or empty). It SHALL request exactly one `update:modelValue` with a detached value per own-root `shlz:date-picker-change`, never infer one from field, native or Calendar events, and reconcile to the latest parent value without echo after Vue flush."
+      },
+      {
+        "capability": "adapters/vue-date-picker-integration",
+        "content": "- **WHEN** a single date is accepted, refused, or replaced externally\n- **THEN** the committed field and Calendar follow the parent, and external writes issue no request",
+        "id": "adapters/vue-date-picker-integration::Controlled date-only requests::Parent authority",
+        "name": "Parent authority",
+        "requirement": "Controlled date-only requests",
+        "requirementContent": "The Vue boundary SHALL take `mode: \"single\"` with `modelValue: string` (Gregorian YYYY-MM-DD or empty string) or `mode: \"range\"` with `modelValue: { start: string; end: string } | null` (ordered ISO endpoints or empty). It SHALL request exactly one `update:modelValue` with a detached value per own-root `shlz:date-picker-change`, never infer one from field, native or Calendar events, and reconcile to the latest parent value without echo after Vue flush."
+      },
+      {
+        "capability": "adapters/vue-date-picker-integration",
+        "content": "- **WHEN** Calendar starts a provisional range and then completes it\n- **THEN** only completion requests the ordered range",
+        "id": "adapters/vue-date-picker-integration::Controlled date-only requests::Range commits",
+        "name": "Range commits",
+        "requirement": "Controlled date-only requests",
+        "requirementContent": "The Vue boundary SHALL take `mode: \"single\"` with `modelValue: string` (Gregorian YYYY-MM-DD or empty string) or `mode: \"range\"` with `modelValue: { start: string; end: string } | null` (ordered ISO endpoints or empty). It SHALL request exactly one `update:modelValue` with a detached value per own-root `shlz:date-picker-change`, never infer one from field, native or Calendar events, and reconcile to the latest parent value without echo after Vue flush."
+      },
+      {
+        "capability": "adapters/vue-date-picker-integration",
+        "content": "- **WHEN** Calendar Grid disclosures and picker commits occur on one page\n- **THEN** neither changes the other's model or emits the other's request",
+        "id": "adapters/vue-date-picker-integration::Hydration and independent ownership::Adjacent disclosure table",
+        "name": "Adjacent disclosure table",
+        "requirement": "Hydration and independent ownership",
+        "requirementContent": "The Vue boundary SHALL render a deterministic empty host with explicit unique id per instance, attach DatePickerController only after mount, and dispose controller and listeners on replacement or unmount. It SHALL use the embedded CalendarController for dates without requiring Calendar Grid."
+      },
+      {
+        "capability": "adapters/vue-date-picker-integration",
+        "content": "- **WHEN** independent requests render and hydrate the same inputs\n- **THEN** the host survives hydration, only the client creates controls, and teardown leaves no active request bridge",
+        "id": "adapters/vue-date-picker-integration::Hydration and independent ownership::SSR and teardown",
+        "name": "SSR and teardown",
+        "requirement": "Hydration and independent ownership",
+        "requirementContent": "The Vue boundary SHALL render a deterministic empty host with explicit unique id per instance, attach DatePickerController only after mount, and dispose controller and listeners on replacement or unmount. It SHALL use the embedded CalendarController for dates without requiring Calendar Grid."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "f21e69a0e109a624960c1aaa286aa08628debdf0a6b6c528d30504d1d9c8155c"
+}

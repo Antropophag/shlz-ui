@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "feature/vue-date-picker-contract",
+    "commit": "ac30f76ece7ba091850e26dcda256432206394e5",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "feature/vue-date-picker-contract",
+      "headRefOid": "ac30f76ece7ba091850e26dcda256432206394e5",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/163"
+    },
+    "repository": {
+      "checkoutDigest": "3f768ab1a5130d8b6e2282c39187bef110b6b88315c01998fca6e06b7a6bd583",
+      "digest": "0eb1939704451740418bb5116b0bd584f059d310c888c3910b39ffc507173e7e",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/feature/vue-date-picker-contract"
+  },
+  "requirementsDigest": "03cbf20ebdcc910f9a5fbd90e970305bb9f0879d4b9bb92834bd29f57b41265f",
+  "routeDigest": "3e73263d5ac32de82db1dfe59316259f66a9079df216a0f09984a6ec38a57698",
+  "version": 1,
+  "digest": "2ba202074db02bc32ecb599ac4b060c0a98ebdc0404bfe486da0692bbc21a81d"
+}

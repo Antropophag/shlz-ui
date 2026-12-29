@@ -29,6 +29,11 @@
   "diagnosticOccurrenceCount": 0,
   "occurrences": [
     {
+      "id": "date-picker-calendar-vue-probe",
+      "kind": "executable-fixture",
+      "probeOnly": true
+    },
+    {
       "id": "date-picker-calendar-behavior-fixture",
       "kind": "executable-fixture"
     },
@@ -218,6 +223,7 @@
     "tools/playwright/date-picker-accessibility.spec.js",
     "tools/playwright/date-picker-consumer.spec.js",
     "tools/playwright/date-picker-contract.spec.js",
+    "tools/playwright-vue/date-picker-contract.spec.js",
     "tools/playwright/date-picker-showcase.spec.js",
     "tools/playwright/date-picker-visual.spec.js",
     "tools/playwright/interaction-evidence-wave6.spec.js",
