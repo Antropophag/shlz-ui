@@ -1,0 +1,43 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "c578009a10d77c7994ccbb81aead79714a7e3f836ae7d588ebe240f87155a979",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "adapters/vue-file-upload-integration",
+        "content": "- **WHEN** a surface unmounts during drag\n- **THEN** drag state clears and detached changes or normalized events produce no commands",
+        "id": "adapters/vue-file-upload-integration::Browser lifetime::Detached surface",
+        "name": "Detached surface",
+        "requirement": "Browser lifetime",
+        "requirementContent": "SSR SHALL render a deterministic root, native file input with stable explicit id and associated label, and parent metadata without browser globals or file serialization. Hydration SHALL reuse the input, mount one FileUploadController and bridge per root and destroy both on unmount without mutating app state."
+      },
+      {
+        "capability": "adapters/vue-file-upload-integration",
+        "content": "- **WHEN** two entries share a name and the parent ignores removal of the second\n- **THEN** only the second ID is requested and both remain until the parent changes files",
+        "id": "adapters/vue-file-upload-integration::Parent-owned commands::Duplicate names and rejected removal",
+        "name": "Duplicate names and rejected removal",
+        "requirement": "Parent-owned commands",
+        "requirementContent": "The Vue boundary SHALL render `files: readonly { id: string; name: string }[]` in parent order with unique stable IDs, and emit only requests: `remove(id)` for an enabled row action and `select({ source: \"input\" | \"drop\", files: readonly File[] })` for selection. It SHALL NOT mutate or optimistically replace the list, manage uploads or echo prop changes. Disabled state SHALL disable the native picker and removal actions."
+      },
+      {
+        "capability": "adapters/vue-file-upload-integration",
+        "content": "- **WHEN** multiple files are dropped and drag data expires\n- **THEN** the ordered snapshot remains usable and the native selection is unchanged",
+        "id": "adapters/vue-file-upload-integration::Transient native selection::Drop",
+        "name": "Drop",
+        "requirement": "Transient native selection",
+        "requirementContent": "The boundary SHALL synchronously snapshot each nonempty enabled own-root `shlz:file-upload-files` from its own input once, preserving File identities and order without retaining FileList or exposing DOM references. It SHALL clear native selection with the empty value before input callbacks, never write dropped files to the input and ignore empty changes, cancellation and nested roots."
+      },
+      {
+        "capability": "adapters/vue-file-upload-integration",
+        "content": "- **WHEN** the same file is chosen twice\n- **THEN** each change requests selection once with an independent array and an already empty picker",
+        "id": "adapters/vue-file-upload-integration::Transient native selection::Repeated native choice",
+        "name": "Repeated native choice",
+        "requirement": "Transient native selection",
+        "requirementContent": "The boundary SHALL synchronously snapshot each nonempty enabled own-root `shlz:file-upload-files` from its own input once, preserving File identities and order without retaining FileList or exposing DOM references. It SHALL clear native selection with the empty value before input callbacks, never write dropped files to the input and ignore empty changes, cancellation and nested roots."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "300417ddbad772e360d54f3ac892bcce7790211dec684bf3c9e383846b132acf"
+}
