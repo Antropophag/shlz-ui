@@ -2,10 +2,7 @@
   "kind": "route",
   "payload": {
     "intent": "GitHub #92 V37: controlled Vue Calendar Grid adapter, consumer-owned table, independent gate, SSR matrix and packed compatibility; no Date Picker",
-    "material": [
-      "newCapability",
-      "publicContract"
-    ],
+    "material": ["newCapability", "publicContract"],
     "materialSignals": {
       "deploymentSemantics": false,
       "destructiveOrIrreversible": false,

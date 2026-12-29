@@ -234,3 +234,9 @@ export {
   type DocumentRowProps,
   type DocumentRowHandle,
 } from "./document-row.js";
+export {
+  ShlzCalendarGrid,
+  type CalendarGridDisclosureDetail,
+  type CalendarGridSlots,
+  type CalendarGridProps,
+} from "./calendar-grid.js";

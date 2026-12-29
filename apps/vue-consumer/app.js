@@ -1,3 +1,4 @@
+import { CalendarGridConsumer } from "./calendar-grid.js";
 import { DeliveryReview } from "./delivery-review.js";
 import { RequestForm } from "./request-form.js";
 import { Recipients } from "./person-tag.js";
@@ -83,6 +84,7 @@ export function createConsumer(
         const fileRows = ref(null);
         const reportingPeriod = ref(null);
         const paginationConsumer = ref(null);
+        const calendarGridConsumer = ref(null);
         const tableConsumer = ref(null);
         const tooltipConsumer = ref(null);
         const popoverExperience = ref(null);
@@ -106,6 +108,7 @@ export function createConsumer(
           fileRows,
           reportingPeriod,
           paginationConsumer,
+          calendarGridConsumer,
           tableConsumer,
           tooltipConsumer,
           popoverExperience,
@@ -484,6 +487,7 @@ export function createConsumer(
               h(FileRowConsumer, { ref: fileRows }),
               h(ReportingPeriod, { ref: reportingPeriod }),
               h(PaginationConsumer, { ref: paginationConsumer }),
+              h(CalendarGridConsumer, { ref: calendarGridConsumer }),
               h(TableConsumer, { ref: tableConsumer }),
               h(TooltipConsumer, { ref: tooltipConsumer }),
               h(PopoverExperience, {

@@ -1,0 +1,27 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "5a68a90ac37f02f508d2e4c5bdb4ecea254ba490afa037e42231fd1b3165c3de",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "adapters/vue-calendar-grid-adapter",
+        "content": "- **WHEN** a consumer renders and hydrates matching inputs\n- **THEN** the wrapper preserves native table headers and disclosure membership without initial events or node replacement",
+        "id": "adapters/vue-calendar-grid-adapter::Controlled Calendar Grid::Project native content",
+        "name": "Project native content",
+        "requirement": "Controlled Calendar Grid",
+        "requirementContent": "@shlz/vue SHALL export ShlzCalendarGrid with readonly expandedIds and a scoped isExpanded(id) default slot around consumer-authored native table content. It SHALL preserve V36 SSR isolation, hydration identity and scoped controller lifetime without adding date logic."
+      },
+      {
+        "capability": "adapters/vue-calendar-grid-adapter",
+        "content": "- **WHEN** a mounted row or cell control is activated\n- **THEN** the adapter emits one disclosure request and silently restores the latest parent membership after Vue settles, with detached controls inactive after unmount",
+        "id": "adapters/vue-calendar-grid-adapter::Controlled Calendar Grid::Reconcile keyboard requests",
+        "name": "Reconcile keyboard requests",
+        "requirement": "Controlled Calendar Grid",
+        "requirementContent": "@shlz/vue SHALL export ShlzCalendarGrid with readonly expandedIds and a scoped isExpanded(id) default slot around consumer-authored native table content. It SHALL preserve V36 SSR isolation, hydration identity and scoped controller lifetime without adding date logic."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "a739eb56938f02be59abb0813d87669dde71bd36c1874af1bbab6928632059e9"
+}

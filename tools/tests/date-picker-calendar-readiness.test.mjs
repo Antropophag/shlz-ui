@@ -193,7 +193,9 @@ test("Calendar Grid census is independently classified from Date Picker", async 
       matches.push(relative(".", path));
   assert.deepEqual(matches.sort(), [
     "apps/showcase/src/calendar-grid-showcase.js",
+    "apps/vue-consumer/calendar-grid.js",
     "packages/behaviors/src/calendar-grid.ts",
+    "packages/vue/src/calendar-grid.ts",
     "tools/fixtures/calendar-grid-vue-probe.js",
     "tools/fixtures/calendar-grid.html",
   ]);

@@ -158,3 +158,5 @@ window.setSnackbarFrame = (value) => {
   consumer.snackbarFrame = value;
 };
 window.consumerHydrated = true;
+
+window.calendarGridConsumer = consumer.calendarGridConsumer;

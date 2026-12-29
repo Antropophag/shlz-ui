@@ -40,6 +40,7 @@ const {
   ShlzSegment,
   ShlzStatus,
   ShlzSwitch,
+  ShlzCalendarGrid,
   ShlzTable,
   ShlzTabs,
   ShlzTooltip,
@@ -1065,7 +1066,26 @@ const check = async (setId, value) => {
   if (setId === "vue-button.iconOnly")
     assert.equal(html.includes("shlz-button--icon"), value === "true");
 };
-if (set === "vue-table.contract") await checkTable(member);
+if (set === "vue-calendar-grid.contract") {
+  assert.ok(ShlzCalendarGrid);
+  for (const expandedIds of [[], ["row"]]) {
+    const html = await renderToString(
+      createSSRApp({
+        render: () =>
+          h(
+            ShlzCalendarGrid,
+            { expandedIds },
+            {
+              default: ({ isExpanded }) =>
+                h("table", { "data-open": String(isExpanded("row")) }),
+            },
+          ),
+      }),
+    );
+    assert.match(html, /class="shlz-calendar-grid"/);
+    assert.ok(html.includes(`<table data-open="${expandedIds.length > 0}">`));
+  }
+} else if (set === "vue-table.contract") await checkTable(member);
 else if (set?.startsWith("vue-badge."))
   await checkBadge(set.slice("vue-badge.".length), member);
 else if (set?.startsWith("vue-empty-state."))

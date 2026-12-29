@@ -1,0 +1,95 @@
+{
+  "component": "vue-calendar-grid",
+  "authoritativeSource": "shlz-design-source/raw/svg/Calendar.svg",
+  "referenceSources": [
+    "docs/components/calendar-grid.md",
+    "openspec/changes/vue-calendar-grid-adapter/design.md"
+  ],
+  "implementation": [
+    "packages/vue/src/calendar-grid.ts",
+    "packages/styles/components/calendar-grid.css"
+  ],
+  "docs": "docs/components/vue.md",
+  "behavior": "packages/behaviors/src/calendar-grid.ts",
+  "rootSelector": "[data-component-audit-id='vue-calendar-grid-consumer']",
+  "legacySelectors": [
+    ".shlz-calendar-grid:not([data-component-audit-id='vue-calendar-grid-consumer'])"
+  ],
+  "diagnosticBoundaries": ["[inert]"],
+  "diagnosticOccurrenceCount": 0,
+  "occurrences": [
+    {
+      "id": "vue-calendar-grid-consumer",
+      "kind": "live-consumer"
+    }
+  ],
+  "supportedSizes": ["container-bounded", "narrow"],
+  "supportedStates": [
+    "row-expanded",
+    "row-collapsed",
+    "cell-expanded",
+    "cell-collapsed",
+    "focus-visible"
+  ],
+  "contentStress": ["long-localized-row-label", "narrow-overflow"],
+  "sourceClaims": [
+    {
+      "claim": "the raw Calendar authority establishes a Time header variant with standalone Past, Today and Future group labels above a distinct Date header variant; it also establishes their outer/inner fills, inset and corner geometry, today fill across demonstrated body-cell variants, and full-cell unavailable hatching while remaining byte-identical",
+      "classification": "source-fact",
+      "evidence": "shlz-design-source/raw/svg/Calendar.svg"
+    },
+    {
+      "classification": "repository-decision",
+      "claim": "The parent projects native content and controls expansion.",
+      "evidence": "openspec/changes/vue-calendar-grid-adapter/design.md"
+    }
+  ],
+  "browserTests": [
+    "tools/playwright-vue/calendar-grid.spec.js",
+    "tools/playwright-vue/ssr-matrix.spec.js"
+  ],
+  "visualSnapshots": [],
+  "evidence": {
+    "source-integrity": "pass: unchanged Calendar.svg SHA-256 da5c97cd453930458634ec3317452dced33b8de41c418d744bf253ed75af8714 and core CSS",
+    "structural-contract": "pass: public slot types, packed SSR and consumer-owned native table",
+    "runtime-browser": "pass: accepted and rejected requests, prop reset, destroy and remount",
+    "accessibility": "pass: native headings, Tab, Enter, Space and visible keyboard focus",
+    "focused-visual": "pass: Today rgb(244, 246, 249), 12px cell padding and desktop 160px minimum",
+    "consumer-integration": "pass: one hydrated delivery table with parent-owned requests in the public SSR matrix",
+    "responsive-content-stress": "pass: 320px localized label, sticky row header, 136px minimum and contained scroll"
+  },
+  "interactionEvidence": {
+    "types": {
+      "staticVisual": [
+        "pass: Today rgb(244, 246, 249), 12px cell padding and desktop 160px minimum"
+      ],
+      "realInteractionVisual": [
+        "pass: Enter keeps a visible 2px focus outline"
+      ],
+      "runtimeBehavior": [
+        "pass: accepted and rejected requests, prop reset, destroy and remount"
+      ]
+    },
+    "materialStates": [
+      "row-expanded",
+      "row-collapsed",
+      "cell-expanded",
+      "cell-collapsed",
+      "focus-visible"
+    ],
+    "browserTest": "tools/playwright-vue/calendar-grid.spec.js",
+    "manualStateWalk": "pass: agent-operated Chromium at 320px, Enter collapsed Design, Tab focused More, Space expanded Checklist, pointer reopened Design. Three requests, 270px viewport / 296px content, 160px row header with localized label. Disabled is consumer-owned."
+  },
+  "observedCounts": {
+    "classifiedRoots": 1,
+    "liveConsumers": 1,
+    "fixtures": 0,
+    "unclassified": 0,
+    "inertDiagnostics": 0
+  },
+  "findings": [],
+  "acceptedDeviations": [],
+  "knownLimitations": [
+    "Consumer owns stable document-unique IDs, native table semantics, one button per target and identical server/client data. No date logic, selection or virtualization."
+  ]
+}

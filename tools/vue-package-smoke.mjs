@@ -103,6 +103,12 @@ const unnamedFileAction: FileRowAction = {id:'remove',icon:{name:'trash',spriteU
 // @ts-expect-error upload/progress is not adapter API
 const fileEngine: FileRowProps = {name:'report.pdf',progress:10}; void fileEngine;
 import { ShlzPagination, type PaginationDirection, type PaginationHandle, type PaginationItem, type PaginationNavigate, type PaginationPageValue, type PaginationProps } from '@shlz/vue';
+import { ShlzCalendarGrid, type CalendarGridProps, type CalendarGridSlots } from '@shlz/vue';
+const gridProps={expandedIds:['row'] as const,onDisclosure: detail => {const kind:'row'|'cell'=detail.kind;void kind;}} satisfies CalendarGridProps;
+const gridSlots={default:({isExpanded})=>h('table',{'data-open':isExpanded('row')})} satisfies CalendarGridSlots;
+h(ShlzCalendarGrid,gridProps,gridSlots);
+// @ts-expect-error stable IDs are strings
+const invalidGrid:CalendarGridProps={expandedIds:[1]};void invalidGrid;
 import { ShlzTable, type TableHandle, type TableProps, type TableSlots } from '@shlz/vue';
 const tableProps = {caption:'Requests', id:'requests', class:['consumer-table'], 'data-probe':'native-table', onClick:()=>undefined} satisfies TableProps;
 const tableSlots = {head:()=>h('tr',[h('th',{scope:'col'},'Request')]),default:()=>h('tr',[h('td','One')])} satisfies TableSlots;
@@ -477,7 +483,7 @@ void [ownedType, ownedExpanded, ownedControls, ownedMarker];
     String.raw`import assert from 'node:assert/strict';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
-import { ShlzButton, ShlzCheckbox, ShlzDrawer, ShlzDropdownMenu, ShlzEmptyState, ShlzIcon, ShlzInput, ShlzModal, ShlzPagination, ShlzPopover, ShlzStatus, ShlzTextarea, ShlzDocumentRow, ShlzFileRow, ShlzTable, ShlzTabs } from '@shlz/vue';
+import { ShlzCalendarGrid, ShlzButton, ShlzCheckbox, ShlzDrawer, ShlzDropdownMenu, ShlzEmptyState, ShlzIcon, ShlzInput, ShlzModal, ShlzPagination, ShlzPopover, ShlzStatus, ShlzTextarea, ShlzDocumentRow, ShlzFileRow, ShlzTable, ShlzTabs } from '@shlz/vue';
 import { ShlzSelect } from '@shlz/vue';
 const select = await renderToString(h(ShlzSelect,{label:'Route',modelValue:'air',name:'route',options:[{value:'',label:'Choose'},{value:'air',label:'Air'}]}));
 assert.match(select,/<input[^>]*name="route"[^>]*value="air"/);
@@ -497,6 +503,8 @@ for (const variant of ['underline','pill','boxed']) {
 const invalidTabs = [[[],'none','at least one item'],[[{id:'',label:'Blank id'}],'','nonblank id'],[[{id:'same',label:'One'},{id:'same',label:'Two'}],'same','duplicated'],[[{id:'blank',label:' '}],'blank','nonblank label'],[[{id:'off',label:'Off',disabled:true}],'off','enabled item'],[[{id:'one',label:'One'}],'missing','modelValue']];
 for (const [items,modelValue,message] of invalidTabs) await assert.rejects(renderToString(createSSRApp({render:()=>h(ShlzTabs,{items,modelValue,ariaLabel:'Invalid probe'})})), error => error instanceof TypeError && error.message.includes(message));
 const pagination = () => renderToString(createSSRApp({render: () => h(ShlzPagination,{label:'Result pages',spriteUrl:'/icons.svg',current:1,items:[{kind:'page',value:1,href:'/results?page=1'},{kind:'ellipsis',key:'tail'},{kind:'page',value:2,href:'/results?page=2'}],previous:{href:null,unavailableLabel:'Previous unavailable'},next:{href:'/results?page=2',label:'Next page'}})}));
+const grid = await renderToString(createSSRApp({render:()=>h(ShlzCalendarGrid,{expandedIds:['row']},{default:({isExpanded})=>h('table',{'data-open':String(isExpanded('row'))})})}));
+assert.match(grid,/data-shlz-calendar-grid/);assert.match(grid,/<table data-open="true">/);
 const table = () => renderToString(createSSRApp({render: () => h(ShlzTable,{caption:'Requests',class:'consumer',role:'grid',innerHTML:'unsafe'},{head:()=>h('tr',[h('th',{scope:'col'},'Request')]),default:()=>h('tr',[h('td','One')])})}));
 const tableMarkup = await table();
 assert.match(tableMarkup, /class="shlz-table-wrap" tabindex="0" role="region" aria-label="Requests"/);
