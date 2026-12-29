@@ -79,7 +79,7 @@ window.serverTables = [
 ];
 window.serverIcons = [
   ...document.querySelectorAll(
-    "svg.shlz-icon:not([data-component-audit-id='file-upload-vue-delivery'] svg.shlz-file-upload__icon, .shlz-pagination .shlz-pagination__icon, .shlz-file-row__visual > svg.shlz-icon, .shlz-document-row[data-component-audit-id^='vue-document-row-'] > .shlz-document-row__actions > .shlz-document-row__action > svg.shlz-icon, .shlz-file-row__action > svg.shlz-icon, .shlz-notification__icon > svg.shlz-icon, .shlz-notification__close > svg.shlz-icon)",
+    "svg.shlz-icon:not(.shlz-rich-text-toolbar__button > svg.shlz-rich-text-toolbar__icon, [data-component-audit-id='file-upload-vue-delivery'] svg.shlz-file-upload__icon, .shlz-pagination .shlz-pagination__icon, .shlz-file-row__visual > svg.shlz-icon, .shlz-document-row[data-component-audit-id^='vue-document-row-'] > .shlz-document-row__actions > .shlz-document-row__action > svg.shlz-icon, .shlz-file-row__action > svg.shlz-icon, .shlz-notification__icon > svg.shlz-icon, .shlz-notification__close > svg.shlz-icon)",
   ),
 ];
 window.serverButton = document.querySelector("#reactive-button");
@@ -129,6 +129,7 @@ const app = createConsumer(
   searchParams.has("openModal"),
   searchParams.has("openDrawer"),
 );
+window.serverNote = [...document.querySelectorAll("#dispatch-note *")];
 const consumer = app.mount("#app");
 window.setButtonPresentation = consumer.setPresentation;
 window.setIconProps = consumer.setIconProps;

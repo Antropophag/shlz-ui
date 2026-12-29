@@ -4819,6 +4819,9 @@
     },
     {
       "tests": [
+        "tools/playwright-vue/rich-text-toolbar.spec.js",
+        "tools/playwright-vue/ssr-matrix.spec.js",
+        "tools/tests/vue-rich-text-toolbar-census.test.mjs",
         "tools/tests/composer-rich-text-toolbar-source.test.mjs",
         "tools/tests/composer-rich-text-toolbar-contract.test.mjs",
         "tools/playwright/composer-rich-text-toolbar.spec.js"
@@ -4841,22 +4844,28 @@
         "shlz-design-source/raw/svg/Planner.svg"
       ],
       "production_implementation": [
+        "packages/vue/src/rich-text-toolbar.ts",
         "packages/styles/components/rich-text-toolbar.css"
       ],
       "behavior": [],
       "docs": [
+        "docs/component-audits/vue-rich-text-toolbar.json",
         "docs/components/composer-rich-text-toolbar.md",
         "docs/component-audits/rich-text-toolbar.json",
         "docs/component-audits/composer-rich-text-toolbar-source.json"
       ],
       "executable_fixtures": [
+        "rich-text-toolbar-vue-probe",
         "rich-text-toolbar-showcase-source",
         "rich-text-toolbar-showcase-disabled",
         "rich-text-toolbar-showcase-readonly",
         "rich-text-toolbar-showcase-invalid",
         "rich-text-toolbar-content-stress"
       ],
-      "live_consumers": ["rich-text-toolbar-data-workspace"],
+      "live_consumers": [
+        "rich-text-toolbar-vue-dispatch",
+        "rich-text-toolbar-data-workspace"
+      ],
       "data_workspace_consumers": ["rich-text-toolbar-data-workspace"],
       "inert_diagnostics": [],
       "legacy_native_implementations": [],
@@ -4874,7 +4883,7 @@
       ],
       "measured_counts": {
         "executableShowcase": 5,
-        "liveConsumers": 1,
+        "liveConsumers": 2,
         "dataWorkspace": 1,
         "inertDiagnostics": 0,
         "legacyNative": 0,

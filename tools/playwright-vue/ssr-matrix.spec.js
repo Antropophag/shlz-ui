@@ -413,3 +413,37 @@ test("Composer isolates draft, flags and optional regions across requests", asyn
   );
   expect(await render("<private>", true)).toBe(a);
 });
+
+test("Rich Text Toolbar isolates parent commands across SSR requests", async () => {
+  const { ShlzRichTextToolbar } = await import("@shlz/vue");
+  const render = (disabled) =>
+    renderToString(
+      h(ShlzRichTextToolbar, {
+        label: disabled ? "Locked" : "Open",
+        spriteUrl: "/icons.svg",
+        disabled,
+        groups: [
+          {
+            id: "g",
+            label: "Style",
+            commands: [
+              {
+                id: "b",
+                icon: "bold-type",
+                label: disabled ? "<private>" : "Bold",
+                pressed: disabled,
+              },
+            ],
+          },
+        ],
+      }),
+    );
+  const [locked, open] = await Promise.all([render(true), render(false)]);
+  expect(locked).toContain('aria-disabled="true"');
+  expect(locked).toContain(
+    'aria-label="&lt;private&gt;" aria-pressed="true" disabled',
+  );
+  expect(open).not.toMatch(/private|disabled|Locked/);
+  expect(open).toContain('aria-label="Bold" aria-pressed="false"');
+  expect(await render(false)).toBe(open);
+});

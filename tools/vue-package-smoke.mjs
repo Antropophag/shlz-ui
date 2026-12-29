@@ -48,6 +48,13 @@ try {
   writeFileSync(
     path.join(dir, "consumer.ts"),
     String.raw`import { h, ref } from 'vue';
+import {ShlzRichTextToolbar,type RichTextToolbarProps,type RichTextToolbarGroup,type RichTextToolbarCommand} from '@shlz/vue';
+const emphasis:RichTextToolbarCommand={id:'urgent',label:'Bold',icon:'bold-type',pressed:false};
+const group:RichTextToolbarGroup={id:'type',label:'Style',commands:[emphasis]};
+const toolbar:RichTextToolbarProps={label:'Format',spriteUrl:'/icons.svg',groups:[group],onCommand:id=>id.trim()};
+h(ShlzRichTextToolbar,toolbar);
+// @ts-expect-error a decorative icon must be a known sprite entry
+const badIcon:RichTextToolbarCommand={...emphasis,icon:'not-a-shlz-icon'};void badIcon;
 import {ShlzComposer,type ComposerProps,type ComposerState} from '@shlz/vue';
 const draft:ComposerProps={id:'draft',label:'Draft',modelValue:'', 'onUpdate:modelValue':value=>value.trim()};
 h(ShlzComposer,draft,{actions:({readonly}:ComposerState)=>String(readonly)});
@@ -534,6 +541,8 @@ void [ownedType, ownedExpanded, ownedControls, ownedMarker];
     String.raw`import assert from 'node:assert/strict';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
+import {ShlzRichTextToolbar} from '@shlz/vue';
+assert.match(await renderToString(h(ShlzRichTextToolbar,{label:'Format',spriteUrl:'/icons.svg',groups:[{id:'type',label:'Style',commands:[{id:'b',label:'Bold',icon:'bold-type',pressed:false}]}]})),/<button[^>]*aria-label="Bold" aria-pressed="false"/);
 import {ShlzComposer} from '@shlz/vue';
 assert.match(await renderToString(h(ShlzComposer,{id:'draft',label:'Draft',modelValue:'<text>'})),/<textarea[^>]*>&lt;text&gt;<\/textarea>/);
 import { ShlzDatePicker } from '@shlz/vue';

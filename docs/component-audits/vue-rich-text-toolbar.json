@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 2,
+  "component": "vue-rich-text-toolbar",
+  "authoritativeSource": "shlz-design-source/raw/svg/Messages.svg",
+  "referenceSources": [
+    "shlz-design-source/raw/svg/Planner.svg",
+    "docs/component-audits/composer-rich-text-toolbar-source.json",
+    "openspec/changes/vue-rich-text-toolbar-adapter/design.md"
+  ],
+  "implementation": [
+    "packages/styles/components/rich-text-toolbar.css",
+    "packages/vue/src/rich-text-toolbar.ts"
+  ],
+  "behavior": null,
+  "docs": "docs/components/vue.md",
+  "rootSelector": ".shlz-rich-text-toolbar",
+  "legacySelectors": [".shlz-rich-text-toolbar__button"],
+  "diagnosticBoundaries": [
+    "[inert]",
+    ".shlz-component-diagnostics",
+    "#fidelity"
+  ],
+  "diagnosticOccurrenceCount": 0,
+  "occurrences": [
+    {
+      "id": "rich-text-toolbar-vue-dispatch",
+      "kind": "live-consumer"
+    },
+    {
+      "id": "rich-text-toolbar-vue-probe",
+      "kind": "executable-fixture"
+    }
+  ],
+  "supportedSizes": ["container-fluid", "wrapped-groups"],
+  "supportedStates": [
+    "default",
+    "hover",
+    "focus-visible",
+    "pressed",
+    "disabled",
+    "active",
+    "toolbar-disabled"
+  ],
+  "contentStress": ["wrapped-groups", "localized-preview", "200-percent-text"],
+  "sourceClaims": [
+    {
+      "claim": "Messages.svg and Planner.svg establish grouped text-editor icon controls",
+      "classification": "source-fact",
+      "evidence": "shlz-design-source/raw/svg/Messages.svg"
+    },
+    {
+      "claim": "native buttons, toolbar/group semantics, accessible names, wrapping and aria-pressed state ownership are repository decisions",
+      "classification": "repository-decision",
+      "evidence": "openspec/changes/add-composer-rich-text-toolbar/design.md"
+    }
+  ],
+  "browserTests": [
+    "tools/playwright-vue/rich-text-toolbar.spec.js",
+    "tools/playwright-vue/ssr-matrix.spec.js"
+  ],
+  "visualSnapshots": [],
+  "evidence": {
+    "source-integrity": "pass: Messages.svg digest and 1504×7405 canvas",
+    "structural-contract": "pass: typed grouped commands and packed SSR",
+    "runtime-browser": "pass: isolated requests, retained nodes, controlled toggle and locks",
+    "accessibility": "pass: named groups, native order, focus, active icon contrast and scoped Axe",
+    "focused-visual": "pass: decorative glyphs, focus and pointer paints",
+    "consumer-integration": "pass: dispatch emphasis and reset alter preview",
+    "responsive-content-stress": "pass: 320px viewport, 110px container, doubled button and preview fonts"
+  },
+  "interactionEvidence": {
+    "types": {
+      "staticVisual": ["pass: named icon buttons and disabled opacity"],
+      "realInteractionVisual": [
+        "pass: hover, held pointer, pressed and keyboard outline"
+      ],
+      "runtimeBehavior": ["pass: dispatch preview, locks and controlled event"]
+    },
+    "materialStates": [
+      "default",
+      "hover",
+      "focus-visible",
+      "pressed",
+      "disabled",
+      "wrapped-layout",
+      "text-scale",
+      "active",
+      "toolbar-disabled"
+    ],
+    "browserTest": "tools/playwright-vue/rich-text-toolbar.spec.js",
+    "manualStateWalk": "pass: Chromium 1440px dispatch preview, both actions 18.21:1 at rest and Tab focus (solid 1px #253D98), 8.37:1 hover and 7.40:1 held; Enter emphasized (7.40:1), Space cleared. Tab skipped italic. Disabled italic 1.59:1, locked pressed 1.43:1 at 0.5 opacity (exempt); synthetic locked click emitted nothing. At 320px, button and preview fonts 16 to 32px, reset wrapped below and scroll/client both 110px."
+  },
+  "acceptedDeviations": [],
+  "findings": [],
+  "knownLimitations": [
+    "Native Tab order, no engine or selection. Size each indivisible group to fit the container.",
+    "The disabled native Bold stub in the Composer slot probe is not a toolbar implementation. The core census records two inert Comment Feed diagnostics; no Vue diagnostics. Eleven executable paths including the negative control and the slot stub."
+  ]
+}
