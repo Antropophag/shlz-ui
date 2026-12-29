@@ -1,14 +1,15 @@
 # Vue adapter
 
-`@shlz/vue` is an optional, private ESM adapter with TypeScript declarations. It is not published to a registry. Vue `>=3.5.0 <3.6.0` and `@shlz/styles` `0.1.0` are peers. The external smoke uses Vue `3.5.42` and TypeScript `5.9.2`; this is not a test of every peer version. There is no Nuxt module, auto-import integration or independent Nuxt verification.
+`@shlz/vue` is an optional, private ESM adapter with TypeScript declarations. It is not published to a registry. Vue `>=3.5.0 <3.6.0` and the exact `@shlz/styles` version in [the adapter manifest](../../packages/vue/package.json) are peers. The external smoke uses Vue `3.5.42` and TypeScript `5.9.2`; this is not a test of every peer version. There is no Nuxt module, auto-import integration or independent Nuxt verification.
 
 ## Consumer setup
 
-From the repository root, build and pack the five matching `0.1.0` packages. Use a fresh directory so npm cannot resolve workspace links or stale tarballs:
+Build all five tarballs from the same commit. The private adapter is versioned separately from the four core packages. Match the core version to the adapter’s `@shlz/styles` peer, not to the version of `@shlz/vue` itself. From the repository root, check both versions and pack into a fresh directory:
 
 ```sh
 npm ci
 npm run build
+node -e 'const p = require("./packages/vue/package.json"); console.log({ adapter: p.version, core: p.peerDependencies["@shlz/styles"] })'
 out=$(mktemp -d)
 for package in tokens styles icons behaviors vue; do
   (cd "packages/$package" && npm pack --pack-destination "$out")
