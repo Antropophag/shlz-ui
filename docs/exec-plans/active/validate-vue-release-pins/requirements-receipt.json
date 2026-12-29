@@ -1,0 +1,20 @@
+{
+  "kind": "requirements",
+  "payload": {
+    "authorization": "approved",
+    "change": "validate-vue-release-pins",
+    "decisions": [
+      {
+        "blocking": true,
+        "id": "release-boundary",
+        "owner": "user",
+        "status": "resolved"
+      }
+    ],
+    "intent": "Validate only generated private Vue workspace core pins in version PRs",
+    "revision": 1
+  },
+  "routeDigest": "d1771933006247e013425b1978021e166893b2555d1a85d527e844f7453ee976",
+  "version": 1,
+  "digest": "408f55cde69f667b4822ae4112b6ebe31cfefbf08532747e2e4132b580d545a3"
+}
