@@ -299,3 +299,28 @@ test("Message Thread isolates requests and only marks valid dates and zoned time
     );
   expect(await render("East")).toBe(a);
 });
+
+test("Message Thread omits empty optional slot wrappers in SSR", async () => {
+  const { ShlzMessageItem } = await import("@shlz/vue");
+  const { createCommentVNode, Fragment } = await import("vue");
+  const render = (optional) =>
+    renderToString(
+      h(
+        ShlzMessageItem,
+        { direction: "incoming", author: "East", time: "Now" },
+        {
+          default: () => "Route",
+          avatar: optional,
+          attachments: optional,
+          meta: optional,
+        },
+      ),
+    );
+  const sparse = await render(undefined);
+  for (const absent of [
+    () => [],
+    () => createCommentVNode("v-if"),
+    () => h(Fragment, [createCommentVNode(), "   "]),
+  ])
+    expect(await render(absent)).toBe(sparse);
+});

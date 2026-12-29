@@ -908,7 +908,7 @@ const notes = [{ id: "a", author: "Ana", time: "Today", text: "Checked" }];
 
 ## ShlzMessageItem
 
-`MessageItemProps` requires `direction` (`incoming` or `outgoing`), visible `author` and `time` strings. Set `grouped` (default false) on both adjacent items to tighten spacing. The default slot supplies body content. Optional slots: decorative `avatar` (incoming only, no controls), `attachments` and `meta`. Keep slot content responsive; use native controls for actions. See [Message Thread](message-thread.md) and [dispatch correspondence](../../apps/vue-consumer/message-thread.js).
+`MessageItemProps` requires `direction` (`incoming` or `outgoing`), visible `author` and `time` strings. Set `grouped` (default false) on both adjacent items to tighten spacing. The default slot supplies body content. Optional slots: decorative `avatar` (incoming only, no controls), `attachments` and `meta`. Empty, whitespace-only and comment-only optional slots omit their wrappers. Keep slot content responsive; use native controls for actions. See [Message Thread](message-thread.md) and [dispatch correspondence](../../apps/vue-consumer/message-thread.js).
 
 Optional `datetime` accepts valid `YYYY-MM-DD` dates (0001–9999) or those dates with `THH:mm` or `THH:mm:ss` and a mandatory `Z` or `±HH:mm` zone (hours 00–23, minutes and seconds 00–59). Missing, impossible and unsupported values render the unchanged label in a span instead of a time element. No timezone conversion.
 

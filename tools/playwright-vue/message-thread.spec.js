@@ -98,10 +98,17 @@ test("dispatch hydrates in place with grouped, sparse and outgoing messages", as
 test("dispatch confirmation preserves keyboard focus and readable pointer states", async ({
   page,
 }) => {
-  const action = root(page).getByRole("button", {
-      name: "Подтвердить маршрут",
-    }),
+  const action = root(page)
+      .locator("article .shlz-message-thread__body")
+      .getByRole("button", {
+        name: "Подтвердить маршрут",
+      }),
     reply = root(page).locator("article").last();
+  expect(
+    await action.evaluate((node) => window.serverThread.includes(node)),
+  ).toBe(true);
+  const activations = () => page.evaluate(() => window.thread.activations);
+  expect(await activations()).toBe(0);
   await expect(action).toHaveAttribute("aria-pressed", "false");
   await contrast(action);
   await action.hover();
@@ -111,6 +118,7 @@ test("dispatch confirmation preserves keyboard focus and readable pointer states
   await expect(action).toHaveCSS("box-shadow", /inset/);
   await contrast(action);
   await page.mouse.up();
+  expect(await activations()).toBe(1);
   await expect(action).toHaveAttribute("aria-pressed", "true");
   await expect(reply).toContainText("Маршрут подтверждён.");
   await contrast(reply.locator(".shlz-message-thread__body"));
@@ -121,9 +129,11 @@ test("dispatch confirmation preserves keyboard focus and readable pointer states
   await expect(action).toHaveCSS("outline-width", "2px");
   await contrast(action);
   await page.keyboard.press("Enter");
+  expect(await activations()).toBe(2);
   await expect(action).toHaveAttribute("aria-pressed", "false");
   await expect(reply).toContainText("Проверяю маршрут.");
   await page.keyboard.press("Space");
+  expect(await activations()).toBe(3);
   await expect(action).toHaveAttribute("aria-pressed", "true");
   await expect(action).toBeFocused();
 });

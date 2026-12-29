@@ -1,12 +1,13 @@
-import { h, ref } from "vue";
+import { createCommentVNode, h, ref } from "vue";
 import { ShlzMessageThread, ShlzMessageItem } from "@shlz/vue";
 
 export const DispatchThread = {
   setup(_, { expose }) {
     const state = ref("ready"),
       confirmed = ref(false),
+      activations = ref(0),
       details = ref("Проверьте маршрут и время доставки.");
-    expose({ state, details });
+    expose({ state, details, activations });
     const incoming = {
       direction: "incoming",
       author: "Диспетчер",
@@ -36,7 +37,21 @@ export const DispatchThread = {
                     {
                       avatar: () =>
                         h("span", { class: "shlz-dispatch-initial" }, "Д"),
-                      default: () => h("p", details.value),
+                      default: () => [
+                        h("p", details.value),
+                        h(
+                          "button",
+                          {
+                            type: "button",
+                            "aria-pressed": confirmed.value,
+                            onClick: () => {
+                              activations.value++;
+                              confirmed.value = !confirmed.value;
+                            },
+                          },
+                          "Подтвердить маршрут",
+                        ),
+                      ],
                       attachments: () =>
                         ["Маршрут.pdf", "График разгрузки.xlsx"].map((name) =>
                           h("span", { key: name }, name),
@@ -46,7 +61,12 @@ export const DispatchThread = {
                   h(
                     ShlzMessageItem,
                     { ...incoming, key: "gate", time: "Сейчас" },
-                    () => "Въезд через северные ворота.",
+                    {
+                      default: () => "Въезд через северные ворота.",
+                      avatar: () => [],
+                      attachments: () => createCommentVNode("v-if"),
+                      meta: () => [],
+                    },
                   ),
                   h(
                     ShlzMessageItem,
@@ -74,18 +94,6 @@ export const DispatchThread = {
                   ? "Загрузка сообщений…"
                   : "Нет сообщений",
               ),
-          state.value === "ready" &&
-            h(
-              "button",
-              {
-                type: "button",
-                "aria-pressed": confirmed.value,
-                onClick: () => {
-                  confirmed.value = !confirmed.value;
-                },
-              },
-              "Подтвердить маршрут",
-            ),
         ],
       );
   },

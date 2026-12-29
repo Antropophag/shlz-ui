@@ -60,7 +60,7 @@
   "evidence": {
     "source-integrity": "pass: Messages.svg 1504×7405 SHA-256 verified in census",
     "structural-contract": "pass: public typed slot projection, date oracle and packed SSR",
-    "runtime-browser": "pass: original elements survive hydration, dispatch confirmation toggles",
+    "runtime-browser": "pass: 30 original descendants survive hydration; native body-slot button toggles once per activation",
     "accessibility": "pass: native list, button state, axe and active text contrast",
     "focused-visual": "pass: column geometry, grouping, bubble paints and native input states",
     "consumer-integration": "pass: dispatch updates the driver response and exposes confirmation",
@@ -90,7 +90,7 @@
       "text-scale"
     ],
     "browserTest": "tools/playwright-vue/message-thread.spec.js",
-    "manualStateWalk": "pass: separate Chromium dispatch walk at 1440px: two incoming grouped items (initial, files then sparse relative time), outgoing metadata, hover #F5F5F5, down 1px inset, click confirmed, Shift+Tab then Tab 2px outline, Enter reversed and Space reconfirmed, empty/loading and restore. At 320px and 200% root text, 700 unbroken characters fit a 120px paragraph, 272px section, right edge 296px. No disabled action."
+    "manualStateWalk": "pass: separate Chromium dispatch walk at 1440px: two incoming grouped items (initial, body action and files then sparse relative time without empty slot wrappers), outgoing metadata, hover #F5F5F5, down 1px inset, click confirmed, Shift+Tab then Tab 2px outline, Enter reversed and Space reconfirmed (3 total activations), empty/loading and restore. At 320px and 200% root text, 700 unbroken characters fit a 120px paragraph, 118px button at 32px, 272px section, right edge 296px. No disabled action."
   },
   "acceptedDeviations": [],
   "findings": [],

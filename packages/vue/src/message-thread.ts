@@ -1,5 +1,14 @@
 import { isIsoDate } from "@shlz/behaviors";
-import { defineComponent, h, type PropType } from "vue";
+import {
+  Comment,
+  Fragment,
+  Text,
+  defineComponent,
+  h,
+  isVNode,
+  type PropType,
+  type Slot,
+} from "vue";
 
 const part = (name: string) => ({ class: `shlz-message-thread__${name}` });
 const zonedTime =
@@ -9,6 +18,28 @@ function validTimestamp(value: string) {
     isIsoDate(value.slice(0, 10)) &&
     (value.length === 10 || zonedTime.test(value.slice(10)))
   );
+}
+
+function hasContent(value: unknown): boolean {
+  if (Array.isArray(value)) return value.some(hasContent);
+  if (!isVNode(value))
+    return (
+      typeof value === "number" ||
+      (typeof value === "string" && value.trim() !== "")
+    );
+  if (value.type === Fragment || value.type === Text)
+    return hasContent(value.children);
+  return value.type !== Comment;
+}
+function optionalPart(
+  name: "avatar" | "attachments" | "meta",
+  slot: Slot | undefined,
+) {
+  const content = slot?.();
+  if (!hasContent(content)) return null;
+  return name === "avatar"
+    ? h("span", { ...part(name), "aria-hidden": "true" }, content)
+    : h("div", part(name), content);
 }
 
 export const ShlzMessageThread = defineComponent({
@@ -46,12 +77,7 @@ export const ShlzMessageItem = defineComponent({
         },
         [
           props.direction === "incoming" &&
-            slots.avatar &&
-            h(
-              "span",
-              { ...part("avatar"), "aria-hidden": "true" },
-              slots.avatar(),
-            ),
+            optionalPart("avatar", slots.avatar),
           h("article", part("message"), [
             h("header", part("header"), [
               h("span", part("author"), props.author),
@@ -65,9 +91,8 @@ export const ShlzMessageItem = defineComponent({
             ]),
             h("div", part("bubble"), [
               h("div", part("body"), slots.default?.()),
-              slots.attachments &&
-                h("div", part("attachments"), slots.attachments()),
-              slots.meta && h("div", part("meta"), slots.meta()),
+              optionalPart("attachments", slots.attachments),
+              optionalPart("meta", slots.meta),
             ]),
           ]),
         ],
