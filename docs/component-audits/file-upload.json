@@ -17,7 +17,14 @@
   ],
   "diagnosticOccurrenceCount": 0,
   "occurrences": [
-    { "id": "file-upload-vue-probe", "kind": "executable-fixture" },
+    {
+      "id": "file-upload-vue-delivery",
+      "kind": "live-consumer"
+    },
+    {
+      "id": "file-upload-vue-probe",
+      "kind": "executable-fixture"
+    },
     {
       "id": "file-upload-showcase-empty",
       "kind": "executable-fixture"
@@ -87,7 +94,9 @@
   ],
   "browserTests": [
     "tools/playwright/file-upload.spec.js",
-    "tools/playwright/attachment-composition.spec.js"
+    "tools/playwright/attachment-composition.spec.js",
+    "tools/playwright-vue/file-upload.spec.js",
+    "tools/playwright-vue/file-upload-contract.spec.js"
   ],
   "visualSnapshots": [
     "tools/playwright/file-upload.spec.js-snapshots/file-upload-narrow-chromium-linux.png",

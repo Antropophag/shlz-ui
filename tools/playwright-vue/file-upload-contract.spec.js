@@ -1,3 +1,4 @@
+import { textContrastEvidence } from "../playwright/text-contrast.js";
 import { Buffer } from "node:buffer";
 import { expect, test } from "@playwright/test";
 import { renderToString } from "vue/server-renderer";
@@ -14,7 +15,7 @@ const rows = [
 ];
 const manifest = await readComponentAuditManifest(
   new globalThis.URL(
-    "../../docs/component-audits/file-upload.json",
+    "../../docs/component-audits/vue-file-upload.json",
     import.meta.url,
   ),
 );
@@ -25,7 +26,7 @@ test.beforeEach(async ({ page }) => {
   await page.route("/upload-probe", (route) =>
     route.fulfill({
       contentType: "text/html",
-      body: `<!doctype html><script type="module" src="/@vite/env"></script><main>${markup}</main>`,
+      body: `<!doctype html><script type="module" src="/@vite/env"></script><link rel="stylesheet" href="/packages/styles/dist/shlz.css"><main class="shlz-scope">${markup}</main>`,
     }),
   );
   await page.goto("/upload-probe");
@@ -58,8 +59,11 @@ test("parent controls duplicate names, replacement and disabled commands", async
     window.probe.state.files = [{ id: "c", name: "new" }];
     window.probe.state.disabled = true;
   });
-  await expect(buttons).toHaveText("Remove new");
+  await expect(buttons).toHaveAccessibleName("Remove new");
   await expect(buttons).toBeDisabled();
+  await buttons.dispatchEvent("click");
+  await expect(page.locator("label")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.locator("label")).toHaveCSS("cursor", "not-allowed");
   await expect(page.getByLabel("Documents")).toBeDisabled();
   expect(await page.evaluate(() => window.probe.removals)).toEqual(["b"]);
 });
@@ -76,6 +80,16 @@ test("native reselection snapshots once per change and ignores empty changes and
     });
     await expect(input).toHaveValue("");
   }
+  expect(await page.evaluate(() => window.probe.pickerValues)).toEqual([
+    "",
+    "",
+  ]);
+  expect(
+    await page.evaluate(
+      () =>
+        window.probe.selections[0].files !== window.probe.selections[1].files,
+    ),
+  ).toBe(true);
   await input.setInputFiles([]);
   await input.dispatchEvent("cancel");
   expect(
@@ -122,6 +136,11 @@ test("drop preserves File identity, ignores foreign and disabled events and tear
           }),
         );
       normalized(input);
+      const nested = document.createElement("div");
+      nested.dataset.shlzFileUpload = "";
+      root.append(nested);
+      normalized(nested);
+      nested.remove();
       drag("drop");
       const preserved = input.files === prior.files;
       state.disabled = true;
@@ -152,4 +171,28 @@ test("drop preserves File identity, ignores foreign and disabled events and tear
     preserved: true,
     commands: [["drop", 2, true]],
   });
+});
+
+test("error description and keyed order survive updates", async ({ page }) => {
+  const input = page.getByLabel("Documents");
+  expect(
+    await page.evaluate(async () => {
+      const { state } = window.probe;
+      const button = document.querySelector("button");
+      state.files.reverse();
+      state.error = "Too large";
+      await Promise.resolve();
+      return document.querySelectorAll("button")[1] === button;
+    }),
+  ).toBe(true);
+  await expect(input).toHaveAccessibleDescription("Too large");
+  expect(
+    (await textContrastEvidence(page.locator(".shlz-file-upload__error")))
+      .ratio,
+  ).toBeGreaterThanOrEqual(4.5);
+  await expect(input).toHaveAttribute("aria-invalid", "true");
+  await page.evaluate(() => {
+    window.probe.state.error = "";
+  });
+  await expect(input).not.toHaveAttribute("aria-describedby");
 });

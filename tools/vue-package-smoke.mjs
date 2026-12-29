@@ -75,6 +75,14 @@ type Multiline = InstanceType<typeof ShlzTextarea>['$props'];
 const multiline: Multiline = { modelValue: 'first\nsecond', label: 'Comment', name: 'comment', maxlength: 500, wrap: 'soft', 'onUpdate:modelValue': value => value.trim(), onInput: event => event.preventDefault() };
 const typedMultiline: TextareaProps = multiline; h(ShlzTextarea, typedMultiline);
 const focusTextarea = (handle: TextareaHandle) => handle.element?.focus(); void focusTextarea;
+import { ShlzFileUpload,type FileUploadProps,type FileUploadSelection,type FileUploadEntry } from '@shlz/vue';
+const entries: readonly FileUploadEntry[]=[{id:'one',name:'report.pdf'}];
+const picker:FileUploadProps={id:'picker',label:'Documents',spriteUrl:'/icons.svg',files:entries,onSelect:({files}:FileUploadSelection)=>files[0].name,onRemove:(id:string)=>id};
+h(ShlzFileUpload,picker);
+// @ts-expect-error no transport
+const badPicker:FileUploadProps={...picker,endpoint:'/upload'}; void badPicker;
+// @ts-expect-error stable IDs required
+h(ShlzFileUpload,{...picker,files:[{name:'report.pdf'}]});
 const fileVisual: FileRowVisual = {kind:'icon',name:'file-pdf',spriteUrl:'/icons.svg'};
 const fileActions: readonly FileRowAction[] = [{id:'remove',label:'Remove report.pdf',icon:{name:'trash',spriteUrl:'/icons.svg'}}];
 const docBase={name:'a.pdf',href:'/a',visual:'/pdf.svg',meta:'v1'};
@@ -638,6 +646,9 @@ assert.match(textareaMarkup, /<textarea[^>]*maxlength="500"[^>]*>a&amp;b\nsecond
 const textareaLinks = [...textareaMarkup.matchAll(/aria-describedby="hint ([^"]+)"/g)].map(match => match[1]);
 assert.equal(new Set(textareaLinks).size, 2);
 for (const id of textareaLinks) assert.ok(textareaMarkup.includes('id="'+id+'"'));
+import { ShlzFileUpload } from '@shlz/vue';
+const uploadHtml=await renderToString(createSSRApp({render:()=>h(ShlzFileUpload,{id:'picker',label:'Files',spriteUrl:'/icons.svg',files:[{id:'one',name:'doc.pdf'}]})}));
+assert.match(uploadHtml,/type="file" multiple/);assert.match(uploadHtml,/Remove doc.pdf/);
 const documentHtml=await renderToString(createSSRApp({render:()=>h(ShlzDocumentRow,{name:'a.pdf',href:'/a',visual:'/pdf.svg',meta:'v1',modified:'Today'})}));
 assert.match(documentHtml,/shlz-document-row__modified">Today/);
 const renderFileRow = props => renderToString(createSSRApp({render:()=>h(ShlzFileRow,props)}));

@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "feature/vue-file-upload-adapter",
+    "commit": "9e896a66c9f747f4673914b8db82254e7c130f63",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "feature/vue-file-upload-adapter",
+      "headRefOid": "9e896a66c9f747f4673914b8db82254e7c130f63",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/166"
+    },
+    "repository": {
+      "checkoutDigest": "2dea5c507c204f1d1ba550812636b246347816828bc357b933880afddc250a4c",
+      "digest": "e3a9b2de2cc9476a33af51d0ba64ed35f631fb9de619ae1479962ed4004a88f3",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/feature/vue-file-upload-adapter"
+  },
+  "requirementsDigest": "6243c246af0d0f37ba6c8e53a3e92037b725a1a88bdc8345a862ff98b57f559a",
+  "routeDigest": "ab0e95194879897953a3f6e3dc2d5d0d54dbcad5d8b5bb2c85963177c9ec56ff",
+  "version": 1,
+  "digest": "d00f9cbbe1a562f3510efdee75851524d915f01dd6f2efbf6c178dd9a571f83a"
+}

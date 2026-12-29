@@ -1,0 +1,115 @@
+{
+  "component": "vue-file-upload",
+  "authoritativeSource": "shlz-design-source/raw/svg/Documents.svg",
+  "referenceSources": [
+    "docs/components/file-upload.md",
+    "openspec/changes/vue-file-upload-adapter/specs/adapters/vue-file-upload/spec.md"
+  ],
+  "implementation": [
+    "packages/vue/src/file-upload.ts",
+    "packages/styles/components/file-upload.css"
+  ],
+  "docs": "docs/components/vue.md",
+  "behavior": "packages/behaviors/src/file-upload.ts",
+  "rootSelector": "[data-component-audit-id^='file-upload-vue-']",
+  "legacySelectors": [
+    ".shlz-file-upload",
+    "[data-shlz-file-upload]",
+    "input[type='file']"
+  ],
+  "diagnosticBoundaries": ["[inert]"],
+  "diagnosticOccurrenceCount": 0,
+  "occurrences": [
+    {
+      "id": "file-upload-vue-delivery",
+      "kind": "live-consumer"
+    },
+    {
+      "id": "file-upload-vue-probe",
+      "kind": "executable-fixture"
+    }
+  ],
+  "supportedSizes": ["source-467px", "container-fluid", "narrow"],
+  "supportedStates": [
+    "empty",
+    "populated",
+    "drag-active",
+    "disabled",
+    "error",
+    "focus-visible"
+  ],
+  "contentStress": [
+    "long-filename",
+    "long-instructions",
+    "narrow-viewport",
+    "200-percent-text"
+  ],
+  "sourceClaims": [
+    {
+      "claim": "Documents.svg contains two 467 by 102 Upload-Drag surfaces with dashed boundaries and empty/populated arrangements; the authority SHA-256 is b2be2ccea150ae49fb8363eae648bede428cace071d9783ce30f15c9c338bfdb",
+      "classification": "source-fact",
+      "evidence": "shlz-design-source/raw/svg/Documents.svg"
+    },
+    {
+      "claim": "the source-default Upload-Drag surface is one centered composition containing a 24 by 24 cloud-upload mark and one instruction line, without a visually separate pill action",
+      "classification": "source-fact",
+      "evidence": "shlz-design-source/raw/svg/Documents.svg"
+    },
+    {
+      "claim": "native input semantics, real file-only drag filtering, focus-visible, disabled, error, responsive reflow and the bubbling event are accessibility and interaction decisions absent from the static export",
+      "classification": "repository-decision",
+      "evidence": "openspec/changes/add-file-upload-drop-zone/design.md"
+    }
+  ],
+  "browserTests": [
+    "tools/playwright-vue/file-upload.spec.js",
+    "tools/playwright-vue/file-upload-contract.spec.js",
+    "tools/playwright-vue/ssr-matrix.spec.js"
+  ],
+  "visualSnapshots": [],
+  "evidence": {
+    "source-integrity": "pass: Documents.svg hash pinned by file-upload-contract.test.mjs; both dashed specimens are 467×102.",
+    "structural-contract": "pass: public declarations, packed SSR and negative disabled oracle.",
+    "runtime-browser": "pass: native reselection, ordered drop, keyed updates, rejection, disabled suppression, drag cleanup and hydration identity.",
+    "accessibility": "pass: native label, description, Tab traversal, Enter and Space, instruction and filename contrast ≥4.5:1.",
+    "focused-visual": "pass: desktop surface 467×102, dashed border, source-gray icon, 2px focus rings and 229px row inspected.",
+    "consumer-integration": "pass: delivery app owns selected Files, derives total bytes and removes by ID, including duplicate names.",
+    "responsive-content-stress": "pass: 320px, 200% root text, 272px available and scroll width, wrapped instructions and full filename title."
+  },
+  "observedCounts": {
+    "classifiedRoots": 2,
+    "liveConsumers": 1,
+    "fixtures": 1,
+    "unclassified": 0,
+    "inertDiagnostics": 0
+  },
+  "findings": [],
+  "acceptedDeviations": [],
+  "completionBoundary": "Component-level VERIFIED means the evidence declared by this manifest passed. Candidate-wide review, conformance, CI and delivery remain a separate final gate under docs/component-audits/manifest-contract.md and the approved OpenSpec change.",
+  "knownLimitations": [
+    "Consumer owns queue, validation, announcements, resets and transport. No new assistive technology or non-Chromium run.",
+    "Cloud is decorative; shared Gray 200 paint is preserved, not claimed as a 3:1 control indicator."
+  ],
+  "interactionEvidence": {
+    "types": {
+      "staticVisual": [
+        "pass: empty and populated desktop plus enlarged narrow surface."
+      ],
+      "realInteractionVisual": [
+        "pass: chooser hover/down retains white surface; focus ring, removal hover/down paint and keyboard outline inspected."
+      ],
+      "runtimeBehavior": [
+        "pass: pointer chooser, Tab, Shift+Tab, Enter, Space, removal and byte updates."
+      ]
+    },
+    "materialStates": [
+      "hover",
+      "pointer-down",
+      "focus-visible",
+      "action-focus",
+      "narrow-long-content"
+    ],
+    "browserTest": "tools/playwright-vue/file-upload.spec.js",
+    "manualStateWalk": "pass: 2026-12-29 Chromium 1440px pointer hover/down opened picker; selected a long Cyrillic PDF, Shift+Tab/Tab showed solid 2px #253D98 outlines on picker and remove. At 320px/200% the 272px label wrapped, filename truncated and pointer-down removal returned to empty on release."
+  }
+}
