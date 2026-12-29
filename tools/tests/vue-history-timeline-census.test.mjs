@@ -24,22 +24,28 @@ test("Vue History Timeline census classifies every executable implementation", a
     if (occurrence.test(await readFile(path, "utf8")))
       matches.push(path.replaceAll("\\", "/"));
   }
-  assert.deepEqual(matches.sort(), [
-    "apps/showcase/src/comments-history-consumer.js",
-    "apps/showcase/src/consumer-workspace.js",
-    "apps/showcase/src/messaging-history-showcase.js",
+  const readAudit = async (name) =>
+    JSON.parse(await readFile(`docs/component-audits/${name}.json`, "utf8"));
+  const inventory = await readAudit("project-inventory");
+  const history = inventory.families.find(
+    (family) => family.canonical_name === "History Timeline",
+  );
+  const classified = [
+    ...history.executable_fixtures,
+    ...history.live_consumers,
+    ...history.production_implementation,
     "apps/vue-consumer/history-timeline.css",
-    "apps/vue-consumer/history-timeline.js",
-    "packages/styles/components/history-timeline.css",
-    "packages/vue/src/history-timeline.ts",
     "packages/vue/src/index.ts",
-    "tools/fixtures/messaging-history-components.html",
     "tools/fixtures/vue-history-timeline-bad.mjs",
-  ]);
-  const [canonical, vue] = await Promise.all(
-    ["history-timeline", "vue-history-timeline"].map(async (name) =>
-      JSON.parse(await readFile(`docs/component-audits/${name}.json`, "utf8")),
-    ),
+  ];
+  assert.deepEqual(matches.sort(), classified.sort());
+  assert.deepEqual(history.legacy_native_implementations, []);
+  assert.deepEqual(history.inert_diagnostics, []);
+  const canonical = await readAudit("history-timeline");
+  const vue = await readAudit("vue-history-timeline");
+  assert.deepEqual(
+    vue.implementation.toSorted(),
+    history.production_implementation.toSorted(),
   );
   assert.deepEqual(
     Object.fromEntries(canonical.occurrences.map(({ id, kind }) => [id, kind])),

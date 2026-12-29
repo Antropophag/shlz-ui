@@ -14,7 +14,11 @@ const manifest = await readComponentAuditManifest(
 );
 const root = (page) => page.locator("#dispatch-history");
 async function contrast(node) {
-  expect((await textContrastEvidence(node)).ratio).toBeGreaterThanOrEqual(4.5);
+  const { ratio, color, background } = await textContrastEvidence(node);
+  expect(
+    ratio,
+    `${await node.innerText()}: ${color} on rgb(${background.join(", ")})`,
+  ).toBeGreaterThanOrEqual(4.5);
 }
 test.beforeEach(async ({ page }) => {
   const errors = collectHydrationErrors(page);

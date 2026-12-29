@@ -24,9 +24,8 @@ export const ShlzHistoryPeriod = defineComponent({
 });
 function payload(name: string, slot?: Slot) {
   const content = slot?.();
-  return hasContent(content)
-    ? h(name === "quote" ? "blockquote" : "div", part(name), content)
-    : null;
+  if (!hasContent(content)) return null;
+  return h(name === "quote" ? "blockquote" : "div", part(name), content);
 }
 type HistoryKind =
   "created" | "status" | "comment" | "field" | "tags" | "people" | "attachment";
