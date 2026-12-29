@@ -411,10 +411,12 @@ test("affected rounded-control occurrences remain classified", async ({
     const observed = await expectClassifiedComponentOccurrences(page, {
       ...manifest,
       occurrences: manifest.occurrences.filter(
-        // The ticket runs on the separate Vue server; comment-feed.spec.js
-        // checks its exact ID and legacy census against vue-comment-feed.json.
+        // The Vue server checks these exact roots in comment-feed.spec.js
+        // and history-timeline.spec.js against their respective Vue manifests.
         ({ id }) =>
-          !Object.hasOwn(standalone, id) && id !== "comment-feed-vue-ticket",
+          !Object.hasOwn(standalone, id) &&
+          id !== "comment-feed-vue-ticket" &&
+          id !== "history-timeline-vue-dispatch",
       ),
     });
     census.push({ component, surface: "showcase", ...observed });

@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 2,
+  "component": "vue-history-timeline",
+  "authoritativeSource": "shlz-design-source/raw/svg/History of changes.svg",
+  "referenceSources": [
+    "docs/component-audits/history-timeline-contract.md",
+    "openspec/changes/vue-history-timeline-adapter/design.md"
+  ],
+  "implementation": [
+    "packages/styles/components/history-timeline.css",
+    "packages/vue/src/history-timeline.ts"
+  ],
+  "behavior": null,
+  "docs": "docs/components/vue.md",
+  "rootSelector": ".shlz-history-timeline",
+  "legacySelectors": [".shlz-history-timeline"],
+  "diagnosticBoundaries": [
+    "[inert]",
+    ".shlz-component-diagnostics",
+    "#fidelity"
+  ],
+  "diagnosticOccurrenceCount": 0,
+  "occurrences": [
+    {
+      "id": "history-timeline-vue-dispatch",
+      "kind": "live-consumer"
+    }
+  ],
+  "supportedSizes": ["bounded-responsive-timeline"],
+  "supportedStates": [
+    "created",
+    "status-transition",
+    "quoted-comment",
+    "field-transition",
+    "tags",
+    "people-disclosure",
+    "attachment",
+    "empty",
+    "loading-safe",
+    "expanded",
+    "collapsed"
+  ],
+  "contentStress": [
+    "long-localized-content",
+    "sparse-entry",
+    "narrow-viewport",
+    "200-percent-text",
+    "unbroken-content"
+  ],
+  "sourceClaims": [
+    {
+      "claim": "History of changes.svg depicts seven structured event payloads for creation, status, comment, field, tags, people and attachment without an avatar rail or current marker",
+      "classification": "source-fact",
+      "evidence": "shlz-design-source/raw/svg/History of changes.svg"
+    },
+    {
+      "claim": "active secondary text uses the accessible supporting role while provenance retains the source paint",
+      "classification": "repository-decision",
+      "evidence": "docs/accessibility-source-contrast.md"
+    }
+  ],
+  "browserTests": [
+    "tools/playwright-vue/history-timeline.spec.js",
+    "tools/playwright-vue/ssr-matrix.spec.js"
+  ],
+  "visualSnapshots": [],
+  "evidence": {
+    "source-integrity": "pass: History of changes.svg SHA-256 and 873×1558 canvas verified",
+    "structural-contract": "pass: packed public types and SSR; calendar and empty payload oracle",
+    "runtime-browser": "pass: 59 server elements preserved, seven events, disclosure and feedback",
+    "accessibility": "pass: period descriptions, axe, contrast and focus retention",
+    "focused-visual": "pass: 424×137 quote, 30px pill, 15px tag radius and 239px attachment slot",
+    "consumer-integration": "pass: dispatch-owned employee disclosure inside actions slot",
+    "responsive-content-stress": "pass: 320px, 700 unbroken characters, doubled rendered text"
+  },
+  "interactionEvidence": {
+    "types": {
+      "staticVisual": [
+        "pass: bounded seven-event layout, quote and chip geometry"
+      ],
+      "realInteractionVisual": [
+        "pass: hover, held pointer and Tab focus-visible"
+      ],
+      "runtimeBehavior": [
+        "pass: native click, Enter and Space toggle one to three people"
+      ]
+    },
+    "materialStates": [
+      "created",
+      "status-transition",
+      "quoted-comment",
+      "field-transition",
+      "tags",
+      "people-disclosure",
+      "attachment",
+      "empty",
+      "loading-safe",
+      "expanded",
+      "collapsed",
+      "narrow-layout",
+      "text-scale"
+    ],
+    "browserTest": "tools/playwright-vue/history-timeline.spec.js",
+    "manualStateWalk": "pass: separate Chromium walk at 1440px: Today, sparse creation with relative time, status, comment, field, two tags, employee and file, then #F5F5F5 hover, 1px held inset, click expands, Shift+Tab and Tab restore 2px focus, Enter collapses and Space expands. Empty and loading replace list; ready restores. At 320px the 272px section contained 700 unbroken Cyrillic characters; quote grew 632→2675px, button 16→32px, time 14→28px, three people wrapped, click collapsed. No disabled action."
+  },
+  "acceptedDeviations": [],
+  "findings": [],
+  "knownLimitations": [
+    "Bounded projection; consumer owns safe responsive slot content, file presentation and action behavior. Chromium, no assistive technology session.",
+    "Ten executable-source paths: two neutral fixtures, workspace, ServiceDesk, dispatch JS and CSS, neutral stylesheet, adapter, barrel and non-mounted negative control. No substitutes or diagnostics."
+  ],
+  "observedCounts": {
+    "classifiedRoots": 1,
+    "liveConsumers": 1,
+    "fixtures": 0,
+    "unclassified": 0,
+    "inertDiagnostics": 0
+  },
+  "contrastEvidence": {
+    "normal": "Primary and focused button 18.21:1; supporting 4.78:1; old and new values 14.11 and 15.51:1; tag 12.66:1; quote and button hover/down 16.70:1."
+  }
+}

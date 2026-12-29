@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "feature/vue-history-timeline-adapter",
+    "commit": "569b890263a76d1e8e7b9079f2907fe6e79324cb",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "feature/vue-history-timeline-adapter",
+      "headRefOid": "569b890263a76d1e8e7b9079f2907fe6e79324cb",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/171"
+    },
+    "repository": {
+      "checkoutDigest": "9355aead284d8aa6f168ae5d9df3c11f06c0a3dbabeec40e21c67d5c9ad9e38f",
+      "digest": "fd5edf2ec20a27df4e02722a2e66b65e695d58c11f8e84ce06595ec659cd1123",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/feature/vue-history-timeline-adapter"
+  },
+  "requirementsDigest": "3ab78871765f1c2322f1489a1689ad3dee3022daa583a4e7a71220a74de68b21",
+  "routeDigest": "1a3b60968e6e2b7aa25045cc372b8b842ed0f30c7e2347770b598447c8061caf",
+  "version": 1,
+  "digest": "f4923f9e1c04846003822240eee6d3a1158b78b7f5781d65893f12f4461036d6"
+}

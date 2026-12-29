@@ -75,6 +75,15 @@ type Multiline = InstanceType<typeof ShlzTextarea>['$props'];
 const multiline: Multiline = { modelValue: 'first\nsecond', label: 'Comment', name: 'comment', maxlength: 500, wrap: 'soft', 'onUpdate:modelValue': value => value.trim(), onInput: event => event.preventDefault() };
 const typedMultiline: TextareaProps = multiline; h(ShlzTextarea, typedMultiline);
 const focusTextarea = (handle: TextareaHandle) => handle.element?.focus(); void focusTextarea;
+import {ShlzHistoryTimeline,ShlzHistoryPeriod,ShlzHistoryEntry,type HistoryTimelineProps,type HistoryPeriodProps,type HistoryEntryProps} from '@shlz/vue';
+const timeline:HistoryTimelineProps={label:'Dispatch'};
+const period:HistoryPeriodProps={label:'Today',periodId:'today'};
+const eventProps:HistoryEntryProps={kind:'created',time:'Now',periodId:'today'};
+h(ShlzHistoryTimeline,timeline,()=>[h(ShlzHistoryPeriod,period),h(ShlzHistoryEntry,eventProps)]);
+// @ts-expect-error unknown event kind
+const badEvent:HistoryEntryProps={...eventProps,kind:'unknown'};void badEvent;
+// @ts-expect-error visible time is required
+const noTime:HistoryEntryProps={kind:'created'};void noTime;
 import {ShlzMessageThread,ShlzMessageItem,type MessageThreadProps,type MessageItemProps} from '@shlz/vue';
 const thread:MessageThreadProps={label:'Route'};
 const message:MessageItemProps={author:'A',time:'Now',direction:'incoming',grouped:true};
@@ -671,6 +680,9 @@ const textareaLinks = [...textareaMarkup.matchAll(/aria-describedby="hint ([^"]+
 assert.equal(new Set(textareaLinks).size, 2);
 for (const id of textareaLinks) assert.ok(textareaMarkup.includes('id="'+id+'"'));
 import {ShlzMessageThread,ShlzMessageItem} from '@shlz/vue';
+import {ShlzHistoryTimeline,ShlzHistoryPeriod,ShlzHistoryEntry} from '@shlz/vue';
+const historyMarkup=await renderToString(h(ShlzHistoryTimeline,{label:'Dispatch'},()=>[h(ShlzHistoryPeriod,{label:'Today',periodId:'today'}),h(ShlzHistoryEntry,{kind:'created',periodId:'today',time:'Now',datetime:'2026-08-30'},()=>'<dispatch>')]));
+assert.match(historyMarkup,/<ol.*Dispatch.*id="today".*Today.*aria-describedby="today".*<article.*&lt;dispatch&gt;.*<time.*>Now/);
 const dispatchMarkup=await renderToString(createSSRApp({render:()=>h(ShlzMessageThread,{label:'Route'},()=>h(ShlzMessageItem,{direction:'incoming',author:'Ana',time:'Today',datetime:'2026-08-31T12:15Z'},()=>'<route>'))}));
 assert.match(dispatchMarkup,/<ol.*Route.*<li.*incoming.*<article.*Ana.*<time[^>]*datetime="2026-08-31T12:15Z"[^>]*>Today.*&lt;route&gt;/);
 import {ShlzCommentFeed,ShlzCommentItem} from '@shlz/vue';

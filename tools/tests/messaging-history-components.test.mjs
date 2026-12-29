@@ -69,7 +69,10 @@ test("component manifests classify fixture and live-consumer evidence without ga
     const manifest = JSON.parse(
       await read(`docs/component-audits/${component}.json`),
     );
-    assert.equal(manifest.occurrences.length, 4);
+    assert.equal(
+      manifest.occurrences.length,
+      component === "history-timeline" ? 5 : 4,
+    );
     assert.deepEqual(
       new Set(manifest.occurrences.map(({ kind }) => kind)),
       new Set(["executable-fixture", "live-consumer"]),

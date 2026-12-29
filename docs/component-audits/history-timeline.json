@@ -35,6 +35,10 @@
     {
       "id": "history-timeline-plain-html",
       "kind": "executable-fixture"
+    },
+    {
+      "id": "history-timeline-vue-dispatch",
+      "kind": "live-consumer"
     }
   ],
   "supportedSizes": ["source-desktop-timeline", "bounded-responsive-timeline"],
@@ -87,7 +91,7 @@
     "runtime-browser": "pass: semantic native actions",
     "accessibility": "pass: native list structure, focus, contrast and axe",
     "focused-visual": "pass: seven source event payloads, 463×997 frame, 424×137 quote, exact status/tag/person/file geometry and focused snapshot Rounded-control regressions additionally verify A13 at the rendered HTML/paint boundary.",
-    "consumer-integration": "pass: compatibility and source-contract consumers",
+    "consumer-integration": "pass: compatibility and source-contract consumers and Vue dispatch",
     "responsive-content-stress": "pass: 390px narrow, 768px intermediate, 1440px wide, 200% text, long actor and missing attachment containment Scoped rounded-control checks retain active typography and content containment; exact cases and observed counts are recorded in rounded-control-alignment.md."
   },
   "interactionEvidence": {

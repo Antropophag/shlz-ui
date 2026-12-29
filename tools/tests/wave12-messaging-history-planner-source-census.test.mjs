@@ -45,6 +45,13 @@ const promotedPlannerPaths = new Set([
   "tools/tests/fixtures/planner-schedule-known-bad.css",
 ]);
 const promotedMessagingHistoryPaths = new Set([
+  "apps/vue-consumer/history-timeline.js",
+  "packages/vue/src/history-timeline.ts",
+  "tools/playwright-vue/history-timeline.spec.js",
+  "tools/tests/vue-history-timeline-census.test.mjs",
+  "tools/fixtures/vue-history-timeline-bad.mjs",
+  "apps/vue-consumer/history-timeline.css",
+  "tools/vue-history-timeline-oracle.mjs",
   "apps/vue-consumer/message-thread.js",
   "packages/vue/src/message-thread.ts",
   "tools/playwright-vue/message-thread.spec.js",

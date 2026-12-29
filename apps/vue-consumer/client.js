@@ -1,3 +1,5 @@
+import "./history-timeline.css";
+window.serverHistory = [...document.querySelectorAll("#dispatch-history *")];
 import "./message-thread.css";
 window.serverThread = [...document.querySelectorAll("#dispatch-thread *")];
 import "./comment-feed.css";
@@ -180,3 +182,5 @@ window.calendarGridConsumer = consumer.calendarGridConsumer;
 window.ticket = consumer.ticket;
 
 window.thread = consumer.thread;
+
+window.dispatchHistory = consumer.dispatchHistory;
