@@ -4458,7 +4458,9 @@
         "tools/tests/planner-schedule.test.mjs",
         "tools/tests/planner-schedule-census.test.mjs",
         "tools/playwright/planner-schedule.spec.js",
-        "tools/playwright-vue/planner-schedule-contract.spec.js"
+        "tools/playwright-vue/planner-schedule-contract.spec.js",
+        "tools/playwright-vue/planner-schedule.spec.js",
+        "tools/playwright-vue/ssr-matrix.spec.js"
       ],
       "evidence": {
         "source-integrity": "pass: exact Planner source hashes and unchanged-source assertions",
@@ -4466,7 +4468,7 @@
         "runtime-browser": "pass: native event and real Popover interactions",
         "accessibility": "pass: semantic context, keyboard, focus, contrast and axe checks",
         "focused-visual": "pass: duration, overlap, state, sticky and focused snapshot evidence",
-        "consumer-integration": "pass: Data Workspace consumer action",
+        "consumer-integration": "pass: Data Workspace consumer action and Vue dispatcher selection",
         "responsive-content-stress": "pass: narrow, 200% text, sixty-event, long and empty cases"
       },
       "canonical_name": "Planner Schedule",
@@ -4478,11 +4480,14 @@
         "shlz-design-source/raw/svg/Планировщик для сотрудника.svg"
       ],
       "production_implementation": [
-        "packages/styles/components/planner-schedule.css"
+        "packages/styles/components/planner-schedule.css",
+        "packages/vue/src/planner-schedule.ts"
       ],
       "behavior": ["packages/behaviors/src/popover.ts"],
       "docs": [
         "docs/components/planner-schedule.md",
+        "docs/components/vue.md",
+        "docs/component-audits/vue-planner-schedule.json",
         "docs/component-audits/planner-schedule.json",
         "docs/component-audits/planner-schedule-contract.md"
       ],
@@ -4491,7 +4496,10 @@
         "tools/fixtures/planner-schedule.html",
         "tools/fixtures/planner-schedule-vue-probe.js"
       ],
-      "live_consumers": ["apps/showcase/src/planner-schedule-showcase.js"],
+      "live_consumers": [
+        "apps/vue-consumer/planner-schedule.js",
+        "apps/showcase/src/planner-schedule-showcase.js"
+      ],
       "data_workspace_consumers": [
         "apps/showcase/src/planner-schedule-showcase.js"
       ],
@@ -4512,7 +4520,7 @@
       ],
       "measured_counts": {
         "executableShowcase": 1,
-        "liveConsumers": 1,
+        "liveConsumers": 2,
         "dataWorkspace": 1,
         "inertDiagnostics": 0,
         "legacyNative": 0,

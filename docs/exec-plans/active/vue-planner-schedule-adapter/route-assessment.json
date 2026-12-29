@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "intent": "GitHub #92 V43: public Vue Planner Schedule adapter, dispatcher and independent component gate per V42",
+  "route": "open-spec",
+  "openSpecChange": "vue-planner-schedule-adapter",
+  "requiredDecisions": [
+    {
+      "id": "scope",
+      "owner": "user",
+      "blocking": true
+    },
+    {
+      "id": "schedule-contract",
+      "owner": "repo",
+      "blocking": true
+    },
+    {
+      "id": "state-ssr-api",
+      "owner": "agent",
+      "blocking": true
+    }
+  ],
+  "materialSignals": {
+    "newCapability": true,
+    "publishingOrRelease": false,
+    "externalEffects": false,
+    "publicUrlOrDomain": false,
+    "deploymentSemantics": false,
+    "permissionsOrSecurity": false,
+    "destructiveOrIrreversible": false,
+    "externalAutomation": false,
+    "publicContract": true,
+    "materialAmbiguity": false
+  },
+  "wave": {
+    "number": 43,
+    "expectedProductionDelta": {
+      "kind": "public-interface",
+      "description": "Export ShlzPlannerSchedule in @shlz/vue and integrate dispatcher selection"
+    },
+    "evidenceRisk": {
+      "testFirst": true,
+      "independentReview": true
+    }
+  }
+}

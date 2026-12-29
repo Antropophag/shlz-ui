@@ -1,0 +1,127 @@
+{
+  "component": "vue-planner-schedule",
+  "authoritativeSource": "shlz-design-source/raw/svg/Planner.svg",
+  "referenceSources": [
+    "shlz-design-source/raw/svg/Планировщик для сотрудника.svg",
+    "docs/component-audits/planner-schedule-contract.md"
+  ],
+  "implementation": [
+    "packages/vue/src/planner-schedule.ts",
+    "packages/styles/components/planner-schedule.css"
+  ],
+  "behavior": null,
+  "docs": "docs/components/vue.md",
+  "rootSelector": "[data-component-audit-id^='planner-schedule-vue-']",
+  "legacySelectors": [".shlz-planner-schedule", "[data-shlz-planner-schedule]"],
+  "diagnosticBoundaries": [
+    "[inert]",
+    ".shlz-component-diagnostics",
+    "#fidelity"
+  ],
+  "diagnosticOccurrenceCount": 0,
+  "occurrences": [
+    {
+      "id": "planner-schedule-vue-probe",
+      "kind": "executable-fixture"
+    },
+    {
+      "id": "planner-schedule-vue-dispatch",
+      "kind": "live-consumer"
+    }
+  ],
+  "supportedSizes": [
+    "one-to-seven-days",
+    "up-to-twenty-four-slots",
+    "bounded-non-virtualized-schedule"
+  ],
+  "supportedStates": [
+    "default",
+    "current",
+    "hover",
+    "pointer-down",
+    "focus-visible",
+    "empty"
+  ],
+  "contentStress": [
+    "long-localized-day-and-event-labels",
+    "empty-periods",
+    "two-overlap-lanes",
+    "sixty-events",
+    "narrow-viewport",
+    "two-axis-overflow",
+    "200-percent-text"
+  ],
+  "sourceClaims": [
+    {
+      "claim": "Planner.svg establishes New, Done and Canceled meeting cards, Default and Hover rows, 30-minute through 2-hour cells, empty and unavailable cells, detail compositions, and current-time lines",
+      "classification": "source-fact",
+      "evidence": "shlz-design-source/raw/svg/Planner.svg"
+    },
+    {
+      "claim": "full-screen employee Planner evidence aligns duration-based events beneath dated day headers and hatches unavailable weekend columns",
+      "classification": "derived-pattern",
+      "evidence": "shlz-design-source/raw/svg/Планировщик для сотрудника.svg"
+    },
+    {
+      "claim": "Native buttons project normalized lane coordinates; only the parent changes current ID.",
+      "classification": "repository-decision",
+      "evidence": "openspec/changes/vue-planner-schedule-adapter/design.md"
+    }
+  ],
+  "browserTests": [
+    "tools/playwright-vue/planner-schedule.spec.js",
+    "tools/playwright-vue/planner-schedule-contract.spec.js",
+    "tools/playwright-vue/ssr-matrix.spec.js"
+  ],
+  "visualSnapshots": [],
+  "evidence": {
+    "source-integrity": "pass: exact raw Planner hashes and unchanged-source assertions",
+    "structural-contract": "pass: typed packed export, SSR and exact executable census",
+    "runtime-browser": "pass: controlled repeat, reorder, filtering, empty and clear; hydration preserves identity",
+    "accessibility": "pass: full names, current state, keyboard focus and text contrast",
+    "focused-visual": "pass: concurrent lanes, slot height, accent surface, inset hover keyline and focus outline",
+    "consumer-integration": "pass: dispatcher updates crew and address on activation",
+    "responsive-content-stress": "pass: 320px local overflow, 200% root text, long labels and sixty assignments"
+  },
+  "interactionEvidence": {
+    "types": {
+      "staticVisual": ["pass: lane separation and duration"],
+      "realInteractionVisual": [
+        "pass: hover, held pointer and Tab focus paint"
+      ],
+      "runtimeBehavior": [
+        "pass: pointer, Enter and Space update adjacent summary"
+      ]
+    },
+    "materialStates": [
+      "default",
+      "current",
+      "hover",
+      "pointer-down",
+      "focus-visible",
+      "empty"
+    ],
+    "browserTest": "tools/playwright-vue/planner-schedule.spec.js",
+    "manualStateWalk": "pass: Separate Chromium walkthrough at 1440px: two 82×140 cards, hover and held pointer show a 1px inset keyline, release updates the crew. At 320px Tab shows a 2px solid #253D98 outline; Enter restores crew 1 and Tab then Space selects crew 2. At 200% root text, the local 272px viewport scrolls 1560px of content with a 320px document. No disabled event API per V42."
+  },
+  "acceptedDeviations": [],
+  "findings": [],
+  "knownLimitations": [
+    "no date parsing, timezone conversion, recurrence, conflict detection, drag/drop, resizing, editing, persistence or virtualization",
+    "supported evidence is bounded to seven days, twenty-four slots, sixty events and two overlap lanes",
+    "sticky positioning degrades where platform containment prevents it",
+    "all domain data, temporal policy and actions remain consumer-owned",
+    "The known-bad adapter is a non-mounted oracle mutation, not a third Vue surface. Chromium only; no assistive technology session."
+  ],
+  "contrastEvidence": {
+    "defaultAndFocus": "Accent text #253D98 on #DFE2F0: 7.40:1. Focus outline #253D98 against white: 9.55:1.",
+    "hoverAndDown": "Accent text and inset keyline #253D98 on #EEF0F4: 8.37:1. Title, time and status checked separately."
+  },
+  "observedCounts": {
+    "classifiedRoots": 2,
+    "liveConsumers": 1,
+    "fixtures": 1,
+    "unclassified": 0,
+    "inertDiagnostics": 0
+  }
+}

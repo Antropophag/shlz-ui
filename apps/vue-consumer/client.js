@@ -149,6 +149,7 @@ window.formNavigation = consumer.formNavigation;
 window.requestStatus = consumer.requestStatus;
 window.preferences = consumer.preferences;
 window.documentList = consumer.documentList;
+window.dispatcher = consumer.dispatcher;
 window.fileRows = consumer.fileRows;
 window.reportingPeriod = consumer.reportingPeriod;
 window.paginationConsumer = consumer.paginationConsumer;

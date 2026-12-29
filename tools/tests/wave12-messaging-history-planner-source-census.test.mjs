@@ -24,6 +24,11 @@ const sourceExtensions = new Set([
 ]);
 const currentTestPath = relative(".", fileURLToPath(import.meta.url));
 const promotedPlannerPaths = new Set([
+  "apps/vue-consumer/planner-schedule.js",
+  "packages/vue/src/planner-schedule.ts",
+  "tools/fixtures/vue-planner-schedule-bad.mjs",
+  "tools/playwright-vue/planner-schedule.spec.js",
+  "tools/vue-planner-schedule-oracle.mjs",
   "apps/showcase/src/planner-schedule-showcase.js",
   "docs/components/planner-schedule.md",
   "packages/styles/components/planner-schedule.css",

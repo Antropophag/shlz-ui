@@ -75,6 +75,14 @@ type Multiline = InstanceType<typeof ShlzTextarea>['$props'];
 const multiline: Multiline = { modelValue: 'first\nsecond', label: 'Comment', name: 'comment', maxlength: 500, wrap: 'soft', 'onUpdate:modelValue': value => value.trim(), onInput: event => event.preventDefault() };
 const typedMultiline: TextareaProps = multiline; h(ShlzTextarea, typedMultiline);
 const focusTextarea = (handle: TextareaHandle) => handle.element?.focus(); void focusTextarea;
+import {ShlzPlannerSchedule,type PlannerScheduleEvent,type PlannerScheduleProps} from '@shlz/vue';
+const assignments:readonly PlannerScheduleEvent[]=[{id:'one',title:'Repair',time:'09',status:'Booked',day:0,start:0,end:1,lane:0,laneCount:1}];
+const schedule:PlannerScheduleProps={label:'Dispatch',days:['Monday'],slots:['09'],events:assignments,selectedId:null,onSelect:(id:string)=>id};
+h(ShlzPlannerSchedule,schedule);
+// @ts-expect-error selection uses a string ID or null
+const badSchedule:PlannerScheduleProps={...schedule,selectedId:1}; void badSchedule;
+// @ts-expect-error at most two lanes
+const badLane:PlannerScheduleEvent={...assignments[0],laneCount:3}; void badLane;
 import { ShlzFileUpload,type FileUploadProps,type FileUploadSelection,type FileUploadEntry } from '@shlz/vue';
 const entries: readonly FileUploadEntry[]=[{id:'one',name:'report.pdf'}];
 const picker:FileUploadProps={id:'picker',label:'Documents',spriteUrl:'/icons.svg',files:entries,onSelect:({files}:FileUploadSelection)=>files[0].name,onRemove:(id:string)=>id};
@@ -646,6 +654,9 @@ assert.match(textareaMarkup, /<textarea[^>]*maxlength="500"[^>]*>a&amp;b\nsecond
 const textareaLinks = [...textareaMarkup.matchAll(/aria-describedby="hint ([^"]+)"/g)].map(match => match[1]);
 assert.equal(new Set(textareaLinks).size, 2);
 for (const id of textareaLinks) assert.ok(textareaMarkup.includes('id="'+id+'"'));
+import { ShlzPlannerSchedule } from '@shlz/vue';
+const scheduleHtml=await renderToString(createSSRApp(ShlzPlannerSchedule,{label:'Dispatch',days:['Monday'],slots:['09'],selectedId:'one',events:[{id:'one',title:'Repair',time:'09',status:'Booked',day:0,start:0,end:1,lane:0,laneCount:1}]}));
+if(!scheduleHtml.includes('aria-current="true"')||!scheduleHtml.includes('Repair, Monday, 09, Booked')) throw new Error('Missing packed schedule');
 import { ShlzFileUpload } from '@shlz/vue';
 const uploadHtml=await renderToString(createSSRApp({render:()=>h(ShlzFileUpload,{id:'picker',label:'Files',spriteUrl:'/icons.svg',files:[{id:'one',name:'doc.pdf'}]})}));
 assert.match(uploadHtml,/type="file" multiple/);assert.match(uploadHtml,/Remove doc.pdf/);

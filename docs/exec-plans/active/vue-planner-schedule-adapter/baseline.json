@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "feature/vue-planner-schedule-adapter",
+    "commit": "c6335a986e8306b639c21bbaf366a295738c3091",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "feature/vue-planner-schedule-adapter",
+      "headRefOid": "c6335a986e8306b639c21bbaf366a295738c3091",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/168"
+    },
+    "repository": {
+      "checkoutDigest": "a73ddf3f4af3221581c5e243e6ab61aaca0fb892a08ffae3c87b6835628b90b0",
+      "digest": "45bc8c0041e9e3dbf9df9c689903e52579b66cd3a6abebfe8aff8ff0a268c8ba",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/feature/vue-planner-schedule-adapter"
+  },
+  "requirementsDigest": "1d5e13a53f4d02e8f288a0fb4266291ef47eeed7df40653aba61c0f898085487",
+  "routeDigest": "ee35ef55c5c2d2cc30ef104cd4d3c512d410f637cdcb2d21dd44702da538b953",
+  "version": 1,
+  "digest": "ed02810b02def0ec764b423c58a4b48c2b24f2f1c6010da942aaebde741cf484"
+}
