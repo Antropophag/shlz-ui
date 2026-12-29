@@ -1,0 +1,59 @@
+{
+  "kind": "route",
+  "payload": {
+    "intent": "Issue #92 V34: document the 28 Vue adapters and audit packed and framework-free consumers (delegated API decisions)",
+    "material": ["newCapability"],
+    "materialSignals": {
+      "deploymentSemantics": false,
+      "destructiveOrIrreversible": false,
+      "externalAutomation": false,
+      "externalEffects": false,
+      "materialAmbiguity": false,
+      "newCapability": true,
+      "permissionsOrSecurity": false,
+      "publicContract": false,
+      "publicUrlOrDomain": false,
+      "publishingOrRelease": false
+    },
+    "openSpecChange": "vue-package-consumer",
+    "requiredDecisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user"
+      },
+      {
+        "blocking": true,
+        "id": "source",
+        "owner": "repo"
+      },
+      {
+        "blocking": true,
+        "id": "architecture",
+        "owner": "repo"
+      },
+      {
+        "blocking": true,
+        "id": "compatibility",
+        "owner": "agent"
+      }
+    ],
+    "route": "open-spec",
+    "unknown": [],
+    "wave": {
+      "evidenceKind": "audit",
+      "evidenceRisk": {
+        "independentReview": true,
+        "testFirst": false
+      },
+      "executionPath": "bounded-evidence",
+      "expectedProductionDelta": null,
+      "heavyExecution": false,
+      "number": 34,
+      "roadmapAdvance": false,
+      "workKind": "audit"
+    }
+  },
+  "version": 1,
+  "digest": "93923b2e82c20a1c8d4644e121aca6160a88dfa6fa5f0dab6af30ec3062155f2"
+}

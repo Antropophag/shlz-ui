@@ -1,0 +1,38 @@
+{
+  "kind": "requirements",
+  "payload": {
+    "authorization": "pre-authorized",
+    "change": "vue-package-consumer",
+    "decisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "source",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "architecture",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "compatibility",
+        "owner": "agent",
+        "status": "delegated"
+      }
+    ],
+    "intent": "Issue #92 V34: document the 28 Vue adapters and audit packed and framework-free consumers (delegated API decisions)",
+    "revision": 1
+  },
+  "routeDigest": "93923b2e82c20a1c8d4644e121aca6160a88dfa6fa5f0dab6af30ec3062155f2",
+  "version": 1,
+  "digest": "93851770fde12e65347e4fd620c403a7cf4d001c2a7e84d9cef1f9258e2337d6"
+}
