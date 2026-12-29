@@ -1,6 +1,6 @@
 # Vue adapter
 
-`@shlz/vue` is an optional, private ESM adapter with TypeScript declarations. It is not published to a registry. Vue `>=3.5.0 <3.6.0` and the exact `@shlz/styles` version in [the adapter manifest](../../packages/vue/package.json) are peers. The external smoke uses Vue `3.5.42` and TypeScript `5.9.2`; this is not a test of every peer version. There is no Nuxt module, auto-import integration or independent Nuxt verification.
+`@shlz/vue` is an optional, private ESM adapter with TypeScript declarations. It is not published to a registry. Vue `>=3.5.0 <3.6.0` and the exact `@shlz/styles` version in [the adapter manifest](../../packages/vue/package.json) are peers. Use Vue `3.5.42` and TypeScript `5.9.2` for the verified setup below. The declared peer range is not a compatibility guarantee: on Vue `3.5.0`, the packed declarations fail type checking and the SSR probe misses an expected validation warning ([#194](https://github.com/Antropophag/shlz-ui/issues/194)). There is no Nuxt module, auto-import integration or independent Nuxt verification.
 
 ## Consumer setup
 
