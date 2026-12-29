@@ -18,7 +18,10 @@
   ],
   "diagnosticOccurrenceCount": 2,
   "occurrences": [
-    { "id": "rich-text-toolbar-showcase-source", "kind": "executable-fixture" },
+    {
+      "id": "rich-text-toolbar-showcase-source",
+      "kind": "executable-fixture"
+    },
     {
       "id": "rich-text-toolbar-showcase-disabled",
       "kind": "executable-fixture"
@@ -35,7 +38,18 @@
       "id": "rich-text-toolbar-content-stress",
       "kind": "content-stress-fixture"
     },
-    { "id": "rich-text-toolbar-data-workspace", "kind": "live-consumer" }
+    {
+      "id": "rich-text-toolbar-data-workspace",
+      "kind": "live-consumer"
+    },
+    {
+      "id": "rich-text-toolbar-vue-dispatch",
+      "kind": "live-consumer"
+    },
+    {
+      "id": "rich-text-toolbar-vue-probe",
+      "kind": "executable-fixture"
+    }
   ],
   "supportedSizes": ["container-fluid", "wrapped-groups"],
   "supportedStates": [

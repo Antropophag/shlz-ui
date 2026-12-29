@@ -282,3 +282,10 @@ export {
   type ComposerProps,
   type ComposerState,
 } from "./composer.js";
+
+export {
+  ShlzRichTextToolbar,
+  type RichTextToolbarCommand,
+  type RichTextToolbarGroup,
+  type RichTextToolbarProps,
+} from "./rich-text-toolbar.js";

@@ -47,7 +47,14 @@ test("every Composer and Rich Text Toolbar occurrence is classified independentl
       ({ id }) => id !== "composer-vue-probe" && id !== "composer-vue-dispatch",
     ),
   });
-  await expectClassifiedComponentOccurrences(page, toolbarManifest);
+  await expectClassifiedComponentOccurrences(page, {
+    ...toolbarManifest,
+    occurrences: toolbarManifest.occurrences.filter(
+      ({ id }) =>
+        id !== "rich-text-toolbar-vue-dispatch" &&
+        id !== "rich-text-toolbar-vue-probe",
+    ),
+  });
   await expect(page.locator(composerManifest.rootSelector)).toHaveCount(6);
   await expect(page.locator(toolbarManifest.rootSelector)).toHaveCount(6);
   await expect(

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "intent": "GitHub #92 V49 public Vue Rich Text Toolbar; app commands only, no engine or V50",
+  "route": "open-spec",
+  "openSpecChange": "vue-rich-text-toolbar-adapter",
+  "requiredDecisions": [
+    {
+      "id": "scope",
+      "owner": "user",
+      "blocking": true
+    },
+    {
+      "id": "core-contract",
+      "owner": "repo",
+      "blocking": true
+    },
+    {
+      "id": "state-ssr-api",
+      "owner": "agent",
+      "blocking": true
+    }
+  ],
+  "materialSignals": {
+    "newCapability": true,
+    "publishingOrRelease": false,
+    "externalEffects": false,
+    "publicUrlOrDomain": false,
+    "deploymentSemantics": false,
+    "permissionsOrSecurity": false,
+    "destructiveOrIrreversible": false,
+    "externalAutomation": false,
+    "publicContract": true,
+    "materialAmbiguity": false
+  },
+  "wave": {
+    "number": 49,
+    "expectedProductionDelta": {
+      "kind": "public-interface",
+      "description": "Export ShlzRichTextToolbar with controlled command groups, native buttons and SSR"
+    },
+    "evidenceRisk": {
+      "testFirst": true,
+      "independentReview": true
+    }
+  }
+}

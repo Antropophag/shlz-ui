@@ -81,6 +81,7 @@ Follow the export links for examples, valid combinations and limits. These are k
 | [ShlzTable](#shlztable)                     | caption                                                   | —                                | head, default                         |
 | [ShlzTabs](#shlztabs)                       | items, ariaLabel, model                                   | update:modelValue                | tab, default                          |
 | [ShlzTag](#shlztag)                         | variant                                                   | —                                | default                               |
+| [ShlzRichTextToolbar](#shlzrichtexttoolbar) | label, spriteUrl, groups, disabled                        | command                          | none                                  |
 | [ShlzComposer](#shlzcomposer)               | id, label, modelValue, help, disabled, readonly, invalid  | update:modelValue                | toolbar, attachments, status, actions |
 | [ShlzTextarea](#shlztextarea)               | label, string model, error                                | update:modelValue                | —                                     |
 | [ShlzTooltip](#shlztooltip)                 | content, placement                                        | —                                | default                               |
@@ -249,6 +250,39 @@ const draft = ref("Initial");
 Supply a nonblank `label` (Vue warns in development for empty or whitespace-only labels) and a string `v-model` (`modelValue` / `update:modelValue`). The parent owns validation, accepted edits and reset. Native `input` and `change` listeners receive the original events, including intermediate IME input. The model receives committed text, not partial composition. A parent update does not emit edits. No numeric coercion, model modifiers, masking or Advanced actions are supported.
 
 `type` accepts text (default), email, password, search, tel and url. `size` is large (40px, default) or medium (32px). See [Input](input.md) for the shared layout. Class and style target the label wrapper. Native attributes including `id`, `name`, `form`, `autocomplete`, `disabled`, `readonly`, constraints and listeners target the input. The adapter owns value, naming and invalid state. A nonblank `error` adds a description without replacing existing `aria-describedby` references. Use distinct application IDs and matching SSR props. An `InputHandle` ref exposes the native `element` for focus.
+
+## ShlzRichTextToolbar
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { ShlzRichTextToolbar } from "@shlz/vue";
+const bold = ref(false);
+</script>
+
+<template>
+  <ShlzRichTextToolbar
+    label="Formatting"
+    sprite-url="/assets/sprite.svg"
+    :groups="[
+      {
+        id: 'style',
+        label: 'Style',
+        commands: [
+          { id: 'bold', label: 'Bold', icon: 'bold-type', pressed: bold },
+        ],
+      },
+    ]"
+    @command="
+      (id) => {
+        if (id === 'bold') bold = !bold;
+      }
+    "
+  />
+</template>
+```
+
+`RichTextToolbarProps` requires a nonblank `label`, trusted `spriteUrl` and ordered `groups` (`RichTextToolbarGroup`: stable unique string `id`, nonblank `label`, `commands`). Each `RichTextToolbarCommand` needs a globally unique string `id` within the toolbar, nonblank `label` and `icon: IconName`. Omit `pressed` for momentary commands; pass a boolean for toggles. Optional `disabled` on commands or the whole toolbar defaults to false. No slots. Native Tab skips disabled buttons; Enter, Space or click emits `command(id: string)` once. The parent owns updates, editor integration, selection and shortcuts. Keep groups short enough to wrap as units. Use the same groups and sprite URL for SSR and hydration. See the [core contract](composer-rich-text-toolbar.md).
 
 ## ShlzComposer
 

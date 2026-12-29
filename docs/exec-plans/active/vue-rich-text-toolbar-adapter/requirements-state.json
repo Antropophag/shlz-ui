@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "revision": 1,
+  "intent": "GitHub #92 V49 public Vue Rich Text Toolbar; app commands only, no engine or V50",
+  "route": "open-spec",
+  "openSpec": {
+    "change": "vue-rich-text-toolbar-adapter",
+    "status": "synthesized"
+  },
+  "authorization": {
+    "status": "pre-authorized"
+  },
+  "decisions": [
+    {
+      "id": "scope",
+      "owner": "user",
+      "blocking": true,
+      "status": "resolved",
+      "provenance": "User authorizes autonomous V49 through draft PR, excluding V50."
+    },
+    {
+      "id": "core-contract",
+      "owner": "repo",
+      "blocking": true,
+      "status": "resolved",
+      "provenance": "docs/components/composer-rich-text-toolbar.md defines the shell and consumer ownership."
+    },
+    {
+      "id": "state-ssr-api",
+      "owner": "agent",
+      "blocking": true,
+      "status": "delegated",
+      "provenance": "User delegates API. adapters/vue-rich-text-toolbar specifies groups, command event and hydration."
+    }
+  ]
+}

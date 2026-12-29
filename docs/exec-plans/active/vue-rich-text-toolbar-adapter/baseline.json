@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "feature/vue-rich-text-toolbar-adapter",
+    "commit": "0d1b7bc3d9adb5d06894ed28e78abb96653dbfe3",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "feature/vue-rich-text-toolbar-adapter",
+      "headRefOid": "0d1b7bc3d9adb5d06894ed28e78abb96653dbfe3",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/192"
+    },
+    "repository": {
+      "checkoutDigest": "67bd65972edbf8b3e500b8e4ae14bd63ab9e492549339ce8117f9f69e6bac45c",
+      "digest": "b9bbaeb78a70e939fd80908c37255c8eda2682f61709e7561daaf4b5435bea39",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/feature/vue-rich-text-toolbar-adapter"
+  },
+  "requirementsDigest": "4048018fb181e2d9199f9072ce1e4a41c6173cfe0fdef114f1f612507ee3602e",
+  "routeDigest": "8c1f1ba53a48c0917bcac46251b3a6eb8e5baa1ab24c08d6f97fa889589ee6ba",
+  "version": 1,
+  "digest": "dd6fb4e62392d26e9367f5b15ee766e6ff477f63e578301d14b2af8006fff200"
+}
