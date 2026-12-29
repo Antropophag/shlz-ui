@@ -140,8 +140,8 @@
     "vuePersonTagDisposition": "tools/playwright-vue/person-tag.spec.js queries the DOM document for hydrated identity roots, not an upload surface.",
     "vueSsrMatrixDisposition": "tools/playwright-vue/ssr-matrix.spec.js checks the DOM document global and hydration, not an upload surface.",
     "vueCalendarGridDisposition": "tools/playwright-vue/calendar-grid.spec.js observes the DOM document for hydration identity and disclosure events only, not document uploads.",
-    "unrelatedTerminologyPathCount": 108,
-    "totalPathCount": 132,
+    "unrelatedTerminologyPathCount": 109,
+    "totalPathCount": 133,
     "classification": "V17 adds Document Row adapter, documentation and browser evidence, not an enclosing composition. Generic upload, document, drag/drop, and attachment terminology outside the audit evidence and primitive dependency ledgers is unrelated to a higher-level runtime composition; the contrast matrix helper adds one unrelated DOM document reference, and tools/at/{contracts,runtime,settings,workflows}.mjs plus tools/tests/screen-reader-settings.test.mjs add five test-only terminology paths; rounded-control alignment is test-only audit evidence, and its pixel/DOM helper adds one unrelated document terminology path; compact attachment composition adds scoped File Row styles, usage guidance and executable evidence, without introducing a higher-level runtime family; Table transfer adds DOM document references in table-cells.js, wave3.js, table-cells.spec.js and table-contract-oracle.mjs; these are table-only terminology, not upload/document compositions. The PR 91 table-review-oracle.mjs adds one table-only DOM document reference; the Vue Textarea adapter adds one unrelated document-global/form reference without introducing an upload or document composition; the independently inventoried Vue Badge adapter adds one unrelated document reference without introducing an upload/document composition."
   },
   "supportedSizes": ["source-sheets-only"],

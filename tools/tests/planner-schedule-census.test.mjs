@@ -42,6 +42,7 @@ test("Planner Schedule census classifies every executable implementation", async
   assert.deepEqual(matches.sort(), [
     "apps/showcase/src/planner-schedule-showcase.js",
     "packages/styles/components/planner-schedule.css",
+    "tools/fixtures/planner-schedule-vue-probe.js",
     "tools/fixtures/planner-schedule.html",
   ]);
 
@@ -54,6 +55,7 @@ test("Planner Schedule census classifies every executable implementation", async
       "planner-schedule-showcase-source",
       "planner-schedule-data-workspace",
       "planner-schedule-plain-html",
+      "planner-schedule-vue-probe",
     ],
   );
   assert.equal(manifest.diagnosticOccurrenceCount, 0);
