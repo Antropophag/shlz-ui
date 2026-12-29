@@ -1,5 +1,5 @@
 import { h, ref, nextTick } from "vue";
-import { ShlzCommentFeed, ShlzCommentItem } from "@shlz/vue";
+import { ShlzCommentFeed, ShlzCommentItem, ShlzTextarea } from "@shlz/vue";
 const part = (name) => ({ class: `shlz-comment-feed__${name}` });
 function action(label, onClick, extra = {}) {
   return h(
@@ -28,7 +28,7 @@ export const TicketDiscussion = {
     expose({ state });
     function compose(value) {
       draft.value = value;
-      nextTick(() => editor.value.focus());
+      nextTick(() => editor.value.element.focus());
     }
     function remove() {
       editing.value = false;
@@ -110,12 +110,12 @@ export const TicketDiscussion = {
       return h("form", { ...part("composer"), onSubmit: save }, [
         h("span", { ...part("avatar"), "aria-hidden": "true" }, "И"),
         h("div", part("composer-frame"), [
-          h("textarea", {
-            ...part("composer-input"),
+          h(ShlzTextarea, {
             ref: editor,
-            "aria-label": "Мой комментарий",
-            value: draft.value,
-            onInput: (event) => (draft.value = event.target.value),
+            "data-component-audit-id": "vue-textarea-ticket",
+            label: "Мой комментарий",
+            modelValue: draft.value,
+            "onUpdate:modelValue": (value) => (draft.value = value),
           }),
           draft.value.endsWith("@") &&
             h(

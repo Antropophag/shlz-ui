@@ -99,7 +99,12 @@ test("ticket reply, edit, deletion, undo, suggestions and feedback belong to con
   await activate(page, "Ответить", "Enter");
   await expect(editor).toBeFocused();
   await expect(editor).toHaveValue("@Анна ");
-  await expect(editor).toHaveCSS("outline-width", "2px");
+  await expect(editor).toHaveAccessibleName("Мой комментарий");
+  await expect(ticket.locator(".shlz-field__control")).toHaveCSS(
+    "border-top-color",
+    "rgb(37, 61, 152)",
+  );
+  await contrast(ticket.locator(".shlz-field__label"));
   await editor.fill("@");
   await expect(
     ticket.locator(".shlz-comment-feed__suggestions button"),
