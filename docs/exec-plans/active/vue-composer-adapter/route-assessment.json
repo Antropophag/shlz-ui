@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "intent": "GitHub #92 V48 public Vue Composer over V47 without new editor or V49",
+  "route": "open-spec",
+  "openSpecChange": "vue-composer-adapter",
+  "requiredDecisions": [
+    {
+      "id": "scope",
+      "owner": "user",
+      "blocking": true
+    },
+    {
+      "id": "core-contract",
+      "owner": "repo",
+      "blocking": true
+    },
+    {
+      "id": "state-ssr-api",
+      "owner": "agent",
+      "blocking": true
+    }
+  ],
+  "materialSignals": {
+    "newCapability": true,
+    "publishingOrRelease": false,
+    "externalEffects": false,
+    "publicUrlOrDomain": false,
+    "deploymentSemantics": false,
+    "permissionsOrSecurity": false,
+    "destructiveOrIrreversible": false,
+    "externalAutomation": false,
+    "publicContract": true,
+    "materialAmbiguity": false
+  },
+  "wave": {
+    "number": 48,
+    "expectedProductionDelta": {
+      "kind": "public-interface",
+      "description": "Export ShlzComposer controlled textarea with named regions and SSR"
+    },
+    "evidenceRisk": {
+      "testFirst": true,
+      "independentReview": true
+    }
+  }
+}
