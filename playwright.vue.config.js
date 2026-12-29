@@ -13,6 +13,7 @@ export default defineConfig({
     trace: "retain-on-failure",
   },
   webServer: {
+    env: { SHLZ_VUE_TEST_SERVER: "1" },
     command:
       "npm run generate && npm run build -w @shlz/vue && node apps/vue-consumer/server.mjs",
     url: "http://127.0.0.1:4175",
