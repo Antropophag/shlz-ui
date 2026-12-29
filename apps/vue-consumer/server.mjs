@@ -9,7 +9,11 @@ const vite = await createViteServer({
     __VUE_PROD_DEVTOOLS__: false,
     __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: false,
   },
-  server: { middlewareMode: true },
+  server: {
+    middlewareMode: true,
+    // Concurrent package rebuilds must not reload the page under Playwright.
+    watch: process.env.SHLZ_VUE_TEST_SERVER === "1" ? null : undefined,
+  },
   appType: "custom",
 });
 const server = createHttpServer((request, response) => {
