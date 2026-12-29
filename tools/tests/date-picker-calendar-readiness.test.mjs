@@ -134,7 +134,7 @@ const extensions = new Set([
   ".php",
 ]);
 const pickerOccurrence =
-  /new\s+DatePickerController|shlz-(?:calendar(?!-grid)|date-picker)|data-(?:component-audit-id=["']date-picker-calendar-|shlz-(?:calendar(?!-grid)|date-picker))|type\s*=\s*["']date["']/;
+  /\bShlzDatePicker\b|new\s+DatePickerController|shlz-(?:calendar(?!-grid)|date-picker)|data-(?:component-audit-id=["']date-picker-calendar-|shlz-(?:calendar(?!-grid)|date-picker))|type\s*=\s*["']date["']/;
 const gridOccurrence =
   /shlz-calendar-grid|data-component-audit-id=["']calendar-grid-/;
 
@@ -159,8 +159,11 @@ test("Date Picker and Calendar census has no unclassified occurrence or substitu
   assert.deepEqual(matches.sort(), [
     "apps/showcase/src/date-picker-consumer.js",
     "apps/showcase/src/date-picker-showcase.js",
+    "apps/vue-consumer/delivery-date.js",
     "packages/behaviors/src/calendar.ts",
     "packages/behaviors/src/date-picker.ts",
+    "packages/vue/src/date-picker.ts",
+    "packages/vue/src/index.ts",
     "tools/fixtures/calendar.html",
     "tools/fixtures/date-field.html",
     "tools/fixtures/date-picker-vue-probe.js",
@@ -174,14 +177,16 @@ test("Date Picker and Calendar census has no unclassified occurrence or substitu
     "packages/behaviors/src/calendar.ts",
     "packages/behaviors/src/date-field.ts",
     "packages/behaviors/src/date-picker.ts",
+    "packages/vue/src/date-picker.ts",
   ]);
-  assert.equal(manifest.occurrences.length, 35);
+  assert.equal(manifest.occurrences.length, 36);
   for (const id of [
     "date-picker-calendar-behavior-fixture",
     "date-picker-calendar-date-field-fixture",
     "date-picker-calendar-single-fixture",
     "date-picker-calendar-range-fixture",
     "date-picker-calendar-vue-probe",
+    "date-picker-calendar-vue-delivery",
   ])
     assert.ok(manifest.occurrences.some((occurrence) => occurrence.id === id));
   assert.equal(manifest.diagnosticOccurrenceCount, 0);

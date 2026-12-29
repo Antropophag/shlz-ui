@@ -1,6 +1,6 @@
 # @shlz/vue
 
-Optional SHLZ Vue 3.5 adapter. Private and packable; not published to a registry. Install the matching local tarballs for `@shlz/vue`, `@shlz/styles`, `@shlz/tokens`, `@shlz/icons` and `@shlz/behaviors` (all `0.1.0`) together with Vue `>=3.5.0 <3.6.0`. See the [consumer guide](https://github.com/Antropophag/shlz-ui/blob/main/docs/components/vue.md) for packing commands and the API reference for all 29 components. The examples below cover a subset.
+Optional SHLZ Vue 3.5 adapter. Private and packable; not published to a registry. Install the matching local tarballs for `@shlz/vue`, `@shlz/styles`, `@shlz/tokens`, `@shlz/icons` and `@shlz/behaviors` (all `0.1.0`) together with Vue `>=3.5.0 <3.6.0`. See the [consumer guide](https://github.com/Antropophag/shlz-ui/blob/main/docs/components/vue.md) for packing commands and the API reference for all 30 components. The examples below cover a subset.
 
 ```js
 import { ShlzButton } from "@shlz/vue";

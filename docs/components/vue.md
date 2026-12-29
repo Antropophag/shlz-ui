@@ -48,6 +48,7 @@ Follow the export links for examples, valid combinations and limits. These are k
 | [ShlzBadge](#shlzbadge)               | kind, content, tone                                   | —                                | —                                   |
 | [ShlzButton](#shlzbutton)             | variant, size, iconOnly, disabled                     | —                                | default                             |
 | [ShlzCalendarGrid](#shlzcalendargrid) | expandedIds                                           | disclosure                       | default ({ isExpanded })            |
+| [ShlzDatePicker](#shlzdatepicker)     | id, mode, model, label, calendarLabel                 | update:modelValue                | —                                   |
 | [ShlzCheckbox](#shlzcheckbox)         | label, boolean model                                  | update:modelValue                | —                                   |
 | [ShlzDocumentRow](#shlzdocumentrow)   | name, href, visual, meta, modified or compact, action | action                           | —                                   |
 | [ShlzDrawer](#drawer)                 | title, boolean model                                  | update:modelValue, cancel, close | default, footer                     |
@@ -86,6 +87,39 @@ For server-generated HTML, omit Vue and the adapter. Serve `@shlz/styles/shlz.cs
 ```
 
 Use standalone `@shlz/behaviors` for interactive widgets, not on nodes already managed by the adapter. After the build, `npm run test:packages` checks standalone modules and assets in a clean project without Vue; it does not execute PHP. `npm run test:vue` separately installs the five tarballs in a temporary project for type and SSR checks before running the browser suite.
+
+## ShlzDatePicker
+
+The [Date Picker](date-picker-calendar.md) controller owns editing, localized parsing, keyboard navigation and the popup. This is not a Calendar Grid. See the [delivery form](../../apps/vue-consumer/delivery-date.js).
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { ShlzDatePicker } from "@shlz/vue";
+const period = ref<{ start: string; end: string } | null>(null);
+</script>
+
+<template>
+  <ShlzDatePicker
+    id="period"
+    v-model="period"
+    mode="range"
+    label="Start"
+    end-label="End"
+    calendar-label="Period"
+    start-name="from"
+    end-name="to"
+    visible-month="2026-08"
+    locale="en-US"
+  />
+</template>
+```
+
+`DatePickerProps` discriminates `single` (ISO YYYY-MM-DD or `""`, optional `name`) from `range` (ordered ISO endpoints or `null`, required `endLabel`, optional `startName` and `endName`). Provide a unique, stable `id` per host. SSR emits an empty div; fields and native form values exist only after mount. Only `data-*` attributes pass through. Do not mount another controller inside.
+
+Each committed picker change requests one update. Accept synchronously or leave the model unchanged to refuse; after Vue flush the parent wins. A provisional calendar start emits nothing. A first range field can request `null` while preserving the editable endpoint. Native reset discards drafts and restores the current model, not the initial prop. Change the model yourself to clear it. External changes or new options close the popup and rebuild controls, retaining field or trigger focus when enabled.
+
+Use `size` (large/medium), `visibleMonth`, `monthCount` (1/2), `locale`, `disabled`, `readOnly`, `required`, ISO `min`/`max` and `isDateDisabled` as in the controller. Replace the predicate when policy changes. New constraints restrict edits without rewriting an existing parent selection. No slots, timezone conversion or standalone Calendar export.
 
 ## ShlzCalendarGrid
 

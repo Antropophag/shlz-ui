@@ -13,7 +13,7 @@
   "docs": "docs/components/vue.md",
   "rootSelector": "input.shlz-input",
   "legacySelectors": [
-    "input:not([type='hidden'], .shlz-checkbox, .shlz-radio, .shlz-switch__input, .shlz-segment__input)"
+    "input:not(#delivery-date-picker .shlz-date-field__input, [type='hidden'], .shlz-checkbox, .shlz-radio, .shlz-switch__input, .shlz-segment__input)"
   ],
   "diagnosticBoundaries": ["[inert]"],
   "diagnosticOccurrenceCount": 0,

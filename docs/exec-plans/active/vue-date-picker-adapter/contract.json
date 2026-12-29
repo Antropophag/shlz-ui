@@ -1,0 +1,43 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "41e5a76cd4b175cf2d4d59bf0295bf707c319250fa5bd081e25c627a03b4fed3",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "adapters/vue-date-picker",
+        "content": "- **WHEN** a hydrated picker is reset, reconfigured and unmounted\n- **THEN** reset restores current parent authority without requests, enabled controls follow current constraints, and no stale request handler survives",
+        "id": "adapters/vue-date-picker::Client ownership::Form and lifecycle",
+        "name": "Form and lifecycle",
+        "requirement": "Client ownership",
+        "requirementContent": "The adapter SHALL hydrate an isolated explicit id host, mount the controller in the browser only and release resources on replacement or teardown."
+      },
+      {
+        "capability": "adapters/vue-date-picker",
+        "content": "- **WHEN** a plain HTML or Vue picker opens at narrow or desktop width\n- **THEN** the seventh date column remains fully visible, focusable and selectable",
+        "id": "adapters/vue-date-picker::Complete one-month popup::Last weekday",
+        "name": "Last weekday",
+        "requirement": "Complete one-month popup",
+        "requirementContent": "With aggregated styles the one-month Date Picker SHALL retain the 280px dropdown when space permits, leaving ordinary Popovers unchanged."
+      },
+      {
+        "capability": "adapters/vue-date-picker",
+        "content": "- **WHEN** a user commits by field or calendar and the parent accepts or refuses\n- **THEN** exactly one update requests the value and the fields settle to parent authority with focus retained on an enabled control after replacement",
+        "id": "adapters/vue-date-picker::Public controlled date selection::Parent authority and keyboard",
+        "name": "Parent authority and keyboard",
+        "requirement": "Public controlled date selection",
+        "requirementContent": "ShlzDatePicker SHALL implement V38 single and range date-only requests, using only own-root picker commits and detached model values. It SHALL retain accepted drafts, follow parent replacement and refusal without echo, and honor reactive policies."
+      },
+      {
+        "capability": "adapters/vue-date-picker",
+        "content": "- **WHEN** only the first endpoint is entered against null\n- **THEN** the null request preserves the endpoint for completion and provisional calendar selection emits nothing",
+        "id": "adapters/vue-date-picker::Public controlled date selection::Partial range",
+        "name": "Partial range",
+        "requirement": "Public controlled date selection",
+        "requirementContent": "ShlzDatePicker SHALL implement V38 single and range date-only requests, using only own-root picker commits and detached model values. It SHALL retain accepted drafts, follow parent replacement and refusal without echo, and honor reactive policies."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "b6515b6ffd46bad449446317c9608dc7d0d8b78f95c08c94456c5ed1a8d7f1a7"
+}

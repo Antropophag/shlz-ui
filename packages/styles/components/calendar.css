@@ -18,7 +18,7 @@
   inline-size: 560px;
 }
 
-.shlz-date-picker__popover {
+.shlz-popover.shlz-date-picker__popover {
   /* DECISION: Date Picker adapts the shared 236px Popover shell to the
      authoritative one-month Calendar surface without changing Popover. */
   inline-size: min(280px, calc(100vw - var(--shlz-source-spacing-16)));

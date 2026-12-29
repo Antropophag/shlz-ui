@@ -3799,7 +3799,8 @@
       ],
       "production_implementation": [
         "packages/styles/components/date-field.css",
-        "packages/styles/components/calendar.css"
+        "packages/styles/components/calendar.css",
+        "packages/vue/src/date-picker.ts"
       ],
       "behavior": [
         "packages/behaviors/src/date-field.ts",
@@ -3808,6 +3809,7 @@
       ],
       "docs": [
         "docs/components/date-picker-calendar.md",
+        "docs/components/vue.md",
         "docs/component-audits/date-picker-calendar-contract.md"
       ],
       "executable_fixtures": [
@@ -3817,7 +3819,10 @@
         "tools/fixtures/date-picker-vue-probe.js",
         "apps/showcase/src/date-picker-showcase.js"
       ],
-      "live_consumers": ["apps/showcase/src/date-picker-consumer.js"],
+      "live_consumers": [
+        "apps/showcase/src/date-picker-consumer.js",
+        "apps/vue-consumer/delivery-date.js"
+      ],
       "data_workspace_consumers": [],
       "inert_diagnostics": [],
       "legacy_native_implementations": [],
@@ -3834,8 +3839,8 @@
         "Chromium automation does not replace consuming-application assistive-technology coverage"
       ],
       "measured_counts": {
-        "executableShowcase": 33,
-        "liveConsumers": 1,
+        "executableShowcase": 34,
+        "liveConsumers": 2,
         "dataWorkspace": 0,
         "inertDiagnostics": 0,
         "legacyNative": 0,

@@ -41,7 +41,7 @@ test("retains SSR nodes and classifies every Vue Popover occurrence", async ({
   await expect(trigger).toHaveAttribute("aria-controls", "booking-popover");
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
   await expect(page.locator("#booking-popover")).toBeHidden();
-  for (const node of await page.locator("[data-shlz-popover]").all()) {
+  for (const node of await page.locator(manifest.rootSelector).all()) {
     await expect(node.locator("button[data-vue-popover-done]")).toHaveCount(1);
     await expect(node.locator("xpath=preceding-sibling::*[1]")).toHaveAttribute(
       "data-shlz-popover-trigger",

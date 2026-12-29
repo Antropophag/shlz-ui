@@ -27,6 +27,10 @@ test("public Vue exports render in isolated server requests", async () => {
   }
 
   const [closed, open] = await Promise.all([render(false), render(true)]);
+  for (const html of [closed, open])
+    expect(html).toContain(
+      '<div id="delivery-date-picker" data-component-audit-id="date-picker-calendar-vue-delivery"></div>',
+    );
   expect(closed).toContain('id="booking-popover"');
   expect(open).not.toContain('id="booking-popover"');
   expect(open).toContain('id="shlz-popover-');
