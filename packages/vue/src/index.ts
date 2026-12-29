@@ -276,3 +276,9 @@ export {
   type HistoryPeriodProps,
   type HistoryEntryProps,
 } from "./history-timeline.js";
+
+export {
+  ShlzComposer,
+  type ComposerProps,
+  type ComposerState,
+} from "./composer.js";

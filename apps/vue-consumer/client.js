@@ -58,13 +58,13 @@ window.serverSegments = [...document.querySelectorAll("fieldset.shlz-segment")];
 window.serverCheckboxes = [
   ...document.querySelectorAll("input.shlz-checkbox"),
 ].map((node) => ({ node, checked: node.checked }));
-window.serverTextareas = [...document.querySelectorAll("textarea")].map(
-  (node) => ({
-    node,
-    label: node.getAttribute("aria-labelledby"),
-    description: node.getAttribute("aria-describedby"),
-  }),
-);
+window.serverTextareas = [
+  ...document.querySelectorAll("textarea.shlz-textarea"),
+].map((node) => ({
+  node,
+  label: node.getAttribute("aria-labelledby"),
+  description: node.getAttribute("aria-describedby"),
+}));
 window.serverDocuments = [...document.querySelectorAll(".shlz-document-row")];
 window.serverFileRows = [...document.querySelectorAll(".shlz-file-row")];
 window.serverPaginations = [

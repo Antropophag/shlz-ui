@@ -40,10 +40,11 @@ test.beforeEach(async ({ page }) => page.goto("/#composer-demo"));
 test("every Composer and Rich Text Toolbar occurrence is classified independently", async ({
   page,
 }) => {
+  await expect(page.locator("#composer-demo")).toBeVisible();
   await expectClassifiedComponentOccurrences(page, {
     ...composerManifest,
     occurrences: composerManifest.occurrences.filter(
-      ({ id }) => id !== "composer-vue-probe",
+      ({ id }) => id !== "composer-vue-probe" && id !== "composer-vue-dispatch",
     ),
   });
   await expectClassifiedComponentOccurrences(page, toolbarManifest);

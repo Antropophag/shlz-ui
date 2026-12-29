@@ -12,7 +12,9 @@
   "behavior": null,
   "docs": "docs/components/vue.md",
   "rootSelector": "textarea.shlz-textarea",
-  "legacySelectors": ["textarea"],
+  "legacySelectors": [
+    "textarea:not([data-component-audit-id='composer-vue-dispatch'] .shlz-composer__editor)"
+  ],
   "diagnosticBoundaries": ["[inert]"],
   "diagnosticOccurrenceCount": 0,
   "occurrences": [

@@ -11,6 +11,7 @@
   ],
   "diagnosticBoundaries": ["[inert]"],
   "occurrences": [
+    { "id": "button-vue-dispatch-reply", "kind": "live-consumer" },
     { "id": "button-vue-delivery-start", "kind": "live-consumer" },
     { "id": "button-vue-delivery-review", "kind": "live-consumer" },
     { "id": "button-vue-delivery-apply", "kind": "live-consumer" },
@@ -144,8 +145,8 @@
     "Icon-only xs is rejected by TypeScript; untyped JavaScript inputs use sm (32px)."
   ],
   "observedCounts": {
-    "buttons": 42,
-    "classifiedRoots": 23,
+    "buttons": 43,
+    "classifiedRoots": 24,
     "unclassified": 0,
     "inertDiagnostics": 0,
     "iconChildren": 4

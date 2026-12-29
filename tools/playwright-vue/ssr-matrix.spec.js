@@ -373,3 +373,43 @@ async function checkTimestampIsolation(render, prefix) {
     );
   expect(await render("East")).toBe(a);
 }
+
+test("Composer isolates draft, flags and optional regions across requests", async () => {
+  const { ShlzComposer } = await import("@shlz/vue");
+  const render = (text, locked) =>
+    renderToString(
+      createSSRApp({
+        render: () =>
+          h(
+            ShlzComposer,
+            {
+              id: "draft",
+              label: "<Reply>",
+              modelValue: text,
+              disabled: locked,
+              readonly: locked,
+              invalid: locked,
+            },
+            locked
+              ? {
+                  status: ({ disabled, readonly, invalid }) =>
+                    String(disabled && readonly && invalid),
+                }
+              : {},
+          ),
+      }),
+    );
+  const [a, b] = await Promise.all([
+    render("<private>", true),
+    render("public", false),
+  ]);
+  expect(a).toContain("&lt;Reply&gt;");
+  expect(a).toContain("&lt;private&gt;");
+  expect(a).toContain(">true<");
+  expect(a).not.toContain("public");
+  expect(b).toContain(">public</textarea>");
+  expect(b).not.toMatch(
+    /private|disabled|readonly|aria-invalid|footer|attachments|aria-describedby/,
+  );
+  expect(await render("<private>", true)).toBe(a);
+});
