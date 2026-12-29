@@ -4,11 +4,23 @@
   "route": "open-spec",
   "openSpecChange": "activate-release-pipeline",
   "requiredDecisions": [
-    { "id": "corporate-registry-coordinates", "owner": "user", "blocking": true },
-    { "id": "github-environment-administrators", "owner": "user", "blocking": true },
+    {
+      "id": "corporate-registry-coordinates",
+      "owner": "user",
+      "blocking": true
+    },
+    {
+      "id": "github-environment-administrators",
+      "owner": "user",
+      "blocking": true
+    },
     { "id": "credential-provisioning", "owner": "user", "blocking": true },
     { "id": "maintenance-window", "owner": "user", "blocking": true },
-    { "id": "activation-versions-and-rollback-target", "owner": "user", "blocking": true },
+    {
+      "id": "activation-versions-and-rollback-target",
+      "owner": "user",
+      "blocking": true
+    },
     { "id": "partial-publication-method", "owner": "agent", "blocking": true },
     { "id": "redacted-evidence-policy", "owner": "agent", "blocking": true },
     { "id": "milestone-7-gate", "owner": "user", "blocking": true }
