@@ -1,0 +1,62 @@
+{
+  "kind": "route",
+  "payload": {
+    "intent": "GitHub #92 V39: ship controlled ShlzDatePicker with component gate and packed consumer evidence in a draft PR",
+    "material": ["newCapability", "publicContract"],
+    "materialSignals": {
+      "deploymentSemantics": false,
+      "destructiveOrIrreversible": false,
+      "externalAutomation": false,
+      "externalEffects": false,
+      "materialAmbiguity": false,
+      "newCapability": true,
+      "permissionsOrSecurity": false,
+      "publicContract": true,
+      "publicUrlOrDomain": false,
+      "publishingOrRelease": false
+    },
+    "openSpecChange": "vue-date-picker-adapter",
+    "requiredDecisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user"
+      },
+      {
+        "blocking": true,
+        "id": "picker-contract",
+        "owner": "repo"
+      },
+      {
+        "blocking": true,
+        "id": "state-ssr-api",
+        "owner": "agent"
+      },
+      {
+        "blocking": true,
+        "id": "picker-width",
+        "owner": "repo"
+      }
+    ],
+    "route": "open-spec",
+    "unknown": [],
+    "wave": {
+      "evidenceKind": null,
+      "evidenceRisk": {
+        "independentReview": true,
+        "testFirst": true
+      },
+      "executionPath": "product",
+      "expectedProductionDelta": {
+        "description": "Export ShlzDatePicker from @shlz/vue over DatePickerController. Preserve the source-backed 280px picker popup in aggregated CSS.",
+        "kind": "public-interface"
+      },
+      "heavyExecution": true,
+      "number": 39,
+      "roadmapAdvance": true,
+      "workKind": "product"
+    }
+  },
+  "version": 1,
+  "digest": "15540884e4973e2632881cb7a53050756311bc905a380014b245bfb1de91ab9e"
+}

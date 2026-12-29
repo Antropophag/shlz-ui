@@ -1,3 +1,4 @@
+import { selectLastWeekday } from "../playwright/date-picker-last-column.js";
 import { expect, test } from "@playwright/test";
 import { fixtureUrl } from "./fixture-url.js";
 
@@ -174,3 +175,9 @@ test("reversed manual range endpoints commit as an ordered synchronized range", 
     "2026-08-12",
   );
 });
+
+for (const width of [360, 1280])
+  test(`aggregate CSS retains last weekday at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await selectLastWeekday(page.locator("[data-single-picker]"));
+  });

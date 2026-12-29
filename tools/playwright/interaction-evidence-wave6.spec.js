@@ -630,6 +630,7 @@ test("Calendar and Date Picker publish a runtime ledger backed by dedicated evid
     "packages/behaviors/src/calendar.ts",
     "packages/behaviors/src/date-field.ts",
     "packages/behaviors/src/date-picker.ts",
+    "packages/vue/src/date-picker.ts",
   ]);
   await expect(
     page.locator("[data-component-audit-id^='date-picker-calendar-showcase-']"),
@@ -645,6 +646,7 @@ test("Calendar and Date Picker publish a runtime ledger backed by dedicated evid
     expect.arrayContaining([
       "tools/playwright/date-picker-accessibility.spec.js",
       "tools/playwright/date-picker-contract.spec.js",
+      "tools/playwright-vue/date-picker-contract.spec.js",
       "tools/playwright/date-picker-visual.spec.js",
     ]),
   );

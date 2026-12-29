@@ -40,6 +40,7 @@ const {
   ShlzSegment,
   ShlzStatus,
   ShlzSwitch,
+  ShlzDatePicker,
   ShlzCalendarGrid,
   ShlzTable,
   ShlzTabs,
@@ -1066,7 +1067,25 @@ const check = async (setId, value) => {
   if (setId === "vue-button.iconOnly")
     assert.equal(html.includes("shlz-button--icon"), value === "true");
 };
-if (set === "vue-calendar-grid.contract") {
+if (set === "vue-date-picker.contract") {
+  assert.ok(ShlzDatePicker);
+  for (const [mode, modelValue] of [
+    ["single", "2026-08-12"],
+    ["range", null],
+  ]) {
+    const html = await renderToString(
+      h(ShlzDatePicker, {
+        id: "picker",
+        mode,
+        modelValue,
+        label: "Date",
+        endLabel: "End",
+        calendarLabel: "Dates",
+      }),
+    );
+    assert.equal(html, '<div id="picker"></div>');
+  }
+} else if (set === "vue-calendar-grid.contract") {
   assert.ok(ShlzCalendarGrid);
   for (const expandedIds of [[], ["row"]]) {
     const html = await renderToString(

@@ -9,7 +9,8 @@
   "implementation": [
     "packages/behaviors/src/calendar.ts",
     "packages/behaviors/src/date-field.ts",
-    "packages/behaviors/src/date-picker.ts"
+    "packages/behaviors/src/date-picker.ts",
+    "packages/vue/src/date-picker.ts"
   ],
   "behavior": "packages/behaviors/src/date-picker.ts",
   "docs": "docs/components/date-picker-calendar.md",
@@ -30,9 +31,9 @@
   "occurrences": [
     {
       "id": "date-picker-calendar-vue-probe",
-      "kind": "executable-fixture",
-      "probeOnly": true
+      "kind": "executable-fixture"
     },
+    { "id": "date-picker-calendar-vue-delivery", "kind": "live-consumer" },
     {
       "id": "date-picker-calendar-behavior-fixture",
       "kind": "executable-fixture"
@@ -262,11 +263,11 @@
   ],
   "evidence": {
     "source-integrity": "pass: raw Date-Picker and Calendar sources are present, indexed and unchanged",
-    "structural-contract": "pass: public Date Field, Calendar and Date Picker exports, generated CSS bundle, plain-HTML fixtures, 29 Showcase roots and one application-owned consumer are classified and source-tested",
+    "structural-contract": "pass: public Date Field, Calendar and Date Picker exports, generated CSS bundle, plain-HTML fixtures, 34 executable fixtures (including the public Vue probe) and two application-owned consumers are classified and source-tested",
     "runtime-browser": "pass: standalone Calendar, Date Field and composed Date Picker execute navigation, editing, synchronization, selection, dismissal, reset, events and controller lifecycle contracts in Chromium",
     "accessibility": "pass: standalone Calendar and open Date Picker each report 0 WCAG 2.0/2.1 A/AA axe violations in Chromium; active Date Field labels, descriptions and placeholders meet the shared WCAG 2.2 contrast contract; keyboard focus, disabled-date skipping, Enter/Space selection, Escape dismissal, aria-expanded and trigger focus restoration execute",
     "focused-visual": "pass: 20 component-local Date Picker snapshots cover every authoritative Large/Medium state combination at exact 250px width and 63/55px normal height; Calendar range plus 560px two-month and 280px narrow one-month snapshots cover source-backed cell states and responsive surfaces without page-level proxies",
-    "consumer-integration": "pass: application-owned native form consumer imports only @shlz/behaviors/date-picker and verifies FormData after localized typing and Calendar selection",
+    "consumer-integration": "pass: Showcase and Vue delivery forms verify native ISO submission; apps/vue-consumer/delivery-date.js consumes ShlzDatePicker from @shlz/vue",
     "responsive-content-stress": "pass: one/two-month, forced narrow fallback, long label, invalid input, constraints and de-DE locale scenarios execute without narrow-root overflow"
   },
   "interactionEvidence": {
@@ -289,6 +290,7 @@
       "picker-committed"
     ],
     "browserTest": "tools/playwright/date-picker-accessibility.spec.js",
+    "vueManualStateWalk": "V39 Chromium delivery form at 360px: observed field hover/down and trigger focus, opened with Enter, inspected 30px selected date and focus outline, hovered/pressed 14 August and confirmed 14.08.2026. Aggregate CSS initially clipped Sunday at 236px; reinspection after the picker-only cascade correction showed all seven columns at 280px. In the public Vue probe, disabling while open closed the popup, dimmed the control to 0.5 opacity, preserved 12.08.2026 and disabled the text input, trigger and hidden input. Pointer press did not reopen, Tab skipped the controls, FormData and requests were empty. Re-enabling restored Enter opening. No assistive technology session.",
     "manualStateWalk": "pass: standalone Calendar and Date Picker were walked in Chromium on 2026-08-28 through Tab/focus-visible, Arrow navigation with disabled-date skipping, Enter/Space selection, open/expanded state, Escape dismissal, commit and trigger focus restoration; the focused Calendar state image was inspected after contrast remediation"
   },
   "accessibilityAudit": {
@@ -333,7 +335,7 @@
   "findings": [],
   "knownLimitations": [
     "Automated browser evidence is Chromium-only and does not replace application-specific assistive-technology testing",
-    "Natural-language parsing, non-Latin digit parsing, time/timezone selection, presets and framework adapters are outside the approved contract",
+    "Natural-language parsing, non-Latin digit parsing, time/timezone selection, presets and non-Vue framework adapters are outside the approved contract",
     "The canonical baseline receipt includes the harness-recorded absolute repository root; immutable receipt integrity takes precedence over rewriting that local metadata"
   ]
 }

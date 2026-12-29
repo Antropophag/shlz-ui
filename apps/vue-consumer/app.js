@@ -1,3 +1,4 @@
+import { DeliveryDate } from "./delivery-date.js";
 import { CalendarGridConsumer } from "./calendar-grid.js";
 import { DeliveryReview } from "./delivery-review.js";
 import { RequestForm } from "./request-form.js";
@@ -487,6 +488,7 @@ export function createConsumer(
               h(FileRowConsumer, { ref: fileRows }),
               h(ReportingPeriod, { ref: reportingPeriod }),
               h(PaginationConsumer, { ref: paginationConsumer }),
+              h(DeliveryDate),
               h(CalendarGridConsumer, { ref: calendarGridConsumer }),
               h(TableConsumer, { ref: tableConsumer }),
               h(TooltipConsumer, { ref: tooltipConsumer }),

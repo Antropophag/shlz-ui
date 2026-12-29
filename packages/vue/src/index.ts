@@ -240,3 +240,5 @@ export {
   type CalendarGridSlots,
   type CalendarGridProps,
 } from "./calendar-grid.js";
+
+export { ShlzDatePicker, type DatePickerProps } from "./date-picker.js";

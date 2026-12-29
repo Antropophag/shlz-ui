@@ -13,7 +13,9 @@
   "behavior": "packages/behaviors/src/popover.ts",
   "docs": "docs/components/vue.md",
   "rootSelector": "[data-component-audit-id^='vue-popover-']",
-  "legacySelectors": [".shlz-popover"],
+  "legacySelectors": [
+    ".shlz-popover:not(#delivery-date-picker > .shlz-date-picker__popover)"
+  ],
   "diagnosticBoundaries": ["[inert]"],
   "diagnosticOccurrenceCount": 0,
   "occurrences": [

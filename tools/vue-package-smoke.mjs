@@ -103,6 +103,11 @@ const unnamedFileAction: FileRowAction = {id:'remove',icon:{name:'trash',spriteU
 // @ts-expect-error upload/progress is not adapter API
 const fileEngine: FileRowProps = {name:'report.pdf',progress:10}; void fileEngine;
 import { ShlzPagination, type PaginationDirection, type PaginationHandle, type PaginationItem, type PaginationNavigate, type PaginationPageValue, type PaginationProps } from '@shlz/vue';
+import { ShlzDatePicker, type DatePickerProps } from '@shlz/vue';
+const dates={id:'dates',label:'Start',calendarLabel:'Calendar',endLabel:'End',mode:'range',modelValue:null,'onUpdate:modelValue':value=>{const start:string|undefined=value?.start;void start;}} satisfies DatePickerProps;
+h(ShlzDatePicker,dates);
+// @ts-expect-error a range is not a single date
+const badDates:DatePickerProps={...dates,modelValue:'2026-08-14'};void badDates;
 import { ShlzCalendarGrid, type CalendarGridProps, type CalendarGridSlots } from '@shlz/vue';
 const gridProps={expandedIds:['row'] as const,onDisclosure: detail => {const kind:'row'|'cell'=detail.kind;void kind;}} satisfies CalendarGridProps;
 const gridSlots={default:({isExpanded})=>h('table',{'data-open':isExpanded('row')})} satisfies CalendarGridSlots;
@@ -483,6 +488,8 @@ void [ownedType, ownedExpanded, ownedControls, ownedMarker];
     String.raw`import assert from 'node:assert/strict';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
+import { ShlzDatePicker } from '@shlz/vue';
+assert.equal(await renderToString(h(ShlzDatePicker,{id:'dates',mode:'single',modelValue:'2026-08-12',label:'Date',calendarLabel:'Calendar'})),'<div id="dates"></div>');
 import { ShlzCalendarGrid, ShlzButton, ShlzCheckbox, ShlzDrawer, ShlzDropdownMenu, ShlzEmptyState, ShlzIcon, ShlzInput, ShlzModal, ShlzPagination, ShlzPopover, ShlzStatus, ShlzTextarea, ShlzDocumentRow, ShlzFileRow, ShlzTable, ShlzTabs } from '@shlz/vue';
 import { ShlzSelect } from '@shlz/vue';
 const select = await renderToString(h(ShlzSelect,{label:'Route',modelValue:'air',name:'route',options:[{value:'',label:'Choose'},{value:'air',label:'Air'}]}));
