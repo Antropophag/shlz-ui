@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { Buffer } from "node:buffer";
 import { expect, test } from "@playwright/test";
 import { collectHydrationErrors } from "./hydration.js";
@@ -110,4 +111,60 @@ test("delivery attachments: native chooser, source paint, compact rows and keybo
   await page.mouse.up();
   await expect(region.locator("output")).toContainText("0 Б");
   expect(errors).toEqual([]);
+});
+
+test("Chromium trusted drag paints the delivery target before drop", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.waitForFunction(() => window.consumerHydrated);
+  const root = page.locator(
+    '[data-component-audit-id="file-upload-vue-delivery"]',
+  );
+  const surface = root.locator("label");
+  await surface.scrollIntoViewIfNeeded();
+  const box = await surface.boundingBox();
+  await root.evaluate((node) =>
+    node.addEventListener(
+      "dragenter",
+      (event) => {
+        window.trustedUploadDrag = event.isTrusted;
+      },
+      { once: true },
+    ),
+  );
+  const session = await page.context().newCDPSession(page);
+  const drag = (type) =>
+    session.send("Input.dispatchDragEvent", {
+      type,
+      x: box.x + box.width / 2,
+      y: box.y + box.height / 2,
+      data: {
+        items: [],
+        files: [
+          fileURLToPath(
+            new globalThis.URL("../fixtures/file-upload.html", import.meta.url),
+          ),
+        ],
+        dragOperationsMask: 1,
+      },
+    });
+  try {
+    await drag("dragEnter");
+    await drag("dragOver");
+    await expect(root).toHaveAttribute("data-drag-active", "true");
+    expect(await page.evaluate(() => window.trustedUploadDrag)).toBe(true);
+    await expect(surface).toHaveCSS("border-style", "solid");
+    await expect(surface).toHaveCSS("background-color", "rgb(244, 246, 249)");
+    expect(
+      (await textContrastEvidence(surface.locator("span"))).ratio,
+    ).toBeGreaterThanOrEqual(4.5);
+    await drag("drop");
+    await expect(root).not.toHaveAttribute("data-drag-active");
+    await expect(root.locator(".shlz-file-row__title")).toHaveText(
+      "file-upload.html",
+    );
+  } finally {
+    await session.detach();
+  }
 });
