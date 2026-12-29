@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "feature/vue-composer-adapter",
+    "commit": "8ee584824bf682b3498bcf94df62176b9558fd20",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "feature/vue-composer-adapter",
+      "headRefOid": "8ee584824bf682b3498bcf94df62176b9558fd20",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/191"
+    },
+    "repository": {
+      "checkoutDigest": "167120bbf12c4c0485b3a623c7458146edd8a2f0dd50e0f1810da91cc254db47",
+      "digest": "6af459e9a6071489da065c92b6cd5f01489252087984bfe4acd101b4b3742843",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/feature/vue-composer-adapter"
+  },
+  "requirementsDigest": "2109c1d6e099644bc3efc67129e2d30477538dcd01959a7c892a6a65e1345644",
+  "routeDigest": "41b841577796f36a6ee34210cb2bcbb7ba57ba32457d4c4977ec2ae4d3e2e736",
+  "version": 1,
+  "digest": "1dcbaa1e8c19ed85129034205615d8f23c9bb6ed88ca8dd07c2a9478762fb1fa"
+}

@@ -6,7 +6,8 @@
     "docs/component-audits/composer-rich-text-toolbar-source.json"
   ],
   "implementation": [
-    "packages/styles/components/composer.css"
+    "packages/styles/components/composer.css",
+    "packages/vue/src/composer.ts"
   ],
   "behavior": null,
   "docs": "docs/components/composer-rich-text-toolbar.md",
@@ -21,6 +22,10 @@
   ],
   "diagnosticOccurrenceCount": 0,
   "occurrences": [
+    {
+      "id": "composer-vue-dispatch",
+      "kind": "live-consumer"
+    },
     {
       "id": "composer-vue-probe",
       "kind": "executable-fixture"
@@ -85,6 +90,7 @@
     }
   ],
   "browserTests": [
+    "tools/playwright-vue/composer-contract.spec.js",
     "tools/playwright/composer-rich-text-toolbar.spec.js",
     "tools/playwright/attachment-composition.spec.js"
   ],

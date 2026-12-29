@@ -42,47 +42,48 @@ The application supplies `save`, fonts and business state. See [Button](button.m
 
 Follow the export links for examples, valid combinations and limits. These are key inputs, not exhaustive prop lists. `model` means `modelValue` plus `update:modelValue` (`v-model`). Events below are component events, not native listeners such as Button's `@click`. A dash means no component event or no supported slot, respectively. `defineTooltipProps` is a helper, not a component.
 
-| Export                                      | Key inputs                                                | Events                           | Slots                               |
-| ------------------------------------------- | --------------------------------------------------------- | -------------------------------- | ----------------------------------- |
-| [ShlzAvatar](#shlzavatar)                   | content, size, label                                      | —                                | —                                   |
-| [ShlzBadge](#shlzbadge)                     | kind, content, tone                                       | —                                | —                                   |
-| [ShlzButton](#shlzbutton)                   | variant, size, iconOnly, disabled                         | —                                | default                             |
-| [ShlzCalendarGrid](#shlzcalendargrid)       | expandedIds                                               | disclosure                       | default ({ isExpanded })            |
-| [ShlzDatePicker](#shlzdatepicker)           | id, mode, model, label, calendarLabel                     | update:modelValue                | —                                   |
-| [ShlzCheckbox](#shlzcheckbox)               | label, boolean model                                      | update:modelValue                | —                                   |
-| [ShlzDocumentRow](#shlzdocumentrow)         | name, href, visual, meta, modified or compact, action     | action                           | —                                   |
-| [ShlzDrawer](#drawer)                       | title, boolean model                                      | update:modelValue, cancel, close | default, footer                     |
-| [ShlzDropdownMenu](#shlzdropdownmenu)       | label, items                                              | command                          | item                                |
-| [ShlzEmptyState](#shlzemptystate)           | variant, headingLevel                                     | —                                | visual, title, description, actions |
-| [ShlzFileRow](#shlzfilerow)                 | name, href, visual, actions                               | action                           | —                                   |
-| [ShlzHistoryTimeline](#shlzhistorytimeline) | label                                                     | —                                | default                             |
-| [ShlzHistoryPeriod](#shlzhistoryperiod)     | periodId, label                                           | —                                | —                                   |
-| [ShlzHistoryEntry](#shlzhistoryentry)       | kind, periodId, actor, action, time, datetime             | —                                | default and named payloads below    |
-| [ShlzMessageThread](#shlzmessagethread)     | label                                                     | —                                | default                             |
-| [ShlzMessageItem](#shlzmessageitem)         | direction, author, time, datetime, grouped                | —                                | default, avatar, attachments, meta  |
-| [ShlzCommentFeed](#shlzcommentfeed)         | label                                                     | —                                | default                             |
-| [ShlzCommentItem](#shlzcommentitem)         | author, time, datetime, emphasis                          | —                                | default + four optional slots       |
-| [ShlzPlannerSchedule](#shlzplannerschedule) | label, days, slots, events, selectedId                    | select                           | —                                   |
-| [ShlzFileUpload](#shlzfileupload)           | id, label, spriteUrl, files, disabled, error, removeLabel | select, remove                   | —                                   |
-| [ShlzIcon](#shlzicon)                       | name, spriteUrl, label                                    | —                                | —                                   |
-| [ShlzInput](#shlzinput)                     | label, string model, error                                | update:modelValue                | —                                   |
-| [ShlzLink](#shlzlink)                       | href                                                      | —                                | default                             |
-| [ShlzModal](#shlzmodal)                     | title, boolean model                                      | update:modelValue, cancel, close | default, footer                     |
-| [ShlzNotification](#notification)           | title, spriteUrl, message, actionLabel, closeLabel        | action, close                    | —                                   |
-| [ShlzPagination](#shlzpagination)           | label, spriteUrl, current, items, previous, next          | navigate                         | —                                   |
-| [ShlzPersonTag](#person-tag-v14)            | name, avatarSrc, remove                                   | remove                           | —                                   |
-| [ShlzPopover](#shlzpopover)                 | boolean model, panelId, role                              | update:modelValue                | trigger, default                    |
-| [ShlzRadio](#shlzradio)                     | label, name, value, nullable string model                 | update:modelValue                | —                                   |
-| [ShlzSegment](#shlzsegment)                 | label, name, options, nullable string model               | update:modelValue                | —                                   |
-| [ShlzSelect](#shlzselect)                   | label, options, string model, error                       | update:modelValue                | —                                   |
-| [ShlzSnackbar](#controlled-snackbar)        | open, title, spriteUrl, number                            | update:open, action, close       | —                                   |
-| [ShlzStatus](#status)                       | text, paint                                               | —                                | —                                   |
-| [ShlzSwitch](#shlzswitch)                   | label, boolean model                                      | update:modelValue                | —                                   |
-| [ShlzTable](#shlztable)                     | caption                                                   | —                                | head, default                       |
-| [ShlzTabs](#shlztabs)                       | items, ariaLabel, model                                   | update:modelValue                | tab, default                        |
-| [ShlzTag](#shlztag)                         | variant                                                   | —                                | default                             |
-| [ShlzTextarea](#shlztextarea)               | label, string model, error                                | update:modelValue                | —                                   |
-| [ShlzTooltip](#shlztooltip)                 | content, placement                                        | —                                | default                             |
+| Export                                      | Key inputs                                                | Events                           | Slots                                 |
+| ------------------------------------------- | --------------------------------------------------------- | -------------------------------- | ------------------------------------- |
+| [ShlzAvatar](#shlzavatar)                   | content, size, label                                      | —                                | —                                     |
+| [ShlzBadge](#shlzbadge)                     | kind, content, tone                                       | —                                | —                                     |
+| [ShlzButton](#shlzbutton)                   | variant, size, iconOnly, disabled                         | —                                | default                               |
+| [ShlzCalendarGrid](#shlzcalendargrid)       | expandedIds                                               | disclosure                       | default ({ isExpanded })              |
+| [ShlzDatePicker](#shlzdatepicker)           | id, mode, model, label, calendarLabel                     | update:modelValue                | —                                     |
+| [ShlzCheckbox](#shlzcheckbox)               | label, boolean model                                      | update:modelValue                | —                                     |
+| [ShlzDocumentRow](#shlzdocumentrow)         | name, href, visual, meta, modified or compact, action     | action                           | —                                     |
+| [ShlzDrawer](#drawer)                       | title, boolean model                                      | update:modelValue, cancel, close | default, footer                       |
+| [ShlzDropdownMenu](#shlzdropdownmenu)       | label, items                                              | command                          | item                                  |
+| [ShlzEmptyState](#shlzemptystate)           | variant, headingLevel                                     | —                                | visual, title, description, actions   |
+| [ShlzFileRow](#shlzfilerow)                 | name, href, visual, actions                               | action                           | —                                     |
+| [ShlzHistoryTimeline](#shlzhistorytimeline) | label                                                     | —                                | default                               |
+| [ShlzHistoryPeriod](#shlzhistoryperiod)     | periodId, label                                           | —                                | —                                     |
+| [ShlzHistoryEntry](#shlzhistoryentry)       | kind, periodId, actor, action, time, datetime             | —                                | default and named payloads below      |
+| [ShlzMessageThread](#shlzmessagethread)     | label                                                     | —                                | default                               |
+| [ShlzMessageItem](#shlzmessageitem)         | direction, author, time, datetime, grouped                | —                                | default, avatar, attachments, meta    |
+| [ShlzCommentFeed](#shlzcommentfeed)         | label                                                     | —                                | default                               |
+| [ShlzCommentItem](#shlzcommentitem)         | author, time, datetime, emphasis                          | —                                | default + four optional slots         |
+| [ShlzPlannerSchedule](#shlzplannerschedule) | label, days, slots, events, selectedId                    | select                           | —                                     |
+| [ShlzFileUpload](#shlzfileupload)           | id, label, spriteUrl, files, disabled, error, removeLabel | select, remove                   | —                                     |
+| [ShlzIcon](#shlzicon)                       | name, spriteUrl, label                                    | —                                | —                                     |
+| [ShlzInput](#shlzinput)                     | label, string model, error                                | update:modelValue                | —                                     |
+| [ShlzLink](#shlzlink)                       | href                                                      | —                                | default                               |
+| [ShlzModal](#shlzmodal)                     | title, boolean model                                      | update:modelValue, cancel, close | default, footer                       |
+| [ShlzNotification](#notification)           | title, spriteUrl, message, actionLabel, closeLabel        | action, close                    | —                                     |
+| [ShlzPagination](#shlzpagination)           | label, spriteUrl, current, items, previous, next          | navigate                         | —                                     |
+| [ShlzPersonTag](#person-tag-v14)            | name, avatarSrc, remove                                   | remove                           | —                                     |
+| [ShlzPopover](#shlzpopover)                 | boolean model, panelId, role                              | update:modelValue                | trigger, default                      |
+| [ShlzRadio](#shlzradio)                     | label, name, value, nullable string model                 | update:modelValue                | —                                     |
+| [ShlzSegment](#shlzsegment)                 | label, name, options, nullable string model               | update:modelValue                | —                                     |
+| [ShlzSelect](#shlzselect)                   | label, options, string model, error                       | update:modelValue                | —                                     |
+| [ShlzSnackbar](#controlled-snackbar)        | open, title, spriteUrl, number                            | update:open, action, close       | —                                     |
+| [ShlzStatus](#status)                       | text, paint                                               | —                                | —                                     |
+| [ShlzSwitch](#shlzswitch)                   | label, boolean model                                      | update:modelValue                | —                                     |
+| [ShlzTable](#shlztable)                     | caption                                                   | —                                | head, default                         |
+| [ShlzTabs](#shlztabs)                       | items, ariaLabel, model                                   | update:modelValue                | tab, default                          |
+| [ShlzTag](#shlztag)                         | variant                                                   | —                                | default                               |
+| [ShlzComposer](#shlzcomposer)               | id, label, modelValue, help, disabled, readonly, invalid  | update:modelValue                | toolbar, attachments, status, actions |
+| [ShlzTextarea](#shlztextarea)               | label, string model, error                                | update:modelValue                | —                                     |
+| [ShlzTooltip](#shlztooltip)                 | content, placement                                        | —                                | default                               |
 
 ## Plain HTML and PHP
 
@@ -248,6 +249,35 @@ const draft = ref("Initial");
 Supply a nonblank `label` (Vue warns in development for empty or whitespace-only labels) and a string `v-model` (`modelValue` / `update:modelValue`). The parent owns validation, accepted edits and reset. Native `input` and `change` listeners receive the original events, including intermediate IME input. The model receives committed text, not partial composition. A parent update does not emit edits. No numeric coercion, model modifiers, masking or Advanced actions are supported.
 
 `type` accepts text (default), email, password, search, tel and url. `size` is large (40px, default) or medium (32px). See [Input](input.md) for the shared layout. Class and style target the label wrapper. Native attributes including `id`, `name`, `form`, `autocomplete`, `disabled`, `readonly`, constraints and listeners target the input. The adapter owns value, naming and invalid state. A nonblank `error` adds a description without replacing existing `aria-describedby` references. Use distinct application IDs and matching SSR props. An `InputHandle` ref exposes the native `element` for focus.
+
+## ShlzComposer
+
+```vue
+<script setup>
+import { ref } from "vue";
+import { ShlzComposer } from "@shlz/vue";
+const draft = ref("");
+const saved = ref("");
+</script>
+<template>
+  <ShlzComposer id="reply" label="Reply" v-model="draft" help="Plain text">
+    <template #status>{{ saved }}</template>
+    <template #actions="{ disabled, readonly }">
+      <button
+        type="button"
+        :disabled="disabled || readonly"
+        @click="saved = draft"
+      >
+        Save
+      </button>
+    </template>
+  </ShlzComposer>
+</template>
+```
+
+`ComposerProps` requires a document-unique whitespace-free nonempty `id` (reserve its `-help` suffix), nonblank `label` and LF string `modelValue`. Optional help describes the native textarea. Boolean flags default false: `readonly` permits focus, `disabled` wins and blocks focus, `invalid` marks the field without locking it. No arbitrary attribute forwarding, exposed handle, default slot or editor replacement. Optional toolbar (before text), attachments (below frame), status and actions (footer) each receive `ComposerState` with all three flags. Own accessible toolbar markup, files, live announcements and lock every mutating action yourself.
+
+Only `update:modelValue` requests untrimmed text. Accept synchronously; parent renders replace the value outside composition. Enter inserts a newline; no submission or reset. During composition pending native text survives rerenders. Composition end publishes once; the next matching input is treated as an echo, indistinguishable from an identical ordinary input until another value arrives. No guarantee for missing composition events or OS-specific IME orderings; Chromium coverage uses synthetic sequences, not a physical IME. Unmount drops pending edits. Use identical props and slots for SSR and hydration. See the [dispatch consumer](../../apps/vue-consumer/dispatch-reply.js) and [core shell](composer-rich-text-toolbar.md).
 
 ## ShlzTextarea
 

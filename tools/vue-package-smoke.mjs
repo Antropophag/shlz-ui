@@ -48,6 +48,11 @@ try {
   writeFileSync(
     path.join(dir, "consumer.ts"),
     String.raw`import { h, ref } from 'vue';
+import {ShlzComposer,type ComposerProps,type ComposerState} from '@shlz/vue';
+const draft:ComposerProps={id:'draft',label:'Draft',modelValue:'', 'onUpdate:modelValue':value=>value.trim()};
+h(ShlzComposer,draft,{actions:({readonly}:ComposerState)=>String(readonly)});
+// @ts-expect-error a Composer needs its controlled text
+const missingDraft:ComposerProps={id:'draft',label:'Draft'}; void missingDraft;
 import { ShlzSelect, type SelectProps } from '@shlz/vue';
 const selectProps = {label:'Route',modelValue:'air',options:[{value:'',label:'Choose'},{value:'air',label:'Air'}],'onUpdate:modelValue':value=>value.toUpperCase()} satisfies SelectProps;
 h(ShlzSelect,selectProps);
@@ -529,6 +534,8 @@ void [ownedType, ownedExpanded, ownedControls, ownedMarker];
     String.raw`import assert from 'node:assert/strict';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
+import {ShlzComposer} from '@shlz/vue';
+assert.match(await renderToString(h(ShlzComposer,{id:'draft',label:'Draft',modelValue:'<text>'})),/<textarea[^>]*>&lt;text&gt;<\/textarea>/);
 import { ShlzDatePicker } from '@shlz/vue';
 assert.equal(await renderToString(h(ShlzDatePicker,{id:'dates',mode:'single',modelValue:'2026-08-12',label:'Date',calendarLabel:'Calendar'})),'<div id="dates"></div>');
 import { ShlzCalendarGrid, ShlzButton, ShlzCheckbox, ShlzDrawer, ShlzDropdownMenu, ShlzEmptyState, ShlzIcon, ShlzInput, ShlzModal, ShlzPagination, ShlzPopover, ShlzStatus, ShlzTextarea, ShlzDocumentRow, ShlzFileRow, ShlzTable, ShlzTabs } from '@shlz/vue';

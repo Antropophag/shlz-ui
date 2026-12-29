@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 2,
+  "component": "vue-composer",
+  "authoritativeSource": "shlz-design-source/raw/svg/Messages.svg",
+  "referenceSources": [
+    "docs/component-audits/composer-rich-text-toolbar-source.json",
+    "openspec/changes/vue-composer-adapter/design.md"
+  ],
+  "implementation": [
+    "packages/styles/components/composer.css",
+    "packages/vue/src/composer.ts"
+  ],
+  "behavior": null,
+  "docs": "docs/components/vue.md",
+  "rootSelector": ".shlz-composer",
+  "legacySelectors": [".shlz-composer__editor"],
+  "diagnosticBoundaries": [
+    "[inert]",
+    ".shlz-component-diagnostics",
+    "#fidelity"
+  ],
+  "diagnosticOccurrenceCount": 0,
+  "occurrences": [
+    {
+      "id": "composer-vue-dispatch",
+      "kind": "live-consumer"
+    },
+    {
+      "id": "composer-vue-probe",
+      "kind": "executable-fixture"
+    }
+  ],
+  "supportedSizes": ["container-fluid", "narrow"],
+  "supportedStates": [
+    "default",
+    "focus-within",
+    "invalid",
+    "disabled",
+    "read-only"
+  ],
+  "contentStress": [
+    "unbroken-localized-reply",
+    "long-status",
+    "narrow-container",
+    "200-percent-text"
+  ],
+  "sourceClaims": [
+    {
+      "claim": "Messages.svg establishes a message composition with an editing area, text-editor controls, attachments and an action region",
+      "classification": "source-fact",
+      "evidence": "shlz-design-source/raw/svg/Messages.svg"
+    },
+    {
+      "claim": "semantic regions, native textarea integration, responsive reflow and public state hooks are repository decisions",
+      "classification": "repository-decision",
+      "evidence": "openspec/changes/add-composer-rich-text-toolbar/design.md"
+    }
+  ],
+  "browserTests": [
+    "tools/playwright-vue/composer-contract.spec.js",
+    "tools/playwright-vue/ssr-matrix.spec.js"
+  ],
+  "visualSnapshots": [],
+  "evidence": {
+    "source-integrity": "pass: Messages.svg digest and 1504×7405 canvas",
+    "structural-contract": "pass: public root types, named regions, packed SSR",
+    "runtime-browser": "pass: retained DOM, controlled edits, IME sequences, locks and remount",
+    "accessibility": "pass: linked label, help, focus, keyboard and active text contrast",
+    "focused-visual": "pass: editor geometry, focus and action paints",
+    "consumer-integration": "pass: dispatch owns reply reset and feedback",
+    "responsive-content-stress": "pass: 320px unbroken localized text with doubled computed font sizes"
+  },
+  "interactionEvidence": {
+    "types": {
+      "staticVisual": ["pass: 128px native editor and locked frame paints"],
+      "realInteractionVisual": [
+        "pass: focus-within, hover, down and keyboard outline"
+      ],
+      "runtimeBehavior": [
+        "pass: edit and commit, locks, remount, dispatch reply"
+      ]
+    },
+    "materialStates": [
+      "default",
+      "focus-within",
+      "invalid",
+      "disabled",
+      "read-only",
+      "narrow-layout",
+      "text-scale"
+    ],
+    "browserTest": "tools/playwright-vue/composer-contract.spec.js",
+    "manualStateWalk": "pass: separate Chromium walk at 1440px: 688px dispatch shell, empty action disabled, multiline draft focus #253D98, Tab solid 1px ring, Enter posted, hover #253D98, held #DFE2F0, click posted. At 320px doubled label, editor, status and action fonts; Space posted 640 Cyrillic characters and reset, shell scroll/client 272/272. Separate 884px full-slot probe: invalid border #CC1F1F, readonly muted #EEF0F4, disabled opacity 0.5 and action blocked; unlocked draft restored."
+  },
+  "acceptedDeviations": [],
+  "findings": [],
+  "knownLimitations": [
+    "Eight executable paths: two showcase markup/style paths, one dispatch consumer, core stylesheet, adapter and barrel, hydrated fixture and non-mounted negative control. No inert diagnostics or substitutes.",
+    "Native plain text only. Synthetic Chromium IME sequences do not establish OS IME or screen reader support."
+  ]
+}

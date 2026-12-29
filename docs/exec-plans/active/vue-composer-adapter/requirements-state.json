@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "revision": 1,
+  "intent": "GitHub #92 V48 public Vue Composer over V47 without new editor or V49",
+  "route": "open-spec",
+  "openSpec": {
+    "change": "vue-composer-adapter",
+    "status": "synthesized"
+  },
+  "authorization": {
+    "status": "pre-authorized"
+  },
+  "decisions": [
+    {
+      "id": "scope",
+      "owner": "user",
+      "blocking": true,
+      "status": "resolved",
+      "provenance": "User authorizes autonomous V48 through draft PR, excluding V49."
+    },
+    {
+      "id": "core-contract",
+      "owner": "repo",
+      "blocking": true,
+      "status": "resolved",
+      "provenance": "docs/components/composer-rich-text-toolbar.md defines the shell and consumer ownership."
+    },
+    {
+      "id": "state-ssr-api",
+      "owner": "agent",
+      "blocking": true,
+      "status": "delegated",
+      "provenance": "User delegates API. adapters/vue-composer-integration specifies controlled text, slots and hydration."
+    }
+  ]
+}
