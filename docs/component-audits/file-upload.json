@@ -17,6 +17,7 @@
   ],
   "diagnosticOccurrenceCount": 0,
   "occurrences": [
+    { "id": "file-upload-vue-probe", "kind": "executable-fixture" },
     {
       "id": "file-upload-showcase-empty",
       "kind": "executable-fixture"

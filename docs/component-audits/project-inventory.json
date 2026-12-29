@@ -4236,6 +4236,8 @@
     {
       "tests": [
         "tools/tests/file-upload-contract.test.mjs",
+        "tools/fixtures/file-upload-vue-probe.js",
+        "tools/playwright-vue/file-upload-contract.spec.js",
         "tools/playwright/file-upload.spec.js",
         "tools/tests/wave11-upload-document-compositions-source-census.test.mjs",
         "tools/playwright/upload-document-compositions-wave11.spec.js",
@@ -4270,7 +4272,8 @@
         "file-upload-showcase-populated",
         "file-upload-showcase-disabled",
         "file-upload-showcase-error",
-        "file-upload-plain-html"
+        "file-upload-plain-html",
+        "file-upload-vue-probe"
       ],
       "live_consumers": ["file-upload-data-workspace"],
       "data_workspace_consumers": ["file-upload-data-workspace"],

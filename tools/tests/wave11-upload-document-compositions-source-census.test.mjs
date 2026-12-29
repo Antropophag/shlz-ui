@@ -55,6 +55,8 @@ const approvedFileUploadArtifactPaths = new Set([
   "docs/components/file-upload.md",
   "packages/behaviors/src/file-upload.ts",
   "packages/styles/components/file-upload.css",
+  "tools/fixtures/file-upload-vue-probe.js",
+  "tools/playwright-vue/file-upload-contract.spec.js",
   "tools/fixtures/file-upload.html",
   "tools/playwright/file-upload.spec.js",
   "tools/tests/file-upload-contract.test.mjs",

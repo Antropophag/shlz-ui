@@ -2,9 +2,7 @@
   "kind": "route",
   "payload": {
     "intent": "GitHub #92 V40: define and probe Vue File Upload app-owned files, commands and browser lifecycle without backend or V41 adapter",
-    "material": [
-      "publicContract"
-    ],
+    "material": ["publicContract"],
     "materialSignals": {
       "deploymentSemantics": false,
       "destructiveOrIrreversible": false,
