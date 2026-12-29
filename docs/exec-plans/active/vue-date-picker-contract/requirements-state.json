@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "revision": 1,
+  "intent": "GitHub #92 V38: define and probe Vue Date Picker model, events, Grid independence and SSR integration only, excluding V39 adapter and component gate",
+  "route": "open-spec",
+  "openSpec": {
+    "change": "vue-date-picker-contract",
+    "status": "synthesized"
+  },
+  "authorization": {
+    "status": "pre-authorized"
+  },
+  "decisions": [
+    {
+      "id": "scope",
+      "owner": "user",
+      "blocking": true,
+      "status": "resolved",
+      "provenance": "User authorizes autonomous #92 V38 through an unmerged draft PR with two independent checks, excluding V39."
+    },
+    {
+      "id": "picker-contract",
+      "owner": "repo",
+      "blocking": true,
+      "status": "resolved",
+      "provenance": "docs/components/date-picker-calendar.md and packages/behaviors/src/date-picker.ts define committed picker changes distinct from table disclosures."
+    },
+    {
+      "id": "state-ssr-api",
+      "owner": "agent",
+      "blocking": true,
+      "status": "delegated",
+      "provenance": "User delegates the API choice. adapters/vue-date-picker-integration records controlled date-only commits and SSR ownership."
+    }
+  ]
+}
