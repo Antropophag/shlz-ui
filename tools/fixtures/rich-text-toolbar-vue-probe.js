@@ -1,8 +1,14 @@
-import { createSSRApp, h, ref } from "vue";
+import { createSSRApp, h, reactive, ref } from "vue";
 import { ShlzRichTextToolbar } from "@shlz/vue";
 export function createToolbar() {
   const locked = ref(true),
     events = [];
+  const command = reactive({
+    id: "emphasis",
+    icon: "bold-type",
+    label: "Bold",
+    pressed: true,
+  });
   const app = createSSRApp({
     render: () =>
       h(ShlzRichTextToolbar, {
@@ -15,17 +21,10 @@ export function createToolbar() {
           {
             id: "type",
             label: "Style",
-            commands: [
-              {
-                id: "emphasis",
-                icon: "bold-type",
-                label: "Bold",
-                pressed: true,
-              },
-            ],
+            commands: [command],
           },
         ],
       }),
   });
-  return { app, locked, events };
+  return { app, locked, command, events };
 }

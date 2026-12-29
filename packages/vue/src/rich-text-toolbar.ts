@@ -39,7 +39,8 @@ export const ShlzRichTextToolbar = defineComponent({
           class: `${base}__button`,
           type: "button",
           "aria-label": command.label,
-          "aria-pressed": command.pressed,
+          "aria-pressed":
+            typeof command.pressed === "boolean" ? command.pressed : undefined,
           disabled: props.disabled || command.disabled,
           onClick: () => {
             if (!props.disabled && !command.disabled)

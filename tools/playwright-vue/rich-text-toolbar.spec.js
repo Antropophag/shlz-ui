@@ -54,6 +54,15 @@ test("locked request hydrates in place, unlocks and emits without local toggle",
   page,
 }) => {
   const errors = collectHydrationErrors(page);
+  for (const pressed of [true, false, "false", 1, undefined]) {
+    const { app, command } = createToolbar();
+    if (pressed === undefined) delete command.pressed;
+    else command.pressed = pressed;
+    const markup = await renderToString(app);
+    if (typeof pressed === "boolean")
+      expect(markup).toContain(`aria-pressed="${pressed}"`);
+    else expect(markup).not.toContain("aria-pressed");
+  }
   const html = await renderToString(createToolbar().app);
   await page.route("/format", (route) =>
     route.fulfill({
@@ -89,6 +98,17 @@ test("locked request hydrates in place, unlocks and emits without local toggle",
   await readable(bold);
   await bold.click();
   await expect(bold).toHaveAttribute("aria-pressed", "true");
+  expect(await page.evaluate(() => window.probe.events)).toEqual(["emphasis"]);
+  for (const value of ["true", false, 0, true, undefined]) {
+    await page.evaluate((pressed) => {
+      const { command } = window.probe;
+      if (pressed === undefined) delete command.pressed;
+      else command.pressed = pressed;
+    }, value);
+    if (typeof value === "boolean")
+      await expect(bold).toHaveAttribute("aria-pressed", String(value));
+    else await expect(bold).not.toHaveAttribute("aria-pressed");
+  }
   expect(await page.evaluate(() => window.probe.events)).toEqual(["emphasis"]);
   expect(errors).toEqual([]);
 });
