@@ -3,16 +3,18 @@ import { createServer as createViteServer } from "vite";
 import { renderToString } from "vue/server-renderer";
 import { createConsumer } from "./app.js";
 
+const server = createHttpServer();
 const vite = await createViteServer({
   define: {
     __VUE_OPTIONS_API__: true,
     __VUE_PROD_DEVTOOLS__: false,
     __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: false,
   },
-  server: { middlewareMode: true },
+  // A concurrent package rebuild must not reload the document during hydration tests.
+  server: { middlewareMode: true, watch: null, hmr: { server } },
   appType: "custom",
 });
-const server = createHttpServer((request, response) => {
+server.on("request", (request, response) => {
   vite.middlewares(request, response, async () => {
     try {
       const { searchParams } = new globalThis.URL(

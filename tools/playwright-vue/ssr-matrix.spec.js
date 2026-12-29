@@ -65,16 +65,19 @@ function expectClosedOverlays(states) {
 test("matching hydration retains server elements and IDs", async ({ page }) => {
   const errors = collectHydrationErrors(page);
   let serverOverlays;
-  await page.route("**/apps/vue-consumer/client.js", async (route) => {
-    await page.waitForFunction(() => document.readyState !== "loading");
-    serverOverlays = await readClosedOverlays(page);
-    await page.evaluate(() => {
-      window.serverElements = [...document.querySelectorAll("#app *")].map(
-        (node) => ({ node, id: node.id }),
-      );
-    });
-    await route.continue();
-  });
+  await page.route(
+    (url) => url.pathname === "/apps/vue-consumer/client.js",
+    async (route) => {
+      await page.waitForFunction(() => document.readyState !== "loading");
+      serverOverlays = await readClosedOverlays(page);
+      await page.evaluate(() => {
+        window.serverElements = [...document.querySelectorAll("#app *")].map(
+          (node) => ({ node, id: node.id }),
+        );
+      });
+      await route.continue();
+    },
+  );
   await page.goto("/");
   await page.waitForFunction(() => window.consumerHydrated);
   expectClosedOverlays(serverOverlays);
