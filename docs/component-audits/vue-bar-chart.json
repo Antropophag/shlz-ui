@@ -116,7 +116,7 @@
       "remount"
     ],
     "browserTest": "tools/playwright-vue/bar-chart.spec.js",
-    "manualStateWalk": "pass: Chromium 1250px: default 18.21:1; Tab, hover, down and hidden 16.70:1, 2px focus ring, disabled last series 18.21:1. Hover zero, ArrowRight and Escape; tooltip 18.21:1. Summary hover/down 9.55:1, table 18.21:1. Period total 51, reset. At 320px controls 16 to 32px, report scroll/client 272px."
+    "manualStateWalk": "pass: Chromium 1250px: default 18.21:1; Tab, hover, down and hidden 16.70:1, 2px focus ring, disabled last series 18.21:1. Hover zero, ArrowRight and Escape; tooltip 18.21:1. Summary hover/down 9.55:1, table 18.21:1. Period total 51, reset. At 320px controls 16 to 32px, report scroll/client 272px. Opened legend Enter hid (12), Space restored (30); Closed Space hid (18), Enter restored (30). Summary Enter/Space opened/closed and Space/Enter opened/closed. Period Space/Enter switched 51/30. Reset by Space and Enter restored 30. Both native report buttons measured 18.26:1 on focus, hover and down. Disabled last legend held at 16.70:1 without toggling. Arrows, End/Home moved inspection within visible data; Escape dismissed."
   },
   "acceptedDeviations": [],
   "findings": [

@@ -185,3 +185,30 @@ test("narrow report doubles real type and scrolls the plot locally", async ({
     .toBeGreaterThan(0);
   await expect(root.getByRole("tooltip")).toContainText("Среда");
 });
+
+test("native report actions retain contrast through focus, hover and pointer down", async ({
+  page,
+}) => {
+  const root = await open(page);
+  const period = root.getByRole("button", { name: "Прошлая неделя" }),
+    reset = root.getByRole("button", { name: "Все серии" });
+  for (const action of [period, reset]) {
+    await action.focus();
+    await expect(action).not.toHaveCSS("outline-style", "none");
+    await readable(action);
+    await action.hover();
+    await readable(action);
+    await page.mouse.down();
+    await readable(action);
+    await page.mouse.up();
+  }
+  await expect(root.locator("output")).toHaveText("Операций: 51");
+  await root.getByRole("button", { name: "Текущая неделя" }).press("Space");
+  await expect(root.locator("output")).toHaveText("Операций: 30");
+  for (const key of ["Enter", "Space"]) {
+    await root.locator("[data-series-id=closed]").press(key);
+    await expect(root.locator("output")).toHaveText("Операций: 18");
+    await reset.press(key);
+    await expect(root.locator("output")).toHaveText("Операций: 30");
+  }
+});
