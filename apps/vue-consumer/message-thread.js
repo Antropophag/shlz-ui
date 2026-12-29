@@ -13,6 +13,12 @@ export const DispatchThread = {
       author: "Диспетчер",
       grouped: true,
     };
+    const status = () =>
+      h(
+        "p",
+        { role: "status" },
+        state.value === "loading" ? "Загрузка сообщений…" : "Нет сообщений",
+      );
     return () =>
       h(
         "section",
@@ -87,13 +93,7 @@ export const DispatchThread = {
                   ),
                 ],
               )
-            : h(
-                "p",
-                { role: "status" },
-                state.value === "loading"
-                  ? "Загрузка сообщений…"
-                  : "Нет сообщений",
-              ),
+            : status(),
         ],
       );
   },
