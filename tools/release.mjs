@@ -4,7 +4,7 @@ import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { promisify } from "node:util";
+import { isDeepStrictEqual, promisify } from "node:util";
 import {
   assertSafeReleaseDocumentation,
   createCandidateManifest,
@@ -80,6 +80,48 @@ async function changesets() {
   return output;
 }
 
+const privateWorkspacePins = new Map([
+  [
+    "packages/vue/package.json",
+    [
+      ["dependencies", "@shlz/behaviors"],
+      ["dependencies", "@shlz/icons"],
+      ["peerDependencies", "@shlz/styles"],
+    ],
+  ],
+  ["apps/vue-consumer/package.json", [["dependencies", "@shlz/styles"]]],
+]);
+
+async function committedManifest(ref, file) {
+  try {
+    const { stdout } = await run("git", ["show", `${ref}:${file}`]);
+    return JSON.parse(stdout);
+  } catch (cause) {
+    throw new Error(`version PR cannot verify ${file} at ${ref}`, { cause });
+  }
+}
+
+async function validatePrivateWorkspacePins(base, version) {
+  const { stdout } = await run("git", ["merge-base", base, "HEAD"]);
+  for (const [file, pins] of privateWorkspacePins) {
+    const expected = await committedManifest(stdout.trim(), file);
+    const actual = await committedManifest("HEAD", file);
+    for (const [section, name] of pins) {
+      if (typeof expected?.[section]?.[name] !== "string") {
+        throw new Error(
+          `version PR missing base pin ${file}: ${section}.${name}`,
+        );
+      }
+      expected[section][name] = version;
+    }
+    if (!isDeepStrictEqual(actual, expected)) {
+      throw new Error(
+        `version PR expects only exact core pins at ${version} in ${file}`,
+      );
+    }
+  }
+}
+
 async function validateIntent() {
   const base = option("--base");
   if (!base) throw new Error("intent requires --base <commit>");
@@ -95,6 +137,7 @@ async function validateIntent() {
       (name) =>
         name === "package-lock.json" ||
         name === "apps/showcase/package.json" ||
+        privateWorkspacePins.has(name) ||
         /^packages\/(tokens|icons|styles|behaviors)\/(package\.json|CHANGELOG\.md)$/.test(
           name,
         ) ||
@@ -102,6 +145,7 @@ async function validateIntent() {
     );
     if (!allowed) throw new Error("version PR contains non-release changes");
     const { version } = await validatePolicy();
+    await validatePrivateWorkspacePins(base, version);
     for (const name of PACKAGE_ORDER) {
       const changelog = await readFile(
         path.join(root, "packages", name, "CHANGELOG.md"),
