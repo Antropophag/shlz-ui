@@ -6,7 +6,7 @@ export function createDraft() {
     id: "draft",
     label: "Comment",
     help: "Plain text",
-    modelValue: "<draft> & text",
+    modelValue: "\n\n<draft> & text",
     disabled: false,
     readonly: false,
     invalid: false,

@@ -35,7 +35,7 @@ test("parent owns draft, IME commit and action across hydration and reopen", asy
   const shell = page.locator("section");
   const editor = page.getByRole("textbox", { name: "Comment" });
   const send = page.getByRole("button", { name: "Send" });
-  await expect(editor).toHaveValue("<draft> & text");
+  await expect(editor).toHaveValue("\n\n<draft> & text");
   await expect(editor).toHaveAccessibleDescription("Plain text");
   await expect(editor).toHaveCSS("min-height", "128px");
   await expect(page.getByRole("toolbar")).toBeVisible();
@@ -59,6 +59,9 @@ test("parent owns draft, IME commit and action across hydration and reopen", asy
       Object.assign(window.probe.draft, p);
     }, patch);
   const edits = () => page.evaluate(() => window.probe.edits);
+  await expect(editor).toHaveValue("\n\n<draft> & text");
+  await update({ modelValue: "\nreplacement" });
+  await expect(editor).toHaveValue("\nreplacement");
   expect(await edits()).toEqual([]);
   await editor.fill(" draft ");
   await editor.press("Enter");
@@ -159,6 +162,10 @@ test("dispatch reply: real action paints, keyboard, long content and doubled tex
     status = shell.getByRole("status");
   await expect(send).toBeDisabled();
   await field.fill("Первый");
+  await expect(send).toBeEnabled();
+  await expect(send).toHaveCSS("color", "rgb(11, 22, 35)");
+  await expect(send).toHaveCSS("background-color", "rgb(238, 240, 244)");
+  await readable(send);
   await readable(field);
   await readable(shell.locator("label"));
   await expect(shell.locator(".shlz-composer__frame")).toHaveCSS(

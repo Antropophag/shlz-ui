@@ -1,4 +1,12 @@
-import { defineComponent, h, ref, type SlotsType, type VNodeChild } from "vue";
+import {
+  defineComponent,
+  h,
+  ref,
+  inject,
+  ssrContextKey,
+  type SlotsType,
+  type VNodeChild,
+} from "vue";
 import { controlledTextEditing } from "./text-editing.js";
 export interface ComposerState {
   disabled: boolean;
@@ -34,6 +42,7 @@ export const ShlzComposer = defineComponent({
   }>,
   emits: { "update:modelValue": (value: string) => typeof value === "string" },
   setup(props, { slots, emit, attrs }) {
+    const server = inject(ssrContextKey, null) !== null;
     const editor = ref<HTMLTextAreaElement | null>(null);
     const editing = controlledTextEditing<HTMLTextAreaElement>((value) => {
       if (!props.disabled && !props.readonly) emit("update:modelValue", value);
@@ -69,7 +78,11 @@ export const ShlzComposer = defineComponent({
               readonly,
               "aria-invalid": invalid || undefined,
               "aria-describedby": help ? `${id}-help` : undefined,
-              value: editing.displayValue(modelValue, editor.value),
+              // HTML parsing consumes the first LF immediately after <textarea>.
+              value:
+                server && modelValue.startsWith("\n")
+                  ? `\n${modelValue}`
+                  : editing.displayValue(modelValue, editor.value),
             }),
           ]),
           region("attachments"),
