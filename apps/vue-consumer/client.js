@@ -8,6 +8,13 @@ import "@fontsource/golos-text/400.css";
 import "./tabs.css";
 import { createConsumer } from "./app.js";
 
+const calendarGridRoot = document.querySelector(
+  '[data-component-audit-id="vue-calendar-grid-consumer"]',
+);
+window.serverCalendarGrid = {
+  root: calendarGridRoot,
+  nodes: [...calendarGridRoot.querySelectorAll("table,button,td div")],
+};
 window.serverSnackbars = [...document.querySelectorAll(".shlz-snackbar")];
 window.serverNotifications = [
   ...document.querySelectorAll(".shlz-notification:not(.shlz-snackbar)"),

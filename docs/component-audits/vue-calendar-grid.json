@@ -53,9 +53,9 @@
     "source-integrity": "pass: unchanged Calendar.svg SHA-256 da5c97cd453930458634ec3317452dced33b8de41c418d744bf253ed75af8714 and core CSS",
     "structural-contract": "pass: public slot types, packed SSR and consumer-owned native table",
     "runtime-browser": "pass: accepted and rejected requests, prop reset, destroy and remount",
-    "accessibility": "pass: native headings, Tab, Enter, Space and visible keyboard focus",
+    "accessibility": "pass: native headings, Tab, Enter, Space, visible keyboard focus and 4.5:1 normal / 3:1 large contrast guard including Today tint and real hover/down",
     "focused-visual": "pass: Today rgb(244, 246, 249), 12px cell padding and desktop 160px minimum",
-    "consumer-integration": "pass: one hydrated delivery table with parent-owned requests in the public SSR matrix",
+    "consumer-integration": "pass: public SSR wrapper, table, both buttons and targets retained without initial native events or Vue requests; one hydrated delivery table with parent-owned requests in the public SSR matrix",
     "responsive-content-stress": "pass: 320px localized label, sticky row header, 136px minimum and contained scroll"
   },
   "interactionEvidence": {
@@ -78,7 +78,7 @@
       "focus-visible"
     ],
     "browserTest": "tools/playwright-vue/calendar-grid.spec.js",
-    "manualStateWalk": "pass: agent-operated Chromium at 320px, Enter collapsed Design, Tab focused More, Space expanded Checklist, pointer reopened Design. Three requests, 270px viewport / 296px content, 160px row header with localized label. Disabled is consumer-owned."
+    "manualStateWalk": "pass: agent-operated Chromium at 320px, Enter collapsed Design, Tab focused More, Space expanded Checklist, pointer hover matched :hover, down matched :active with Design still collapsed and two requests, release reopened Design. Three requests, 270px viewport / 296px content, 160px row header with localized label. Disabled is consumer-owned."
   },
   "observedCounts": {
     "classifiedRoots": 1,

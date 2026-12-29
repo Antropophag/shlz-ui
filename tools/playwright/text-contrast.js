@@ -4,7 +4,7 @@ const rgba = (value) => {
   return [channels[0], channels[1], channels[2], channels[3] ?? 1];
 };
 
-const composite = (foreground, background) => {
+export const composite = (foreground, background) => {
   const [red, green, blue, alpha] = Array.isArray(foreground)
     ? foreground
     : rgba(foreground);
