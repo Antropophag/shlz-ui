@@ -47,6 +47,7 @@ Follow the export links for examples, valid combinations and limits. These are k
 | [ShlzAvatar](#shlzavatar)             | content, size, label                                  | —                                | —                                   |
 | [ShlzBadge](#shlzbadge)               | kind, content, tone                                   | —                                | —                                   |
 | [ShlzButton](#shlzbutton)             | variant, size, iconOnly, disabled                     | —                                | default                             |
+| [ShlzCalendarGrid](#shlzcalendargrid) | expandedIds                                           | disclosure                       | default ({ isExpanded })            |
 | [ShlzCheckbox](#shlzcheckbox)         | label, boolean model                                  | update:modelValue                | —                                   |
 | [ShlzDocumentRow](#shlzdocumentrow)   | name, href, visual, meta, modified or compact, action | action                           | —                                   |
 | [ShlzDrawer](#drawer)                 | title, boolean model                                  | update:modelValue, cancel, close | default, footer                     |
@@ -85,6 +86,37 @@ For server-generated HTML, omit Vue and the adapter. Serve `@shlz/styles/shlz.cs
 ```
 
 Use standalone `@shlz/behaviors` for interactive widgets, not on nodes already managed by the adapter. After the build, `npm run test:packages` checks standalone modules and assets in a clean project without Vue; it does not execute PHP. `npm run test:vue` separately installs the five tarballs in a temporary project for type and SSR checks before running the browser suite.
+
+## ShlzCalendarGrid
+
+The [Calendar Grid](calendar-grid.md) wrapper owns scrolling and one disclosure controller per mount. Supply the entire native table in the scoped default slot. See the [delivery consumer](../../apps/vue-consumer/calendar-grid.js) for complete header associations and both disclosure kinds.
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { ShlzCalendarGrid, type CalendarGridDisclosureDetail } from "@shlz/vue";
+import DeliveryTable from "./DeliveryTable.vue";
+
+const expandedIds = ref<readonly string[]>([]);
+function request({ id, expanded }: CalendarGridDisclosureDetail) {
+  expandedIds.value = expanded
+    ? [...expandedIds.value, id]
+    : expandedIds.value.filter((key) => key !== id);
+}
+</script>
+
+<template>
+  <ShlzCalendarGrid
+    v-slot="{ isExpanded }"
+    :expanded-ids="expandedIds"
+    @disclosure="request"
+  >
+    <DeliveryTable :is-expanded="isExpanded" />
+  </ShlzCalendarGrid>
+</template>
+```
+
+`DeliveryTable` is application code. For each stable, document-unique target ID use one native `type="button"` with `data-shlz-calendar-grid-disclosure="row"` or `"cell"`, `:aria-controls="id"` and `:aria-expanded="isExpanded(id)"`; set `:id="id" :hidden="!isExpanded(id)"` on the target. Keep the table, IDs and initial `expandedIds` identical across SSR and hydration. Do not separately enhance this wrapper. `disclosure` requests `{ kind: "row" | "cell", id: string, expanded: boolean }`; ignore it to reject. After the Vue flush the parent wins even on rejection. No date calculation, selection, grid navigation or virtualization is provided.
 
 ## ShlzTable
 

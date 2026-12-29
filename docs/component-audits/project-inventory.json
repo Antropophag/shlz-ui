@@ -214,6 +214,65 @@
       }
     },
     {
+      "canonical_name": "Vue Calendar Grid",
+      "category": "framework-adapters",
+      "implementation_status": "reusable",
+      "audit_status": "VERIFIED",
+      "authoritative_source": ["shlz-design-source/raw/svg/Calendar.svg"],
+      "production_implementation": [
+        "packages/vue/src/calendar-grid.ts",
+        "packages/styles/components/calendar-grid.css"
+      ],
+      "behavior": ["packages/behaviors/src/calendar-grid.ts"],
+      "docs": [
+        "docs/components/vue.md",
+        "docs/component-audits/vue-calendar-grid.json"
+      ],
+      "executable_fixtures": [],
+      "live_consumers": [
+        "apps/vue-consumer/calendar-grid.js#vue-calendar-grid-consumer"
+      ],
+      "data_workspace_consumers": [],
+      "inert_diagnostics": [],
+      "legacy_native_implementations": [],
+      "local_alternatives": [],
+      "scope": [
+        "ShlzCalendarGrid: controlled row and cell disclosure, native table slot and SSR hydration"
+      ],
+      "known_findings": [],
+      "limitations": [
+        "Consumer owns stable document-unique IDs, native table semantics, one button per target and identical server/client data. No date logic, selection or virtualization."
+      ],
+      "tests": [
+        "tools/playwright-vue/calendar-grid.spec.js",
+        "tools/playwright-vue/ssr-matrix.spec.js",
+        "tools/vue-package-smoke.mjs"
+      ],
+      "evidence": {
+        "source-integrity": "pass: unchanged Calendar.svg SHA-256 da5c97cd453930458634ec3317452dced33b8de41c418d744bf253ed75af8714 and core CSS",
+        "structural-contract": "pass: public slot types, packed SSR and consumer-owned native table",
+        "runtime-browser": "pass: accepted and rejected requests, prop reset, destroy and remount",
+        "accessibility": "pass: native headings, Tab, Enter, Space and visible keyboard focus",
+        "focused-visual": "pass: Today rgb(244, 246, 249), 12px cell padding and desktop 160px minimum",
+        "consumer-integration": "pass: one hydrated delivery table with parent-owned requests in the public SSR matrix",
+        "responsive-content-stress": "pass: 320px localized label, sticky row header, 136px minimum and contained scroll"
+      },
+      "measured_counts": {
+        "executableShowcase": 0,
+        "liveConsumers": 1,
+        "dataWorkspace": 0,
+        "inertDiagnostics": 0,
+        "legacyNative": 0,
+        "localAlternatives": 0
+      },
+      "measurement": {
+        "date": "2026-12-29",
+        "surface": "apps/vue-consumer",
+        "method": "One classified live adapter root; core Showcase, plain HTML, Data Workspace and V36 probe remain independently classified.",
+        "source": "docs/component-audits/vue-calendar-grid.json"
+      }
+    },
+    {
       "canonical_name": "Vue Table",
       "category": "framework-adapters",
       "implementation_status": "reusable",
