@@ -90,6 +90,10 @@
     "Consumer owns queue, validation, announcements, resets and transport. No new assistive technology or non-Chromium run.",
     "Cloud is decorative; shared Gray 200 paint is preserved, not claimed as a 3:1 control indicator."
   ],
+  "contrastEvidence": {
+    "dragActive": "pass: real file drag, instruction #0B1623 on #F4F6F9 at opacity 1 measured 16.82:1; filename on white 18.21:1. Both guarded at 4.5:1.",
+    "disabled": "Informational only: #0B1623 instruction on #EEF0F4 at opacity 1 measured 15.96:1, filename on white 18.21:1. Remove SVG #0B1623 at button opacity 0.5 on white measured 3.46:1. See disabled paint attachment in file-upload-contract.spec.js."
+  },
   "interactionEvidence": {
     "types": {
       "staticVisual": [
@@ -110,6 +114,6 @@
       "narrow-long-content"
     ],
     "browserTest": "tools/playwright-vue/file-upload.spec.js",
-    "manualStateWalk": "pass: 2026-12-29 Chromium 1440px pointer hover/down opened picker; selected a long Cyrillic PDF, Shift+Tab/Tab showed solid 2px #253D98 outlines on picker and remove. At 320px/200% the 272px label wrapped, filename truncated and pointer-down removal returned to empty on release."
+    "manualStateWalk": "pass: 2026-12-29 Chromium 1440px pointer hover/down opened picker; selected a long Cyrillic PDF, Shift+Tab/Tab showed solid 2px #253D98 outlines on picker and remove. At 320px/200% the 272px label wrapped, filename truncated and pointer-down removal returned to empty on release. Enter and Space each opened the chooser and added one PDF; Tab then Enter and Tab then Space removed one apiece. In the disabled fixture, pointer activation on label and removal, Tab, Enter and Space left focus on body with zero choosers or commands."
   }
 }

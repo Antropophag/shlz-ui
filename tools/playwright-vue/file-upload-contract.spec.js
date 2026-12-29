@@ -1,4 +1,7 @@
-import { textContrastEvidence } from "../playwright/text-contrast.js";
+import {
+  contrastRatio,
+  textContrastEvidence,
+} from "../playwright/text-contrast.js";
 import { Buffer } from "node:buffer";
 import { expect, test } from "@playwright/test";
 import { renderToString } from "vue/server-renderer";
@@ -196,3 +199,64 @@ test("error description and keyed order survive updates", async ({ page }) => {
   });
   await expect(input).not.toHaveAttribute("aria-describedby");
 });
+
+test("drag-active contrast and disabled paint report", async ({
+  page,
+}, testInfo) => {
+  const root = page.locator(".shlz-file-upload");
+  const surface = root.locator("label");
+  const instruction = surface.locator("span");
+  const title = root.locator(".shlz-file-row__title").first();
+  const transfer = await page.evaluateHandle(() => {
+    const data = new window.DataTransfer();
+    data.items.add(new window.File(["x"], "doc"));
+    return data;
+  });
+  await root.dispatchEvent("dragenter", { dataTransfer: transfer });
+  await expect(root).toHaveAttribute("data-drag-active", "true");
+  await expect(surface).toHaveCSS("background-color", "rgb(244, 246, 249)");
+  for (const text of [instruction, title]) {
+    const opaque = await text.evaluate((node) => {
+      for (let current = node; current; current = current.parentElement)
+        if (window.getComputedStyle(current).opacity !== "1") return false;
+      return true;
+    });
+    expect(opaque).toBe(true);
+    expect((await textContrastEvidence(text)).ratio).toBeGreaterThanOrEqual(
+      4.5,
+    );
+  }
+  await root.dispatchEvent("dragleave", { dataTransfer: transfer });
+  await page.evaluate(() => {
+    window.probe.state.disabled = true;
+  });
+  await expect(surface).toHaveCSS("background-color", "rgb(238, 240, 244)");
+  const action = root.locator("button").first();
+  await expect(action).toBeDisabled();
+  const disabled = {
+    instruction: await disabledPaint(instruction),
+    filename: await disabledPaint(title),
+    icon: await disabledPaint(action.locator("svg")),
+  };
+  await testInfo.attach("disabled contrast (informational)", {
+    body: JSON.stringify(disabled),
+    contentType: "application/json",
+  });
+});
+
+async function disabledPaint(locator) {
+  const { color, background } = await textContrastEvidence(locator);
+  const opacity = await locator.evaluate((node) => {
+    let product = 1;
+    for (let current = node; current; current = current.parentElement)
+      product *= Number(window.getComputedStyle(current).opacity);
+    return product;
+  });
+  const [red, green, blue, alpha = 1] = color.match(/[\d.]+/g).map(Number);
+  return {
+    color,
+    background,
+    opacity,
+    ratio: contrastRatio([red, green, blue, alpha * opacity], background),
+  };
+}
