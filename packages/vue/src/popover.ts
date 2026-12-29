@@ -103,7 +103,7 @@ const PopoverImplementation = defineComponent({
   setup(props, { attrs, emit, expose, slots }) {
     const trigger = ref<HTMLButtonElement | null>(null);
     const panel = ref<HTMLElement | null>(null);
-    const generatedId = `shlz-popover-${useId().replaceAll(":", "")}`;
+    const generatedId = `shlz-popover-${useId()!.replaceAll(":", "")}`;
     // Seed SSR and hydration only. Later DOM transitions must go through
     // the controller so positioning and the active Escape stack stay in sync.
     const initiallyExpanded = props.modelValue;
