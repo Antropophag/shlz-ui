@@ -1,0 +1,60 @@
+{
+  "kind": "route",
+  "payload": {
+    "intent": "GitHub #92 V45: public Vue Message Thread adapter, dispatch correspondence and independent component gate",
+    "material": [
+      "newCapability",
+      "publicContract"
+    ],
+    "materialSignals": {
+      "deploymentSemantics": false,
+      "destructiveOrIrreversible": false,
+      "externalAutomation": false,
+      "externalEffects": false,
+      "materialAmbiguity": false,
+      "newCapability": true,
+      "permissionsOrSecurity": false,
+      "publicContract": true,
+      "publicUrlOrDomain": false,
+      "publishingOrRelease": false
+    },
+    "openSpecChange": "vue-message-thread-adapter",
+    "requiredDecisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user"
+      },
+      {
+        "blocking": true,
+        "id": "thread-contract",
+        "owner": "repo"
+      },
+      {
+        "blocking": true,
+        "id": "state-ssr-api",
+        "owner": "agent"
+      }
+    ],
+    "route": "open-spec",
+    "unknown": [],
+    "wave": {
+      "evidenceKind": null,
+      "evidenceRisk": {
+        "independentReview": true,
+        "testFirst": true
+      },
+      "executionPath": "product",
+      "expectedProductionDelta": {
+        "description": "Export ShlzMessageThread in @shlz/vue and integrate dispatch correspondence",
+        "kind": "public-interface"
+      },
+      "heavyExecution": true,
+      "number": 45,
+      "roadmapAdvance": true,
+      "workKind": "product"
+    }
+  },
+  "version": 1,
+  "digest": "80a823c2f3877fdbaa5649d49bdeac544960a8aefc55bd9ec2a2c433f4d8eda3"
+}

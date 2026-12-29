@@ -1,0 +1,32 @@
+{
+  "kind": "requirements",
+  "payload": {
+    "authorization": "pre-authorized",
+    "change": "vue-message-thread-adapter",
+    "decisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "thread-contract",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "state-ssr-api",
+        "owner": "agent",
+        "status": "delegated"
+      }
+    ],
+    "intent": "GitHub #92 V45: public Vue Message Thread adapter, dispatch correspondence and independent component gate",
+    "revision": 1
+  },
+  "routeDigest": "80a823c2f3877fdbaa5649d49bdeac544960a8aefc55bd9ec2a2c433f4d8eda3",
+  "version": 1,
+  "digest": "b5cf12462513239e410603faf17ca2e73c88ff3dc8ed2cf09fa48f5997c02cc5"
+}

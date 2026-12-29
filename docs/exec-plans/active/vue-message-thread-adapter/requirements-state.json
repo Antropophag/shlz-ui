@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "revision": 1,
+  "intent": "GitHub #92 V45: public Vue Message Thread adapter, dispatch correspondence and independent component gate",
+  "route": "open-spec",
+  "openSpec": {
+    "change": "vue-message-thread-adapter",
+    "status": "synthesized"
+  },
+  "authorization": {
+    "status": "pre-authorized"
+  },
+  "decisions": [
+    {
+      "id": "scope",
+      "owner": "user",
+      "blocking": true,
+      "status": "resolved",
+      "provenance": "User authorizes autonomous V45 through draft PR, not merge."
+    },
+    {
+      "id": "thread-contract",
+      "owner": "repo",
+      "blocking": true,
+      "status": "resolved",
+      "provenance": "docs/components/message-thread.md establishes native list semantics and consumer ownership."
+    },
+    {
+      "id": "state-ssr-api",
+      "owner": "agent",
+      "blocking": true,
+      "status": "delegated",
+      "provenance": "User delegates API. Slot composition with parent-owned state and SSR."
+    }
+  ]
+}
