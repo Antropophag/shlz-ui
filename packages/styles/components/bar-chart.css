@@ -318,3 +318,22 @@
 .shlz-bar-chart__bar--zero.shlz-bar-chart__bar {
   fill: transparent;
 }
+
+/* Opt-in readable labels and bounded grid tracks for embedded reports. */
+.shlz-bar-chart--embedded {
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+
+.shlz-bar-chart--embedded .shlz-bar-chart__axis-label {
+  fill: var(--shlz-semantic-color-text-primary);
+}
+
+.shlz-bar-chart--embedded .shlz-bar-chart__legend-item[aria-pressed="false"] {
+  color: var(--shlz-semantic-color-text-primary);
+}
+
+.shlz-bar-chart-container {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}

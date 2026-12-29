@@ -5065,7 +5065,9 @@
       "tests": [
         "tools/tests/bar-chart-model.test.mjs",
         "tools/playwright/bar-chart.spec.js",
-        "tools/playwright/bar-chart-source.spec.js"
+        "tools/playwright/bar-chart-source.spec.js",
+        "tools/playwright-vue/bar-chart.spec.js",
+        "tools/playwright-vue/ssr-matrix.spec.js"
       ],
       "evidence": {
         "source-integrity": "pass: exact Dashboard.svg hash and classified chart source matrix are linked",
@@ -5085,7 +5087,8 @@
         "packages/styles/components/bar-chart.css",
         "packages/behaviors/src/bar-chart-model.ts",
         "packages/behaviors/src/bar-chart.ts",
-        "packages/behaviors/src/bar-chart-mark.ts"
+        "packages/behaviors/src/bar-chart-mark.ts",
+        "packages/vue/src/bar-chart.ts"
       ],
       "behavior": [
         "packages/behaviors/src/bar-chart-model.ts",
@@ -5094,7 +5097,8 @@
       "docs": [
         "docs/components/bar-chart.md",
         "docs/component-audits/bar-chart.json",
-        "docs/component-audits/dashboard-chart-source-matrix.json"
+        "docs/component-audits/dashboard-chart-source-matrix.json",
+        "docs/component-audits/vue-bar-chart.json"
       ],
       "executable_fixtures": [
         "bar-chart-showcase-source",
@@ -5108,7 +5112,8 @@
       ],
       "live_consumers": [
         "bar-chart-reporting-consumer",
-        "bar-chart-plain-html"
+        "bar-chart-plain-html",
+        "bar-chart-vue-workload"
       ],
       "data_workspace_consumers": [],
       "inert_diagnostics": [],
@@ -5128,7 +5133,7 @@
       ],
       "measured_counts": {
         "executableShowcase": 8,
-        "liveConsumers": 2,
+        "liveConsumers": 3,
         "dataWorkspace": 0,
         "inertDiagnostics": 0,
         "legacyNative": 0,

@@ -76,7 +76,12 @@ test("classifies occurrences and exposes one shared accessible model", async ({
   expect(plainInventory.unclassifiedLegacy).toEqual([]);
   expect(
     [...showcaseInventory.occurrences, ...plainInventory.occurrences].sort(),
-  ).toEqual(manifest.occurrences.map(({ id }) => id).sort());
+  ).toEqual(
+    manifest.occurrences
+      .filter(({ id }) => id !== "bar-chart-vue-workload")
+      .map(({ id }) => id)
+      .sort(),
+  );
 });
 
 test("hover and roving keyboard focus expose equivalent datum details", async ({

@@ -7,7 +7,7 @@ The Vue root SHALL export ShlzBarChart, BarChartProps and BarChartData. Required
 #### Scenario: Inspect workload
 
 - **WHEN** a reader hides a series
-- **THEN** the plot reflects remaining IDs and the table retains all values
+- **THEN** the plot reflects remaining IDs and the table retains the visible values
 
 ### Requirement: Server and lifecycle
 

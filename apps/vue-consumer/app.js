@@ -1,3 +1,4 @@
+import { Workload } from "./workload.js";
 import { DispatchNote } from "./dispatch-note.js";
 import { DispatchReply } from "./dispatch-reply.js";
 import { DispatchHistory } from "./history-timeline.js";
@@ -506,6 +507,7 @@ export function createConsumer(
               h(DispatchThread, { ref: thread }),
               h(DispatchReply),
               h(DispatchNote),
+              h(Workload),
               h(TicketDiscussion, { ref: ticket }),
               h(FileRowConsumer, { ref: fileRows }),
               h(ReportingPeriod, { ref: reportingPeriod }),

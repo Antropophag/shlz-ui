@@ -289,3 +289,8 @@ export {
   type RichTextToolbarGroup,
   type RichTextToolbarProps,
 } from "./rich-text-toolbar.js";
+export {
+  ShlzBarChart,
+  type BarChartProps,
+  type BarChartData,
+} from "./bar-chart.js";

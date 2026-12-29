@@ -13,3 +13,7 @@ Use an empty stable controller host alongside a server-rendered text list hidden
 ## Risks / Trade-offs
 
 Extra fallback markup buys no-script access. Check default, zero, hidden, focused, inspected, dismissed, table, replacement and remount at desktop and narrow doubled content. Preserve source colors; use text and pressed state independently of paint.
+
+## Embedded presentation
+
+Measured #939ca5 hidden-series text on hover gray at 2.55:1 and a 590px grid in 272px with doubled text. Opt into primary text for axes and struck-through labels and a bounded grid track; retain source colors for marks and all original fixtures. Table follows visible series, as implemented by the core controller.
