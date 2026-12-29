@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { createSSRApp } from "vue";
 import { renderToString } from "vue/server-renderer";
 import { collectHydrationErrors } from "./hydration.js";
 
@@ -90,4 +91,54 @@ test("matching hydration retains server elements and IDs", async ({ page }) => {
   });
   expect(changes).toEqual([]);
   expect(errors).toEqual([]);
+});
+
+test("public Calendar Grid isolates opposite row and cell membership in server markup", async ({
+  page,
+}) => {
+  const { CalendarGridConsumer } =
+    await import("../../apps/vue-consumer/calendar-grid.js");
+  const inputs = [["delivery-details"], ["delivery-extra"]];
+  const responses = await Promise.all(
+    inputs.map((initialExpandedIds) =>
+      renderToString(
+        createSSRApp(CalendarGridConsumer, { initialExpandedIds }),
+      ),
+    ),
+  );
+  for (const [index, markup] of responses.entries()) {
+    await page.setContent(markup);
+    const grid = page.locator(".shlz-calendar-grid[data-shlz-calendar-grid]");
+    await expect(grid.getByRole("table")).toHaveAccessibleName("Delivery");
+    await expect(grid.locator("th#delivery-team")).toHaveAttribute(
+      "scope",
+      "row",
+    );
+    await expect(grid.locator("th#delivery-period")).toHaveAttribute(
+      "scope",
+      "colgroup",
+    );
+    const date = grid.locator("th#delivery-date");
+    await expect(date).toHaveAttribute("scope", "col");
+    await expect(date).toHaveAttribute("headers", "delivery-period");
+    await expect(grid.locator("td")).toHaveAttribute(
+      "headers",
+      "delivery-team delivery-period delivery-date",
+    );
+    for (const [kind, id] of [
+      ["row", "delivery-details"],
+      ["cell", "delivery-extra"],
+    ]) {
+      const expanded = inputs[index].includes(id);
+      const button = grid.locator(
+        `button[data-shlz-calendar-grid-disclosure="${kind}"]`,
+      );
+      await expect(button).toHaveAttribute("aria-controls", id);
+      await expect(button).toHaveAttribute("aria-expanded", String(expanded));
+      await expect(grid.locator(`#${id}`)).toHaveJSProperty(
+        "hidden",
+        !expanded,
+      );
+    }
+  }
 });

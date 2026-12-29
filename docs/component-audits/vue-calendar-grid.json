@@ -51,7 +51,7 @@
   "visualSnapshots": [],
   "evidence": {
     "source-integrity": "pass: unchanged Calendar.svg SHA-256 da5c97cd453930458634ec3317452dced33b8de41c418d744bf253ed75af8714 and core CSS",
-    "structural-contract": "pass: public slot types, packed SSR and consumer-owned native table",
+    "structural-contract": "pass: public slot types, packed SSR and two concurrent public consumer renders with opposite row/cell pairs, stable IDs and native header associations",
     "runtime-browser": "pass: accepted and rejected requests, prop reset, destroy and remount",
     "accessibility": "pass: native headings, Tab, Enter, Space, visible keyboard focus and 4.5:1 normal / 3:1 large contrast guard including Today tint and real hover/down",
     "focused-visual": "pass: Today rgb(244, 246, 249), 12px cell padding and desktop 160px minimum",

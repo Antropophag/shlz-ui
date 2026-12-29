@@ -67,9 +67,12 @@ function content(isExpanded, label) {
 }
 
 export const CalendarGridConsumer = defineComponent({
-  setup(_, { expose }) {
+  props: {
+    initialExpandedIds: { type: Array, default: () => ["delivery-details"] },
+  },
+  setup(props, { expose }) {
     const state = reactive({
-      expandedIds: ["delivery-details"],
+      expandedIds: [...props.initialExpandedIds],
       mounted: true,
       tableLabel: "Delivery",
       label: "Design",
