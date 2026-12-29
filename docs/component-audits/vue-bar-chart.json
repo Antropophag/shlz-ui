@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 2,
+  "component": "vue-bar-chart",
+  "authoritativeSource": "shlz-design-source/raw/svg/Dashboard.svg",
+  "referenceSources": [
+    "docs/component-audits/dashboard-chart-source-matrix.json",
+    "openspec/changes/add-framework-agnostic-bar-chart/specs/data-display/bar-chart/spec.md",
+    "openspec/changes/complete-dashboard-chart-source/specs/data-display/bar-chart-source-completeness/spec.md",
+    "openspec/changes/vue-bar-chart-adapter/design.md"
+  ],
+  "implementation": [
+    "packages/styles/components/bar-chart.css",
+    "packages/behaviors/src/bar-chart-model.ts",
+    "packages/behaviors/src/bar-chart.ts",
+    "packages/behaviors/src/bar-chart-mark.ts",
+    "packages/vue/src/bar-chart.ts"
+  ],
+  "behavior": "packages/behaviors/src/bar-chart.ts",
+  "docs": "docs/components/vue.md",
+  "rootSelector": ".shlz-bar-chart-container",
+  "legacySelectors": [".shlz-bar-chart", "[data-shlz-bar-chart]"],
+  "diagnosticBoundaries": [
+    "[inert]",
+    ".shlz-component-diagnostics",
+    "#fidelity"
+  ],
+  "diagnosticOccurrenceCount": 0,
+  "occurrences": [
+    {
+      "id": "bar-chart-vue-workload",
+      "kind": "live-consumer"
+    }
+  ],
+  "supportedSizes": [
+    "fluid-min-640",
+    "narrow-local-overflow",
+    "source-1212x300-plot"
+  ],
+  "supportedStates": [
+    "default",
+    "pointer-hover",
+    "keyboard-focus",
+    "series-hidden",
+    "table-expanded",
+    "zero",
+    "dismissed",
+    "replacement",
+    "remount"
+  ],
+  "contentStress": [
+    "zero-values",
+    "localized-labels",
+    "200-percent-text",
+    "narrow"
+  ],
+  "sourceClaims": [
+    {
+      "claim": "Dashboard.svg directly establishes grouped vertical bar, grid, tooltip, series paint, and wide chart specimen geometry recorded in the source matrix",
+      "classification": "source-fact",
+      "evidence": "docs/component-audits/dashboard-chart-source-matrix.json"
+    },
+    {
+      "claim": "Stable identity, keyboard behavior, legend toggles, semantic table, responsive overflow and arbitrary dataset layout are repository decisions. Nine tones and source density/inspection paint derive from Dashboard.svg.",
+      "classification": "repository-decision",
+      "evidence": "openspec/changes/add-framework-agnostic-bar-chart/specs/data-display/bar-chart/spec.md"
+    },
+    {
+      "claim": "Nine 24x200 default/muted bar variants with width-specific top contours are directly observed in Dashboard.svg.",
+      "classification": "source-fact",
+      "evidence": "shlz-design-source/raw/svg/Dashboard.svg"
+    },
+    {
+      "claim": "The decorative palette factory and quantitative renderer share one clipped-mark implementation; decorative swatches are not controller roots.",
+      "classification": "repository-decision",
+      "evidence": "packages/behaviors/src/bar-chart-mark.ts"
+    },
+    {
+      "claim": "Embedded reports intentionally use primary axis and struck legend text instead of #939CA5 (2.79:1 on white, 2.55:1 hovered). Source fixture paint remains unchanged.",
+      "classification": "repository-decision",
+      "evidence": "openspec/changes/vue-bar-chart-adapter/design.md"
+    }
+  ],
+  "browserTests": [
+    "tools/playwright-vue/bar-chart.spec.js",
+    "tools/playwright-vue/ssr-matrix.spec.js"
+  ],
+  "visualSnapshots": [],
+  "evidence": {
+    "source-integrity": "pass: exact Dashboard.svg hash and source matrix classifications are checked",
+    "structural-contract": "pass: typed public props and packed SSR",
+    "runtime-browser": "pass: isolated requests, retained nodes, updates and teardown",
+    "accessibility": "pass: semantic data, roving focus, contrast and scoped Axe",
+    "focused-visual": "pass: grouped muted paint, focus, hidden series strike and tooltip",
+    "consumer-integration": "pass: workload period and visible totals",
+    "responsive-content-stress": "pass: 320px viewport, doubled controls and cells"
+  },
+  "interactionEvidence": {
+    "types": {
+      "staticVisual": ["pass: blue and violet groups with readable axes"],
+      "realInteractionVisual": [
+        "pass: hover, held pointer, struck legend and keyboard outline"
+      ],
+      "runtimeBehavior": [
+        "pass: workload totals, disclosure, replacement and teardown"
+      ]
+    },
+    "materialStates": [
+      "default",
+      "pointer-hover",
+      "keyboard-focus",
+      "series-hidden",
+      "table-expanded",
+      "zero",
+      "dismissed",
+      "replacement",
+      "remount"
+    ],
+    "browserTest": "tools/playwright-vue/bar-chart.spec.js",
+    "manualStateWalk": "pass: Chromium 1250px: default 18.21:1; Tab, hover, down and hidden 16.70:1, 2px focus ring, disabled last series 18.21:1. Hover zero, ArrowRight and Escape; tooltip 18.21:1. Summary hover/down 9.55:1, table 18.21:1. Period total 51, reset. At 320px controls 16 to 32px, report scroll/client 272px. Opened legend Enter hid (12), Space restored (30); Closed Space hid (18), Enter restored (30). Summary Enter/Space opened/closed and Space/Enter opened/closed. Period Space/Enter switched 51/30. Reset by Space and Enter restored 30. Both native report buttons measured 18.26:1 on focus, hover and down. Disabled last legend held at 16.70:1 without toggling. Arrows, End/Home moved inspection within visible data; Escape dismissed."
+  },
+  "acceptedDeviations": [],
+  "findings": [
+    {
+      "id": "embedded-label-contrast",
+      "severity": "P1",
+      "status": "resolved",
+      "description": "Opt-in embedded modifier raises source axis and struck legend text to 18.21:1 on white or 16.70:1 on hover.",
+      "evidence": "tools/playwright-vue/bar-chart.spec.js"
+    }
+  ],
+  "knownLimitations": [
+    "Use immutable data replacements. No empty or loading states. Core source snapshots cover shared geometry, not adapter hydration."
+  ]
+}

@@ -63,6 +63,10 @@
     {
       "id": "bar-chart-tooltip-below",
       "kind": "executable-fixture"
+    },
+    {
+      "id": "bar-chart-vue-workload",
+      "kind": "live-consumer"
     }
   ],
   "supportedSizes": [

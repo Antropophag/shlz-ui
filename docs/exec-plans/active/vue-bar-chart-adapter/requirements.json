@@ -1,0 +1,32 @@
+{
+  "kind": "requirements",
+  "payload": {
+    "authorization": "pre-authorized",
+    "change": "vue-bar-chart-adapter",
+    "decisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "core-contract",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "state-ssr-api",
+        "owner": "agent",
+        "status": "delegated"
+      }
+    ],
+    "intent": "GitHub #92 V50 public Vue Bar Chart on existing data/content contract without a chart library",
+    "revision": 1
+  },
+  "routeDigest": "162447135725782b9482947f56ca67cf6a9a6f7bcd8b0e87150b4ab4993397d9",
+  "version": 1,
+  "digest": "12cfaab51cee373f7df2ff12a8bca7238cd10a6976bfb37d23f84c50aefcfc37"
+}

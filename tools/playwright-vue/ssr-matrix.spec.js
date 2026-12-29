@@ -447,3 +447,46 @@ test("Rich Text Toolbar isolates parent commands across SSR requests", async () 
   expect(open).toContain('aria-label="Bold" aria-pressed="false"');
   expect(await render(false)).toBe(open);
 });
+
+test("Bar Chart isolates escaped text alternatives by request", async () => {
+  const { ShlzBarChart } = await import("@shlz/vue");
+  const render = (label, value) =>
+    renderToString(
+      createSSRApp({
+        render: () =>
+          h(ShlzBarChart, {
+            plotLabel: "Requests",
+            legendLabel: "State",
+            tableLabel: "Show",
+            tableCaption: "Report",
+            categoryLabel: "Day",
+            data: {
+              categories: [{ id: "day", label }],
+              series: [
+                {
+                  id: "open",
+                  label: "Opened",
+                  values: [
+                    {
+                      categoryId: "day",
+                      value,
+                      displayValue: `${value} items`,
+                    },
+                  ],
+                },
+              ],
+            },
+          }),
+      }),
+    );
+  const [a, b] = await Promise.all([
+    render("<Today>", 0),
+    render("Yesterday", 9),
+  ]);
+  expect(a).toContain("&lt;Today&gt;");
+  expect(a).toContain("Opened: 0 items");
+  expect(a).not.toMatch(/Yesterday|9 items/);
+  expect(b).toContain("Yesterday");
+  expect(b).toContain("Opened: 9 items");
+  expect(b).not.toMatch(/Today|0 items/);
+});

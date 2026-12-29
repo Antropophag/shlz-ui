@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "feature/vue-bar-chart-adapter",
+    "commit": "184b2f09cb443539661a9d967e32b8f476e8bb71",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "feature/vue-bar-chart-adapter",
+      "headRefOid": "184b2f09cb443539661a9d967e32b8f476e8bb71",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/193"
+    },
+    "repository": {
+      "checkoutDigest": "7fee00584f9c7465a1b4bb216a71e8d6f4cc6619f19d6b69c70e621221cf23f7",
+      "digest": "990b06d3f3cb467bfd494641007acd434a3360fb3fd8d646031225e4bce8ce22",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/feature/vue-bar-chart-adapter"
+  },
+  "requirementsDigest": "12cfaab51cee373f7df2ff12a8bca7238cd10a6976bfb37d23f84c50aefcfc37",
+  "routeDigest": "162447135725782b9482947f56ca67cf6a9a6f7bcd8b0e87150b4ab4993397d9",
+  "version": 1,
+  "digest": "9ab2a076135d7d79a25555275371f9795dc47576448a4bc3d807778c942c8fe4"
+}

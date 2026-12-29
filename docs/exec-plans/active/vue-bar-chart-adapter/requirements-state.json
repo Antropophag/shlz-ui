@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "revision": 1,
+  "intent": "GitHub #92 V50 public Vue Bar Chart on existing data/content contract without a chart library",
+  "route": "open-spec",
+  "openSpec": {
+    "change": "vue-bar-chart-adapter",
+    "status": "synthesized"
+  },
+  "authorization": {
+    "status": "pre-authorized"
+  },
+  "decisions": [
+    {
+      "id": "scope",
+      "owner": "user",
+      "blocking": true,
+      "status": "resolved",
+      "provenance": "User authorizes autonomous V50 through draft PR."
+    },
+    {
+      "id": "core-contract",
+      "owner": "repo",
+      "blocking": true,
+      "status": "resolved",
+      "provenance": "docs/components/bar-chart.md defines data, labels and visibility."
+    },
+    {
+      "id": "state-ssr-api",
+      "owner": "agent",
+      "blocking": true,
+      "status": "delegated",
+      "provenance": "User delegates API; adapters/vue-bar-chart specifies props, visibility event and hydration."
+    }
+  ]
+}

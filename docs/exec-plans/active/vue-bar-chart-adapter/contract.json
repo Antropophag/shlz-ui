@@ -1,0 +1,27 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "ca796bea49d40e589a191d0d8620addd71cd77e0af5bc1018713a1eb48510c0b",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "adapters/vue-bar-chart",
+        "content": "- **WHEN** a reader hides a series\n- **THEN** the plot reflects remaining IDs and the table retains the visible values",
+        "id": "adapters/vue-bar-chart::Chart content::Inspect workload",
+        "name": "Inspect workload",
+        "requirement": "Chart content",
+        "requirementContent": "The Vue root SHALL export ShlzBarChart, BarChartProps and BarChartData. Required data, plotLabel, legendLabel, tableLabel, tableCaption and categoryLabel SHALL drive the existing controller. Legend actions SHALL emit visibilityChange with the visible string IDs once per change."
+      },
+      {
+        "capability": "adapters/vue-bar-chart",
+        "content": "- **WHEN** a report changes dataset and then remounts\n- **THEN** new labels and values appear and the fresh controller starts with all series visible",
+        "id": "adapters/vue-bar-chart::Server and lifecycle::Replace and remount",
+        "name": "Replace and remount",
+        "requirement": "Server and lifecycle",
+        "requirementContent": "Requests SHALL independently render escaped category, series and display values without browser globals. Matching hydration SHALL preserve all server nodes without warnings and hide fallback content after enhancement. Replacing data or labels SHALL update without synthetic events. Unmount SHALL destroy the controller."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "c339e45182c4770b4d601f81c1f879d99778629aae4df83cd41d7139e7f0c8ae"
+}

@@ -48,6 +48,12 @@ try {
   writeFileSync(
     path.join(dir, "consumer.ts"),
     String.raw`import { h, ref } from 'vue';
+import {ShlzBarChart,type BarChartProps,type BarChartData} from '@shlz/vue';
+const report:BarChartData={categories:[{id:'m',label:'Monday'}],series:[{id:'open',label:'Opened',values:[{categoryId:'m',value:3,displayValue:'3 requests'}]}]};
+const chart:BarChartProps={data:report,plotLabel:'Requests',legendLabel:'Statuses',tableLabel:'Show data',tableCaption:'Report',categoryLabel:'Day',onVisibilityChange:ids=>ids.map(id=>id.trim())};
+h(ShlzBarChart,chart);
+// @ts-expect-error data must be complete
+const incomplete:BarChartData={categories:[]};void incomplete;
 import {ShlzRichTextToolbar,type RichTextToolbarProps,type RichTextToolbarGroup,type RichTextToolbarCommand} from '@shlz/vue';
 const emphasis:RichTextToolbarCommand={id:'urgent',label:'Bold',icon:'bold-type',pressed:false};
 const group:RichTextToolbarGroup={id:'type',label:'Style',commands:[emphasis]};
@@ -541,6 +547,8 @@ void [ownedType, ownedExpanded, ownedControls, ownedMarker];
     String.raw`import assert from 'node:assert/strict';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
+import {ShlzBarChart} from '@shlz/vue';
+assert.match(await renderToString(h(ShlzBarChart,{data:{categories:[{id:'m',label:'Monday'}],series:[{id:'open',label:'Opened',values:[{categoryId:'m',value:3,displayValue:'3 requests'}]}]},plotLabel:'Requests',legendLabel:'Statuses',tableLabel:'Show data',tableCaption:'Report',categoryLabel:'Day'})),/Monday.*Opened.*3 requests/);
 import {ShlzRichTextToolbar} from '@shlz/vue';
 assert.match(await renderToString(h(ShlzRichTextToolbar,{label:'Format',spriteUrl:'/icons.svg',groups:[{id:'type',label:'Style',commands:[{id:'b',label:'Bold',icon:'bold-type',pressed:false}]}]})),/<button[^>]*aria-label="Bold" aria-pressed="false"/);
 import {ShlzComposer} from '@shlz/vue';

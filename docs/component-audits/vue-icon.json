@@ -10,7 +10,7 @@
   "docs": "docs/components/vue.md",
   "rootSelector": "svg.shlz-icon:not(.shlz-rich-text-toolbar__button > svg.shlz-rich-text-toolbar__icon, [data-component-audit-id='file-upload-vue-delivery'] svg.shlz-file-upload__icon, .shlz-pagination .shlz-pagination__icon, .shlz-file-row__visual > svg.shlz-icon, .shlz-document-row[data-component-audit-id^='vue-document-row-'] > .shlz-document-row__actions > .shlz-document-row__action > svg.shlz-icon, .shlz-file-row__action > svg.shlz-icon, .shlz-notification__icon > svg.shlz-icon, .shlz-notification__close > svg.shlz-icon)",
   "legacySelectors": [
-    "svg:not(.shlz-rich-text-toolbar__button > svg.shlz-rich-text-toolbar__icon, #delivery-date-picker .shlz-date-field__trigger > svg.shlz-date-field__icon, .shlz-snackbar .shlz-notification__source-countdown > svg, [data-component-audit-id='file-upload-vue-delivery'] svg.shlz-file-upload__icon, .shlz-pagination .shlz-pagination__icon, .shlz-segment__icon, .shlz-select__chevron, .shlz-empty-state svg, .shlz-file-row__visual > svg.shlz-icon, .shlz-document-row[data-component-audit-id^='vue-document-row-'] > .shlz-document-row__actions > .shlz-document-row__action > svg.shlz-icon, .shlz-file-row__action > svg.shlz-icon, .shlz-notification__icon > svg.shlz-icon, .shlz-notification__close > svg.shlz-icon)",
+    "svg:not([data-component-audit-id='bar-chart-vue-workload'] .shlz-bar-chart__viewport > svg.shlz-bar-chart__plot, .shlz-rich-text-toolbar__button > svg.shlz-rich-text-toolbar__icon, #delivery-date-picker .shlz-date-field__trigger > svg.shlz-date-field__icon, .shlz-snackbar .shlz-notification__source-countdown > svg, [data-component-audit-id='file-upload-vue-delivery'] svg.shlz-file-upload__icon, .shlz-pagination .shlz-pagination__icon, .shlz-segment__icon, .shlz-select__chevron, .shlz-empty-state svg, .shlz-file-row__visual > svg.shlz-icon, .shlz-document-row[data-component-audit-id^='vue-document-row-'] > .shlz-document-row__actions > .shlz-document-row__action > svg.shlz-icon, .shlz-file-row__action > svg.shlz-icon, .shlz-notification__icon > svg.shlz-icon, .shlz-notification__close > svg.shlz-icon)",
     "img:not(.shlz-empty-state img, .shlz-avatar > .shlz-avatar__icon, .shlz-avatar > .shlz-avatar__image, .shlz-document-row[data-component-audit-id^='vue-document-row-'] > .shlz-document-row__visual > img, .shlz-file-row__visual > img, .shlz-person-tag[data-component-audit-id^='vue-person-tag-'] > img.shlz-tag__avatar, .shlz-person-tag[data-component-audit-id^='vue-person-tag-'] > .shlz-tag__remove > img.shlz-tag__icon)"
   ],
   "diagnosticBoundaries": ["[inert]"],
@@ -77,6 +77,7 @@
   "acceptedDeviations": [],
   "findings": [],
   "knownLimitations": [
-    "Host must serve a matching same-origin sprite. No interactive SVG or independent Nuxt support."
+    "Host must serve a matching same-origin sprite. No interactive SVG or independent Nuxt support.",
+    "The workload plot is data visualization, not an icon. Its SVG is classified by vue-bar-chart.json."
   ]
 }
