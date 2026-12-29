@@ -22,6 +22,10 @@
   "diagnosticOccurrenceCount": 0,
   "occurrences": [
     {
+      "id": "composer-vue-probe",
+      "kind": "executable-fixture"
+    },
+    {
       "id": "composer-showcase-source",
       "kind": "executable-fixture"
     },

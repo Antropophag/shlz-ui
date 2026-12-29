@@ -4752,7 +4752,8 @@
       "tests": [
         "tools/tests/composer-rich-text-toolbar-source.test.mjs",
         "tools/tests/composer-rich-text-toolbar-contract.test.mjs",
-        "tools/playwright/composer-rich-text-toolbar.spec.js"
+        "tools/playwright/composer-rich-text-toolbar.spec.js",
+        "tools/playwright-vue/composer-contract.spec.js"
       ],
       "evidence": {
         "source-integrity": "pass: exact Messages and Planner authority hashes and the complete 17-glyph editor inventory are locked",
@@ -4776,6 +4777,7 @@
         "docs/component-audits/composer-rich-text-toolbar-source.json"
       ],
       "executable_fixtures": [
+        "composer-vue-probe",
         "composer-showcase-source",
         "composer-showcase-disabled",
         "composer-showcase-readonly",

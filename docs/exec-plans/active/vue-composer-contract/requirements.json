@@ -1,0 +1,32 @@
+{
+  "kind": "requirements",
+  "payload": {
+    "authorization": "pre-authorized",
+    "change": "vue-composer-contract",
+    "decisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "core-contract",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "state-ssr-api",
+        "owner": "agent",
+        "status": "delegated"
+      }
+    ],
+    "intent": "GitHub #92 V47: define and probe Vue Composer input, events, slots and SSR lifecycle without editor or V48 adapter",
+    "revision": 1
+  },
+  "routeDigest": "3b9ddddb387c1a9431b41beb184999ea96485fa2f4a6019af95cabcd4d4813d5",
+  "version": 1,
+  "digest": "5228511d14488d2af07c03c1310c532213801e9dc2b5f2c348c7cb0b924a567e"
+}

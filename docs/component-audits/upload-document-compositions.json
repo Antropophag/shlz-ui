@@ -136,6 +136,7 @@
     "vueEmptyStateDisposition": "tools/playwright-vue/empty-state.spec.js uses the DOM document to verify hydration and page width, not an upload surface.",
     "vueStatusDisposition": "tools/playwright-vue/status.spec.js reads document.documentElement.scrollWidth for narrow viewport evidence only.",
     "popoverDisposition": "tools/playwright/popover.spec.js and tools/playwright-vue/popover.spec.js use the DOM document for close controls and dismissal events, not document upload.",
+    "vueComposerProbeDisposition": "tools/playwright-vue/composer-contract.spec.js compares DOM document nodes across hydration, not document or upload UI.",
     "vueCalendarGridProbeDisposition": "tools/playwright-vue/calendar-grid-contract.spec.js uses the DOM document for hydration and teardown, not a document or upload composition.",
     "vueDatePickerProbeDisposition": "tools/playwright-vue/date-picker-contract.spec.js accesses the DOM document, not a document or upload composition.",
     "vueSelectProbeDisposition": "tools/playwright-vue/select-probe.js uses the DOM document to mount the test host, not a document or upload composition.",
@@ -143,8 +144,8 @@
     "vueSsrMatrixDisposition": "tools/playwright-vue/ssr-matrix.spec.js checks the DOM document global and hydration, not an upload surface.",
     "vueCalendarGridDisposition": "tools/playwright-vue/calendar-grid.spec.js observes the DOM document for hydration identity and disclosure events only, not document uploads.",
     "vuePlannerScheduleDisposition": "tools/playwright-vue/planner-schedule.spec.js measures DOM document overflow, not an upload or document composition.",
-    "unrelatedTerminologyPathCount": 116,
-    "totalPathCount": 140,
+    "unrelatedTerminologyPathCount": 117,
+    "totalPathCount": 141,
     "classification": "V17 adds Document Row adapter, documentation and browser evidence, not an enclosing composition. Generic upload, document, drag/drop, and attachment terminology outside the audit evidence and primitive dependency ledgers is unrelated to a higher-level runtime composition; the contrast matrix helper adds one unrelated DOM document reference, and tools/at/{contracts,runtime,settings,workflows}.mjs plus tools/tests/screen-reader-settings.test.mjs add five test-only terminology paths; rounded-control alignment is test-only audit evidence, and its pixel/DOM helper adds one unrelated document terminology path; compact attachment composition adds scoped File Row styles, usage guidance and executable evidence, without introducing a higher-level runtime family; Table transfer adds DOM document references in table-cells.js, wave3.js, table-cells.spec.js and table-contract-oracle.mjs; these are table-only terminology, not upload/document compositions. The PR 91 table-review-oracle.mjs adds one table-only DOM document reference; the Vue Textarea adapter adds one unrelated document-global/form reference without introducing an upload or document composition; the independently inventoried Vue Badge adapter adds one unrelated document reference without introducing an upload/document composition."
   },
   "supportedSizes": ["source-sheets-only"],
