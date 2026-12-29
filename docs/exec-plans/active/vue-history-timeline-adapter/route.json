@@ -2,10 +2,7 @@
   "kind": "route",
   "payload": {
     "intent": "GitHub #92 V46: public Vue History Timeline adapter, dispatch history and independent component gate",
-    "material": [
-      "newCapability",
-      "publicContract"
-    ],
+    "material": ["newCapability", "publicContract"],
     "materialSignals": {
       "deploymentSemantics": false,
       "destructiveOrIrreversible": false,

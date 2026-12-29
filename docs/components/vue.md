@@ -55,6 +55,9 @@ Follow the export links for examples, valid combinations and limits. These are k
 | [ShlzDropdownMenu](#shlzdropdownmenu)       | label, items                                              | command                          | item                                |
 | [ShlzEmptyState](#shlzemptystate)           | variant, headingLevel                                     | —                                | visual, title, description, actions |
 | [ShlzFileRow](#shlzfilerow)                 | name, href, visual, actions                               | action                           | —                                   |
+| [ShlzHistoryTimeline](#shlzhistorytimeline) | label                                                     | —                                | default                             |
+| [ShlzHistoryPeriod](#shlzhistoryperiod)     | periodId, label                                           | —                                | —                                   |
+| [ShlzHistoryEntry](#shlzhistoryentry)       | kind, periodId, actor, action, time, datetime             | —                                | default and named payloads below    |
 | [ShlzMessageThread](#shlzmessagethread)     | label                                                     | —                                | default                             |
 | [ShlzMessageItem](#shlzmessageitem)         | direction, author, time, datetime, grouped                | —                                | default, avatar, attachments, meta  |
 | [ShlzCommentFeed](#shlzcommentfeed)         | label                                                     | —                                | default                             |
@@ -931,5 +934,57 @@ import { ShlzMessageThread, ShlzMessageItem } from "@shlz/vue";
       <template #meta>Delivered</template>
     </ShlzMessageItem>
   </ShlzMessageThread>
+</template>
+```
+
+## ShlzHistoryTimeline
+
+`HistoryTimelineProps` requires a nonblank `label` for the native ordered list. Supply only keyed periods and entries in the default slot. The application owns order, formatted labels, safe content, permissions, native actions and state. Render empty and loading feedback outside the list. No emits, model, timers, sorting or imperative handles. Native attributes fall through to each root. Keep keys, IDs and inputs identical for SSR and hydration.
+
+## ShlzHistoryPeriod
+
+`HistoryPeriodProps` requires a visible `label` and a unique stable `periodId` for the label inside the period list item. Pass that same `periodId` to every following entry until the next period. Omit it for ungrouped entries.
+
+## ShlzHistoryEntry
+
+`HistoryEntryProps` requires `kind` (`created`, `status`, `comment`, `field`, `tags`, `people` or `attachment`) and a visible `time`. Optional `actor` and `action` form the header. Optional `datetime` accepts valid Gregorian dates (0001–9999) in `YYYY-MM-DD` form, optionally with `THH:mm` or `THH:mm:ss` and mandatory `Z` or `±HH:mm` for timestamps (hours 00–23, minutes and seconds 00–59). Missing or unsupported values render the unchanged label in a span, not a time element.
+
+Use the default slot for a description, `values` for before/after content, `quote` for a comment, `tags`, `people`, `attachment` for their respective payloads and `actions` for native controls. Empty, whitespace-only and comment-only payloads omit their wrappers. Supply responsive content and application styles for variable-height quotes and chip contrast as in [dispatch history](../../apps/vue-consumer/history-timeline.js) and its [stylesheet](../../apps/vue-consumer/history-timeline.css). See [History Timeline](history-timeline.md).
+
+```vue
+<script setup>
+import { ref } from "vue";
+import {
+  ShlzHistoryTimeline,
+  ShlzHistoryPeriod,
+  ShlzHistoryEntry,
+} from "@shlz/vue";
+const expanded = ref(false);
+</script>
+
+<template>
+  <ShlzHistoryTimeline label="Dispatch">
+    <ShlzHistoryPeriod key="today" period-id="dispatch-today" label="Today" />
+    <ShlzHistoryEntry
+      key="crew"
+      period-id="dispatch-today"
+      kind="people"
+      actor="Ana"
+      action="assigned crew"
+      time="09:15"
+      datetime="2026-08-30T09:15Z"
+    >
+      <template #people>{{ expanded ? "Sam, Lee" : "Sam" }}</template>
+      <template #actions
+        ><button
+          type="button"
+          :aria-expanded="expanded"
+          @click="expanded = !expanded"
+        >
+          Crew details
+        </button></template
+      >
+    </ShlzHistoryEntry>
+  </ShlzHistoryTimeline>
 </template>
 ```

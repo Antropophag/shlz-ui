@@ -267,3 +267,12 @@ export {
   type MessageThreadProps,
   type MessageItemProps,
 } from "./message-thread.js";
+
+export {
+  ShlzHistoryTimeline,
+  ShlzHistoryPeriod,
+  ShlzHistoryEntry,
+  type HistoryTimelineProps,
+  type HistoryPeriodProps,
+  type HistoryEntryProps,
+} from "./history-timeline.js";
