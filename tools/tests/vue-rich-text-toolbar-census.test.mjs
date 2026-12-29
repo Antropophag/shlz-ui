@@ -21,6 +21,17 @@ test("Vue Rich Text Toolbar binds both authority sheets and the independent cens
       sha256,
     );
   const canonical = await audit("rich-text-toolbar");
+  const inventory = (await audit("project-inventory")).families.find(
+    (entry) => entry.canonical_name === "Rich Text Toolbar",
+  );
+  assert.equal(
+    inventory.measured_counts.inertDiagnostics,
+    canonical.diagnosticOccurrenceCount,
+  );
+  assert.equal(vue.diagnosticOccurrenceCount, 0);
+  assert.deepEqual(inventory.inert_diagnostics, [
+    "apps/showcase/src/comment-feed-showcase.js #comment-feed-demo .shlz-component-diagnostics .shlz-comment-feed__composer-toolbar",
+  ]);
   assert.deepEqual(vue.occurrences, [
     { id: "rich-text-toolbar-vue-dispatch", kind: "live-consumer" },
     { id: "rich-text-toolbar-vue-probe", kind: "executable-fixture" },

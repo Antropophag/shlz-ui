@@ -110,6 +110,22 @@ test("locked request hydrates in place, unlocks and emits without local toggle",
     else await expect(bold).not.toHaveAttribute("aria-pressed");
   }
   expect(await page.evaluate(() => window.probe.events)).toEqual(["emphasis"]);
+  const previous = await bold.elementHandle();
+  await page.evaluate(() => {
+    window.probe.mounted.value = false;
+  });
+  await expect(toolbar).toHaveCount(0);
+  await previous.evaluate((el) => el.click());
+  expect(await page.evaluate(() => window.probe.events)).toEqual(["emphasis"]);
+  await page.evaluate(() => {
+    window.probe.mounted.value = true;
+  });
+  await expect(toolbar).toHaveCount(1);
+  await bold.press("Enter");
+  expect(await page.evaluate(() => window.probe.events)).toEqual([
+    "emphasis",
+    "emphasis",
+  ]);
   expect(errors).toEqual([]);
 });
 

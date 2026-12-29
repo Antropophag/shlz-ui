@@ -62,7 +62,7 @@
   "evidence": {
     "source-integrity": "pass: Messages.svg digest and 1504×7405 canvas",
     "structural-contract": "pass: typed grouped commands and packed SSR",
-    "runtime-browser": "pass: isolated requests, retained nodes, controlled toggle and locks",
+    "runtime-browser": "pass: isolated requests, retained nodes, controlled toggle, locks, inert detached node and single emission after remount",
     "accessibility": "pass: named groups, native order, focus, active icon contrast and scoped Axe",
     "focused-visual": "pass: decorative glyphs, focus and pointer paints",
     "consumer-integration": "pass: dispatch emphasis and reset alter preview",
@@ -94,6 +94,6 @@
   "findings": [],
   "knownLimitations": [
     "Native Tab order, no engine or selection. Size each indivisible group to fit the container.",
-    "The disabled native Bold stub in the Composer slot probe is not a toolbar implementation. The core census records two inert Comment Feed diagnostics; no Vue diagnostics. Eleven executable paths including the negative control and the slot stub."
+    "The disabled native Bold stub in the Composer slot probe is not a toolbar implementation. The core census records two inert Comment Feed diagnostics under #comment-feed-demo .shlz-component-diagnostics; neither is in the Vue app. Eleven executable paths including the negative control and the slot stub."
   ]
 }

@@ -1,7 +1,8 @@
 import { createSSRApp, h, reactive, ref } from "vue";
 import { ShlzRichTextToolbar } from "@shlz/vue";
 export function createToolbar() {
-  const locked = ref(true),
+  const mounted = ref(true),
+    locked = ref(true),
     events = [];
   const command = reactive({
     id: "emphasis",
@@ -11,20 +12,22 @@ export function createToolbar() {
   });
   const app = createSSRApp({
     render: () =>
-      h(ShlzRichTextToolbar, {
-        label: "Formatting",
-        spriteUrl: "/packages/icons/dist/sprite.svg",
-        "data-component-audit-id": "rich-text-toolbar-vue-probe",
-        disabled: locked.value,
-        onCommand: (id) => events.push(id),
-        groups: [
-          {
-            id: "type",
-            label: "Style",
-            commands: [command],
-          },
-        ],
-      }),
+      !mounted.value
+        ? null
+        : h(ShlzRichTextToolbar, {
+            label: "Formatting",
+            spriteUrl: "/packages/icons/dist/sprite.svg",
+            "data-component-audit-id": "rich-text-toolbar-vue-probe",
+            disabled: locked.value,
+            onCommand: (id) => events.push(id),
+            groups: [
+              {
+                id: "type",
+                label: "Style",
+                commands: [command],
+              },
+            ],
+          }),
   });
-  return { app, locked, command, events };
+  return { app, mounted, locked, command, events };
 }

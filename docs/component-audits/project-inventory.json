@@ -4867,7 +4867,9 @@
         "rich-text-toolbar-data-workspace"
       ],
       "data_workspace_consumers": ["rich-text-toolbar-data-workspace"],
-      "inert_diagnostics": [],
+      "inert_diagnostics": [
+        "apps/showcase/src/comment-feed-showcase.js #comment-feed-demo .shlz-component-diagnostics .shlz-comment-feed__composer-toolbar"
+      ],
       "legacy_native_implementations": [],
       "local_alternatives": [],
       "scope": [
@@ -4885,7 +4887,7 @@
         "executableShowcase": 5,
         "liveConsumers": 2,
         "dataWorkspace": 1,
-        "inertDiagnostics": 0,
+        "inertDiagnostics": 2,
         "legacyNative": 0,
         "localAlternatives": 0
       }
