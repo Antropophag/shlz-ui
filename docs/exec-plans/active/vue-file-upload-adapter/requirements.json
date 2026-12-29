@@ -1,0 +1,32 @@
+{
+  "kind": "requirements",
+  "payload": {
+    "authorization": "pre-authorized",
+    "change": "vue-file-upload-adapter",
+    "decisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "upload-contract",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "state-ssr-api",
+        "owner": "agent",
+        "status": "delegated"
+      }
+    ],
+    "intent": "GitHub #92 V41: public Vue File Upload adapter per V40 with consumer and compatibility evidence",
+    "revision": 1
+  },
+  "routeDigest": "ab0e95194879897953a3f6e3dc2d5d0d54dbcad5d8b5bb2c85963177c9ec56ff",
+  "version": 1,
+  "digest": "6243c246af0d0f37ba6c8e53a3e92037b725a1a88bdc8345a862ff98b57f559a"
+}
