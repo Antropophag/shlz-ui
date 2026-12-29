@@ -16,6 +16,7 @@
   "diagnosticBoundaries": ["[inert]"],
   "diagnosticOccurrenceCount": 0,
   "occurrences": [
+    { "id": "vue-textarea-ticket", "kind": "live-consumer" },
     { "id": "vue-textarea-comment", "kind": "live-consumer" },
     { "id": "vue-textarea-review-notes", "kind": "executable-fixture" },
     { "id": "vue-textarea-archived-notes", "kind": "executable-fixture" },
@@ -86,8 +87,8 @@
     "manualStateWalk": "pass: pointer hover/down, Tab focus, multiline Enter/typing, readonly, disabled, invalid and 320px long-content surfaces inspected in Chromium"
   },
   "observedCounts": {
-    "classifiedRoots": 5,
-    "liveConsumers": 1,
+    "classifiedRoots": 6,
+    "liveConsumers": 2,
     "fixtures": 4,
     "unclassified": 0,
     "inertDiagnostics": 0

@@ -255,3 +255,9 @@ export {
   type PlannerScheduleEvent,
   type PlannerScheduleProps,
 } from "./planner-schedule.js";
+export {
+  ShlzCommentFeed,
+  ShlzCommentItem,
+  type CommentFeedProps,
+  type CommentItemProps,
+} from "./comment-feed.js";

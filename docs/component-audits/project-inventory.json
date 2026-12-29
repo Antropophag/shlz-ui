@@ -4530,6 +4530,9 @@
     {
       "tests": [
         "tools/tests/comments-history-fidelity.test.mjs",
+        "tools/playwright-vue/comment-feed.spec.js",
+        "tools/playwright-vue/ssr-matrix.spec.js",
+        "tools/tests/vue-comment-feed-census.test.mjs",
         "tools/playwright/comments-history-fidelity.spec.js",
         "tools/playwright/rounded-control-alignment.spec.js"
       ],
@@ -4539,7 +4542,7 @@
         "runtime-browser": "pass: native consumer actions",
         "accessibility": "pass: list/form semantics, focus, contrast and axe",
         "focused-visual": "pass: 1304px panel, 1196px composer and seven source-state desktop snapshots Rounded-control correction evidence: A12; see docs/component-audits/evidence/rounded-control-alignment.json for the current per-surface census.",
-        "consumer-integration": "pass: ServiceDesk source-contract consumer",
+        "consumer-integration": "pass: ServiceDesk and Vue ticket discussion",
         "responsive-content-stress": "pass: narrow, intermediate, wide, 200% text and localized attachment containment"
       },
       "canonical_name": "Comment Feed",
@@ -4548,11 +4551,14 @@
       "audit_status": "VERIFIED",
       "authoritative_source": ["shlz-design-source/raw/svg/Комментарии.svg"],
       "production_implementation": [
-        "packages/styles/components/comment-feed.css"
+        "packages/styles/components/comment-feed.css",
+        "packages/vue/src/comment-feed.ts"
       ],
       "behavior": [],
       "docs": [
         "docs/components/comment-feed.md",
+        "docs/components/vue.md",
+        "docs/component-audits/vue-comment-feed.json",
         "docs/component-audits/comment-feed.json",
         "docs/component-audits/comment-feed-contract.md"
       ],
@@ -4560,7 +4566,10 @@
         "apps/showcase/src/comment-feed-showcase.js",
         "tools/fixtures/comment-feed.html"
       ],
-      "live_consumers": ["apps/showcase/src/comments-history-consumer.js"],
+      "live_consumers": [
+        "apps/vue-consumer/comment-feed.js",
+        "apps/showcase/src/comments-history-consumer.js"
+      ],
       "data_workspace_consumers": [],
       "inert_diagnostics": ["apps/showcase/src/comment-feed-showcase.js"],
       "legacy_native_implementations": [],
@@ -4586,7 +4595,7 @@
       ],
       "measured_counts": {
         "executableShowcase": 1,
-        "liveConsumers": 1,
+        "liveConsumers": 2,
         "dataWorkspace": 0,
         "inertDiagnostics": 6,
         "legacyNative": 0,

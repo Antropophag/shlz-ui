@@ -55,6 +55,8 @@ Follow the export links for examples, valid combinations and limits. These are k
 | [ShlzDropdownMenu](#shlzdropdownmenu)       | label, items                                              | command                          | item                                |
 | [ShlzEmptyState](#shlzemptystate)           | variant, headingLevel                                     | —                                | visual, title, description, actions |
 | [ShlzFileRow](#shlzfilerow)                 | name, href, visual, actions                               | action                           | —                                   |
+| [ShlzCommentFeed](#shlzcommentfeed)         | label                                                     | —                                | default                             |
+| [ShlzCommentItem](#shlzcommentitem)         | author, time, datetime, emphasis                          | —                                | default + four optional slots       |
 | [ShlzPlannerSchedule](#shlzplannerschedule) | label, days, slots, events, selectedId                    | select                           | —                                   |
 | [ShlzFileUpload](#shlzfileupload)           | id, label, spriteUrl, files, disabled, error, removeLabel | select, remove                   | —                                   |
 | [ShlzIcon](#shlzicon)                       | name, spriteUrl, label                                    | —                                | —                                   |
@@ -864,3 +866,36 @@ Unlike File Row, the [Document Row](document-row.md) extension has room for **on
 ### V32 — подтверждение доставки
 
 `apps/vue-consumer/delivery-review.js` открывает ShlzModal из ShlzDrawer и показывает условия в ShlzPopover внутри подтверждения. Escape закрывает только верхний слой и возвращает фокус к его кнопке. «Принять» сохраняет локальный выбор, удаляет подтверждение вместе с открытой панелью и возвращает фокус в Drawer. Повторный выбор создаёт новое подтверждение с закрытой панелью. Это пример композиции существующих адаптеров, без нового менеджера оверлеев или API.
+
+## ShlzCommentFeed
+
+`CommentFeedProps` requires a nonblank string `label` for the native ordered list. Supply only keyed items in the default slot. Render loading, error, empty, feedback and composer UI beside the list, not as comments.
+
+## ShlzCommentItem
+
+`CommentItemProps` requires visible `author` and `time` strings. Supply `datetime` as an exact valid calendar date `YYYY-MM-DD` (years 0001–9999) for native `<time>` semantics. Missing, invalid and unsupported values (including full timestamps) keep the visible `time` label in a `<span>`. No timezone conversion or inferred date. `emphasis` highlights the row (default false). Attributes fall through to the list or item. Place body content including mentions in the default slot. Optional slots: decorative `avatar` (32px, no controls), `attachments` (compact file cards), `summary` and `actions` (native buttons after the article). No emits, data model, timers or imperative handles. Own keys, order, permissions, focus, sanitization and all mutations. Use matching SSR inputs and stable keys. See [Comment Feed](comment-feed.md) and the [ticket consumer](../../apps/vue-consumer/comment-feed.js).
+
+```vue
+<script setup lang="ts">
+import { ShlzCommentFeed, ShlzCommentItem } from "@shlz/vue";
+const emit = defineEmits<{ reply: [id: string] }>();
+const notes = [{ id: "a", author: "Ana", time: "Today", text: "Checked" }];
+</script>
+<template>
+  <ShlzCommentFeed label="Ticket comments">
+    <ShlzCommentItem
+      v-for="note in notes"
+      :key="note.id"
+      :author="note.author"
+      :time="note.time"
+    >
+      {{ note.text }}
+      <template #actions
+        ><button type="button" @click="emit('reply', note.id)">
+          Reply
+        </button></template
+      >
+    </ShlzCommentItem>
+  </ShlzCommentFeed>
+</template>
+```

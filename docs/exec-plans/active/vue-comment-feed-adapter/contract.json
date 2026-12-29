@@ -1,0 +1,43 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "582a24a45303dec75d465169f7f3ae952f4500cf51bdb64b88decff886f73dca",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "adapters/vue-comment-feed",
+        "content": "- **WHEN** a caller supplies a time label and an optional datetime\n- **THEN** the item uses a native time element only for an exact valid YYYY-MM-DD date (years 0001–9999); missing, malformed, impossible or unsupported values produce a visible span, identically on the server and client",
+        "id": "adapters/vue-comment-feed::Native comment projection::Localized relative time",
+        "name": "Localized relative time",
+        "requirement": "Native comment projection",
+        "requirementContent": "The Vue package SHALL export ShlzCommentFeed and ShlzCommentItem with typed props and consumer-owned content and actions."
+      },
+      {
+        "capability": "adapters/vue-comment-feed",
+        "content": "- **WHEN** a caller supplies a labelled feed with keyed items\n- **THEN** ordered list items contain articles with visible author, time and body, optional avatar, attachments, summary and actions without generated data or mutation",
+        "id": "adapters/vue-comment-feed::Native comment projection::Parent supplies a comment",
+        "name": "Parent supplies a comment",
+        "requirement": "Native comment projection",
+        "requirementContent": "The Vue package SHALL export ShlzCommentFeed and ShlzCommentItem with typed props and consumer-owned content and actions."
+      },
+      {
+        "capability": "adapters/vue-comment-feed",
+        "content": "- **WHEN** a keyboard or pointer user invokes a contextual action\n- **THEN** the consumer controls editing, deletion or reply and feedback while the adapter remains presentational and keeps the action row out of the avatar track without changes to shared CSS",
+        "id": "adapters/vue-comment-feed::Native comment projection::Ticket interaction",
+        "name": "Ticket interaction",
+        "requirement": "Native comment projection",
+        "requirementContent": "The Vue package SHALL export ShlzCommentFeed and ShlzCommentItem with typed props and consumer-owned content and actions."
+      },
+      {
+        "capability": "adapters/vue-comment-feed",
+        "content": "- **WHEN** callers render distinct authors and hydrate matching inputs\n- **THEN** content stays request-local and list, article and control nodes retain identity",
+        "id": "adapters/vue-comment-feed::Server rendering::Separate requests",
+        "name": "Separate requests",
+        "requirement": "Server rendering",
+        "requirementContent": "The pair SHALL isolate concurrent renders and hydrate matching content in place."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "ce873c9a83975c581aff6ff5ef3e4ee5f83114795586c195178e52c633e3964b"
+}

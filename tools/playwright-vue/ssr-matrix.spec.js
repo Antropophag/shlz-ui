@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { createSSRApp } from "vue";
+import { createSSRApp, h } from "vue";
 import { renderToString } from "vue/server-renderer";
 import { collectHydrationErrors } from "./hydration.js";
 
@@ -214,4 +214,37 @@ test("Planner Schedule isolates concurrent dispatcher requests", async () => {
     );
   }
   expect(await render("East", "a")).toBe(east);
+});
+
+test("Comment Feed keeps authors request-local", async () => {
+  const { ShlzCommentFeed, ShlzCommentItem } = await import("@shlz/vue");
+  const render = (author, datetime) =>
+    renderToString(
+      createSSRApp({
+        render: () =>
+          h(ShlzCommentFeed, { label: "Ticket" }, () =>
+            h(ShlzCommentItem, { author, time: "Now", datetime }, () => author),
+          ),
+      }),
+    );
+  const [a, b] = await Promise.all([render("Ana"), render("Dan")]);
+  expect(a).toContain('<span class="shlz-comment-feed__time">Now</span>');
+  expect(a).toContain("Ana");
+  expect(a).not.toContain("Dan");
+  expect(b).toContain("Dan");
+  expect(b).not.toContain("Ana");
+  for (const invalid of [
+    "",
+    "invalid",
+    "0000-01-01",
+    "1900-02-29",
+    "2026-04-31",
+    "2026-08-30T12:00Z",
+    " 2026-08-30",
+  ])
+    expect(await render("Ana", invalid)).toBe(a);
+  expect(await render("Ana", "2000-02-29")).toContain(
+    '<time class="shlz-comment-feed__time" datetime="2000-02-29">Now</time>',
+  );
+  expect(await render("Ana")).toBe(a);
 });

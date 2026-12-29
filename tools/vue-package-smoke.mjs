@@ -75,6 +75,14 @@ type Multiline = InstanceType<typeof ShlzTextarea>['$props'];
 const multiline: Multiline = { modelValue: 'first\nsecond', label: 'Comment', name: 'comment', maxlength: 500, wrap: 'soft', 'onUpdate:modelValue': value => value.trim(), onInput: event => event.preventDefault() };
 const typedMultiline: TextareaProps = multiline; h(ShlzTextarea, typedMultiline);
 const focusTextarea = (handle: TextareaHandle) => handle.element?.focus(); void focusTextarea;
+import {ShlzCommentFeed,ShlzCommentItem,type CommentFeedProps,type CommentItemProps} from '@shlz/vue';
+const feed:CommentFeedProps={label:'Ticket'};
+const item:CommentItemProps={author:'Ana',time:'Today',emphasis:true};
+h(ShlzCommentFeed,feed,()=>h(ShlzCommentItem,item,()=> 'Note'));
+// @ts-expect-error a visible time is required
+const noTime:CommentItemProps={author:'Ana'};void noTime;
+// @ts-expect-error no built-in messages model
+const badFeed:CommentFeedProps={label:'Ticket',messages:[]};void badFeed;
 import {ShlzPlannerSchedule,type PlannerScheduleEvent,type PlannerScheduleProps} from '@shlz/vue';
 const assignments:readonly PlannerScheduleEvent[]=[{id:'one',title:'Repair',time:'09',status:'Booked',day:0,start:0,end:1,lane:0,laneCount:1}];
 const schedule:PlannerScheduleProps={label:'Dispatch',days:['Monday'],slots:['09'],events:assignments,selectedId:null,onSelect:(id:string)=>id};
@@ -654,6 +662,9 @@ assert.match(textareaMarkup, /<textarea[^>]*maxlength="500"[^>]*>a&amp;b\nsecond
 const textareaLinks = [...textareaMarkup.matchAll(/aria-describedby="hint ([^"]+)"/g)].map(match => match[1]);
 assert.equal(new Set(textareaLinks).size, 2);
 for (const id of textareaLinks) assert.ok(textareaMarkup.includes('id="'+id+'"'));
+import {ShlzCommentFeed,ShlzCommentItem} from '@shlz/vue';
+const comments=await renderToString(createSSRApp({render:()=>h(ShlzCommentFeed,{label:'Discussion'},()=>h(ShlzCommentItem,{author:'Ana',time:'Today',datetime:'2026-08-31'},()=>'<note>'))}));
+assert.match(comments,/<ol.*Discussion.*<li.*<article.*Ana.*<time[^>]*datetime="2026-08-31"[^>]*>Today.*&lt;note&gt;/);
 import { ShlzPlannerSchedule } from '@shlz/vue';
 const scheduleHtml=await renderToString(createSSRApp(ShlzPlannerSchedule,{label:'Dispatch',days:['Monday'],slots:['09'],selectedId:'one',events:[{id:'one',title:'Repair',time:'09',status:'Booked',day:0,start:0,end:1,lane:0,laneCount:1}]}));
 if(!scheduleHtml.includes('aria-current="true"')||!scheduleHtml.includes('Repair, Monday, 09, Booked')) throw new Error('Missing packed schedule');

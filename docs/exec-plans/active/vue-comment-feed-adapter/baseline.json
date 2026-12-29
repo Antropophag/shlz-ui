@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "feature/vue-comment-feed-adapter",
+    "commit": "fd9e94758cfe4947f2b2767a0d08fe4cff41d3b5",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "feature/vue-comment-feed-adapter",
+      "headRefOid": "fd9e94758cfe4947f2b2767a0d08fe4cff41d3b5",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/169"
+    },
+    "repository": {
+      "checkoutDigest": "d538244d6e146dc09994ce0b60efb1862e8a04949817ecc4e63ac05f6e233aad",
+      "digest": "89df14fcf2a9dc7f40fef7ad014503b655cecb2d36cbb41d19637c9a4f705461",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/feature/vue-comment-feed-adapter"
+  },
+  "requirementsDigest": "ae3ff40f856e96dc085b1ae1dc85cefae678f8295432918fed63bdbf9a10d7b1",
+  "routeDigest": "956f662d8e6feb72e9e511677fa1e39f0e1fd57d43e5688f77f58cb1ceeef4f2",
+  "version": 1,
+  "digest": "9e5e64e95499bb0344f9338d0978cf4e0d5eb6de82b9ed096d685d5a0de56f37"
+}
