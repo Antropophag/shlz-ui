@@ -11,7 +11,7 @@ const vite = await createViteServer({
   },
   server: {
     middlewareMode: true,
-    // Concurrent package rebuilds must not reload the document under Playwright.
+    // Concurrent package rebuilds must not reload the page under Playwright.
     watch: process.env.SHLZ_VUE_TEST_SERVER === "1" ? null : undefined,
   },
   appType: "custom",
