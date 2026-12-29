@@ -1,0 +1,32 @@
+{
+  "kind": "requirements",
+  "payload": {
+    "authorization": "pre-authorized",
+    "change": "vue-history-timeline-adapter",
+    "decisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "timeline-contract",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "state-ssr-api",
+        "owner": "agent",
+        "status": "delegated"
+      }
+    ],
+    "intent": "GitHub #92 V46: public Vue History Timeline adapter, dispatch history and independent component gate",
+    "revision": 1
+  },
+  "routeDigest": "1a3b60968e6e2b7aa25045cc372b8b842ed0f30c7e2347770b598447c8061caf",
+  "version": 1,
+  "digest": "3ab78871765f1c2322f1489a1689ad3dee3022daa583a4e7a71220a74de68b21"
+}
