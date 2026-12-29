@@ -84,6 +84,7 @@ export function createConsumer(
         const tags = ref(null);
         const emptyState = ref(null);
         const documentList = ref(null);
+        const dispatcher = ref(null);
         const fileRows = ref(null);
         const reportingPeriod = ref(null);
         const paginationConsumer = ref(null);
@@ -108,6 +109,7 @@ export function createConsumer(
           tags,
           emptyState,
           documentList,
+          dispatcher,
           fileRows,
           reportingPeriod,
           paginationConsumer,
@@ -488,7 +490,7 @@ export function createConsumer(
               h(DeliveryPreferences, { ref: preferences }),
               h(DocumentList, { ref: documentList }),
               h(DeliveryAttachments),
-              h(Dispatcher),
+              h(Dispatcher, { ref: dispatcher }),
               h(FileRowConsumer, { ref: fileRows }),
               h(ReportingPeriod, { ref: reportingPeriod }),
               h(PaginationConsumer, { ref: paginationConsumer }),

@@ -22,17 +22,27 @@ const assignments = [
   },
 ];
 export const Dispatcher = {
-  setup() {
+  setup(_, { expose }) {
+    const visible = ref(assignments);
+    expose({
+      filterByStatus(status) {
+        visible.value = status
+          ? assignments.filter((item) => item.status === status)
+          : assignments;
+      },
+    });
     const selectedId = ref(assignments[0].id);
     return () => {
-      const current = assignments.find((item) => item.id === selectedId.value);
+      const current = visible.value.find(
+        (item) => item.id === selectedId.value,
+      );
       return h("section", { "aria-label": "Диспетчер" }, [
         h(ShlzPlannerSchedule, {
           "data-component-audit-id": "planner-schedule-vue-dispatch",
           label: "Выезды",
           days: ["Пн", "Вт", "Ср", "Чт", "Пт"],
           slots: ["09:00", "09:30", "10:00"],
-          events: assignments,
+          events: visible.value,
           selectedId: selectedId.value,
           onSelect: (id) => {
             selectedId.value = id;
@@ -41,7 +51,9 @@ export const Dispatcher = {
         h(
           "output",
           { "aria-live": "polite" },
-          `${current.crew}: ${current.title}, ${current.address} — ${current.status}`,
+          current
+            ? `${current.crew}: ${current.title}, ${current.address} — ${current.status}`
+            : "Нет выбранного выезда",
         ),
       ]);
     };

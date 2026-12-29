@@ -78,5 +78,13 @@ test("dispatcher selects concurrent crews with pointer and keyboard", async ({
         el.getBoundingClientRect().right <= 320,
     ),
   ).toBe(true);
+  await page.evaluate(() => window.dispatcher.filterByStatus("Завершён"));
+  await expect(buttons).toHaveCount(0);
+  await expect(dispatcher.locator("[aria-current]")).toHaveCount(0);
+  await expect(summary).toHaveText("Нет выбранного выезда");
+  await expect(viewport).toBeVisible();
+  await page.evaluate(() => window.dispatcher.filterByStatus(null));
+  await expect(second).toHaveAttribute("aria-current", "true");
+  await expect(summary).toContainText("Южная, 5");
   expect(errors).toEqual([]);
 });
