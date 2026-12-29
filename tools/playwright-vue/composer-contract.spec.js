@@ -39,7 +39,19 @@ test("parent owns draft, IME commit and action across hydration and reopen", asy
   await expect(editor).toHaveAccessibleDescription("Plain text");
   await expect(editor).toHaveCSS("min-height", "128px");
   await expect(page.getByRole("toolbar")).toBeVisible();
-  await expect(page.getByText("Plan.pdf")).toBeVisible();
+  await expect(send).toBeEnabled();
+  await expect(send).not.toBeFocused();
+  for (const text of [
+    shell.locator("label"),
+    page.getByText("Plain text"),
+    editor,
+    page.getByText("Plan.pdf"),
+    page.getByText("Ready"),
+    send,
+  ]) {
+    await expect(text).toBeVisible();
+    await readable(text);
+  }
   expect(
     await page.evaluate(async () => {
       const before = [...document.querySelectorAll("main *")];
@@ -84,12 +96,13 @@ test("parent owns draft, IME commit and action across hydration and reopen", asy
       node.dispatchEvent(new window.InputEvent("input", { isComposing: true }));
     });
   const frame = shell.locator(".shlz-composer__frame");
-  await readable(shell.locator(".shlz-composer__help"));
+
   await compose();
   await update({ invalid: true });
   await expect(page.getByText("Invalid")).toBeVisible();
   await expect(frame).toHaveCSS("border-top-color", "rgb(204, 31, 31)");
   await readable(page.getByText("Invalid"));
+  await readable(editor);
   await expect(editor).toHaveValue("文");
   expect(await edits()).toEqual([" draft ", " draft \n"]);
   await editor.dispatchEvent("compositionend");
@@ -178,6 +191,7 @@ test("dispatch reply: real action paints, keyboard, long content and doubled tex
   await readable(send);
   await send.press("Enter");
   await expect(status).toHaveText("Отправлено: Первый");
+  await readable(status);
   await expect(field).toHaveValue("");
   await field.fill("Второй");
   await send.hover();
@@ -206,6 +220,8 @@ test("dispatch reply: real action paints, keyboard, long content and doubled tex
       );
     }),
   ).toBe(true);
+  for (const text of [shell.locator("label"), field, status, send])
+    await readable(text);
   await field.press("Tab");
   await send.press("Space");
   await expect(status).toHaveText(`Отправлено: ${long}`);
