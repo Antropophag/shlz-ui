@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "intent": "GitHub #92 V46: public Vue History Timeline adapter, dispatch history and independent component gate",
+  "route": "open-spec",
+  "openSpecChange": "vue-history-timeline-adapter",
+  "requiredDecisions": [
+    {
+      "id": "scope",
+      "owner": "user",
+      "blocking": true
+    },
+    {
+      "id": "timeline-contract",
+      "owner": "repo",
+      "blocking": true
+    },
+    {
+      "id": "state-ssr-api",
+      "owner": "agent",
+      "blocking": true
+    }
+  ],
+  "materialSignals": {
+    "newCapability": true,
+    "publishingOrRelease": false,
+    "externalEffects": false,
+    "publicUrlOrDomain": false,
+    "deploymentSemantics": false,
+    "permissionsOrSecurity": false,
+    "destructiveOrIrreversible": false,
+    "externalAutomation": false,
+    "publicContract": true,
+    "materialAmbiguity": false
+  },
+  "wave": {
+    "number": 46,
+    "expectedProductionDelta": {
+      "kind": "public-interface",
+      "description": "Export ShlzHistoryTimeline in @shlz/vue and integrate dispatch history"
+    },
+    "evidenceRisk": {
+      "testFirst": true,
+      "independentReview": true
+    }
+  }
+}

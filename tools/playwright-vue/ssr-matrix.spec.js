@@ -264,40 +264,7 @@ test("Message Thread isolates requests and only marks valid dates and zoned time
           ),
       }),
     );
-  const [a, b] = await Promise.all([
-    render("East"),
-    render("West", "2024-02-29T23:59Z"),
-  ]);
-  expect(a).toContain("&lt;East&gt;");
-  expect(a).not.toContain("West");
-  expect(b).not.toContain("East");
-  expect(b).toContain("&lt;West&gt;");
-  expect(a).toContain('<span class="shlz-message-thread__time">Now</span>');
-  for (const value of [
-    "",
-    "0000-01-01",
-    "1900-02-29",
-    "2026-04-31T12:34Z",
-    "2026-08-30T12:00",
-    "2026-08-30T24:00Z",
-    "2026-08-30T12:60Z",
-    "2026-08-30T12:00:60Z",
-    "2026-08-30T12:00+24:00",
-    "2026-08-30T12:00-03:60",
-    " 2024-02-29",
-    "2024-02-29T12:00Z ",
-  ])
-    expect(await render("East", value)).toBe(a);
-  for (const value of [
-    "0001-01-01",
-    "2000-02-29",
-    "9999-12-31T23:59:59-05:00",
-    "2024-02-29T23:59Z",
-  ])
-    expect(await render("West", value)).toContain(
-      `<time class="shlz-message-thread__time" datetime="${value}">Now</time>`,
-    );
-  expect(await render("East")).toBe(a);
+  await checkTimestampIsolation(render, "shlz-message-thread");
 });
 
 test("Message Thread omits empty optional slot wrappers in SSR", async () => {
@@ -324,3 +291,85 @@ test("Message Thread omits empty optional slot wrappers in SSR", async () => {
   ])
     expect(await render(absent)).toBe(sparse);
 });
+
+test("History Timeline isolates requests and only marks valid dates and zoned times", async () => {
+  const { ShlzHistoryTimeline, ShlzHistoryEntry } = await import("@shlz/vue");
+  const render = (author, datetime) =>
+    renderToString(
+      createSSRApp({
+        render: () =>
+          h(ShlzHistoryTimeline, { label: author }, () =>
+            h(
+              ShlzHistoryEntry,
+              { kind: "created", actor: author, time: "Now", datetime },
+              () => `<${author}>`,
+            ),
+          ),
+      }),
+    );
+  await checkTimestampIsolation(render, "shlz-history-timeline");
+});
+
+test("History Timeline omits empty optional slot wrappers in SSR", async () => {
+  const { ShlzHistoryEntry } = await import("@shlz/vue");
+  const { createCommentVNode, Fragment } = await import("vue");
+  const render = (optional) =>
+    renderToString(
+      h(
+        ShlzHistoryEntry,
+        { kind: "created", actor: "East", time: "Now" },
+        {
+          default: optional,
+          values: optional,
+          quote: optional,
+          tags: optional,
+          people: optional,
+          attachment: optional,
+        },
+      ),
+    );
+  const sparse = await render(undefined);
+  for (const absent of [
+    () => [],
+    () => createCommentVNode("v-if"),
+    () => h(Fragment, [createCommentVNode(), "   "]),
+  ])
+    expect(await render(absent)).toBe(sparse);
+});
+
+async function checkTimestampIsolation(render, prefix) {
+  const [a, b] = await Promise.all([
+    render("East"),
+    render("West", "2024-02-29T23:59Z"),
+  ]);
+  expect(a).toContain("&lt;East&gt;");
+  expect(a).not.toContain("West");
+  expect(b).not.toContain("East");
+  expect(b).toContain("&lt;West&gt;");
+  expect(a).toContain(`<span class="${prefix}__time">Now</span>`);
+  for (const value of [
+    "",
+    "0000-01-01",
+    "1900-02-29",
+    "2026-04-31T12:34Z",
+    "2026-08-30T12:00",
+    "2026-08-30T24:00Z",
+    "2026-08-30T12:60Z",
+    "2026-08-30T12:00:60Z",
+    "2026-08-30T12:00+24:00",
+    "2026-08-30T12:00-03:60",
+    " 2024-02-29",
+    "2024-02-29T12:00Z ",
+  ])
+    expect(await render("East", value)).toBe(a);
+  for (const value of [
+    "0001-01-01",
+    "2000-02-29",
+    "9999-12-31T23:59:59-05:00",
+    "2024-02-29T23:59Z",
+  ])
+    expect(await render("West", value)).toContain(
+      `<time class="${prefix}__time" datetime="${value}">Now</time>`,
+    );
+  expect(await render("East")).toBe(a);
+}

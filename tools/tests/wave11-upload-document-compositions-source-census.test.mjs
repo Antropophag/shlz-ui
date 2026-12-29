@@ -4,6 +4,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { extname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
+import { historicalReferences } from "./fixtures/census-inputs.mjs";
 
 const manifestPath = "docs/component-audits/upload-document-compositions.json";
 const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
@@ -285,16 +286,17 @@ test("Wave 11 census proves higher-level absence and classifies primitive surfac
     ],
     [],
   );
+  const references = historicalReferences(historicalSources);
   assert.deepEqual(
     [
-      ...matchingPaths(historicalSources, ({ source }) =>
+      ...matchingPaths(references, ({ source }) =>
         primitiveSignature.test(source),
       ),
     ].sort(),
     manifest.primitiveDependencies.map(({ path }) => path).sort(),
   );
 
-  const terminologyPaths = matchingPaths(historicalSources, ({ source }) =>
+  const terminologyPaths = matchingPaths(references, ({ source }) =>
     genericTerminology.test(source),
   );
   const primitivePaths = new Set(

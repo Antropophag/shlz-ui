@@ -4670,6 +4670,9 @@
     },
     {
       "tests": [
+        "tools/playwright-vue/history-timeline.spec.js",
+        "tools/playwright-vue/ssr-matrix.spec.js",
+        "tools/tests/vue-history-timeline-census.test.mjs",
         "tools/tests/messaging-history-components.test.mjs",
         "tools/playwright/messaging-history-components.spec.js",
         "tools/tests/comments-history-fidelity.test.mjs",
@@ -4682,7 +4685,7 @@
         "runtime-browser": "pass: semantic lists and native consumer action",
         "accessibility": "pass: list structure, focus and axe",
         "focused-visual": "pass: seven source payloads, exact frame, quote, status, tag, person and file dimensions Rounded-control correction evidence: A13; see docs/component-audits/evidence/rounded-control-alignment.json for the current per-surface census.",
-        "consumer-integration": "pass: compatibility and ServiceDesk source-contract consumers",
+        "consumer-integration": "pass: compatibility and ServiceDesk source-contract consumers and Vue dispatch",
         "responsive-content-stress": "pass: narrow, intermediate, wide, 200% text, long actor and missing attachment containment"
       },
       "canonical_name": "History Timeline",
@@ -4693,10 +4696,13 @@
         "shlz-design-source/raw/svg/History of changes.svg"
       ],
       "production_implementation": [
+        "packages/vue/src/history-timeline.ts",
         "packages/styles/components/history-timeline.css"
       ],
       "behavior": [],
       "docs": [
+        "docs/components/vue.md",
+        "docs/component-audits/vue-history-timeline.json",
         "docs/components/history-timeline.md",
         "docs/component-audits/history-timeline.json",
         "docs/component-audits/history-timeline-contract.md"
@@ -4706,6 +4712,7 @@
         "tools/fixtures/messaging-history-components.html"
       ],
       "live_consumers": [
+        "apps/vue-consumer/history-timeline.js",
         "apps/showcase/src/consumer-workspace.js",
         "apps/showcase/src/comments-history-consumer.js"
       ],
@@ -4734,7 +4741,7 @@
       ],
       "measured_counts": {
         "executableShowcase": 1,
-        "liveConsumers": 2,
+        "liveConsumers": 3,
         "dataWorkspace": 1,
         "inertDiagnostics": 0,
         "legacyNative": 0,

@@ -4,6 +4,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { extname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
+import { historicalReferences } from "./fixtures/census-inputs.mjs";
 
 const manifestPath =
   "docs/component-audits/messaging-history-planner-compositions.json";
@@ -45,6 +46,13 @@ const promotedPlannerPaths = new Set([
   "tools/tests/fixtures/planner-schedule-known-bad.css",
 ]);
 const promotedMessagingHistoryPaths = new Set([
+  "apps/vue-consumer/history-timeline.js",
+  "packages/vue/src/history-timeline.ts",
+  "tools/playwright-vue/history-timeline.spec.js",
+  "tools/tests/vue-history-timeline-census.test.mjs",
+  "tools/fixtures/vue-history-timeline-bad.mjs",
+  "apps/vue-consumer/history-timeline.css",
+  "tools/vue-history-timeline-oracle.mjs",
   "apps/vue-consumer/message-thread.js",
   "packages/vue/src/message-thread.ts",
   "tools/playwright-vue/message-thread.spec.js",
@@ -277,7 +285,8 @@ test("Wave 12 census proves independent higher-level absence", async () => {
       .map(({ path }) => path);
     assert.deepEqual(found, [], `${name} has unclassified surfaces`);
   }
-  const primitivePaths = sources
+  const references = historicalReferences(sources);
+  const primitivePaths = references
     .filter(({ source }) => primitiveSignature.test(source))
     .map(({ path }) => path)
     .sort();
@@ -285,7 +294,7 @@ test("Wave 12 census proves independent higher-level absence", async () => {
     primitivePaths,
     manifest.primitiveDependencies.map(({ path }) => path).sort(),
   );
-  const terminologyPaths = sources
+  const terminologyPaths = references
     .filter(({ source }) => genericTerminology.test(source))
     .map(({ path }) => path);
   const classified = new Set([...auditPaths, ...primitivePaths]);

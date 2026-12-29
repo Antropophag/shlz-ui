@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "revision": 1,
+  "intent": "GitHub #92 V46: public Vue History Timeline adapter, dispatch history and independent component gate",
+  "route": "open-spec",
+  "openSpec": {
+    "change": "vue-history-timeline-adapter",
+    "status": "synthesized"
+  },
+  "authorization": {
+    "status": "pre-authorized"
+  },
+  "decisions": [
+    {
+      "id": "scope",
+      "owner": "user",
+      "blocking": true,
+      "status": "resolved",
+      "provenance": "User authorizes autonomous V46 through draft PR, not merge."
+    },
+    {
+      "id": "timeline-contract",
+      "owner": "repo",
+      "blocking": true,
+      "status": "resolved",
+      "provenance": "docs/components/history-timeline.md establishes native list semantics and consumer ownership."
+    },
+    {
+      "id": "state-ssr-api",
+      "owner": "agent",
+      "blocking": true,
+      "status": "delegated",
+      "provenance": "User delegates API. Slot composition with parent-owned state and SSR."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "9917539629e14755204c9515ef271aa8d8deaa3d250be70c9a9487b4073e5f9b",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "adapters/vue-history-timeline",
+        "content": "- **WHEN** an application supplies creation, status, comment, field, tags, people and attachment entries\n- **THEN** preserve period descriptions, actor and action labels, slotted content and native actions; omit absent or comment, fragment and whitespace-only slot shells and leave empty/loading views and all mutations to the application",
+        "id": "adapters/vue-history-timeline::Ordered dispatch history::Event payloads",
+        "name": "Event payloads",
+        "requirement": "Ordered dispatch history",
+        "requirementContent": "The package SHALL export typed ShlzHistoryTimeline, ShlzHistoryPeriod and ShlzHistoryEntry projecting a labelled ordered list with period and article list items in caller order."
+      },
+      {
+        "capability": "adapters/vue-history-timeline",
+        "content": "- **WHEN** an entry carries a visible time label\n- **THEN** emit time only for a valid Gregorian YYYY-MM-DD (0001–9999) optionally followed by T, HH:mm, optional :ss and required Z or ±HH:mm offset for timestamps (hours 00–23, minutes and seconds 00–59); otherwise use a span without datetime",
+        "id": "adapters/vue-history-timeline::Ordered dispatch history::Timestamp semantics",
+        "name": "Timestamp semantics",
+        "requirement": "Ordered dispatch history",
+        "requirementContent": "The package SHALL export typed ShlzHistoryTimeline, ShlzHistoryPeriod and ShlzHistoryEntry projecting a labelled ordered list with period and article list items in caller order."
+      },
+      {
+        "capability": "adapters/vue-history-timeline",
+        "content": "- **WHEN** long localized or unbroken content appears at narrow widths or doubled text\n- **THEN** preserve readable contained content and keyboard and pointer access to native actions",
+        "id": "adapters/vue-history-timeline::Stable integration::Responsive dispatch",
+        "name": "Responsive dispatch",
+        "requirement": "Stable integration",
+        "requirementContent": "The Vue projection SHALL be request-local and available through the packed public entry."
+      },
+      {
+        "capability": "adapters/vue-history-timeline",
+        "content": "- **WHEN** distinct histories render concurrently and identical inputs hydrate\n- **THEN** isolate requests and retain list, period, entry, payload and action nodes without warnings",
+        "id": "adapters/vue-history-timeline::Stable integration::Server and client",
+        "name": "Server and client",
+        "requirement": "Stable integration",
+        "requirementContent": "The Vue projection SHALL be request-local and available through the packed public entry."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "77cf67470d7e063f17323ecb957bcf0b0c1cf495c92617ab12606284d12e43d8"
+}
