@@ -6,4 +6,4 @@
 ## 2. Regression and delivery
 
 - [x] 2.1 Document the private consumer boundary and run focused release and ordinary intent tests, including a replay of the generated version diff.
-- [ ] 2.2 Verify strict OpenSpec validation and repository checks, then record review and delivery evidence in a draft PR referencing #172 and #80. Do not publish or merge.
+- [x] 2.2 Verify strict OpenSpec validation and repository checks, then record review and delivery evidence in a draft PR referencing #172 and #80. Do not publish or merge.

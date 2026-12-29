@@ -2,10 +2,7 @@
   "kind": "route",
   "payload": {
     "intent": "Validate only generated private Vue workspace core pins in version PRs",
-    "material": [
-      "publishingOrRelease",
-      "externalAutomation"
-    ],
+    "material": ["publishingOrRelease", "externalAutomation"],
     "materialSignals": {
       "deploymentSemantics": false,
       "destructiveOrIrreversible": false,
