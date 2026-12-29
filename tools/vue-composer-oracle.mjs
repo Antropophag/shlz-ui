@@ -25,6 +25,11 @@ const composerMarkup = await renderToString(
 );
 assert.match(
   composerMarkup,
+  /<section class="shlz-composer"[^>]*data-readonly="true"/,
+);
+assert.match(composerMarkup, /<label[^>]*for="draft">Draft<\/label>/);
+assert.match(
+  composerMarkup,
   /<textarea[^>]*readonly[^>]*>&lt;text&gt;<\/textarea>/,
 );
 assert.doesNotMatch(composerMarkup, /footer/);
