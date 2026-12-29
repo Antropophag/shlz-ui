@@ -1,0 +1,32 @@
+{
+  "kind": "requirements",
+  "payload": {
+    "authorization": "pre-authorized",
+    "change": "vue-rich-text-toolbar-adapter",
+    "decisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "core-contract",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "state-ssr-api",
+        "owner": "agent",
+        "status": "delegated"
+      }
+    ],
+    "intent": "GitHub #92 V49 public Vue Rich Text Toolbar; app commands only, no engine or V50",
+    "revision": 1
+  },
+  "routeDigest": "8c1f1ba53a48c0917bcac46251b3a6eb8e5baa1ab24c08d6f97fa889589ee6ba",
+  "version": 1,
+  "digest": "4048018fb181e2d9199f9072ce1e4a41c6173cfe0fdef114f1f612507ee3602e"
+}
