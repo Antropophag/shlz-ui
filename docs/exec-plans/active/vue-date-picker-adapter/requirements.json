@@ -1,0 +1,32 @@
+{
+  "kind": "requirements",
+  "payload": {
+    "authorization": "pre-authorized",
+    "change": "vue-date-picker-adapter",
+    "decisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "picker-contract",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "state-ssr-api",
+        "owner": "agent",
+        "status": "delegated"
+      }
+    ],
+    "intent": "GitHub #92 V39: ship controlled ShlzDatePicker with component gate and packed consumer evidence in a draft PR",
+    "revision": 1
+  },
+  "routeDigest": "f006832a5119fa3d196ec94ecbe3caf9251987cfc4e301f822b91de1ea81adf0",
+  "version": 1,
+  "digest": "ab24bf04e4a26bafb98813eae273d1d4e694308303b94eed1ca2adb3d256c35f"
+}

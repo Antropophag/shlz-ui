@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "revision": 1,
+  "intent": "GitHub #92 V39: ship controlled ShlzDatePicker with component gate and packed consumer evidence in a draft PR",
+  "route": "open-spec",
+  "openSpec": {
+    "change": "vue-date-picker-adapter",
+    "status": "synthesized"
+  },
+  "authorization": {
+    "status": "pre-authorized"
+  },
+  "decisions": [
+    {
+      "id": "scope",
+      "owner": "user",
+      "blocking": true,
+      "status": "resolved",
+      "provenance": "User authorizes autonomous #92 V39 through draft PR and delivery, without merge."
+    },
+    {
+      "id": "picker-contract",
+      "owner": "repo",
+      "blocking": true,
+      "status": "resolved",
+      "provenance": "docs/components/date-picker-calendar.md and packages/behaviors/src/date-picker.ts define committed picker changes distinct from table disclosures."
+    },
+    {
+      "id": "state-ssr-api",
+      "owner": "agent",
+      "blocking": true,
+      "status": "delegated",
+      "provenance": "User delegates API subject to V38 adapters/vue-date-picker-integration."
+    }
+  ]
+}
