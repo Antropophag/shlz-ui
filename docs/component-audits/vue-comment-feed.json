@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "component": "vue-comment-feed",
+  "authoritativeSource": "shlz-design-source/raw/svg/Комментарии.svg",
+  "referenceSources": [
+    "docs/component-audits/comment-feed-contract.md",
+    "docs/component-audits/comments-history-fidelity-baseline.md",
+    "docs/component-audits/rounded-control-alignment.md"
+  ],
+  "implementation": [
+    "packages/vue/src/comment-feed.ts",
+    "packages/styles/components/comment-feed.css"
+  ],
+  "behavior": null,
+  "docs": "docs/components/vue.md",
+  "rootSelector": ".shlz-comment-feed",
+  "legacySelectors": [".shlz-comment-feed"],
+  "diagnosticBoundaries": [
+    "[inert]",
+    ".shlz-component-diagnostics",
+    "#fidelity"
+  ],
+  "diagnosticOccurrenceCount": 0,
+  "occurrences": [
+    {
+      "id": "comment-feed-vue-ticket",
+      "kind": "live-consumer"
+    }
+  ],
+  "supportedSizes": ["source-desktop-feed", "bounded-responsive-feed"],
+  "supportedStates": [
+    "default",
+    "composer-populated",
+    "comment-added",
+    "own-comment-actions",
+    "other-comment-reply",
+    "mention-suggestions",
+    "comment-deleted",
+    "empty",
+    "loading-safe",
+    "error-safe"
+  ],
+  "contentStress": [
+    "long-localized-content",
+    "long-filename",
+    "multiple-attachments",
+    "missing-optional-content",
+    "narrow-viewport",
+    "200-percent-text"
+  ],
+  "sourceClaims": [
+    {
+      "claim": "Комментарии.svg contains seven 1440 by 1000 application frames with one left-aligned comments stream and source-observed composer, contextual action, mention suggestion and feedback states",
+      "classification": "source-fact",
+      "evidence": "shlz-design-source/raw/svg/Комментарии.svg"
+    },
+    {
+      "claim": "Slots project application-owned comments. The ticket uses inline actions, native composer and status, not a menu or upload engine.",
+      "classification": "repository-decision",
+      "evidence": "openspec/changes/vue-comment-feed-adapter/design.md"
+    }
+  ],
+  "browserTests": [
+    "tools/playwright-vue/comment-feed.spec.js",
+    "tools/playwright-vue/ssr-matrix.spec.js"
+  ],
+  "visualSnapshots": [],
+  "evidence": {
+    "source-integrity": "pass: exact Comments SVG hash and seven application frame origins",
+    "structural-contract": "pass: typed packed export, SSR and exact executable census",
+    "runtime-browser": "pass: edit, reply, add, remove and restore; hydration preserves identity",
+    "accessibility": "pass: list, keyboard, feedback and text contrast",
+    "focused-visual": "pass: avatar, gap, file geometry and action paint",
+    "consumer-integration": "pass: ticket discussion updates through a local form",
+    "responsive-content-stress": "pass: 320px, enlarged text, long content and attachments"
+  },
+  "interactionEvidence": {
+    "types": {
+      "staticVisual": ["pass: avatar and attachment geometry"],
+      "realInteractionVisual": [
+        "pass: hover, held pointer and Tab focus paint"
+      ],
+      "runtimeBehavior": ["pass: native actions change ticket content"]
+    },
+    "materialStates": [
+      "default",
+      "composer-populated",
+      "comment-added",
+      "own-comment-actions",
+      "other-comment-reply",
+      "mention-suggestions",
+      "comment-deleted",
+      "empty",
+      "loading-safe",
+      "error-safe"
+    ],
+    "browserTest": "tools/playwright-vue/comment-feed.spec.js",
+    "manualStateWalk": "pass: Separate Chromium walkthrough at 1440px: two 229px files, disabled empty Save, Reply prefill, two mention choices, Tab/Enter and Space, add, edit, delete, undo, empty/loading/error and restore. Hover #F4F6F9, down 1px inset, keyboard 2px outline. Initial actions squeezed into avatar column; after full-row fix, 320px with 200% root text and 720-character reply fits 272px list, files shrink to 228px and buttons fit."
+  },
+  "acceptedDeviations": [],
+  "findings": [],
+  "knownLimitations": [
+    "Adapter only projects slots. Ticket uses native inline actions, local composer and feedback rather than a menu, upload, rich editor, live mention search, timers or persistence.",
+    "Desktop source; narrow wrapping and action layout are repository decisions. Chromium only, no screen-reader session.",
+    "Nine classified executable paths including consumer styles, public barrel and non-mounted negative control. No native substitutes or inert diagnostics in Vue."
+  ],
+  "observedCounts": {
+    "classifiedRoots": 1,
+    "liveConsumers": 1,
+    "fixtures": 0,
+    "unclassified": 0,
+    "inertDiagnostics": 0
+  },
+  "contrastEvidence": {
+    "defaultAndFocus": "Active time 4.78:1 or 4.65:1 on emphasis, author 9.55:1 or 8.76:1, avatar 7.40:1, body and action text 18.21:1 or 16.70:1. Disabled Save 16.70:1 (exempt).",
+    "hoverAndDown": "Reply foreground #0B1623 on #F4F6F9 measured 16.82:1, including held pointer. Every enabled action checked at 4.5:1 minimum."
+  }
+}

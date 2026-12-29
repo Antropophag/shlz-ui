@@ -1,3 +1,9 @@
+import "./comment-feed.css";
+window.serverComments = [
+  ...document.querySelectorAll(
+    "#ticket-comments :is(ol,li,article,button,textarea)",
+  ),
+];
 window.deliveryRoots = [
   ...document.querySelectorAll(
     "#delivery-review dialog, #delivery-review [data-shlz-popover]",
@@ -168,3 +174,5 @@ window.setSnackbarFrame = (value) => {
 window.consumerHydrated = true;
 
 window.calendarGridConsumer = consumer.calendarGridConsumer;
+
+window.ticket = consumer.ticket;

@@ -2,10 +2,7 @@
   "kind": "route",
   "payload": {
     "intent": "GitHub #92 V44: public Vue Comment Feed adapter, ticket discussion and independent component gate",
-    "material": [
-      "newCapability",
-      "publicContract"
-    ],
+    "material": ["newCapability", "publicContract"],
     "materialSignals": {
       "deploymentSemantics": false,
       "destructiveOrIrreversible": false,

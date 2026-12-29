@@ -45,6 +45,10 @@ const promotedPlannerPaths = new Set([
   "tools/tests/fixtures/planner-schedule-known-bad.css",
 ]);
 const promotedMessagingHistoryPaths = new Set([
+  "packages/vue/src/comment-feed.ts",
+  "apps/vue-consumer/comment-feed.js",
+  "tools/playwright-vue/comment-feed.spec.js",
+  "tools/tests/vue-comment-feed-census.test.mjs",
   "apps/showcase/src/comment-feed-showcase.js",
   "apps/showcase/src/comments-history-consumer.js",
   "apps/showcase/src/consumer-workspace.js",

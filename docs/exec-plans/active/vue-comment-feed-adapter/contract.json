@@ -1,0 +1,35 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "121d437090592473c662087d961efb27c3b7d5d5b53b5bf5fae1ced0064f1dc4",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "adapters/vue-comment-feed",
+        "content": "- **WHEN** a caller supplies a labelled feed with keyed items\n- **THEN** ordered list items contain articles with visible author, time and body, optional avatar, attachments, summary and actions without generated data or mutation",
+        "id": "adapters/vue-comment-feed::Native comment projection::Parent supplies a comment",
+        "name": "Parent supplies a comment",
+        "requirement": "Native comment projection",
+        "requirementContent": "The Vue package SHALL export ShlzCommentFeed and ShlzCommentItem with typed props and consumer-owned content and actions."
+      },
+      {
+        "capability": "adapters/vue-comment-feed",
+        "content": "- **WHEN** a keyboard or pointer user invokes a contextual action\n- **THEN** the consumer controls editing, deletion or reply and feedback while the adapter remains presentational",
+        "id": "adapters/vue-comment-feed::Native comment projection::Ticket interaction",
+        "name": "Ticket interaction",
+        "requirement": "Native comment projection",
+        "requirementContent": "The Vue package SHALL export ShlzCommentFeed and ShlzCommentItem with typed props and consumer-owned content and actions."
+      },
+      {
+        "capability": "adapters/vue-comment-feed",
+        "content": "- **WHEN** callers render distinct authors and hydrate matching inputs\n- **THEN** content stays request-local and list, article and control nodes retain identity",
+        "id": "adapters/vue-comment-feed::Server rendering::Separate requests",
+        "name": "Separate requests",
+        "requirement": "Server rendering",
+        "requirementContent": "The pair SHALL isolate concurrent renders and hydrate matching content in place."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "db8702e56f616b53d7016622d0ab65e6093c4941ab4f14fad3a54f44ced33b8f"
+}

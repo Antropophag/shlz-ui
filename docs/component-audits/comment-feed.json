@@ -30,6 +30,10 @@
     {
       "id": "comment-feed-plain-html",
       "kind": "executable-fixture"
+    },
+    {
+      "id": "comment-feed-vue-ticket",
+      "kind": "live-consumer"
     }
   ],
   "supportedSizes": ["source-desktop-feed", "bounded-responsive-feed"],
@@ -77,7 +81,8 @@
   ],
   "browserTests": [
     "tools/playwright/comments-history-fidelity.spec.js",
-    "tools/playwright/rounded-control-alignment.spec.js"
+    "tools/playwright/rounded-control-alignment.spec.js",
+    "tools/playwright-vue/comment-feed.spec.js"
   ],
   "visualSnapshots": [
     "tools/playwright/comments-history-fidelity.spec.js-snapshots/comment-feed-source-chromium-linux.png",

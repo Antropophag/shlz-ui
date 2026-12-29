@@ -1,0 +1,24 @@
+#ticket-comments {
+  padding-inline: var(--shlz-source-spacing-32);
+  overflow-wrap: anywhere;
+}
+
+#ticket-comments .shlz-comment-feed__context-action {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+#ticket-comments button:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: -2px;
+}
+
+#ticket-comments button:active {
+  box-shadow: inset 0 0 0 1px currentcolor;
+}
+
+@media (width <= 32rem) {
+  #ticket-comments {
+    padding-inline: 0;
+  }
+}
