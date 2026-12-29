@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "revision": 1,
+  "intent": "GitHub #92 V47: define and probe Vue Composer input, events, slots and SSR lifecycle without editor or V48 adapter",
+  "route": "open-spec",
+  "openSpec": {
+    "change": "vue-composer-contract",
+    "status": "synthesized"
+  },
+  "authorization": {
+    "status": "pre-authorized"
+  },
+  "decisions": [
+    {
+      "id": "scope",
+      "owner": "user",
+      "blocking": true,
+      "status": "resolved",
+      "provenance": "User authorizes autonomous #92 V47 excluding V48."
+    },
+    {
+      "id": "core-contract",
+      "owner": "repo",
+      "blocking": true,
+      "status": "resolved",
+      "provenance": "docs/components/composer-rich-text-toolbar.md defines the shell and consumer ownership."
+    },
+    {
+      "id": "state-ssr-api",
+      "owner": "agent",
+      "blocking": true,
+      "status": "delegated",
+      "provenance": "User delegates API. adapters/vue-composer-integration specifies controlled text, slots and hydration."
+    }
+  ]
+}

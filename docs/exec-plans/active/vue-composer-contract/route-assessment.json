@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "intent": "GitHub #92 V47: define and probe Vue Composer input, events, slots and SSR lifecycle without editor or V48 adapter",
+  "route": "open-spec",
+  "openSpecChange": "vue-composer-contract",
+  "requiredDecisions": [
+    { "id": "scope", "owner": "user", "blocking": true },
+    { "id": "core-contract", "owner": "repo", "blocking": true },
+    { "id": "state-ssr-api", "owner": "agent", "blocking": true }
+  ],
+  "materialSignals": {
+    "newCapability": false,
+    "publishingOrRelease": false,
+    "externalEffects": false,
+    "publicUrlOrDomain": false,
+    "deploymentSemantics": false,
+    "permissionsOrSecurity": false,
+    "destructiveOrIrreversible": false,
+    "externalAutomation": false,
+    "publicContract": true,
+    "materialAmbiguity": false
+  },
+  "wave": {
+    "number": 47,
+    "evidenceKind": "discovery",
+    "evidenceRisk": { "testFirst": false, "independentReview": true }
+  }
+}
