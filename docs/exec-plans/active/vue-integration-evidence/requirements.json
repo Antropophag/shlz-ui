@@ -1,0 +1,32 @@
+{
+  "kind": "requirements",
+  "payload": {
+    "authorization": "pre-authorized",
+    "change": "vue-integration-evidence",
+    "decisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "source",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "architecture",
+        "owner": "repo",
+        "status": "resolved"
+      }
+    ],
+    "intent": "Issue #92 V35: audit V00–V34 integration evidence for 28 public Vue components without product changes",
+    "revision": 1
+  },
+  "routeDigest": "fb35541071f40126dd1b683db16ae7a1bbf8bc543a6aeea36324acf7aa2248af",
+  "version": 1,
+  "digest": "de3c28427e1998c30b01d3c82e4c53ec8e2abcd396f6162589ac1ec4a60ed131"
+}

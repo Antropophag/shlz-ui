@@ -1,0 +1,19 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "aa7dd5db3fc6486a2907a2017fba75a64c5f06dbfe1c1f851fe17ef60bddd57a",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "vue-integration-evidence",
+        "content": "- **WHEN** V00–V34 are checked after #158\n- **THEN** the report identifies coverage, validation, CI, unresolved threads, repeat outcomes and remaining limitations separately from future work",
+        "id": "vue-integration-evidence::Bounded Vue integration audit::Assess the merged selection",
+        "name": "Assess the merged selection",
+        "requirement": "Bounded Vue integration audit",
+        "requirementContent": "The V35 report SHALL trace the selected 28 components and supporting work to specifications and existing evidence without granting component approval."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "a0ef1817cf9bbd84e27d44c4fe27d02810dc5d9402bf22f740fc8152385c58aa"
+}

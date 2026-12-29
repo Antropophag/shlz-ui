@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "chore/vue-integration-evidence",
+    "commit": "488bbfbfec6e181802863e38cdbb2dc797a59f40",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "chore/vue-integration-evidence",
+      "headRefOid": "488bbfbfec6e181802863e38cdbb2dc797a59f40",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/159"
+    },
+    "repository": {
+      "checkoutDigest": "6b9fae4ffb0fdf9a8aacb0f9e7bd461a513022997838ef3b3ef7b96619d2b4b4",
+      "digest": "90e109e8b4c6be2c69a6e0042be16c605abb8b87a22fa53a6b2bc61925c48b92",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/chore/vue-integration-evidence"
+  },
+  "requirementsDigest": "de3c28427e1998c30b01d3c82e4c53ec8e2abcd396f6162589ac1ec4a60ed131",
+  "routeDigest": "fb35541071f40126dd1b683db16ae7a1bbf8bc543a6aeea36324acf7aa2248af",
+  "version": 1,
+  "digest": "5e339c0fed56d5c344e2f0e44360f0e0644aa52e39629dc7c67bc43d0e645551"
+}
