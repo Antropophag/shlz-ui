@@ -55,6 +55,8 @@ Follow the export links for examples, valid combinations and limits. These are k
 | [ShlzDropdownMenu](#shlzdropdownmenu)       | label, items                                              | command                          | item                                |
 | [ShlzEmptyState](#shlzemptystate)           | variant, headingLevel                                     | —                                | visual, title, description, actions |
 | [ShlzFileRow](#shlzfilerow)                 | name, href, visual, actions                               | action                           | —                                   |
+| [ShlzMessageThread](#shlzmessagethread)     | label                                                     | —                                | default                             |
+| [ShlzMessageItem](#shlzmessageitem)         | direction, author, time, datetime, grouped                | —                                | default, avatar, attachments, meta  |
 | [ShlzCommentFeed](#shlzcommentfeed)         | label                                                     | —                                | default                             |
 | [ShlzCommentItem](#shlzcommentitem)         | author, time, datetime, emphasis                          | —                                | default + four optional slots       |
 | [ShlzPlannerSchedule](#shlzplannerschedule) | label, days, slots, events, selectedId                    | select                           | —                                   |
@@ -897,5 +899,37 @@ const notes = [{ id: "a", author: "Ana", time: "Today", text: "Checked" }];
       >
     </ShlzCommentItem>
   </ShlzCommentFeed>
+</template>
+```
+
+## ShlzMessageThread
+
+`MessageThreadProps` requires a nonblank `label` for the native ordered list. Supply only keyed items in the default slot. Render loading and empty feedback outside the list. The consumer controls ordering, safe content, attachment lifecycle, native actions and announcements. No emits, model, timers, transport or imperative handles. Supply identical inputs and keys on the server and client. Attributes fall through to the list or item.
+
+## ShlzMessageItem
+
+`MessageItemProps` requires `direction` (`incoming` or `outgoing`), visible `author` and `time` strings. Set `grouped` (default false) on both adjacent items to tighten spacing. The default slot supplies body content. Optional slots: decorative `avatar` (incoming only, no controls), `attachments` and `meta`. Empty, whitespace-only and comment-only optional slots omit their wrappers. Keep slot content responsive; use native controls for actions. See [Message Thread](message-thread.md) and [dispatch correspondence](../../apps/vue-consumer/message-thread.js).
+
+Optional `datetime` accepts valid `YYYY-MM-DD` dates (0001–9999) or those dates with `THH:mm` or `THH:mm:ss` and a mandatory `Z` or `±HH:mm` zone (hours 00–23, minutes and seconds 00–59). Missing, impossible and unsupported values render the unchanged label in a span instead of a time element. No timezone conversion.
+
+```vue
+<script setup>
+import { ShlzMessageThread, ShlzMessageItem } from "@shlz/vue";
+</script>
+
+<template>
+  <ShlzMessageThread label="Dispatch">
+    <ShlzMessageItem
+      key="route"
+      direction="incoming"
+      author="Ana"
+      time="09:15"
+      datetime="2026-08-30T09:15:00+03:00"
+    >
+      Check the route.
+      <template #attachments>Route.pdf</template>
+      <template #meta>Delivered</template>
+    </ShlzMessageItem>
+  </ShlzMessageThread>
 </template>
 ```

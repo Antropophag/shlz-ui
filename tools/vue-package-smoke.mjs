@@ -75,6 +75,14 @@ type Multiline = InstanceType<typeof ShlzTextarea>['$props'];
 const multiline: Multiline = { modelValue: 'first\nsecond', label: 'Comment', name: 'comment', maxlength: 500, wrap: 'soft', 'onUpdate:modelValue': value => value.trim(), onInput: event => event.preventDefault() };
 const typedMultiline: TextareaProps = multiline; h(ShlzTextarea, typedMultiline);
 const focusTextarea = (handle: TextareaHandle) => handle.element?.focus(); void focusTextarea;
+import {ShlzMessageThread,ShlzMessageItem,type MessageThreadProps,type MessageItemProps} from '@shlz/vue';
+const thread:MessageThreadProps={label:'Route'};
+const message:MessageItemProps={author:'A',time:'Now',direction:'incoming',grouped:true};
+h(ShlzMessageThread,thread,()=>h(ShlzMessageItem,message,()=> 'Route'));
+// @ts-expect-error direction is closed
+const invalidDirection:MessageItemProps={...message,direction:'left'};void invalidDirection;
+// @ts-expect-error author is required
+const noAuthor:MessageItemProps={time:'Now',direction:'incoming'};void noAuthor;
 import {ShlzCommentFeed,ShlzCommentItem,type CommentFeedProps,type CommentItemProps} from '@shlz/vue';
 const feed:CommentFeedProps={label:'Ticket'};
 const item:CommentItemProps={author:'Ana',time:'Today',emphasis:true};
@@ -662,6 +670,9 @@ assert.match(textareaMarkup, /<textarea[^>]*maxlength="500"[^>]*>a&amp;b\nsecond
 const textareaLinks = [...textareaMarkup.matchAll(/aria-describedby="hint ([^"]+)"/g)].map(match => match[1]);
 assert.equal(new Set(textareaLinks).size, 2);
 for (const id of textareaLinks) assert.ok(textareaMarkup.includes('id="'+id+'"'));
+import {ShlzMessageThread,ShlzMessageItem} from '@shlz/vue';
+const dispatchMarkup=await renderToString(createSSRApp({render:()=>h(ShlzMessageThread,{label:'Route'},()=>h(ShlzMessageItem,{direction:'incoming',author:'Ana',time:'Today',datetime:'2026-08-31T12:15Z'},()=>'<route>'))}));
+assert.match(dispatchMarkup,/<ol.*Route.*<li.*incoming.*<article.*Ana.*<time[^>]*datetime="2026-08-31T12:15Z"[^>]*>Today.*&lt;route&gt;/);
 import {ShlzCommentFeed,ShlzCommentItem} from '@shlz/vue';
 const comments=await renderToString(createSSRApp({render:()=>h(ShlzCommentFeed,{label:'Discussion'},()=>h(ShlzCommentItem,{author:'Ana',time:'Today',datetime:'2026-08-31'},()=>'<note>'))}));
 assert.match(comments,/<ol.*Discussion.*<li.*<article.*Ana.*<time[^>]*datetime="2026-08-31"[^>]*>Today.*&lt;note&gt;/);

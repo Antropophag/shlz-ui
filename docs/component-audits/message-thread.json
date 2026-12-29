@@ -6,7 +6,10 @@
     "docs/component-audits/wave-12-report.md",
     "docs/component-audits/message-thread-contract.md"
   ],
-  "implementation": ["packages/styles/components/message-thread.css"],
+  "implementation": [
+    "packages/styles/components/message-thread.css",
+    "packages/vue/src/message-thread.ts"
+  ],
   "behavior": null,
   "docs": "docs/components/message-thread.md",
   "rootSelector": "[data-component-audit-id^='message-thread-']",
@@ -18,9 +21,22 @@
   ],
   "diagnosticOccurrenceCount": 0,
   "occurrences": [
-    { "id": "message-thread-showcase-source", "kind": "executable-fixture" },
-    { "id": "message-thread-data-workspace-consumer", "kind": "live-consumer" },
-    { "id": "message-thread-plain-html", "kind": "executable-fixture" }
+    {
+      "id": "message-thread-showcase-source",
+      "kind": "executable-fixture"
+    },
+    {
+      "id": "message-thread-data-workspace-consumer",
+      "kind": "live-consumer"
+    },
+    {
+      "id": "message-thread-plain-html",
+      "kind": "executable-fixture"
+    },
+    {
+      "id": "message-thread-vue-dispatch",
+      "kind": "live-consumer"
+    }
   ],
   "supportedSizes": ["bounded-non-virtualized-thread"],
   "supportedStates": [
@@ -44,7 +60,10 @@
       "evidence": "shlz-design-source/raw/svg/Messages.svg"
     }
   ],
-  "browserTests": ["tools/playwright/messaging-history-components.spec.js"],
+  "browserTests": [
+    "tools/playwright/messaging-history-components.spec.js",
+    "tools/playwright-vue/message-thread.spec.js"
+  ],
   "visualSnapshots": [
     "tools/playwright/messaging-history-components.spec.js-snapshots/message-thread-source-chromium-linux.png",
     "tools/playwright/messaging-history-components.spec.js-snapshots/message-thread-narrow-chromium-linux.png"

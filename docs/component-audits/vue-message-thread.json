@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 2,
+  "component": "vue-message-thread",
+  "authoritativeSource": "shlz-design-source/raw/svg/Messages.svg",
+  "referenceSources": [
+    "docs/component-audits/message-thread-contract.md",
+    "openspec/changes/vue-message-thread-adapter/design.md"
+  ],
+  "implementation": [
+    "packages/styles/components/message-thread.css",
+    "packages/vue/src/message-thread.ts"
+  ],
+  "behavior": null,
+  "docs": "docs/components/vue.md",
+  "rootSelector": ".shlz-message-thread",
+  "legacySelectors": [".shlz-message-thread"],
+  "diagnosticBoundaries": [
+    "[inert]",
+    ".shlz-component-diagnostics",
+    "#fidelity"
+  ],
+  "diagnosticOccurrenceCount": 0,
+  "occurrences": [
+    {
+      "id": "message-thread-vue-dispatch",
+      "kind": "live-consumer"
+    }
+  ],
+  "supportedSizes": ["bounded-non-virtualized-thread"],
+  "supportedStates": [
+    "incoming",
+    "outgoing",
+    "grouped",
+    "attachments",
+    "empty",
+    "loading-safe",
+    "sparse",
+    "confirmed",
+    "unconfirmed"
+  ],
+  "contentStress": [
+    "long-localized-content",
+    "unbroken-content",
+    "narrow-viewport",
+    "200-percent-text",
+    "multiple-attachments"
+  ],
+  "sourceClaims": [
+    {
+      "claim": "Messages.svg depicts static message, author, timestamp, editor, employee and attachment concepts",
+      "classification": "source-fact",
+      "evidence": "shlz-design-source/raw/svg/Messages.svg"
+    }
+  ],
+  "browserTests": [
+    "tools/playwright-vue/message-thread.spec.js",
+    "tools/playwright-vue/ssr-matrix.spec.js"
+  ],
+  "visualSnapshots": [],
+  "evidence": {
+    "source-integrity": "pass: Messages.svg 1504×7405 SHA-256 verified in census",
+    "structural-contract": "pass: public typed slot projection, date oracle and packed SSR",
+    "runtime-browser": "pass: 30 original descendants survive hydration; native body-slot button toggles once per activation",
+    "accessibility": "pass: native list, button state, axe and active text contrast",
+    "focused-visual": "pass: column geometry, grouping, bubble paints and native input states",
+    "consumer-integration": "pass: dispatch updates the driver response and exposes confirmation",
+    "responsive-content-stress": "pass: 320px long unbroken text and 16→32px body, 12→24px time"
+  },
+  "interactionEvidence": {
+    "types": {
+      "staticVisual": [
+        "pass: 544px maximum, grouped gap and both bubble colors"
+      ],
+      "realInteractionVisual": [
+        "pass: hover, held pointer and Tab focus-visible"
+      ],
+      "runtimeBehavior": ["pass: click, Enter and Space toggle confirmation"]
+    },
+    "materialStates": [
+      "incoming",
+      "outgoing",
+      "grouped",
+      "attachments",
+      "empty",
+      "loading-safe",
+      "sparse",
+      "confirmed",
+      "unconfirmed",
+      "narrow-layout",
+      "text-scale"
+    ],
+    "browserTest": "tools/playwright-vue/message-thread.spec.js",
+    "manualStateWalk": "pass: separate Chromium dispatch walk at 1440px: two incoming grouped items (initial, body action and files then sparse relative time without empty slot wrappers), outgoing metadata, hover #F5F5F5, down 1px inset, click confirmed, Shift+Tab then Tab 2px outline, Enter reversed and Space reconfirmed (3 total activations), empty/loading and restore. At 320px and 200% root text, 700 unbroken characters fit a 120px paragraph, 118px button at 32px, 272px section, right edge 296px. No disabled action."
+  },
+  "acceptedDeviations": [],
+  "findings": [],
+  "knownLimitations": [
+    "Bounded projection only; consumer owns safe content, order, delivery, feedback, files and native actions. Chromium; no assistive technology session.",
+    "Nine executable-source paths: two neutral fixtures, workspace, dispatch JS and CSS, neutral stylesheet, adapter and barrel, non-mounted negative control. No substitutes or diagnostics."
+  ],
+  "observedCounts": {
+    "classifiedRoots": 1,
+    "liveConsumers": 1,
+    "fixtures": 0,
+    "unclassified": 0,
+    "inertDiagnostics": 0
+  },
+  "contrastEvidence": {
+    "normal": "Header and action 18.21:1; incoming and hover/down 16.70:1; outgoing body and metadata 7.40:1."
+  }
+}
