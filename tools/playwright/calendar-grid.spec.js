@@ -16,6 +16,9 @@ const manifest = await readComponentAuditManifest(
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/?full=1#calendar-grid-demo");
+  await page.waitForFunction(
+    () => window.__shlzShowcaseLoader?.state === "ready",
+  );
 });
 
 test("exposes temporal colgroups above independent date headers with source geometry", async ({

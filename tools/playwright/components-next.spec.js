@@ -3,6 +3,9 @@ import { expectStableShowcaseScreenshot } from "./visual-harness.js";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/?full=1");
+  await page.waitForFunction(
+    () => window.__shlzShowcaseLoader?.state === "ready",
+  );
 });
 
 test("tooltip follows hover, focus, Escape and description semantics", async ({
