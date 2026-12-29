@@ -21,12 +21,18 @@
         "id": "state-ssr-api",
         "owner": "agent",
         "status": "delegated"
+      },
+      {
+        "blocking": true,
+        "id": "picker-width",
+        "owner": "repo",
+        "status": "resolved"
       }
     ],
     "intent": "GitHub #92 V39: ship controlled ShlzDatePicker with component gate and packed consumer evidence in a draft PR",
-    "revision": 1
+    "revision": 2
   },
-  "routeDigest": "f006832a5119fa3d196ec94ecbe3caf9251987cfc4e301f822b91de1ea81adf0",
+  "routeDigest": "15540884e4973e2632881cb7a53050756311bc905a380014b245bfb1de91ab9e",
   "version": 1,
-  "digest": "ab24bf04e4a26bafb98813eae273d1d4e694308303b94eed1ca2adb3d256c35f"
+  "digest": "50064c4bf6f63652359977bc92601c81755830eb990afc8ed680bc5772d1ec84"
 }

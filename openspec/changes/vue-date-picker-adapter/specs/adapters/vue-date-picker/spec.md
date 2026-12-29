@@ -22,3 +22,12 @@ The adapter SHALL hydrate an isolated explicit id host, mount the controller in 
 
 - **WHEN** a hydrated picker is reset, reconfigured and unmounted
 - **THEN** reset restores current parent authority without requests, enabled controls follow current constraints, and no stale request handler survives
+
+### Requirement: Complete one-month popup
+
+With aggregated styles the one-month Date Picker SHALL retain the 280px dropdown when space permits, leaving ordinary Popovers unchanged.
+
+#### Scenario: Last weekday
+
+- **WHEN** a plain HTML or Vue picker opens at narrow or desktop width
+- **THEN** the seventh date column remains fully visible, focusable and selectable

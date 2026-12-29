@@ -14,4 +14,4 @@ Export ShlzDatePicker over DatePickerController, exercise it in the Vue delivery
 
 ## Impact
 
-Vue package, consumer, component evidence and compatibility checks only. No controller, CSS, reference or historical V35 changes.
+Vue package, consumer, component evidence and compatibility checks plus a picker-only cascade correction. No controller, reference or historical V35 changes.

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 1,
+  "revision": 2,
   "intent": "GitHub #92 V39: ship controlled ShlzDatePicker with component gate and packed consumer evidence in a draft PR",
   "route": "open-spec",
   "openSpec": {
@@ -31,6 +31,13 @@
       "blocking": true,
       "status": "delegated",
       "provenance": "User delegates API subject to V38 adapters/vue-date-picker-integration."
+    },
+    {
+      "id": "picker-width",
+      "owner": "repo",
+      "blocking": true,
+      "status": "resolved",
+      "provenance": "Supervisor approved picker-only specificity repair after reproducing 236px clipping. Date Picker contract cites Picker-Dropdown 89:5792 (280px)."
     }
   ]
 }

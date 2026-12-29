@@ -18,6 +18,11 @@
       "id": "state-ssr-api",
       "owner": "agent",
       "blocking": true
+    },
+    {
+      "id": "picker-width",
+      "owner": "repo",
+      "blocking": true
     }
   ],
   "materialSignals": {
@@ -36,7 +41,7 @@
     "number": 39,
     "expectedProductionDelta": {
       "kind": "public-interface",
-      "description": "Export ShlzDatePicker from @shlz/vue over DatePickerController."
+      "description": "Export ShlzDatePicker from @shlz/vue over DatePickerController. Preserve the source-backed 280px picker popup in aggregated CSS."
     },
     "evidenceRisk": {
       "testFirst": true,

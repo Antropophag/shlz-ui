@@ -34,6 +34,11 @@
         "blocking": true,
         "id": "state-ssr-api",
         "owner": "agent"
+      },
+      {
+        "blocking": true,
+        "id": "picker-width",
+        "owner": "repo"
       }
     ],
     "route": "open-spec",
@@ -46,7 +51,7 @@
       },
       "executionPath": "product",
       "expectedProductionDelta": {
-        "description": "Export ShlzDatePicker from @shlz/vue over DatePickerController.",
+        "description": "Export ShlzDatePicker from @shlz/vue over DatePickerController. Preserve the source-backed 280px picker popup in aggregated CSS.",
         "kind": "public-interface"
       },
       "heavyExecution": true,
@@ -56,5 +61,5 @@
     }
   },
   "version": 1,
-  "digest": "f006832a5119fa3d196ec94ecbe3caf9251987cfc4e301f822b91de1ea81adf0"
+  "digest": "15540884e4973e2632881cb7a53050756311bc905a380014b245bfb1de91ab9e"
 }

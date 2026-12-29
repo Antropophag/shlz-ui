@@ -13,3 +13,7 @@ Render an explicit empty id host. Compare detached values after Vue flush; prese
 ## Risks / Trade-offs
 
 Replacement closes the popup and discards uncommitted edits. Stable policy function identities avoid unnecessary replacement. Test refusal, reset, hydration and cleanup in Chromium.
+
+## Aggregate CSS discovery
+
+The 360px delivery walkthrough and failing width assertion reproduced a 236px one-month surface with the last column clipped. The aggregate shlz.css imports popover.css after calendar.css. Equal specificity lets generic sizing override Picker-Dropdown 89:5792 (280px, see the Date Picker audit contract). Qualify the picker surface with its Popover class, without changing ordinary Popovers, the two-month rule or reference images.
