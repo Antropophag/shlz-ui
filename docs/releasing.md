@@ -40,6 +40,13 @@ During `0.y.z`, use `minor` for a breaking change and say **breaking** in the
 summary. Changesets fixes the four package versions and generates their
 changelogs in a reviewable version PR.
 
+Version PRs must also synchronize the private Vue workspaces with the exact
+core version. In `packages/vue/package.json` these are the `@shlz/behaviors`
+and `@shlz/icons` dependencies and the `@shlz/styles` peer dependency. In
+`apps/vue-consumer/package.json` only the `@shlz/styles` dependency follows
+that version. All other values in these two manifests must match the merge
+base. Neither workspace joins the four-package release.
+
 A change is release-exempt only when it cannot alter a packed artifact or its
 supported contract. Exempt categories are repository-only documentation,
 tests/fixtures, audit evidence, development-only showcase changes, and workflow

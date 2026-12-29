@@ -1,0 +1,31 @@
+{
+  "kind": "route",
+  "payload": {
+    "intent": "Validate only generated private Vue workspace core pins in version PRs",
+    "material": ["publishingOrRelease", "externalAutomation"],
+    "materialSignals": {
+      "deploymentSemantics": false,
+      "destructiveOrIrreversible": false,
+      "externalAutomation": true,
+      "externalEffects": false,
+      "materialAmbiguity": false,
+      "newCapability": false,
+      "permissionsOrSecurity": false,
+      "publicContract": false,
+      "publicUrlOrDomain": false,
+      "publishingOrRelease": true
+    },
+    "openSpecChange": "validate-vue-release-pins",
+    "requiredDecisions": [
+      {
+        "blocking": true,
+        "id": "release-boundary",
+        "owner": "user"
+      }
+    ],
+    "route": "open-spec",
+    "unknown": []
+  },
+  "version": 1,
+  "digest": "d1771933006247e013425b1978021e166893b2555d1a85d527e844f7453ee976"
+}

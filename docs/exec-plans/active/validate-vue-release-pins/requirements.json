@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "intent": "Validate only generated private Vue workspace core pins in version PRs",
+  "revision": 1,
+  "route": "open-spec",
+  "decisions": [
+    {
+      "id": "release-boundary",
+      "owner": "user",
+      "blocking": true,
+      "status": "resolved",
+      "provenance": "User approved the proposed four-pin validation after synthesis; publication excluded."
+    }
+  ],
+  "openSpec": {
+    "change": "validate-vue-release-pins",
+    "status": "synthesized"
+  },
+  "authorization": {
+    "status": "approved"
+  }
+}
