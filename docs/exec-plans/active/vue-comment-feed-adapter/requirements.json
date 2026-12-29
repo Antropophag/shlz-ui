@@ -1,0 +1,32 @@
+{
+  "kind": "requirements",
+  "payload": {
+    "authorization": "pre-authorized",
+    "change": "vue-comment-feed-adapter",
+    "decisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "feed-contract",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "state-ssr-api",
+        "owner": "agent",
+        "status": "delegated"
+      }
+    ],
+    "intent": "GitHub #92 V44: public Vue Comment Feed adapter, ticket discussion and independent component gate",
+    "revision": 1
+  },
+  "routeDigest": "956f662d8e6feb72e9e511677fa1e39f0e1fd57d43e5688f77f58cb1ceeef4f2",
+  "version": 1,
+  "digest": "ae3ff40f856e96dc085b1ae1dc85cefae678f8295432918fed63bdbf9a10d7b1"
+}
