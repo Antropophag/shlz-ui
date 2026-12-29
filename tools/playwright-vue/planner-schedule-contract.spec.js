@@ -49,12 +49,16 @@ test("dispatcher requests an appointment; only parent changes the summary", asyn
   expect(left.x + left.width).toBeLessThanOrEqual(right.x);
   expect(
     await page.evaluate(async (inputs) => {
-      const original = document.querySelector("[aria-current]");
+      const original = [...document.querySelectorAll("main *")];
       const { createPlanner } =
         await import("/tools/fixtures/planner-schedule-vue-probe.js");
       window.planner = createPlanner(inputs);
       window.planner.app.mount("main");
-      return original === document.querySelector("[aria-current]");
+      const hydrated = document.querySelectorAll("main *");
+      return (
+        original.length === hydrated.length &&
+        original.every((node, index) => node === hydrated[index])
+      );
     }, inputs),
   ).toBe(true);
   const requests = () => page.evaluate(() => window.planner.requests);
@@ -68,7 +72,13 @@ test("dispatcher requests an appointment; only parent changes the summary", asyn
     window.planner.state.selectedId = "a";
   });
   await expect(summary).toHaveText("Pending");
+  const selected = await current.elementHandle();
   await page.evaluate(() => window.planner.state.events.reverse());
+  expect(
+    await buttons
+      .first()
+      .evaluate((node, original) => node === original, selected),
+  ).toBe(true);
   await expect(buttons.first()).toHaveAttribute("aria-current", "true");
   await page.evaluate(() => window.planner.state.events.shift());
   await expect(current).toHaveCount(0);
@@ -85,5 +95,45 @@ test("dispatcher requests an appointment; only parent changes the summary", asyn
   await expect(buttons).toHaveCount(2);
   await expect(current).toHaveCount(0);
   expect(await requests()).toEqual(["a", "a"]);
+  await buttons.first().press("Space");
+  expect(await requests()).toEqual(["a", "a", "b"]);
+  await expect(current).toHaveCount(0);
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = "200%";
+    Object.assign(window.planner.state, {
+      days: Array.from(
+        { length: 7 },
+        (_, i) => `День ${i + 1} регионального обслуживания`,
+      ),
+      slots: Array.from({ length: 24 }, (_, i) => `${i}:00`),
+      events: Array.from({ length: 60 }, (_, i) => ({
+        id: String(i),
+        day: i % 7,
+        lane: 0,
+        laneCount: 1,
+        start: Math.floor(i / 7),
+        end: Math.floor(i / 7) + 1,
+        title: `Плановое обслуживание оборудования ${i}`,
+        time: `${Math.floor(i / 7)}:00`,
+        status: "Согласовано",
+      })),
+    });
+  });
+  await expect(buttons).toHaveCount(60);
+  await expect(buttons.last()).toHaveAccessibleName(
+    /оборудования 59, День 4 регионального обслуживания, 8:00, Согласовано/,
+  );
+  expect(
+    await page.locator(".shlz-planner-schedule__viewport").evaluate((el) => {
+      el.scrollTo(el.scrollWidth, el.scrollHeight);
+      return (
+        el.scrollLeft > 0 &&
+        el.scrollTop > 0 &&
+        document.documentElement.scrollWidth <= 320
+      );
+    }),
+  ).toBe(true);
+  expect(await requests()).toEqual(["a", "a", "b"]);
   expect(errors).toEqual([]);
 });

@@ -16,7 +16,8 @@ const extensions = new Set([
   ".php",
   ".css",
 ]);
-const occurrence = /shlz-planner-schedule|data-shlz-planner-schedule/;
+const occurrence =
+  /shlz-planner-schedule|data-shlz-planner-schedule|ShlzPlannerSchedule/i;
 
 async function executableFiles(...directories) {
   const pending = [...directories];
@@ -41,9 +42,13 @@ test("Planner Schedule census classifies every executable implementation", async
       matches.push(relative(".", path).replaceAll("\\", "/"));
   assert.deepEqual(matches.sort(), [
     "apps/showcase/src/planner-schedule-showcase.js",
+    "apps/vue-consumer/planner-schedule.js",
     "packages/styles/components/planner-schedule.css",
+    "packages/vue/src/index.ts",
+    "packages/vue/src/planner-schedule.ts",
     "tools/fixtures/planner-schedule-vue-probe.js",
     "tools/fixtures/planner-schedule.html",
+    "tools/fixtures/vue-planner-schedule-bad.mjs",
   ]);
 
   const manifest = JSON.parse(
@@ -56,7 +61,27 @@ test("Planner Schedule census classifies every executable implementation", async
       "planner-schedule-data-workspace",
       "planner-schedule-plain-html",
       "planner-schedule-vue-probe",
+      "planner-schedule-vue-dispatch",
     ],
   );
   assert.equal(manifest.diagnosticOccurrenceCount, 0);
+  const vue = JSON.parse(
+    await readFile("docs/component-audits/vue-planner-schedule.json", "utf8"),
+  );
+  assert.deepEqual(
+    vue.occurrences,
+    manifest.occurrences.filter(({ id }) =>
+      id.startsWith("planner-schedule-vue-"),
+    ),
+  );
+  assert.deepEqual(vue.browserTests, [
+    "tools/playwright-vue/planner-schedule.spec.js",
+    "tools/playwright-vue/planner-schedule-contract.spec.js",
+    "tools/playwright-vue/ssr-matrix.spec.js",
+  ]);
+  assert.deepEqual(manifest.browserTests, [
+    "tools/playwright/planner-schedule.spec.js",
+    vue.browserTests[1],
+    vue.browserTests[0],
+  ]);
 });

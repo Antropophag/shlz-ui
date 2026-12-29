@@ -15,6 +15,7 @@ import { DeliveryPreferences } from "./delivery.js";
 import { TagExamples } from "./tag.js";
 import { EmptyStateExamples } from "./empty-state.js";
 import { DocumentList } from "./document-row.js";
+import { Dispatcher } from "./planner-schedule.js";
 import { DeliveryAttachments } from "./file-upload.js";
 import { FileRowConsumer } from "./file-row.js";
 import { ReportingPeriod } from "./segment.js";
@@ -487,6 +488,7 @@ export function createConsumer(
               h(DeliveryPreferences, { ref: preferences }),
               h(DocumentList, { ref: documentList }),
               h(DeliveryAttachments),
+              h(Dispatcher),
               h(FileRowConsumer, { ref: fileRows }),
               h(ReportingPeriod, { ref: reportingPeriod }),
               h(PaginationConsumer, { ref: paginationConsumer }),

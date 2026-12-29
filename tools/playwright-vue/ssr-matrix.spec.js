@@ -176,3 +176,42 @@ test("File Upload isolates metadata, error and availability per server request",
   expect(empty).not.toMatch(/private|Too large|disabled/);
   expect(await render(false)).toBe(empty);
 });
+
+test("Planner Schedule isolates concurrent dispatcher requests", async () => {
+  const { ShlzPlannerSchedule } = await import("@shlz/vue");
+  const render = (label, selectedId) =>
+    renderToString(
+      createSSRApp(ShlzPlannerSchedule, {
+        label,
+        selectedId,
+        days: ["Monday"],
+        slots: ["09"],
+        events: ["a", "b"].map((id, lane) => ({
+          id,
+          lane,
+          laneCount: 2,
+          title: `${label}-${id}`,
+          time: "09",
+          status: "Booked",
+          day: 0,
+          start: 0,
+          end: 1,
+        })),
+      }),
+    );
+  const [east, west] = await Promise.all([
+    render("East", "a"),
+    render("West", "b"),
+  ]);
+  for (const [markup, name, other] of [
+    [east, "East-a", "West"],
+    [west, "West-b", "East"],
+  ]) {
+    expect(markup).not.toContain(other);
+    expect(markup.match(/aria-current="true"/g)).toHaveLength(1);
+    expect(markup).toContain(
+      `aria-current="true" aria-label="${name}, Monday, 09, Booked"`,
+    );
+  }
+  expect(await render("East", "a")).toBe(east);
+});

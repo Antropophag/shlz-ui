@@ -29,7 +29,14 @@
       "id": "planner-schedule-plain-html",
       "kind": "executable-fixture"
     },
-    { "id": "planner-schedule-vue-probe", "kind": "executable-fixture" }
+    {
+      "id": "planner-schedule-vue-probe",
+      "kind": "executable-fixture"
+    },
+    {
+      "id": "planner-schedule-vue-dispatch",
+      "kind": "live-consumer"
+    }
   ],
   "supportedSizes": [
     "one-to-seven-days",
@@ -86,7 +93,8 @@
   ],
   "browserTests": [
     "tools/playwright/planner-schedule.spec.js",
-    "tools/playwright-vue/planner-schedule-contract.spec.js"
+    "tools/playwright-vue/planner-schedule-contract.spec.js",
+    "tools/playwright-vue/planner-schedule.spec.js"
   ],
   "visualSnapshots": [
     "tools/playwright/planner-schedule.spec.js-snapshots/planner-schedule-source-chromium-linux.png",
