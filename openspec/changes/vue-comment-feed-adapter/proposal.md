@@ -14,4 +14,4 @@ Publish a list and item pair and exercise them in a ticket discussion.
 
 ## Impact
 
-Vue exports, consumer, packed checks and evidence only. No CSS, reference, Message Thread, release or historical coverage update.
+Vue exports, ticket consumer (including scoped presentation), packed checks and evidence only. No shared CSS, reference, Message Thread, release or historical coverage update.

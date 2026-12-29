@@ -1,9 +1,17 @@
 {
   "kind": "contract",
   "payload": {
-    "contractDigest": "121d437090592473c662087d961efb27c3b7d5d5b53b5bf5fae1ced0064f1dc4",
+    "contractDigest": "49b727d0c68966b74ee199edb7776c88bcabbcefb097cae2e86e00ca8728f276",
     "failureInvariants": [],
     "scenarios": [
+      {
+        "capability": "adapters/vue-comment-feed",
+        "content": "- **WHEN** a caller supplies a time label with or without a valid HTML datetime\n- **THEN** the item uses a native time element with that datetime when supplied, otherwise a visible span, identically on the server and client",
+        "id": "adapters/vue-comment-feed::Native comment projection::Localized relative time",
+        "name": "Localized relative time",
+        "requirement": "Native comment projection",
+        "requirementContent": "The Vue package SHALL export ShlzCommentFeed and ShlzCommentItem with typed props and consumer-owned content and actions."
+      },
       {
         "capability": "adapters/vue-comment-feed",
         "content": "- **WHEN** a caller supplies a labelled feed with keyed items\n- **THEN** ordered list items contain articles with visible author, time and body, optional avatar, attachments, summary and actions without generated data or mutation",
@@ -14,7 +22,7 @@
       },
       {
         "capability": "adapters/vue-comment-feed",
-        "content": "- **WHEN** a keyboard or pointer user invokes a contextual action\n- **THEN** the consumer controls editing, deletion or reply and feedback while the adapter remains presentational",
+        "content": "- **WHEN** a keyboard or pointer user invokes a contextual action\n- **THEN** the consumer controls editing, deletion or reply and feedback while the adapter remains presentational and keeps the action row out of the avatar track without changes to shared CSS",
         "id": "adapters/vue-comment-feed::Native comment projection::Ticket interaction",
         "name": "Ticket interaction",
         "requirement": "Native comment projection",
@@ -31,5 +39,5 @@
     ]
   },
   "version": 1,
-  "digest": "db8702e56f616b53d7016622d0ab65e6093c4941ab4f14fad3a54f44ced33b8f"
+  "digest": "5f8f261bd1cddaf6b9953d541b761af51584d1e08e04f5ffc3b3b13b211590bc"
 }

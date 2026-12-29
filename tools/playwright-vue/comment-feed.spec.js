@@ -66,7 +66,11 @@ test("ticket list hydrates in place with compact files, optional content and rea
   const ticket = root(page),
     list = ticket.getByRole("list", { name: "Комментарии заявки" });
   await expect(list.getByRole("listitem")).toHaveCount(2);
-  await expect(list.locator("article time").first()).toHaveAttribute(
+  await expect(list.locator("article time")).toHaveCount(1);
+  await expect(list.locator("article span.shlz-comment-feed__time")).toHaveText(
+    "Сегодня",
+  );
+  await expect(list.locator("article time")).toHaveAttribute(
     "datetime",
     "2026-08-30",
   );
@@ -117,6 +121,9 @@ test("ticket reply, edit, deletion, undo, suggestions and feedback belong to con
   await contrast(editor);
   await activate(page, "Сохранить", "Space");
   await expect(ticket.locator("article")).toHaveCount(3);
+  await expect(
+    ticket.locator("article").last().locator("span.shlz-comment-feed__time"),
+  ).toHaveText("Сейчас");
   await expect(status).toHaveText("Комментарий добавлен");
   await contrast(status);
   await activate(page, "Изменить", "Enter");

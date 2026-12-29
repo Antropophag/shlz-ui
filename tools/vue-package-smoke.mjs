@@ -663,8 +663,8 @@ const textareaLinks = [...textareaMarkup.matchAll(/aria-describedby="hint ([^"]+
 assert.equal(new Set(textareaLinks).size, 2);
 for (const id of textareaLinks) assert.ok(textareaMarkup.includes('id="'+id+'"'));
 import {ShlzCommentFeed,ShlzCommentItem} from '@shlz/vue';
-const comments=await renderToString(createSSRApp({render:()=>h(ShlzCommentFeed,{label:'Discussion'},()=>h(ShlzCommentItem,{author:'Ana',time:'Today'},()=>'<note>'))}));
-assert.match(comments,/<ol.*Discussion.*<li.*<article.*Ana.*<time.*Today.*&lt;note&gt;/);
+const comments=await renderToString(createSSRApp({render:()=>h(ShlzCommentFeed,{label:'Discussion'},()=>h(ShlzCommentItem,{author:'Ana',time:'Today',datetime:'2026-08-31'},()=>'<note>'))}));
+assert.match(comments,/<ol.*Discussion.*<li.*<article.*Ana.*<time[^>]*datetime="2026-08-31"[^>]*>Today.*&lt;note&gt;/);
 import { ShlzPlannerSchedule } from '@shlz/vue';
 const scheduleHtml=await renderToString(createSSRApp(ShlzPlannerSchedule,{label:'Dispatch',days:['Monday'],slots:['09'],selectedId:'one',events:[{id:'one',title:'Repair',time:'09',status:'Booked',day:0,start:0,end:1,lane:0,laneCount:1}]}));
 if(!scheduleHtml.includes('aria-current="true"')||!scheduleHtml.includes('Repair, Monday, 09, Booked')) throw new Error('Missing packed schedule');

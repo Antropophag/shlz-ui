@@ -20,5 +20,5 @@ const html = await renderToString(
 );
 assert.match(
   html,
-  /<ol\b.*<li\b.*<article\b.*Ana.*<time\b.*Now.*&lt;detail&gt;.*<\/article>/,
+  /<ol\b.*<li\b.*<article\b.*Ana.*<span class="shlz-comment-feed__time">Now<\/span>.*&lt;detail&gt;.*<\/article>/,
 );

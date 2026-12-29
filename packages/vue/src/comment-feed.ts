@@ -35,11 +35,13 @@ export const ShlzCommentItem = defineComponent({
           h("article", part("content"), [
             h("header", part("header"), [
               h("span", part("author"), props.author),
-              h(
-                "time",
-                { ...part("time"), datetime: props.datetime },
-                props.time,
-              ),
+              props.datetime?.trim()
+                ? h(
+                    "time",
+                    { ...part("time"), datetime: props.datetime.trim() },
+                    props.time,
+                  )
+                : h("span", part("time"), props.time),
             ]),
             h("div", part("body"), slots.default?.()),
             slots.attachments &&

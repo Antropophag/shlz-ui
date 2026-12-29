@@ -228,6 +228,7 @@ test("Comment Feed keeps authors request-local", async () => {
       }),
     );
   const [a, b] = await Promise.all(["Ana", "Dan"].map(render));
+  expect(a).toContain('<span class="shlz-comment-feed__time">Now</span>');
   expect(a).toContain("Ana");
   expect(a).not.toContain("Dan");
   expect(b).toContain("Dan");
