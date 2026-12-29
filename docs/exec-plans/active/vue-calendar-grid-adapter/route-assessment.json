@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "intent": "GitHub #92 V37: controlled Vue Calendar Grid adapter, consumer-owned table, independent gate, SSR matrix and packed compatibility; no Date Picker",
+  "route": "open-spec",
+  "openSpecChange": "vue-calendar-grid-adapter",
+  "requiredDecisions": [
+    {
+      "id": "scope",
+      "owner": "user",
+      "blocking": true
+    },
+    {
+      "id": "grid-contract",
+      "owner": "repo",
+      "blocking": true
+    },
+    {
+      "id": "state-ssr-api",
+      "owner": "agent",
+      "blocking": true
+    }
+  ],
+  "materialSignals": {
+    "newCapability": true,
+    "publishingOrRelease": false,
+    "externalEffects": false,
+    "publicUrlOrDomain": false,
+    "deploymentSemantics": false,
+    "permissionsOrSecurity": false,
+    "destructiveOrIrreversible": false,
+    "externalAutomation": false,
+    "publicContract": true,
+    "materialAmbiguity": false
+  },
+  "wave": {
+    "number": 37,
+    "expectedProductionDelta": {
+      "kind": "public-interface",
+      "description": "Export ShlzCalendarGrid from @shlz/vue with controlled disclosure and native table slot."
+    },
+    "evidenceRisk": {
+      "testFirst": true,
+      "independentReview": true
+    }
+  }
+}
