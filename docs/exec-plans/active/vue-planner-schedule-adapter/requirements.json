@@ -1,0 +1,32 @@
+{
+  "kind": "requirements",
+  "payload": {
+    "authorization": "pre-authorized",
+    "change": "vue-planner-schedule-adapter",
+    "decisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "schedule-contract",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "state-ssr-api",
+        "owner": "agent",
+        "status": "delegated"
+      }
+    ],
+    "intent": "GitHub #92 V43: public Vue Planner Schedule adapter, dispatcher and independent component gate per V42",
+    "revision": 1
+  },
+  "routeDigest": "ee35ef55c5c2d2cc30ef104cd4d3c512d410f637cdcb2d21dd44702da538b953",
+  "version": 1,
+  "digest": "1d5e13a53f4d02e8f288a0fb4266291ef47eeed7df40653aba61c0f898085487"
+}

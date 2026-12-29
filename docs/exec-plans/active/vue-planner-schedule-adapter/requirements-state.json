@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "revision": 1,
+  "intent": "GitHub #92 V43: public Vue Planner Schedule adapter, dispatcher and independent component gate per V42",
+  "route": "open-spec",
+  "openSpec": {
+    "change": "vue-planner-schedule-adapter",
+    "status": "synthesized"
+  },
+  "authorization": {
+    "status": "pre-authorized"
+  },
+  "decisions": [
+    {
+      "id": "scope",
+      "owner": "user",
+      "blocking": true,
+      "status": "resolved",
+      "provenance": "User authorizes autonomous V43 through draft PR, not merge."
+    },
+    {
+      "id": "schedule-contract",
+      "owner": "repo",
+      "blocking": true,
+      "status": "resolved",
+      "provenance": "docs/components/planner-schedule.md establishes normalized geometry and consumer ownership."
+    },
+    {
+      "id": "state-ssr-api",
+      "owner": "agent",
+      "blocking": true,
+      "status": "delegated",
+      "provenance": "User delegates API. adapters/vue-planner-schedule-integration specifies normalized inputs, controlled selection and SSR."
+    }
+  ]
+}
