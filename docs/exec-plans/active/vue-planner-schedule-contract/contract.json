@@ -1,0 +1,43 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "f9aa0e99fd8ad42f505a468c862ccd906d983e53de971896815e21dfce9514bd",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "adapters/vue-planner-schedule-integration",
+        "content": "- **WHEN** events reorder, the current ID disappears, the list empties or selection clears\n- **THEN** selection follows identity when present and otherwise nothing is current without emitting",
+        "id": "adapters/vue-planner-schedule-integration::Controlled current appointment::Filtering",
+        "name": "Filtering",
+        "requirement": "Controlled current appointment",
+        "requirementContent": "Only the matching `selectedId: string | null` SHALL mark an event current via aria-current. Each native activation including repeat SHALL emit only `select(id: string)` once, with no optimistic change, toggle, automatic fallback or prop echo."
+      },
+      {
+        "capability": "adapters/vue-planner-schedule-integration",
+        "content": "- **WHEN** the dispatcher activates another appointment and then repeats the request by keyboard\n- **THEN** the old item remains current until the parent accepts and updates its adjacent summary",
+        "id": "adapters/vue-planner-schedule-integration::Controlled current appointment::Parent declines or accepts",
+        "name": "Parent declines or accepts",
+        "requirement": "Controlled current appointment",
+        "requirementContent": "Only the matching `selectedId: string | null` SHALL mark an event current via aria-current. Each native activation including repeat SHALL emit only `select(id: string)` once, with no optimistic change, toggle, automatic fallback or prop echo."
+      },
+      {
+        "capability": "adapters/vue-planner-schedule-integration",
+        "content": "- **WHEN** a server-selected appointment hydrates\n- **THEN** its existing button remains current and the first activation emits once",
+        "id": "adapters/vue-planner-schedule-integration::Deterministic hydration::Initial selection",
+        "name": "Initial selection",
+        "requirement": "Deterministic hydration",
+        "requirementContent": "SSR SHALL render the full labelled core schedule and current state without browser globals, clock or implicit locale. Equal inputs SHALL hydrate in place without warnings, selection requests or duplicate handlers."
+      },
+      {
+        "capability": "adapters/vue-planner-schedule-integration",
+        "content": "- **WHEN** two identically titled appointments share a time in distinct lanes\n- **THEN** both appear in separate lanes in supplied order with their supplied status",
+        "id": "adapters/vue-planner-schedule-integration::Normalized schedule::Concurrent appointments",
+        "name": "Concurrent appointments",
+        "requirement": "Normalized schedule",
+        "requirementContent": "The Vue boundary SHALL take a region `label: string`, `days` and `slots` (readonly string labels, 1–7 days and 1–24 slots), and `events` (readonly, 0–60 records). Each record supplies unique stable nonempty string `id`, string `title`, `time`, `status`, and integer `day`, `start`, `end`, `lane`, `laneCount`. Parent inputs use zero-based day and lane within bounds, shared laneCount of one or two for overlaps and `0 <= start < end <= slots.length`. The boundary SHALL map counts and coordinates directly to core CSS properties and render one keyed native button per event in supplied list order with title, day, time and status accessible. It SHALL NOT parse dates, sort, pack or mutate inputs."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "5922d3d3cd37afb363b7ed7dc13c4ad6e2ecddd469c7c0f9bfa014e3069e1c0b"
+}

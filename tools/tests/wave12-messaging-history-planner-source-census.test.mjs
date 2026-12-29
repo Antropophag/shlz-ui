@@ -28,6 +28,8 @@ const promotedPlannerPaths = new Set([
   "docs/components/planner-schedule.md",
   "packages/styles/components/planner-schedule.css",
   "packages/styles/shlz.css",
+  "tools/fixtures/planner-schedule-vue-probe.js",
+  "tools/playwright-vue/planner-schedule-contract.spec.js",
   "tools/fixtures/planner-schedule.html",
   "tools/generate.mjs",
   "tools/playwright/planner-schedule.spec.js",

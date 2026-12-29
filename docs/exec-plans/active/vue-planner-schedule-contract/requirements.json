@@ -1,0 +1,32 @@
+{
+  "kind": "requirements",
+  "payload": {
+    "authorization": "pre-authorized",
+    "change": "vue-planner-schedule-contract",
+    "decisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "schedule-contract",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "state-ssr-api",
+        "owner": "agent",
+        "status": "delegated"
+      }
+    ],
+    "intent": "GitHub #92 V42: define and probe Vue Planner Schedule data, selection, events and SSR without V43 adapter",
+    "revision": 1
+  },
+  "routeDigest": "5a11a792f533f10c4355525c623ce010cb58be68b7de3e8b4b9127965b9263bd",
+  "version": 1,
+  "digest": "10260585ae05b188565a7ff373560d9662c2cee9af14362f5c99d75266f0a188"
+}

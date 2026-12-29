@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "feature/vue-planner-schedule-contract",
+    "commit": "9d52ab9e95cf538b3990a8e43d988f5580f2102c",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "feature/vue-planner-schedule-contract",
+      "headRefOid": "9d52ab9e95cf538b3990a8e43d988f5580f2102c",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/167"
+    },
+    "repository": {
+      "checkoutDigest": "b93fb74e5761889dca87851692414d2310f255a996ce9008708ddb3d19a196a0",
+      "digest": "89e66485e2ced72a599774075d831f156bc60a73dae639513af2eb55e684f8aa",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/feature/vue-planner-schedule-contract"
+  },
+  "requirementsDigest": "10260585ae05b188565a7ff373560d9662c2cee9af14362f5c99d75266f0a188",
+  "routeDigest": "5a11a792f533f10c4355525c623ce010cb58be68b7de3e8b4b9127965b9263bd",
+  "version": 1,
+  "digest": "1cf6736065fd6120cc1888c4303ef7a1d3e4c4c5e910bf6fb914526bab2aaa7e"
+}

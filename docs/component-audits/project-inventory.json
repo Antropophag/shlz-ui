@@ -4457,7 +4457,8 @@
       "tests": [
         "tools/tests/planner-schedule.test.mjs",
         "tools/tests/planner-schedule-census.test.mjs",
-        "tools/playwright/planner-schedule.spec.js"
+        "tools/playwright/planner-schedule.spec.js",
+        "tools/playwright-vue/planner-schedule-contract.spec.js"
       ],
       "evidence": {
         "source-integrity": "pass: exact Planner source hashes and unchanged-source assertions",
@@ -4487,7 +4488,8 @@
       ],
       "executable_fixtures": [
         "apps/showcase/src/planner-schedule-showcase.js",
-        "tools/fixtures/planner-schedule.html"
+        "tools/fixtures/planner-schedule.html",
+        "tools/fixtures/planner-schedule-vue-probe.js"
       ],
       "live_consumers": ["apps/showcase/src/planner-schedule-showcase.js"],
       "data_workspace_consumers": [
