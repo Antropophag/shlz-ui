@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "feature/vue-file-upload-contract",
+    "commit": "0872a1ba77561701108a3706419e3025b7c9a381",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "feature/vue-file-upload-contract",
+      "headRefOid": "0872a1ba77561701108a3706419e3025b7c9a381",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/165"
+    },
+    "repository": {
+      "checkoutDigest": "4e04c3891c90f08e20d8bb687ef91da6fbf805a9adfb41028ef6cd21d5c1ac24",
+      "digest": "1fc9565e0bc39723a77b5286d8d25d08398548bef69a8e41bb3469284f586320",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/feature/vue-file-upload-contract"
+  },
+  "requirementsDigest": "4121d889f19e1cba44dbb1978edc3b7089fd3cccc4bc9372e4a41839a9f455fc",
+  "routeDigest": "bde42e04ed9e92576d008327702f59e9022e543e2d4a99fe5b2a0faa66787fba",
+  "version": 1,
+  "digest": "945639272760a880bb936763f96fcc0124e946edbe07e55aef1e0caa5a601050"
+}
