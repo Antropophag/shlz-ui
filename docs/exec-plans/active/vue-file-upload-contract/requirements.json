@@ -1,0 +1,32 @@
+{
+  "kind": "requirements",
+  "payload": {
+    "authorization": "pre-authorized",
+    "change": "vue-file-upload-contract",
+    "decisions": [
+      {
+        "blocking": true,
+        "id": "scope",
+        "owner": "user",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "upload-contract",
+        "owner": "repo",
+        "status": "resolved"
+      },
+      {
+        "blocking": true,
+        "id": "state-ssr-api",
+        "owner": "agent",
+        "status": "delegated"
+      }
+    ],
+    "intent": "GitHub #92 V40: define and probe Vue File Upload app-owned files, commands and browser lifecycle without backend or V41 adapter",
+    "revision": 1
+  },
+  "routeDigest": "bde42e04ed9e92576d008327702f59e9022e543e2d4a99fe5b2a0faa66787fba",
+  "version": 1,
+  "digest": "4121d889f19e1cba44dbb1978edc3b7089fd3cccc4bc9372e4a41839a9f455fc"
+}

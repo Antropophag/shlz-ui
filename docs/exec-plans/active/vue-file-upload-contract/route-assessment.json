@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "intent": "GitHub #92 V40: define and probe Vue File Upload app-owned files, commands and browser lifecycle without backend or V41 adapter",
+  "route": "open-spec",
+  "openSpecChange": "vue-file-upload-contract",
+  "requiredDecisions": [
+    { "id": "scope", "owner": "user", "blocking": true },
+    { "id": "upload-contract", "owner": "repo", "blocking": true },
+    { "id": "state-ssr-api", "owner": "agent", "blocking": true }
+  ],
+  "materialSignals": {
+    "newCapability": false,
+    "publishingOrRelease": false,
+    "externalEffects": false,
+    "publicUrlOrDomain": false,
+    "deploymentSemantics": false,
+    "permissionsOrSecurity": false,
+    "destructiveOrIrreversible": false,
+    "externalAutomation": false,
+    "publicContract": true,
+    "materialAmbiguity": false
+  },
+  "wave": {
+    "number": 40,
+    "evidenceKind": "discovery",
+    "evidenceRisk": { "testFirst": false, "independentReview": true }
+  }
+}
