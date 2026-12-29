@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "intent": "GitHub #92 V50 public Vue Bar Chart on existing data/content contract without a chart library",
+  "route": "open-spec",
+  "openSpecChange": "vue-bar-chart-adapter",
+  "requiredDecisions": [
+    {
+      "id": "scope",
+      "owner": "user",
+      "blocking": true
+    },
+    {
+      "id": "core-contract",
+      "owner": "repo",
+      "blocking": true
+    },
+    {
+      "id": "state-ssr-api",
+      "owner": "agent",
+      "blocking": true
+    }
+  ],
+  "materialSignals": {
+    "newCapability": true,
+    "publishingOrRelease": false,
+    "externalEffects": false,
+    "publicUrlOrDomain": false,
+    "deploymentSemantics": false,
+    "permissionsOrSecurity": false,
+    "destructiveOrIrreversible": false,
+    "externalAutomation": false,
+    "publicContract": true,
+    "materialAmbiguity": false
+  },
+  "wave": {
+    "number": 50,
+    "expectedProductionDelta": {
+      "kind": "public-interface",
+      "description": "Export ShlzBarChart with core controller lifecycle and SSR text alternative"
+    },
+    "evidenceRisk": {
+      "testFirst": true,
+      "independentReview": true
+    }
+  }
+}
