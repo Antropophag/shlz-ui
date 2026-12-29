@@ -3773,6 +3773,7 @@
         "tools/playwright/calendar-contract.spec.js",
         "tools/playwright/date-field-contract.spec.js",
         "tools/playwright/date-picker-contract.spec.js",
+        "tools/playwright-vue/date-picker-contract.spec.js",
         "tools/playwright/date-picker-accessibility.spec.js",
         "tools/playwright/date-picker-visual.spec.js",
         "tools/playwright/date-picker-showcase.spec.js",
@@ -3813,6 +3814,7 @@
         "tools/fixtures/date-field.html",
         "tools/fixtures/calendar.html",
         "tools/fixtures/date-picker.html",
+        "tools/fixtures/date-picker-vue-probe.js",
         "apps/showcase/src/date-picker-showcase.js"
       ],
       "live_consumers": ["apps/showcase/src/date-picker-consumer.js"],

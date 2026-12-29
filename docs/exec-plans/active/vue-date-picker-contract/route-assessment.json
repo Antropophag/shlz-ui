@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "intent": "GitHub #92 V38: define and probe Vue Date Picker model, events, Grid independence and SSR integration only, excluding V39 adapter and component gate",
+  "route": "open-spec",
+  "openSpecChange": "vue-date-picker-contract",
+  "requiredDecisions": [
+    { "id": "scope", "owner": "user", "blocking": true },
+    { "id": "picker-contract", "owner": "repo", "blocking": true },
+    { "id": "state-ssr-api", "owner": "agent", "blocking": true }
+  ],
+  "materialSignals": {
+    "newCapability": false,
+    "publishingOrRelease": false,
+    "externalEffects": false,
+    "publicUrlOrDomain": false,
+    "deploymentSemantics": false,
+    "permissionsOrSecurity": false,
+    "destructiveOrIrreversible": false,
+    "externalAutomation": false,
+    "publicContract": true,
+    "materialAmbiguity": false
+  },
+  "wave": {
+    "number": 38,
+    "evidenceKind": "discovery",
+    "evidenceRisk": { "testFirst": false, "independentReview": true }
+  }
+}
