@@ -290,7 +290,7 @@
       "picker-committed"
     ],
     "browserTest": "tools/playwright/date-picker-accessibility.spec.js",
-    "vueManualStateWalk": "V39 Chromium delivery form at 360px: observed field hover/down and trigger focus, opened with Enter, inspected 30px selected date and focus outline, hovered/pressed 14 August and confirmed 14.08.2026. Aggregate CSS initially clipped Sunday at 236px; reinspection after the picker-only cascade correction showed all seven columns at 280px. No assistive technology session.",
+    "vueManualStateWalk": "V39 Chromium delivery form at 360px: observed field hover/down and trigger focus, opened with Enter, inspected 30px selected date and focus outline, hovered/pressed 14 August and confirmed 14.08.2026. Aggregate CSS initially clipped Sunday at 236px; reinspection after the picker-only cascade correction showed all seven columns at 280px. In the public Vue probe, disabling while open closed the popup, dimmed the control to 0.5 opacity, preserved 12.08.2026 and disabled the text input, trigger and hidden input. Pointer press did not reopen, Tab skipped the controls, FormData and requests were empty. Re-enabling restored Enter opening. No assistive technology session.",
     "manualStateWalk": "pass: standalone Calendar and Date Picker were walked in Chromium on 2026-08-28 through Tab/focus-visible, Arrow navigation with disabled-date skipping, Enter/Space selection, open/expanded state, Escape dismissal, commit and trigger focus restoration; the focused Calendar state image was inspected after contrast remediation"
   },
   "accessibilityAudit": {

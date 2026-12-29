@@ -3838,8 +3838,13 @@
       "limitations": [
         "Chromium automation does not replace consuming-application assistive-technology coverage"
       ],
+      "measurement": {
+        "surface": "Showcase, standalone HTML fixtures and Vue",
+        "method": "Retain the core executableShowcase count of 33 (29 Showcase examples and four standalone HTML fixtures). One separate Vue probe brings the manifest to 34 executable fixtures. Showcase and Vue each add one live consumer, for 36 occurrences total.",
+        "source": "docs/component-audits/date-picker-calendar.json"
+      },
       "measured_counts": {
-        "executableShowcase": 34,
+        "executableShowcase": 33,
         "liveConsumers": 2,
         "dataWorkspace": 0,
         "inertDiagnostics": 0,
