@@ -1,3 +1,4 @@
+import { isIsoDate } from "@shlz/behaviors";
 import { defineComponent, h } from "vue";
 const part = (name: string) => ({ class: `shlz-comment-feed__${name}` });
 export const ShlzCommentFeed = defineComponent({
@@ -35,10 +36,10 @@ export const ShlzCommentItem = defineComponent({
           h("article", part("content"), [
             h("header", part("header"), [
               h("span", part("author"), props.author),
-              props.datetime?.trim()
+              props.datetime && isIsoDate(props.datetime)
                 ? h(
                     "time",
-                    { ...part("time"), datetime: props.datetime.trim() },
+                    { ...part("time"), datetime: props.datetime },
                     props.time,
                   )
                 : h("span", part("time"), props.time),

@@ -11,8 +11,8 @@ The Vue package SHALL export ShlzCommentFeed and ShlzCommentItem with typed prop
 
 #### Scenario: Localized relative time
 
-- **WHEN** a caller supplies a time label with or without a valid HTML datetime
-- **THEN** the item uses a native time element with that datetime when supplied, otherwise a visible span, identically on the server and client
+- **WHEN** a caller supplies a time label and an optional datetime
+- **THEN** the item uses a native time element only for an exact valid YYYY-MM-DD date (years 0001–9999); missing, malformed, impossible or unsupported values produce a visible span, identically on the server and client
 
 #### Scenario: Ticket interaction
 

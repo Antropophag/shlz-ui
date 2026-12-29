@@ -15,7 +15,11 @@ const { ShlzCommentFeed, ShlzCommentItem } = await import(
 );
 const html = await renderToString(
   h(ShlzCommentFeed, { label: "Ticket" }, () =>
-    h(ShlzCommentItem, { author: "Ana", time: "Now" }, () => "<detail>"),
+    h(
+      ShlzCommentItem,
+      { author: "Ana", time: "Now", datetime: "2025-02-29" },
+      () => "<detail>",
+    ),
   ),
 );
 assert.match(

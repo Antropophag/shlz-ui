@@ -25,7 +25,8 @@ export const TicketDiscussion = {
       deleted = ref(false),
       message = ref(""),
       state = ref("ready");
-    expose({ state });
+    const requestDate = ref("2026-08-30");
+    expose({ state, requestDate });
     function compose(value) {
       draft.value = value;
       nextTick(() => editor.value.element.focus());
@@ -62,7 +63,7 @@ export const TicketDiscussion = {
             key: "request",
             author: "Анна Петрова",
             time: "Вчера",
-            datetime: "2026-08-30",
+            datetime: requestDate.value,
           },
           {
             avatar: () => "АП",

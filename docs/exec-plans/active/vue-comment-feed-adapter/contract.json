@@ -1,12 +1,12 @@
 {
   "kind": "contract",
   "payload": {
-    "contractDigest": "49b727d0c68966b74ee199edb7776c88bcabbcefb097cae2e86e00ca8728f276",
+    "contractDigest": "582a24a45303dec75d465169f7f3ae952f4500cf51bdb64b88decff886f73dca",
     "failureInvariants": [],
     "scenarios": [
       {
         "capability": "adapters/vue-comment-feed",
-        "content": "- **WHEN** a caller supplies a time label with or without a valid HTML datetime\n- **THEN** the item uses a native time element with that datetime when supplied, otherwise a visible span, identically on the server and client",
+        "content": "- **WHEN** a caller supplies a time label and an optional datetime\n- **THEN** the item uses a native time element only for an exact valid YYYY-MM-DD date (years 0001–9999); missing, malformed, impossible or unsupported values produce a visible span, identically on the server and client",
         "id": "adapters/vue-comment-feed::Native comment projection::Localized relative time",
         "name": "Localized relative time",
         "requirement": "Native comment projection",
@@ -39,5 +39,5 @@
     ]
   },
   "version": 1,
-  "digest": "5f8f261bd1cddaf6b9953d541b761af51584d1e08e04f5ffc3b3b13b211590bc"
+  "digest": "ce873c9a83975c581aff6ff5ef3e4ee5f83114795586c195178e52c633e3964b"
 }

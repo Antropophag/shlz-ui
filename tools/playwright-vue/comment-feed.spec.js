@@ -170,3 +170,26 @@ test("narrow doubled text and long localized comment stay bounded", async ({
     ),
   ).toBe(true);
 });
+
+test("malformed and impossible ticket dates keep the visible label without invalid time markup", async ({
+  page,
+}) => {
+  const header = root(page).locator("article header").first();
+  for (const value of [
+    "invalid",
+    "2025-02-29",
+    "2026-11-31",
+    "2026-08-30T00:00Z",
+  ]) {
+    await page.evaluate((date) => (window.ticket.requestDate = date), value);
+    await expect(header.locator("span.shlz-comment-feed__time")).toHaveText(
+      "Вчера",
+    );
+    await expect(header.locator("time")).toHaveCount(0);
+  }
+  await page.evaluate(() => (window.ticket.requestDate = "2024-02-29"));
+  await expect(header.locator("time")).toHaveAttribute(
+    "datetime",
+    "2024-02-29",
+  );
+});
