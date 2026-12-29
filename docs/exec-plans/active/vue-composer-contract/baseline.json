@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "feature/vue-composer-contract",
+    "commit": "63fc509f28e33a50a07b30c0546aceebeeb4bdc3",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "feature/vue-composer-contract",
+      "headRefOid": "63fc509f28e33a50a07b30c0546aceebeeb4bdc3",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/190"
+    },
+    "repository": {
+      "checkoutDigest": "c7f52d99d3b0a7d00e95e2baa71e476cdce95e03563d9ccf6839b063b9586625",
+      "digest": "3a456bafcea76a48b07fbb4ea3f949a92eb33533a159fff24e9b27e13af03564",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/feature/vue-composer-contract"
+  },
+  "requirementsDigest": "5228511d14488d2af07c03c1310c532213801e9dc2b5f2c348c7cb0b924a567e",
+  "routeDigest": "3b9ddddb387c1a9431b41beb184999ea96485fa2f4a6019af95cabcd4d4813d5",
+  "version": 1,
+  "digest": "ee345877496143be0f740dac41d57ccf5b405cda87c5e265054c8fb0def6f3b7"
+}

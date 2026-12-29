@@ -2,9 +2,7 @@
   "kind": "route",
   "payload": {
     "intent": "GitHub #92 V47: define and probe Vue Composer input, events, slots and SSR lifecycle without editor or V48 adapter",
-    "material": [
-      "publicContract"
-    ],
+    "material": ["publicContract"],
     "materialSignals": {
       "deploymentSemantics": false,
       "destructiveOrIrreversible": false,
