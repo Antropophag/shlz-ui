@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "revision": 1,
+  "intent": "GitHub #92 V41: public Vue File Upload adapter per V40 with consumer and compatibility evidence",
+  "route": "open-spec",
+  "openSpec": { "change": "vue-file-upload-adapter", "status": "synthesized" },
+  "authorization": { "status": "pre-authorized" },
+  "decisions": [
+    {
+      "id": "scope",
+      "owner": "user",
+      "blocking": true,
+      "status": "resolved",
+      "provenance": "User authorizes autonomous #92 V41 excluding backend."
+    },
+    {
+      "id": "upload-contract",
+      "owner": "repo",
+      "blocking": true,
+      "status": "resolved",
+      "provenance": "docs/components/file-upload.md and packages/behaviors/src/file-upload.ts establish native events and consumer queue ownership."
+    },
+    {
+      "id": "state-ssr-api",
+      "owner": "agent",
+      "blocking": true,
+      "status": "delegated",
+      "provenance": "User delegates API. adapters/vue-file-upload-integration specifies metadata rows, select/remove requests and native lifecycle."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "intent": "GitHub #92 V41: public Vue File Upload adapter per V40 with consumer and compatibility evidence",
+  "route": "open-spec",
+  "openSpecChange": "vue-file-upload-adapter",
+  "requiredDecisions": [
+    { "id": "scope", "owner": "user", "blocking": true },
+    { "id": "upload-contract", "owner": "repo", "blocking": true },
+    { "id": "state-ssr-api", "owner": "agent", "blocking": true }
+  ],
+  "materialSignals": {
+    "newCapability": true,
+    "publishingOrRelease": false,
+    "externalEffects": false,
+    "publicUrlOrDomain": false,
+    "deploymentSemantics": false,
+    "permissionsOrSecurity": false,
+    "destructiveOrIrreversible": false,
+    "externalAutomation": false,
+    "publicContract": true,
+    "materialAmbiguity": false
+  },
+  "wave": {
+    "number": 41,
+    "expectedProductionDelta": {
+      "kind": "public-interface",
+      "description": "Export ShlzFileUpload with select/remove requests and native transient picker."
+    },
+    "evidenceRisk": { "testFirst": true, "independentReview": true }
+  }
+}

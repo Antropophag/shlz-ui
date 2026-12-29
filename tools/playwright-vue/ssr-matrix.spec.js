@@ -146,3 +146,33 @@ test("public Calendar Grid isolates opposite row and cell membership in server m
     }
   }
 });
+
+test("File Upload isolates metadata, error and availability per server request", async () => {
+  const { ShlzFileUpload } = await import("@shlz/vue");
+  const render = (disabled) =>
+    renderToString(
+      createSSRApp(ShlzFileUpload, {
+        id: "documents",
+        label: "Documents",
+        spriteUrl: "/icons.svg",
+        disabled,
+        error: disabled ? "Too large" : "",
+        files: disabled
+          ? [
+              {
+                id: "private",
+                name: "private.pdf",
+                file: { secret: "do-not-serialize" },
+              },
+            ]
+          : [],
+      }),
+    );
+  const [blocked, empty] = await Promise.all([render(true), render(false)]);
+  expect(blocked).toContain("private.pdf");
+  expect(blocked).toContain("Too large");
+  expect(blocked).toContain("disabled");
+  expect(blocked).not.toContain("do-not-serialize");
+  expect(empty).not.toMatch(/private|Too large|disabled/);
+  expect(await render(false)).toBe(empty);
+});

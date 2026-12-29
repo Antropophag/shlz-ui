@@ -242,3 +242,10 @@ export {
 } from "./calendar-grid.js";
 
 export { ShlzDatePicker, type DatePickerProps } from "./date-picker.js";
+
+export {
+  ShlzFileUpload,
+  type FileUploadEntry,
+  type FileUploadProps,
+  type FileUploadSelection,
+} from "./file-upload.js";

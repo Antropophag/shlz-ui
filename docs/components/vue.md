@@ -42,38 +42,39 @@ The application supplies `save`, fonts and business state. See [Button](button.m
 
 Follow the export links for examples, valid combinations and limits. These are key inputs, not exhaustive prop lists. `model` means `modelValue` plus `update:modelValue` (`v-model`). Events below are component events, not native listeners such as Button's `@click`. A dash means no component event or no supported slot, respectively. `defineTooltipProps` is a helper, not a component.
 
-| Export                                | Key inputs                                            | Events                           | Slots                               |
-| ------------------------------------- | ----------------------------------------------------- | -------------------------------- | ----------------------------------- |
-| [ShlzAvatar](#shlzavatar)             | content, size, label                                  | —                                | —                                   |
-| [ShlzBadge](#shlzbadge)               | kind, content, tone                                   | —                                | —                                   |
-| [ShlzButton](#shlzbutton)             | variant, size, iconOnly, disabled                     | —                                | default                             |
-| [ShlzCalendarGrid](#shlzcalendargrid) | expandedIds                                           | disclosure                       | default ({ isExpanded })            |
-| [ShlzDatePicker](#shlzdatepicker)     | id, mode, model, label, calendarLabel                 | update:modelValue                | —                                   |
-| [ShlzCheckbox](#shlzcheckbox)         | label, boolean model                                  | update:modelValue                | —                                   |
-| [ShlzDocumentRow](#shlzdocumentrow)   | name, href, visual, meta, modified or compact, action | action                           | —                                   |
-| [ShlzDrawer](#drawer)                 | title, boolean model                                  | update:modelValue, cancel, close | default, footer                     |
-| [ShlzDropdownMenu](#shlzdropdownmenu) | label, items                                          | command                          | item                                |
-| [ShlzEmptyState](#shlzemptystate)     | variant, headingLevel                                 | —                                | visual, title, description, actions |
-| [ShlzFileRow](#shlzfilerow)           | name, href, visual, actions                           | action                           | —                                   |
-| [ShlzIcon](#shlzicon)                 | name, spriteUrl, label                                | —                                | —                                   |
-| [ShlzInput](#shlzinput)               | label, string model, error                            | update:modelValue                | —                                   |
-| [ShlzLink](#shlzlink)                 | href                                                  | —                                | default                             |
-| [ShlzModal](#shlzmodal)               | title, boolean model                                  | update:modelValue, cancel, close | default, footer                     |
-| [ShlzNotification](#notification)     | title, spriteUrl, message, actionLabel, closeLabel    | action, close                    | —                                   |
-| [ShlzPagination](#shlzpagination)     | label, spriteUrl, current, items, previous, next      | navigate                         | —                                   |
-| [ShlzPersonTag](#person-tag-v14)      | name, avatarSrc, remove                               | remove                           | —                                   |
-| [ShlzPopover](#shlzpopover)           | boolean model, panelId, role                          | update:modelValue                | trigger, default                    |
-| [ShlzRadio](#shlzradio)               | label, name, value, nullable string model             | update:modelValue                | —                                   |
-| [ShlzSegment](#shlzsegment)           | label, name, options, nullable string model           | update:modelValue                | —                                   |
-| [ShlzSelect](#shlzselect)             | label, options, string model, error                   | update:modelValue                | —                                   |
-| [ShlzSnackbar](#controlled-snackbar)  | open, title, spriteUrl, number                        | update:open, action, close       | —                                   |
-| [ShlzStatus](#status)                 | text, paint                                           | —                                | —                                   |
-| [ShlzSwitch](#shlzswitch)             | label, boolean model                                  | update:modelValue                | —                                   |
-| [ShlzTable](#shlztable)               | caption                                               | —                                | head, default                       |
-| [ShlzTabs](#shlztabs)                 | items, ariaLabel, model                               | update:modelValue                | tab, default                        |
-| [ShlzTag](#shlztag)                   | variant                                               | —                                | default                             |
-| [ShlzTextarea](#shlztextarea)         | label, string model, error                            | update:modelValue                | —                                   |
-| [ShlzTooltip](#shlztooltip)           | content, placement                                    | —                                | default                             |
+| Export                                | Key inputs                                                | Events                           | Slots                               |
+| ------------------------------------- | --------------------------------------------------------- | -------------------------------- | ----------------------------------- |
+| [ShlzAvatar](#shlzavatar)             | content, size, label                                      | —                                | —                                   |
+| [ShlzBadge](#shlzbadge)               | kind, content, tone                                       | —                                | —                                   |
+| [ShlzButton](#shlzbutton)             | variant, size, iconOnly, disabled                         | —                                | default                             |
+| [ShlzCalendarGrid](#shlzcalendargrid) | expandedIds                                               | disclosure                       | default ({ isExpanded })            |
+| [ShlzDatePicker](#shlzdatepicker)     | id, mode, model, label, calendarLabel                     | update:modelValue                | —                                   |
+| [ShlzCheckbox](#shlzcheckbox)         | label, boolean model                                      | update:modelValue                | —                                   |
+| [ShlzDocumentRow](#shlzdocumentrow)   | name, href, visual, meta, modified or compact, action     | action                           | —                                   |
+| [ShlzDrawer](#drawer)                 | title, boolean model                                      | update:modelValue, cancel, close | default, footer                     |
+| [ShlzDropdownMenu](#shlzdropdownmenu) | label, items                                              | command                          | item                                |
+| [ShlzEmptyState](#shlzemptystate)     | variant, headingLevel                                     | —                                | visual, title, description, actions |
+| [ShlzFileRow](#shlzfilerow)           | name, href, visual, actions                               | action                           | —                                   |
+| [ShlzFileUpload](#shlzfileupload)     | id, label, spriteUrl, files, disabled, error, removeLabel | select, remove                   | —                                   |
+| [ShlzIcon](#shlzicon)                 | name, spriteUrl, label                                    | —                                | —                                   |
+| [ShlzInput](#shlzinput)               | label, string model, error                                | update:modelValue                | —                                   |
+| [ShlzLink](#shlzlink)                 | href                                                      | —                                | default                             |
+| [ShlzModal](#shlzmodal)               | title, boolean model                                      | update:modelValue, cancel, close | default, footer                     |
+| [ShlzNotification](#notification)     | title, spriteUrl, message, actionLabel, closeLabel        | action, close                    | —                                   |
+| [ShlzPagination](#shlzpagination)     | label, spriteUrl, current, items, previous, next          | navigate                         | —                                   |
+| [ShlzPersonTag](#person-tag-v14)      | name, avatarSrc, remove                                   | remove                           | —                                   |
+| [ShlzPopover](#shlzpopover)           | boolean model, panelId, role                              | update:modelValue                | trigger, default                    |
+| [ShlzRadio](#shlzradio)               | label, name, value, nullable string model                 | update:modelValue                | —                                   |
+| [ShlzSegment](#shlzsegment)           | label, name, options, nullable string model               | update:modelValue                | —                                   |
+| [ShlzSelect](#shlzselect)             | label, options, string model, error                       | update:modelValue                | —                                   |
+| [ShlzSnackbar](#controlled-snackbar)  | open, title, spriteUrl, number                            | update:open, action, close       | —                                   |
+| [ShlzStatus](#status)                 | text, paint                                               | —                                | —                                   |
+| [ShlzSwitch](#shlzswitch)             | label, boolean model                                      | update:modelValue                | —                                   |
+| [ShlzTable](#shlztable)               | caption                                                   | —                                | head, default                       |
+| [ShlzTabs](#shlztabs)                 | items, ariaLabel, model                                   | update:modelValue                | tab, default                        |
+| [ShlzTag](#shlztag)                   | variant                                                   | —                                | default                             |
+| [ShlzTextarea](#shlztextarea)         | label, string model, error                                | update:modelValue                | —                                   |
+| [ShlzTooltip](#shlztooltip)           | content, placement                                        | —                                | default                             |
 
 ## Plain HTML and PHP
 
@@ -508,6 +509,45 @@ Import `ShlzEmptyState` from `@shlz/vue`. `variant` is `fluid` (default), `simpl
 Use `simple`, `customize`, and `basic` only with the corresponding short, source-backed compositions. Use `fluid` for application content that must accommodate narrow containers, localization, or long text. The adapter supplies no copy, illustration, action, visibility condition, loading/error/retry state, or announcement; the application owns all of them.
 
 Visual content is decorative by default. A trimmed nonblank `visualLabel` exposes the visual wrapper as one named image; in that mode, keep the slotted SVG or image itself decorative to avoid a duplicate accessible name. Put interactive controls in `actions`, not on the Empty State root. See [Empty State](empty-state.md) for the framework-neutral presentation contract.
+
+## ShlzFileUpload
+
+```vue
+<script setup lang="ts">
+import { shallowRef } from "vue";
+import {
+  ShlzFileUpload,
+  type FileUploadEntry,
+  type FileUploadSelection,
+} from "@shlz/vue";
+const files = shallowRef<(FileUploadEntry & { file: File })[]>([]);
+let nextId = 0;
+function select(request: FileUploadSelection) {
+  files.value = [
+    ...files.value,
+    ...request.files.map((file) => ({
+      id: String(++nextId),
+      name: file.name,
+      file,
+    })),
+  ];
+}
+</script>
+<template>
+  <ShlzFileUpload
+    id="documents"
+    label="Choose or drop documents"
+    sprite-url="/icons.svg"
+    :files="files"
+    @select="select"
+    @remove="(id) => (files = files.filter((row) => row.id !== id))"
+  />
+</template>
+```
+
+`FileUploadProps` requires a stable unique input `id`, nonblank `label`, `spriteUrl` and ordered `files` with stable unique string IDs and full names. Supply `removeLabel(entry)` to localize “Remove {name}”. `disabled` disables the picker, drop and removal. Nonblank `error` describes the invalid input via `${id}-error`; reserve that ID. No slots. See [File Upload](file-upload.md) and the [delivery consumer](../../apps/vue-consumer/file-upload.js).
+
+`select({ source, files })` snapshots native `input` or `drop` into a readonly array of File objects. The multiple picker clears before input callbacks so reselection works; drop never writes the picker. `remove(id)` requests removal only. Reject by leaving the list unchanged. Own validation, announcements, resets, submission and transport in the app; do not rely on native multipart state. SSR needs metadata only, never serialize Files. Hydration reuses the picker and mounts the controller until unmount; do not also enhance this subtree.
 
 ## ShlzFileRow
 

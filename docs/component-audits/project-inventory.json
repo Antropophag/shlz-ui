@@ -449,6 +449,70 @@
       "delivery_boundary": "Component-specific VERIFIED evidence is complete; final change conformance, review, CI, and delivery are evaluated separately and do not alter this component audit verdict."
     },
     {
+      "canonical_name": "Vue File Upload",
+      "category": "framework-adapters",
+      "implementation_status": "reusable",
+      "audit_status": "VERIFIED",
+      "authoritative_source": ["shlz-design-source/raw/svg/Documents.svg"],
+      "production_implementation": [
+        "packages/vue/src/file-upload.ts",
+        "packages/styles/components/file-upload.css"
+      ],
+      "behavior": ["packages/behaviors/src/file-upload.ts"],
+      "docs": [
+        "docs/components/vue.md",
+        "docs/component-audits/vue-file-upload.json"
+      ],
+      "executable_fixtures": [
+        "tools/fixtures/file-upload-vue-probe.js#file-upload-vue-probe"
+      ],
+      "live_consumers": [
+        "apps/vue-consumer/file-upload.js#file-upload-vue-delivery"
+      ],
+      "data_workspace_consumers": [],
+      "inert_diagnostics": [],
+      "legacy_native_implementations": [],
+      "local_alternatives": [],
+      "scope": [
+        "ShlzFileUpload: transient native multiple picker, ordered select and remove requests."
+      ],
+      "known_findings": [],
+      "limitations": [
+        "Consumer owns queue, validation, announcements, resets and transport. No new assistive technology or non-Chromium run.",
+        "Cloud is decorative; shared Gray 200 paint is preserved, not claimed as a 3:1 control indicator."
+      ],
+      "tests": [
+        "tools/playwright-vue/file-upload.spec.js",
+        "tools/playwright-vue/file-upload-contract.spec.js",
+        "tools/playwright-vue/ssr-matrix.spec.js",
+        "tools/vue-file-upload-oracle.mjs",
+        "tools/vue-package-smoke.mjs"
+      ],
+      "evidence": {
+        "source-integrity": "pass: Documents.svg hash pinned by file-upload-contract.test.mjs; both dashed specimens are 467×102.",
+        "structural-contract": "pass: public declarations, packed SSR and negative disabled oracle.",
+        "runtime-browser": "pass: native reselection, ordered drop, keyed updates, rejection, disabled suppression, drag cleanup and hydration identity.",
+        "accessibility": "pass: native label, description, Tab traversal, Enter and Space, instruction and filename contrast ≥4.5:1.",
+        "focused-visual": "pass: desktop surface 467×102, dashed border, source-gray icon, 2px focus rings and 229px row inspected.",
+        "consumer-integration": "pass: delivery app owns selected Files, derives total bytes and removes by ID, including duplicate names.",
+        "responsive-content-stress": "pass: 320px, 200% root text, 272px available and scroll width, wrapped instructions and full filename title."
+      },
+      "measured_counts": {
+        "executableShowcase": 1,
+        "liveConsumers": 1,
+        "dataWorkspace": 0,
+        "inertDiagnostics": 0,
+        "legacyNative": 0,
+        "localAlternatives": 0
+      },
+      "measurement": {
+        "date": "2026-12-29",
+        "surface": "apps/vue-consumer/file-upload.js",
+        "method": "One live delivery root and one independently hydrated rejection fixture; zero inert or legacy roots.",
+        "source": "docs/component-audits/vue-file-upload.json"
+      }
+    },
+    {
       "canonical_name": "Vue Document Row",
       "category": "framework-adapters",
       "implementation_status": "reusable",
@@ -4236,12 +4300,14 @@
     {
       "tests": [
         "tools/tests/file-upload-contract.test.mjs",
+        "tools/vue-file-upload-oracle.mjs",
         "tools/fixtures/file-upload-vue-probe.js",
         "tools/playwright-vue/file-upload-contract.spec.js",
         "tools/playwright/file-upload.spec.js",
         "tools/tests/wave11-upload-document-compositions-source-census.test.mjs",
         "tools/playwright/upload-document-compositions-wave11.spec.js",
-        "tools/tests/content-states.test.mjs"
+        "tools/tests/content-states.test.mjs",
+        "tools/playwright-vue/file-upload.spec.js"
       ],
       "evidence": {
         "source-integrity": "pass: exact hashes are locked for Documents.svg and the inspected Detailed appeals.svg reference; all six family variants are traced to Documents.svg",
@@ -4265,6 +4331,7 @@
         "docs/component-audits/upload-document-compositions.json",
         "docs/component-audits/file-upload.json",
         "docs/components/file-upload.md",
+        "docs/components/vue.md",
         "docs/component-audits/wave-11-report.md"
       ],
       "executable_fixtures": [
@@ -4275,7 +4342,10 @@
         "file-upload-plain-html",
         "file-upload-vue-probe"
       ],
-      "live_consumers": ["file-upload-data-workspace"],
+      "live_consumers": [
+        "file-upload-data-workspace",
+        "file-upload-vue-delivery"
+      ],
       "data_workspace_consumers": ["file-upload-data-workspace"],
       "inert_diagnostics": [],
       "legacy_native_implementations": [],
