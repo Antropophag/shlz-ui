@@ -1,3 +1,4 @@
+import { DispatchThread } from "./message-thread.js";
 import { TicketDiscussion } from "./comment-feed.js";
 import { DeliveryDate } from "./delivery-date.js";
 import { CalendarGridConsumer } from "./calendar-grid.js";
@@ -85,6 +86,7 @@ export function createConsumer(
         const tags = ref(null);
         const emptyState = ref(null);
         const documentList = ref(null);
+        const thread = ref(null);
         const ticket = ref(null);
         const dispatcher = ref(null);
         const fileRows = ref(null);
@@ -111,6 +113,7 @@ export function createConsumer(
           tags,
           emptyState,
           documentList,
+          thread,
           ticket,
           dispatcher,
           fileRows,
@@ -494,6 +497,7 @@ export function createConsumer(
               h(DocumentList, { ref: documentList }),
               h(DeliveryAttachments),
               h(Dispatcher, { ref: dispatcher }),
+              h(DispatchThread, { ref: thread }),
               h(TicketDiscussion, { ref: ticket }),
               h(FileRowConsumer, { ref: fileRows }),
               h(ReportingPeriod, { ref: reportingPeriod }),

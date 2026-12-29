@@ -86,6 +86,9 @@ test("exact guard classifies Showcase fixtures and Data Workspace consumers", as
     const partitionedIds = [
       ...expectedIds.showcase[component],
       ...expectedIds.fixture[component],
+      ...(component === "message-thread"
+        ? ["message-thread-vue-dispatch"]
+        : []),
     ];
     expect(new Set(partitionedIds).size).toBe(partitionedIds.length);
     expect(partitionedIds.sort()).toEqual(

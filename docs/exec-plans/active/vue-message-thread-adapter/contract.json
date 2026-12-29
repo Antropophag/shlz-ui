@@ -1,0 +1,43 @@
+{
+  "kind": "contract",
+  "payload": {
+    "contractDigest": "f655b29e21195979555006b1c05b71c11281e78895a04b588a9239c32eb54431",
+    "failureInvariants": [],
+    "scenarios": [
+      {
+        "capability": "adapters/vue-message-thread",
+        "content": "- **WHEN** a parent supplies grouped incoming and outgoing messages\n- **THEN** preserve order and direction, optional incoming avatar, attachments and metadata without placeholders; native actions and empty/loading views remain consumer-owned",
+        "id": "adapters/vue-message-thread::Native message projection::Dispatch correspondence",
+        "name": "Dispatch correspondence",
+        "requirement": "Native message projection",
+        "requirementContent": "The package SHALL expose typed ShlzMessageThread and ShlzMessageItem as a labelled ordered list and keyed list items with article, visible author, time and body using the Message Thread styles."
+      },
+      {
+        "capability": "adapters/vue-message-thread",
+        "content": "- **WHEN** a visible label accompanies an optional datetime\n- **THEN** render time only for a valid Gregorian YYYY-MM-DD (0001–9999) optionally followed by T, HH:mm, optional :ss and required Z or ±HH:mm offset for timestamps (hours 00–23, minutes and seconds 00–59); otherwise render a span without datetime",
+        "id": "adapters/vue-message-thread::Native message projection::Timestamp semantics",
+        "name": "Timestamp semantics",
+        "requirement": "Native message projection",
+        "requirementContent": "The package SHALL expose typed ShlzMessageThread and ShlzMessageItem as a labelled ordered list and keyed list items with article, visible author, time and body using the Message Thread styles."
+      },
+      {
+        "capability": "adapters/vue-message-thread",
+        "content": "- **WHEN** dispatch messages contain long localized or unbroken text and multiple attachments at narrow widths or doubled text\n- **THEN** messages remain readable, contained and operable with keyboard and pointer",
+        "id": "adapters/vue-message-thread::Stable integration::Bounded responsive thread",
+        "name": "Bounded responsive thread",
+        "requirement": "Stable integration",
+        "requirementContent": "Vue projection SHALL be request-local and usable through the packed public entry."
+      },
+      {
+        "capability": "adapters/vue-message-thread",
+        "content": "- **WHEN** concurrent requests render distinct messages and identical inputs hydrate\n- **THEN** requests remain isolated and hydration preserves list, article, content and action nodes without warnings",
+        "id": "adapters/vue-message-thread::Stable integration::Server and client",
+        "name": "Server and client",
+        "requirement": "Stable integration",
+        "requirementContent": "Vue projection SHALL be request-local and usable through the packed public entry."
+      }
+    ]
+  },
+  "version": 1,
+  "digest": "094cb6e712819f5f7dbd1dbbb76f638f06618739b56c1917e89f2f73a454d5cc"
+}

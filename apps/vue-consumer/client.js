@@ -1,3 +1,5 @@
+import "./message-thread.css";
+window.serverThread = [...document.querySelectorAll("#dispatch-thread *")];
 import "./comment-feed.css";
 window.serverComments = [
   ...document.querySelectorAll(
@@ -176,3 +178,5 @@ window.consumerHydrated = true;
 window.calendarGridConsumer = consumer.calendarGridConsumer;
 
 window.ticket = consumer.ticket;
+
+window.thread = consumer.thread;

@@ -261,3 +261,9 @@ export {
   type CommentFeedProps,
   type CommentItemProps,
 } from "./comment-feed.js";
+export {
+  ShlzMessageThread,
+  ShlzMessageItem,
+  type MessageThreadProps,
+  type MessageItemProps,
+} from "./message-thread.js";

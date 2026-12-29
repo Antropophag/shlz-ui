@@ -1,0 +1,27 @@
+{
+  "kind": "baseline",
+  "payload": {
+    "branch": "feature/vue-message-thread-adapter",
+    "commit": "e63eec4c6c1ade31b9eae063ce31c203d9d51acf",
+    "defaultBranch": "main",
+    "pullRequest": {
+      "baseRefName": "main",
+      "headRefName": "feature/vue-message-thread-adapter",
+      "headRefOid": "e63eec4c6c1ade31b9eae063ce31c203d9d51acf",
+      "isDraft": true,
+      "state": "OPEN",
+      "url": "https://github.com/Antropophag/shlz-ui/pull/170"
+    },
+    "repository": {
+      "checkoutDigest": "479514363ec47206ee4957fcd3fe7d8cdfdb5d0a99711d714f7f01dead998aa9",
+      "digest": "5fa02355d43f5ffec985e74283ae6f3ad7374cab4bc06b116a8fda40778ae13d",
+      "originDigest": "eb5de31d2b63adf203b6e867973e50e9f9f8b0bb882aa3cc0389033ad6126676",
+      "version": 2
+    },
+    "upstream": "origin/feature/vue-message-thread-adapter"
+  },
+  "requirementsDigest": "b5cf12462513239e410603faf17ca2e73c88ff3dc8ed2cf09fa48f5997c02cc5",
+  "routeDigest": "80a823c2f3877fdbaa5649d49bdeac544960a8aefc55bd9ec2a2c433f4d8eda3",
+  "version": 1,
+  "digest": "785c8653782dbaca5a8e1a7d732d0ab8474d40eba1e1d4100dbf2c2d36de2373"
+}

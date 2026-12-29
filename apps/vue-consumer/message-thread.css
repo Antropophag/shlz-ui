@@ -1,0 +1,36 @@
+#dispatch-thread {
+  overflow-wrap: anywhere;
+  color: var(--shlz-semantic-color-text-primary);
+}
+
+#dispatch-thread .shlz-dispatch-initial {
+  display: grid;
+  place-items: center;
+  inline-size: min(100%, 2.5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--shlz-source-color-gray-gray-50);
+}
+
+#dispatch-thread button {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  font: inherit;
+  color: inherit;
+  background: white;
+  border: 1px solid currentcolor;
+  margin-block-start: 1rem;
+}
+
+#dispatch-thread button:hover {
+  background: var(--shlz-source-color-gray-gray-50);
+}
+
+#dispatch-thread button:active {
+  box-shadow: inset 0 0 0 1px currentcolor;
+}
+
+#dispatch-thread button:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 2px;
+}
