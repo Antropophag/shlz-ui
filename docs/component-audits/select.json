@@ -81,6 +81,7 @@
     }
   ],
   "browserTests": [
+    "tools/playwright-vue/select-disabled.spec.js",
     "tools/playwright/select-closed-shell.spec.js",
     "tools/playwright/accessible-source-contrast.spec.js",
     "tools/playwright/consumer-workspace.spec.js",

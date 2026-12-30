@@ -1,6 +1,7 @@
 import { listenForOutsidePointer } from "./internal/dismissal.js";
 
 const optionSelector = '[role="option"]';
+const disabledOptionSelector = ':disabled, [aria-disabled="true"]';
 const controllers = new WeakMap<HTMLElement, SelectController>();
 
 export class SelectController {
@@ -144,8 +145,7 @@ export class SelectController {
         const option = (event.target as Element).closest<HTMLElement>(
           optionSelector,
         );
-        if (option && !option.matches('[aria-disabled="true"]'))
-          this.#select(option);
+        if (option) this.#select(option);
       },
       { signal },
     );
@@ -168,7 +168,7 @@ export class SelectController {
   #options(): HTMLElement[] {
     return [
       ...this.listbox.querySelectorAll<HTMLElement>(optionSelector),
-    ].filter((option) => option.getAttribute("aria-disabled") !== "true");
+    ].filter((option) => !option.matches(disabledOptionSelector));
   }
 
   #selected(): HTMLElement | null {
@@ -180,6 +180,7 @@ export class SelectController {
   }
 
   #select(option: HTMLElement): void {
+    if (option.matches(disabledOptionSelector)) return;
     const value = option.dataset.value ?? option.textContent?.trim() ?? "";
     this.setValue(value, { emit: true });
     this.close({ restoreFocus: true });
