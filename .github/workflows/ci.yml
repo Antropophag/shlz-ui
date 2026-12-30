@@ -121,7 +121,7 @@ jobs:
       - name: Run browser and visual tests
         run: npm run test:e2e -- --workers=2
 
-      - name: Verify Vue package, SSR and browser integration
+      - name: Verify packed HTML, PHP and Vue quickstarts, SSR and Vue integration
         run: npm run test:vue
 
   browser-smoke:
