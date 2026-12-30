@@ -55,7 +55,7 @@ export async function captureApi(modules, packages) {
 
 function typeRole(packageName, exportName) {
   if (packageName === "@shlz/behaviors") {
-    if (exportName.endsWith("Detail")) return "event-detail";
+    if (exportName.endsWith("Detail")) return "detail";
     if (
       exportName === "FileUploadSource" ||
       exportName === "CalendarGridDisclosureKind"
@@ -145,7 +145,7 @@ function compatibleSymbol(checker, previous, candidate) {
   if (previous.role === "input") return checker.isTypeAssignableTo(old, next);
   // Structural assignment alone permits deleting optional readable fields.
   if (
-    previous.role === "event-detail" &&
+    previous.role === "detail" &&
     old.getProperties().some((field) => !next.getProperty(field.name))
   )
     return false;

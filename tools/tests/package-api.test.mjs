@@ -81,7 +81,7 @@ test("public package diff distinguishes additions from input narrowing and JS-on
   assert.deepEqual(compareApi(before, {}).breaking, ["- @shlz/example/public"]);
 });
 
-test("event details protect readers at root and subpath", async () => {
+test("FileUploadFilesDetail protects readers across public entries", async () => {
   const baseline = JSON.parse(
     await readFile(
       new URL("../fixtures/package-api.json", import.meta.url),
@@ -89,8 +89,14 @@ test("event details protect readers at root and subpath", async () => {
     ),
   );
   const name = "@shlz/behaviors";
-  const file = "dist/file-upload.d.ts";
-  const original = baseline[name].files[file];
+  const { files, entries } = baseline[name];
+  const [file, original] = Object.entries(files).find(([, text]) =>
+    text.includes("interface FileUploadFilesDetail"),
+  );
+  const subpath = Object.keys(entries).find(
+    (key) => entries[key].types === `./${file}`,
+  );
+  assert.ok(subpath);
   function api(text) {
     const pkg = structuredClone(baseline[name]);
     pkg.files[file] = text;
@@ -100,7 +106,7 @@ test("event details protect readers at root and subpath", async () => {
   const removed = api(original.replace("source: FileUploadSource;", ""));
   const expected = (types) =>
     new Set(
-      [name, `${name}/browser`, `${name}/file-upload`].flatMap((entry) =>
+      [name, `${name}/browser`, name + subpath.slice(1)].flatMap((entry) =>
         types.map((type) => `! ${entry} type ${type}`),
       ),
     );
