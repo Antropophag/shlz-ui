@@ -2,4 +2,4 @@
 "@shlz/behaviors": patch
 ---
 
-Preserve Modal and Drawer focus and trigger state when reopening before a queued native close event fires.
+Fix Modal and Drawer reopen behavior so focus stays inside the dialog and triggers retain `aria-expanded="true"` when a delayed close event arrives.
