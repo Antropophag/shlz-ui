@@ -131,7 +131,7 @@ Neither count measures independently shipped components.
 On 2026-12-30 at `b2481d6`, the [normalized manifest](../packages/icons/normalized/manifest.json)
 contained 244 entries. The first group is the 16 original files under
 `UI Kit – Basic elements/icons/sidebar/`, not every output categorized as sidebar.
-The [executable mapping](../tools/tests/sidebar-icon-provenance.test.mjs) records
+The [mapping](component-audits/sidebar-icon-provenance.json) records
 normalized paths and Figma node IDs. Run `node --test tools/tests/sidebar-icon-provenance.test.mjs`.
 
 The check verifies the original SHA-256 and normalized geometry, then compares
