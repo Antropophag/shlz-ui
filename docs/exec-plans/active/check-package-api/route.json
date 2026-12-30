@@ -2,11 +2,7 @@
   "kind": "route",
   "payload": {
     "intent": "Check public package API compatibility (#177)",
-    "material": [
-      "newCapability",
-      "publishingOrRelease",
-      "publicContract"
-    ],
+    "material": ["newCapability", "publishingOrRelease", "publicContract"],
     "materialSignals": {
       "deploymentSemantics": false,
       "destructiveOrIrreversible": false,
