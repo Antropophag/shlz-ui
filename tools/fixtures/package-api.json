@@ -37,28 +37,22 @@
     "entries": {
       ".": {
         "runtime": [
-          "BarChartController",
-          "CalendarController",
-          "CalendarGridController",
-          "DateFieldController",
-          "DatePickerController",
-          "DrawerController",
-          "DropdownController",
-          "FileUploadController",
-          "ModalController",
-          "PopoverController",
-          "SelectController",
-          "TabsController",
-          "TooltipController",
           "addDays",
           "addMonths",
+          "BarChartController",
           "barChartNeighbor",
+          "CalendarController",
+          "CalendarGridController",
           "canNavigateCalendarMonth",
           "compareIsoDates",
           "createBarChartModel",
           "createBarChartSwatch",
           "createCalendarState",
+          "DateFieldController",
+          "DatePickerController",
           "daysInMonth",
+          "DrawerController",
+          "DropdownController",
           "enhanceBarCharts",
           "enhanceCalendarGrids",
           "enhanceDrawers",
@@ -69,6 +63,7 @@
           "enhanceSelects",
           "enhanceTabs",
           "enhanceTooltips",
+          "FileUploadController",
           "firstBarChartDatumId",
           "formatLocalizedDate",
           "getCalendarConstraintMismatch",
@@ -79,13 +74,18 @@
           "isCalendarDateDisabled",
           "isIsoDate",
           "isLeapYear",
+          "ModalController",
           "moveCalendarFocus",
           "navigateCalendarMonth",
           "parseIsoDate",
           "parseLocalizedDate",
+          "PopoverController",
           "resolveDateLocale",
           "selectCalendarDate",
+          "SelectController",
           "setBarChartSeriesVisibility",
+          "TabsController",
+          "TooltipController",
           "validateBarChartData"
         ],
         "types": "./dist/index.d.ts"
@@ -95,23 +95,23 @@
         "types": "./dist/dropdown.d.ts"
       },
       "./select": {
-        "runtime": ["SelectController", "enhanceSelects"],
+        "runtime": ["enhanceSelects", "SelectController"],
         "types": "./dist/select.d.ts"
       },
       "./popover": {
-        "runtime": ["PopoverController", "enhancePopovers"],
+        "runtime": ["enhancePopovers", "PopoverController"],
         "types": "./dist/popover.d.ts"
       },
       "./tooltip": {
-        "runtime": ["TooltipController", "enhanceTooltips"],
+        "runtime": ["enhanceTooltips", "TooltipController"],
         "types": "./dist/tooltip.d.ts"
       },
       "./tabs": {
-        "runtime": ["TabsController", "enhanceTabs"],
+        "runtime": ["enhanceTabs", "TabsController"],
         "types": "./dist/tabs.d.ts"
       },
       "./modal": {
-        "runtime": ["ModalController", "enhanceModals"],
+        "runtime": ["enhanceModals", "ModalController"],
         "types": "./dist/modal.d.ts"
       },
       "./drawer": {
@@ -119,7 +119,7 @@
         "types": "./dist/drawer.d.ts"
       },
       "./file-upload": {
-        "runtime": ["FileUploadController", "enhanceFileUploads"],
+        "runtime": ["enhanceFileUploads", "FileUploadController"],
         "types": "./dist/file-upload.d.ts"
       },
       "./bar-chart": {
@@ -144,28 +144,22 @@
       },
       "./browser": {
         "runtime": [
-          "BarChartController",
-          "CalendarController",
-          "CalendarGridController",
-          "DateFieldController",
-          "DatePickerController",
-          "DrawerController",
-          "DropdownController",
-          "FileUploadController",
-          "ModalController",
-          "PopoverController",
-          "SelectController",
-          "TabsController",
-          "TooltipController",
           "addDays",
           "addMonths",
+          "BarChartController",
           "barChartNeighbor",
+          "CalendarController",
+          "CalendarGridController",
           "canNavigateCalendarMonth",
           "compareIsoDates",
           "createBarChartModel",
           "createBarChartSwatch",
           "createCalendarState",
+          "DateFieldController",
+          "DatePickerController",
           "daysInMonth",
+          "DrawerController",
+          "DropdownController",
           "enhanceBarCharts",
           "enhanceCalendarGrids",
           "enhanceDrawers",
@@ -176,6 +170,7 @@
           "enhanceSelects",
           "enhanceTabs",
           "enhanceTooltips",
+          "FileUploadController",
           "firstBarChartDatumId",
           "formatLocalizedDate",
           "getCalendarConstraintMismatch",
@@ -186,13 +181,18 @@
           "isCalendarDateDisabled",
           "isIsoDate",
           "isLeapYear",
+          "ModalController",
           "moveCalendarFocus",
           "navigateCalendarMonth",
           "parseIsoDate",
           "parseLocalizedDate",
+          "PopoverController",
           "resolveDateLocale",
           "selectCalendarDate",
+          "SelectController",
           "setBarChartSeriesVisibility",
+          "TabsController",
+          "TooltipController",
           "validateBarChartData"
         ],
         "types": "./dist/index.d.ts"

@@ -6,5 +6,5 @@
 
 ## 2. Verification
 
-- [ ] 2.1 Run repository checks.
-- [ ] 2.2 Review evidence against #177 and repository standards.
+- [x] 2.1 Run repository checks.
+- [x] 2.2 Review evidence against #177 and repository standards.

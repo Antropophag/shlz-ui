@@ -43,13 +43,21 @@ test("public package diff distinguishes additions from input narrowing and JS-on
   const before = await build(t, original, "export const live=1");
   const after = await build(t, original.replace("|'b'", ""));
   const changes = compareApi(before, after);
+  const noArgument = await build(
+    t,
+    original.replace("mode:Mode", "").replace("mode.length", "1 as number"),
+    "export const live=1",
+  );
+  assert.deepEqual(compareApi(before, noArgument).breaking, [
+    "! @shlz/example/public value show",
+  ]);
   assert.deepEqual(
-    changes.sort(),
-    [
+    new Set(changes.breaking),
+    new Set([
       "- @shlz/example/public JS live",
       "! @shlz/example/public type Mode",
       "! @shlz/example/public value show",
-    ].sort(),
+    ]),
   );
   const added = await build(
     t,
@@ -58,12 +66,11 @@ test("public package diff distinguishes additions from input narrowing and JS-on
     "export const live=1; export const added=2",
     false,
   );
-  assert.deepEqual(
-    compareApi(before, added),
-    [
-      "+ @shlz/example/public JS added",
-      "+ @shlz/example/public type NewType",
-    ].sort(),
-  );
-  assert.deepEqual(compareApi(before, {}), ["- @shlz/example/public"]);
+  const compatible = compareApi(before, added);
+  assert.deepEqual(compatible.additions, [
+    "+ @shlz/example/public JS added",
+    "+ @shlz/example/public type NewType",
+  ]);
+  assert.deepEqual(compatible.breaking, []);
+  assert.deepEqual(compareApi(before, {}).breaking, ["- @shlz/example/public"]);
 });

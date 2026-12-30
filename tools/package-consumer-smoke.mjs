@@ -104,15 +104,16 @@ try {
     if (process.argv.includes("--write-api-baseline")) {
       await writeFile(baseline, JSON.stringify(current, null, 2) + "\n");
     } else {
-      const changes = compareApi(
+      const { breaking, additions } = compareApi(
         JSON.parse(await readFile(baseline, "utf8")),
         current,
       );
+      const changes = [...breaking, ...additions];
       console.log(
         "Public package API:",
         changes.length ? `\n${changes.join("\n")}` : "unchanged",
       );
-      if (changes.some((line) => !line.startsWith("+")))
+      if (breaking.length)
         throw new Error("Breaking API change; see docs/package-api.md");
     }
   }
