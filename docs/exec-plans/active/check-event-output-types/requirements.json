@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "intent": "Check consumer event output compatibility (#208)",
+  "revision": 1,
+  "route": "open-spec",
+  "decisions": [
+    {
+      "id": "comparison",
+      "owner": "agent-owned",
+      "blocking": false,
+      "status": "resolved",
+      "provenance": "Issue #208; classify event outputs by public behaviors export name"
+    }
+  ],
+  "openSpec": {
+    "change": "check-event-output-types",
+    "status": "synthesized"
+  },
+  "authorization": {
+    "status": "pre-authorized",
+    "provenance": "User requested autonomous implementation of #208 through draft PR, no merge"
+  }
+}

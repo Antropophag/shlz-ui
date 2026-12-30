@@ -1,0 +1,20 @@
+{
+  "kind": "requirements",
+  "payload": {
+    "authorization": "pre-authorized",
+    "change": "check-event-output-types",
+    "decisions": [
+      {
+        "blocking": false,
+        "id": "comparison",
+        "owner": "agent-owned",
+        "status": "resolved"
+      }
+    ],
+    "intent": "Check consumer event output compatibility (#208)",
+    "revision": 1
+  },
+  "routeDigest": "35fef0579ed14a558df83455510d49cd5b5d2a17c180f1823702af236a1076f7",
+  "version": 1,
+  "digest": "6f546a662914253af078add917478cc9456e6dafb3b384d77fedfb085267eea3"
+}

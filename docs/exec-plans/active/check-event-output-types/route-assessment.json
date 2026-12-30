@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "intent": "Check consumer event output compatibility (#208)",
+  "route": "open-spec",
+  "openSpecChange": "check-event-output-types",
+  "requiredDecisions": [
+    {
+      "id": "comparison",
+      "owner": "agent-owned",
+      "blocking": false
+    }
+  ],
+  "materialSignals": {
+    "newCapability": true,
+    "publishingOrRelease": false,
+    "externalEffects": false,
+    "publicUrlOrDomain": false,
+    "deploymentSemantics": false,
+    "permissionsOrSecurity": false,
+    "destructiveOrIrreversible": false,
+    "externalAutomation": false,
+    "publicContract": false,
+    "materialAmbiguity": false
+  }
+}
