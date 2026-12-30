@@ -39,6 +39,51 @@ import "@shlz/styles/shlz.css";
 
 The application supplies `save`, fonts and business state. See [Button](button.md) for the source-backed appearance and unsupported states. Native HTML/PHP consumers continue to load the standalone CSS without Vue.
 
+### Multiple SSR roots in one document
+
+Vue’s `useId()` sequence starts over for each app. Two independent apps using the default prefix can produce duplicate IDs, so `ShlzSelect` cannot safely resolve its listbox and may refuse to open. Give each app a **different** `app.config.idPrefix`, using the **same prefix for that root on the server and client**. A stable mount point ID works; a random value or mount order does not.
+
+```js
+// Shared by the server and browser entries
+import { createSSRApp } from "vue";
+import { ShlzSelect } from "@shlz/vue";
+
+export function createFilter(rootId) {
+  const app = createSSRApp(ShlzSelect, {
+    label: `Status (${rootId})`,
+    modelValue: "new",
+    options: [
+      { value: "", label: "All" },
+      { value: "new", label: "New" },
+    ],
+  });
+  app.config.idPrefix = rootId;
+  return app;
+}
+```
+
+```js
+// Server: include both fragments in the same document.
+import { renderToString } from "vue/server-renderer";
+import { createFilter } from "./filter.js";
+
+const fragments = await Promise.all(
+  ["orders", "returns"].map(
+    async (id) =>
+      `<div class="shlz-scope" id="${id}">${await renderToString(createFilter(id))}</div>`,
+  ),
+);
+```
+
+```js
+// Browser: hydrate each fragment separately.
+import { createFilter } from "./filter.js";
+
+for (const id of ["orders", "returns"]) createFilter(id).mount(`#${id}`);
+```
+
+The prefix affects Vue-generated IDs only. Keep explicit IDs unique across the entire document too.
+
 ## Component index
 
 Follow the export links for examples, valid combinations and limits. These are key inputs, not exhaustive prop lists. `model` means `modelValue` plus `update:modelValue` (`v-model`). Events below are component events, not native listeners such as Button's `@click`. A dash means no component event or no supported slot, respectively. `defineTooltipProps` is a helper, not a component.
