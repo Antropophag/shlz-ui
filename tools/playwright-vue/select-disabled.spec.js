@@ -17,10 +17,10 @@ async function mountCore(page) {
     }),
   );
   await page.goto("/core-select");
-  await page.evaluate(async () => {
+  await page.locator("form").evaluate(async (form) => {
     const { SelectController } =
       await import("/packages/behaviors/dist/select.js");
-    const controller = new SelectController(document.querySelector("form"));
+    const controller = new SelectController(form);
     controller.setValue("closed");
     if (controller.input.value !== "closed")
       throw new Error("Programmatic selection rejected");
@@ -47,13 +47,13 @@ for (const layer of ["core", "Vue"]) {
       for (const type of ["input", "change"])
         node.addEventListener(type, () => window.selectionEvents.push(type));
     });
-    const check = async (value, events, requests) => {
+    const check = async (value, emissions, requests) => {
       expect(
         await form.evaluate((node) => ({
           status: new globalThis.FormData(node).get("status"),
-          events: window.selectionEvents,
+          emissions: window.selectionEvents,
         })),
-      ).toEqual({ status: value, events });
+      ).toEqual({ status: value, emissions });
       if (layer === "Vue")
         expect(await page.evaluate(() => window.selectConsumer.read())).toEqual(
           { status: value, requests },
