@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { readFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
 import test from "node:test";
@@ -35,6 +36,41 @@ test("package publication and rollback require protected manual authority", asyn
   assert.match(source, /release-registry\.mjs restore/);
   assert.match(source, /steps\.release_record\.outcome == 'failure'/);
   assert.doesNotMatch(source, /npm unpublish|release-registry\.mjs delete/);
+});
+
+test("publish prepares lockfile Chromium from an empty cache before checks", async (t) => {
+  const steps = (await workflow("release.yml")).split(/^      - name: /m);
+  const ci = steps.findIndex((step) =>
+    step.includes("run: npm ci --ignore-scripts"),
+  );
+  const setup = steps.findIndex((step) =>
+    step.includes("install --with-deps chromium"),
+  );
+  const check = steps.findIndex((step) => step.includes("npm run check"));
+  assert.ok(ci > 0 && ci < setup && setup < check);
+  for (const index of [setup, check]) {
+    assert.match(steps[index], /^        if: inputs.operation == 'publish'$/m);
+  }
+  assert.doesNotMatch(steps[setup], /continue-on-error|secrets\./);
+  const cli = "node_modules/@playwright/test/cli.js";
+  assert.ok(
+    steps[setup]
+      .trimEnd()
+      .endsWith(`run: node ${cli} install --with-deps chromium`),
+  );
+
+  const cache = await mkdtemp(path.join(os.tmpdir(), "release-browser-"));
+  t.after(() => rm(cache, { recursive: true, force: true }));
+  const { stdout } = await exec(
+    process.execPath,
+    // A --with-deps dry run would require preinstalled Linux packages.
+    [cli, "install", "chromium", "--dry-run"],
+    {
+      cwd: root,
+      env: { PATH: process.env.PATH, PLAYWRIGHT_BROWSERS_PATH: cache },
+    },
+  );
+  assert.ok(stdout.includes(path.join(cache, "chromium-")));
 });
 
 test("pull-request CI validates release policy and intent without credentials", async () => {
