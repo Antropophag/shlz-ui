@@ -1,0 +1,31 @@
+{
+  "kind": "route",
+  "payload": {
+    "intent": "Check public package API compatibility (#177)",
+    "material": ["newCapability", "publishingOrRelease", "publicContract"],
+    "materialSignals": {
+      "deploymentSemantics": false,
+      "destructiveOrIrreversible": false,
+      "externalAutomation": false,
+      "externalEffects": false,
+      "materialAmbiguity": false,
+      "newCapability": true,
+      "permissionsOrSecurity": false,
+      "publicContract": true,
+      "publicUrlOrDomain": false,
+      "publishingOrRelease": true
+    },
+    "openSpecChange": "check-package-api",
+    "requiredDecisions": [
+      {
+        "blocking": false,
+        "id": "comparison",
+        "owner": "agent-owned"
+      }
+    ],
+    "route": "open-spec",
+    "unknown": []
+  },
+  "version": 1,
+  "digest": "ecc5e56bd5725837820e4418422dc8eecc44b1bb2e0f51764c56146b406efa3d"
+}
