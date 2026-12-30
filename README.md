@@ -1,5 +1,7 @@
 # SHLZ UI
 
+[Component layer matrix: CSS, controllers, Vue and delivery limits](docs/component-layers.md)
+
 Framework-agnostic foundation of the SHLZ corporate design system, reconstructed from the read-only Figma SVG evidence in `shlz-design-source/`.
 
 ```sh
