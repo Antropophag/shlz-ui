@@ -97,7 +97,7 @@ export function defineDialogComponent({
     slots: Object as SlotsType<DialogSlots>,
     setup(props, { attrs, emit, expose, slots }) {
       const dialog = ref<HTMLDialogElement | null>(null);
-      const generatedId = `${block}-${useId().replaceAll(":", "")}`;
+      const generatedId = `${block}-${useId()!.replaceAll(":", "")}`;
       let controller: DialogController | undefined;
       let cycle: "idle" | "active" | "model-close" = "idle";
       expose({ dialog });

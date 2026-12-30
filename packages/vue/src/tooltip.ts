@@ -127,7 +127,7 @@ export const ShlzTooltip = defineComponent({
   },
   setup(props, { attrs, slots }) {
     const surface = ref<HTMLElement | null>(null);
-    const tooltipId = `shlz-tooltip-${useId().replaceAll(":", "")}`;
+    const tooltipId = `shlz-tooltip-${useId()!.replaceAll(":", "")}`;
     let controller: TooltipController | undefined;
     let trigger: HTMLElement | undefined;
 

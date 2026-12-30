@@ -4,6 +4,9 @@
     "rootDir": "src",
     "outDir": "dist",
     "lib": ["ES2022", "DOM"],
+    "paths": {
+      "vue": ["../../node_modules/vue-minimum/dist/vue.d.mts"]
+    },
     "noEmit": false
   },
   "include": ["src/**/*.ts"]

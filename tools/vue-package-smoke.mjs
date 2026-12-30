@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 
 const root = process.cwd();
-const dir = mkdtempSync(path.join(tmpdir(), "shlz-vue-consumer-"));
+const workspace = mkdtempSync(path.join(tmpdir(), "shlz-vue-consumer-"));
 const run = (args, cwd = root) =>
   execFileSync(path.join(path.dirname(process.execPath), "npm"), args, {
     cwd,
@@ -13,7 +13,7 @@ const run = (args, cwd = root) =>
   });
 try {
   run(["run", "build:packages"]);
-  const tarballs = path.join(dir, "tarballs");
+  const tarballs = path.join(workspace, "tarballs");
   mkdirSync(tarballs);
   const targets = ["tokens", "styles", "icons", "behaviors", "vue"].map(
     (name) => {
@@ -29,6 +29,16 @@ try {
       );
     },
   );
+  for (const version of ["3.5.0", "3.5.42"]) {
+    console.log(`Checking packed consumer with Vue ${version}`);
+    checkConsumer(path.join(workspace, version), targets, version);
+  }
+} finally {
+  rmSync(workspace, { recursive: true, force: true });
+}
+
+function checkConsumer(dir, targets, version) {
+  mkdirSync(dir);
   writeFileSync(
     path.join(dir, "package.json"),
     JSON.stringify({ private: true, type: "module" }),
@@ -40,7 +50,8 @@ try {
       "--no-audit",
       "--no-fund",
       ...targets,
-      "vue@3.5.42",
+      "--strict-peer-deps",
+      `vue@${version}`,
       "typescript@5.9.2",
     ],
     dir,
@@ -533,7 +544,6 @@ void [ownedType, ownedExpanded, ownedControls, ownedMarker];
       "--",
       "--noEmit",
       "--strict",
-      "--skipLibCheck",
       "--module",
       "NodeNext",
       "--target",
@@ -582,12 +592,26 @@ const tableMarkup = await table();
 assert.match(tableMarkup, /class="shlz-table-wrap" tabindex="0" role="region" aria-label="Requests"/);
 assert.match(tableMarkup, /<table class="shlz-table consumer"><caption>Requests<\/caption><thead class="shlz-table__head"><tr><th scope="col">Request<\/th><\/tr><\/thead><tbody><tr><td>One<\/td><\/tr><\/tbody><\/table>/);
 assert.doesNotMatch(tableMarkup, /role="grid"|unsafe/);
-for (const label of ['', '   ']) {
+// Early Vue 3.5 SSR sends prop warnings to console instead of warnHandler.
+// Capture both channels only during one serial render in this isolated process.
+async function propWarnings(render) {
   const warnings = [];
-  const app = createSSRApp({render: () => h(ShlzInput, {label, modelValue:''})});
+  const app = createSSRApp({render});
   app.config.warnHandler = warning => warnings.push(warning);
-  await renderToString(app);
-  assert.ok(warnings.some(warning => warning.includes('custom validator') && warning.includes('label')));
+  const originalWarn = console.warn;
+  try {
+    console.warn = (...args) => warnings.push(args.join(' '));
+    await renderToString(app);
+  } finally {
+    console.warn = originalWarn;
+  }
+  return warnings;
+}
+const inputWarnings = label => propWarnings(() => h(ShlzInput, {label, modelValue:''}));
+assert.deepEqual(await inputWarnings('Name'), []);
+for (const label of ['', '   ']) {
+  assert.equal(ShlzInput.props.label.validator(label), false);
+  assert.match((await inputWarnings(label)).join(' '), /custom validator.*label/);
 }
 const markup = await fields();
 assert.equal(markup, await fields());
@@ -604,13 +628,7 @@ assert.doesNotMatch(marker,/button|tabindex/);
 const portrait = await renderAvatar({kind:'image',src:'/photo.jpg'},'Anna');
 assert.match(portrait,/alt="Anna"/); assert.doesNotMatch(portrait,/aria-label/);
 const renderBadge = props => renderToString(createSSRApp({render:()=>h(ShlzBadge,{...props,role:'status',tabindex:0,'aria-live':'polite',onClick:()=>{}})}));
-const badgeWarnings = async props => {
-  const warnings = [];
-  const app = createSSRApp({render:()=>h(ShlzBadge,props)});
-  app.config.warnHandler = message => warnings.push(message);
-  await renderToString(app);
-  return warnings;
-};
+const badgeWarnings = props => propWarnings(() => h(ShlzBadge, props));
 assert.match((await badgeWarnings({})).join(' '), /custom validator.*kind/);
 assert.match((await badgeWarnings({content:'   '})).join(' '), /custom validator.*content/);
 assert.deepEqual(await badgeWarnings({kind:'dot'}), []);
@@ -671,10 +689,7 @@ assert.match(segmentChosen, /href="\/icons.svg#shlz-icon-calendar-interface"/);
 assert.doesNotMatch(segmentEmpty, /checked/);
 const renderTooltip = () => renderToString(createSSRApp({render:()=>h(ShlzTooltip,{content:'A & B',placement:'bottom-start',openDelay:25,closeDelay:10,offset:12,multiline:true},{default:()=>h(ShlzButton,()=> 'Save')})}));
 for (const key of ['openDelay','closeDelay','offset']) {
-  const warnings = [];
-  const app = createSSRApp({render:()=>h(ShlzTooltip,{content:'Hint',[key]:-1},{default:()=>h('button','Trigger')})});
-  app.config.warnHandler = warning => warnings.push(warning);
-  await renderToString(app);
+  const warnings = await propWarnings(() => h(ShlzTooltip,{content:'Hint',[key]:-1},{default:()=>h('button','Trigger')}));
   assert.ok(warnings.some(warning => warning.includes('custom validator') && warning.includes(key)));
 }
 const firstTooltip = await renderTooltip();
@@ -798,6 +813,4 @@ console.log('Packed Vue consumer: types, server-safe import, SSR and isolated re
       encoding: "utf8",
     }),
   );
-} finally {
-  rmSync(dir, { recursive: true, force: true });
 }
