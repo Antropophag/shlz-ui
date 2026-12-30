@@ -126,6 +126,27 @@ establish how many standalone assets need provenance work. The [inventory](compo
 contains 84 `VERIFIED` families, including adapters and source-only evidence.
 Neither count measures independently shipped components.
 
+### First icon provenance group (#186)
+
+On 2026-12-30 at `b2481d6`, the [normalized manifest](../packages/icons/normalized/manifest.json)
+contained 244 entries. The first group is the 16 original files under
+`UI Kit – Basic elements/icons/sidebar/`, not every output categorized as sidebar.
+The [executable mapping](../tools/tests/sidebar-icon-provenance.test.mjs) records
+normalized paths and Figma node IDs. Run `node --test tools/tests/sidebar-icon-provenance.test.mjs`.
+
+The check verifies the original SHA-256 and normalized geometry, then compares
+same-name standalone ZIP exports byte for byte after removing only the loose
+SVG's single ID-only group and path IDs in memory. Dimensions, paint and path
+data must agree. Nested groups (`Logout`, `setting tool circle`, `user`) stay
+unconfirmed. A name alone cannot distinguish the three `user` records.
+
+- Group without a proven link: **16 → 3**. The 13 unique links leave **102 → 89**
+  standalone records without proof from this audit. Matching `Icon32` does not
+  resolve its meaning.
+- Coverage dispositions remain **117 → 117** unresolved out of 195, including
+  102 standalone Icons and the two sets. Source identity alone does not establish
+  implementation coverage. No SVG, rasterization or package change was needed.
+
 ## Refreshing this snapshot
 
 After a version PR, activation, pilot or audit update, record the inspected
