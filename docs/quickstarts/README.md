@@ -31,4 +31,4 @@ Open [vue.html](vue.html) at `/vue.html`, increment the [Vue counter](vue.js), t
 
 **CSS order:** import standalone `@shlz/styles/shlz.css` once before behavior or adapter setup, then any application overrides. It includes tokens; no separate token stylesheet is needed. Keep markup inside `.shlz-scope`.
 
-After the repository build, run `npx playwright install chromium` and `node tools/vue-package-smoke.mjs` to reproduce CI's packed examples, including a rejected invalid import in a temporary copy. `npm run test:packages` separately checks core exports and API compatibility. It does not execute browser examples.
+The automated check uses `/usr/bin/php` (`/opt/homebrew/bin/php` on macOS); export `PHP_BINARY` with the absolute CLI path for other installations. After the repository build, run `npx playwright install chromium` and `node tools/vue-package-smoke.mjs` to reproduce CI's packed examples, including a rejected invalid import in a temporary copy. `npm run test:packages` separately checks core exports and API compatibility. It does not execute browser examples.

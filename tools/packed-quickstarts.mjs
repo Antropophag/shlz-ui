@@ -6,6 +6,13 @@ import { chromium, expect } from "@playwright/test";
 import { build, preview } from "vite";
 
 export async function checkQuickstarts(core, vue) {
+  const php =
+    process.env.PHP_BINARY ??
+    (process.platform === "darwin" ? "/opt/homebrew/bin/php" : "/usr/bin/php");
+  assert(
+    path.isAbsolute(php),
+    "PHP_BINARY must be an absolute path to PHP CLI",
+  );
   const browser = await chromium.launch();
   try {
     for (const [dir, files] of [
@@ -20,7 +27,7 @@ export async function checkQuickstarts(core, vue) {
     }
     await writeFile(
       path.join(core, "php.html"),
-      execFileSync("php", ["index.php"], { cwd: core }),
+      execFileSync(php, ["index.php"], { cwd: core }),
     );
     for (const [dir, entry] of [
       [core, "index.html"],
