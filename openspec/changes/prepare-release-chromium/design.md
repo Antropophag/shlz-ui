@@ -8,7 +8,7 @@ Support a cold browser cache without changing rollback, package interfaces or re
 
 ## Decisions
 
-Use the local Playwright test CLI as in CI smoke, not an unpinned download via npx. Guard a separate step like candidate validation so default step failure blocks subsequent publication. Verify order and guards in the workflow tests and exercise an isolated browser directory locally.
+Use the local Playwright test CLI as in CI smoke, not an unpinned download via npx. Guard a separate step like candidate validation so default step failure blocks subsequent publication. Verify order and guards in the workflow tests and exercise a fresh browser directory in the existing Ubuntu CI browser job. Export the directory through GITHUB_ENV so installation and both suites share it without a second download.
 
 ## Risks / Trade-offs
 

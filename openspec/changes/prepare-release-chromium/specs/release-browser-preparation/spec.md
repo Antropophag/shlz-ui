@@ -13,3 +13,8 @@ The release workflow SHALL install the lockfile-selected Playwright Chromium and
 
 - **WHEN** rollback is selected
 - **THEN** browser setup and publish checks are skipped
+
+#### Scenario: Exercise the same setup in CI
+
+- **WHEN** the Ubuntu browser and visual tests job runs
+- **THEN** it uses the publish installation command in an empty job-specific browser directory and launches the installed Chromium in the existing browser and Vue suites without a second installation

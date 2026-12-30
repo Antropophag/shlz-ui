@@ -14,4 +14,4 @@ Prepare Chromium and Linux dependencies from the installed Playwright CLI for pu
 
 ## Impact
 
-Only the release workflow and workflow tests change. Browser and system package downloads require network access; failures must stop validation.
+The release workflow, existing CI browser job and workflow tests change. Browser and system package downloads require network access; failures must stop validation.

@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
-import os from "node:os";
+import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
 import test from "node:test";
@@ -38,7 +37,7 @@ test("package publication and rollback require protected manual authority", asyn
   assert.doesNotMatch(source, /npm unpublish|release-registry\.mjs delete/);
 });
 
-test("publish prepares lockfile Chromium from an empty cache before checks", async (t) => {
+test("publish prepares lockfile Chromium from an empty cache before checks", async () => {
   const steps = (await workflow("release.yml")).split(/^ {6}- name: /m);
   const ci = steps.findIndex((step) =>
     step.includes("run: npm ci --ignore-scripts"),
@@ -52,25 +51,25 @@ test("publish prepares lockfile Chromium from an empty cache before checks", asy
     assert.match(steps[index], /^ {8}if: inputs.operation == 'publish'$/m);
   }
   assert.doesNotMatch(steps[setup], /continue-on-error|secrets\./);
-  const cli = "node_modules/@playwright/test/cli.js";
-  assert.ok(
-    steps[setup]
-      .trimEnd()
-      .endsWith(`run: node ${cli} install --with-deps chromium`),
-  );
+  const install =
+    "run: node node_modules/@playwright/test/cli.js install --with-deps chromium";
+  assert.ok(steps[setup].trimEnd().endsWith(install));
 
-  const cache = await mkdtemp(path.join(os.tmpdir(), "release-browser-"));
-  t.after(() => rm(cache, { recursive: true, force: true }));
-  const { stdout } = await exec(
-    process.execPath,
-    // A --with-deps dry run would require preinstalled Linux packages.
-    [cli, "install", "chromium", "--dry-run"],
-    {
-      cwd: root,
-      env: { PATH: process.env.PATH, PLAYWRIGHT_BROWSERS_PATH: cache },
-    },
+  const ciWorkflow = await workflow("ci.yml");
+  const job = ciWorkflow
+    .split("  browser-tests:\n")[1]
+    .split("  browser-smoke:\n")[0];
+  const emptyCache = job.indexOf(
+    'browsers=$(mktemp -d "$RUNNER_TEMP/playwright.XXXXXXXX")\n          echo "PLAYWRIGHT_BROWSERS_PATH=$browsers" >> "$GITHUB_ENV"',
   );
-  assert.ok(stdout.includes(path.join(cache, "chromium-")));
+  const browser = job.indexOf(install);
+  const e2e = job.indexOf("run: npm run test:e2e");
+  const vue = job.indexOf("run: npm run test:vue");
+  assert.ok(
+    emptyCache > 0 && emptyCache < browser && browser < e2e && e2e < vue,
+  );
+  assert.equal(job.match(/PLAYWRIGHT_BROWSERS_PATH/g)?.length, 1);
+  assert.equal(job.match(/install --with-deps chromium/g)?.length, 1);
 });
 
 test("pull-request CI validates release policy and intent without credentials", async () => {
