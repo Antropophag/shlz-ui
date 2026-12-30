@@ -53,6 +53,18 @@ export async function captureApi(modules, packages) {
   return api;
 }
 
+function typeRole(packageName, exportName) {
+  if (packageName === "@shlz/behaviors") {
+    if (exportName.endsWith("Detail")) return "event-detail";
+    if (
+      exportName === "FileUploadSource" ||
+      exportName === "CalendarGridDisclosureKind"
+    )
+      return "output";
+  }
+  return "input";
+}
+
 function declarations(before, after) {
   const files = new Map();
   const roots = new Map();
@@ -100,7 +112,7 @@ function declarations(before, after) {
         const kind = symbol.flags & ts.SymbolFlags.Class ? "instance" : "type";
         result.set(`${kind} ${exported.name}`, {
           type: checker.getDeclaredTypeOfSymbol(symbol),
-          input: kind === "type",
+          role: kind === "type" ? typeRole(name, exported.name) : "output",
         });
       }
       if (
@@ -109,7 +121,7 @@ function declarations(before, after) {
       )
         result.set(`value ${exported.name}`, {
           type: checker.getTypeOfSymbol(symbol),
-          input: false,
+          role: "output",
         });
     }
     return result;
@@ -130,7 +142,13 @@ function maxArgs(signatures) {
 function compatibleSymbol(checker, previous, candidate) {
   const old = previous.type;
   const next = candidate.type;
-  if (previous.input) return checker.isTypeAssignableTo(old, next);
+  if (previous.role === "input") return checker.isTypeAssignableTo(old, next);
+  // Structural assignment alone permits deleting optional readable fields.
+  if (
+    previous.role === "event-detail" &&
+    old.getProperties().some((field) => !next.getProperty(field.name))
+  )
+    return false;
   return (
     checker.isTypeAssignableTo(next, old) &&
     maxArgs(next.getCallSignatures()) >= maxArgs(old.getCallSignatures()) &&
