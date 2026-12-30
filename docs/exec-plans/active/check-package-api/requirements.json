@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "intent": "Check public package API compatibility (#177)",
+  "revision": 1,
+  "route": "open-spec",
+  "decisions": [
+    {
+      "id": "comparison",
+      "owner": "agent-owned",
+      "blocking": false,
+      "status": "resolved",
+      "provenance": "Issue #177; compare installed core exports using TypeScript and a pinned local build"
+    }
+  ],
+  "openSpec": {
+    "change": "check-package-api",
+    "status": "synthesized"
+  },
+  "authorization": {
+    "status": "pre-authorized",
+    "provenance": "User requested autonomous implementation of #177 through eligible merge"
+  }
+}

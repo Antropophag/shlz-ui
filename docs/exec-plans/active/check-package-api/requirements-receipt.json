@@ -1,0 +1,20 @@
+{
+  "kind": "requirements",
+  "payload": {
+    "authorization": "pre-authorized",
+    "change": "check-package-api",
+    "decisions": [
+      {
+        "blocking": false,
+        "id": "comparison",
+        "owner": "agent-owned",
+        "status": "resolved"
+      }
+    ],
+    "intent": "Check public package API compatibility (#177)",
+    "revision": 1
+  },
+  "routeDigest": "ecc5e56bd5725837820e4418422dc8eecc44b1bb2e0f51764c56146b406efa3d",
+  "version": 1,
+  "digest": "23d63dcb5c5ac76cbfd818ad4407881543ae024df9c95511ead297d0c3450b11"
+}

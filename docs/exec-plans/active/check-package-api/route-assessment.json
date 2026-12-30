@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "intent": "Check public package API compatibility (#177)",
+  "route": "open-spec",
+  "openSpecChange": "check-package-api",
+  "requiredDecisions": [
+    {
+      "id": "comparison",
+      "owner": "agent-owned",
+      "blocking": false
+    }
+  ],
+  "materialSignals": {
+    "newCapability": true,
+    "publishingOrRelease": true,
+    "externalEffects": false,
+    "publicUrlOrDomain": false,
+    "deploymentSemantics": false,
+    "permissionsOrSecurity": false,
+    "destructiveOrIrreversible": false,
+    "externalAutomation": false,
+    "publicContract": true,
+    "materialAmbiguity": false
+  }
+}
