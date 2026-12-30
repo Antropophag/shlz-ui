@@ -2,9 +2,7 @@
   "kind": "route",
   "payload": {
     "intent": "Check consumer event output compatibility (#208)",
-    "material": [
-      "newCapability"
-    ],
+    "material": ["newCapability"],
     "materialSignals": {
       "deploymentSemantics": false,
       "destructiveOrIrreversible": false,

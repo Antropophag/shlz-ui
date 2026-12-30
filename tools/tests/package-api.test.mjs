@@ -3,6 +3,7 @@ import { mkdtemp, mkdir, readFile, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
+import { URL } from "node:url";
 import ts from "typescript";
 import { captureApi, compareApi } from "../lib/package-api.mjs";
 
@@ -98,9 +99,7 @@ test("FileUploadFilesDetail protects readers across public entries", async () =>
   );
   assert.ok(subpath);
   function api(text) {
-    const pkg = structuredClone(baseline[name]);
-    pkg.files[file] = text;
-    return { [name]: pkg };
+    return { [name]: { ...baseline[name], files: { ...files, [file]: text } } };
   }
   const before = api(original);
   const removed = api(original.replace("source: FileUploadSource;", ""));
