@@ -3,6 +3,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
+import { captureApi, compareApi } from "./lib/package-api.mjs";
 import {
   PACKAGE_NAMES,
   validateCandidateManifest,
@@ -93,6 +94,28 @@ try {
     ],
     consumerDirectory,
   );
+
+  if (!registryManifest) {
+    const baseline = path.join(root, "tools/fixtures/package-api.json");
+    const current = await captureApi(
+      path.join(consumerDirectory, "node_modules"),
+      packages,
+    );
+    if (process.argv.includes("--write-api-baseline")) {
+      await writeFile(baseline, JSON.stringify(current, null, 2) + "\n");
+    } else {
+      const changes = compareApi(
+        JSON.parse(await readFile(baseline, "utf8")),
+        current,
+      );
+      console.log(
+        "Public package API:",
+        changes.length ? `\n${changes.join("\n")}` : "unchanged",
+      );
+      if (changes.some((line) => !line.startsWith("+")))
+        throw new Error("Breaking API change; see docs/package-api.md");
+    }
+  }
 
   await writeFile(
     path.join(consumerDirectory, "verify.mjs"),

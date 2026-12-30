@@ -1,8 +1,8 @@
 ## 1. Package compatibility
 
-- [ ] 1.1 Prove breaking and additive changes with paired compiled package tests.
-- [ ] 1.2 Compare local installed packages to a pinned baseline and verify the CI smoke path.
-- [ ] 1.3 Document API boundaries, release decisions and migration requirements.
+- [x] 1.1 Prove breaking and additive changes with paired compiled package tests.
+- [x] 1.2 Compare local installed packages to a pinned baseline and verify the CI smoke path.
+- [x] 1.3 Document API boundaries, release decisions and migration requirements.
 
 ## 2. Verification
 

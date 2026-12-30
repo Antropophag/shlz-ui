@@ -1,0 +1,222 @@
+{
+  "@shlz/tokens": {
+    "version": "0.2.0",
+    "entries": {
+      ".": {
+        "runtime": ["tokens"],
+        "types": "./dist/index.d.ts"
+      }
+    },
+    "files": {
+      "dist/tokens.json": "{\n  \"$schema\": \"./token-schema.json\",\n  \"source\": {\n    \"color\": {\n      \"Dark Blue\": {\n        \"Dark blue\": \"#0B1623\",\n        \"Dark blue 50%\": \"rgb(11 22 35 / 50%)\",\n        \"Dark blue 25%\": \"rgb(11 22 35 / 25%)\",\n        \"Dark blue 10%\": \"rgb(11 22 35 / 10%)\"\n      },\n      \"Blue\": {\n        \"Blue 300\": \"#162773\",\n        \"Blue 200\": \"#253D98\",\n        \"Blue 200 15%\": \"rgb(37 61 152 / 15%)\",\n        \"Blue 100\": \"#DFE2F0\",\n        \"Blue 50\": \"#EEF0F4\"\n      },\n      \"Gray\": {\n        \"Gray 200\": \"#939CA5\",\n        \"Gray 100\": \"#D1D8DF\",\n        \"Gray 75\": \"#E0E0E0\",\n        \"Gray 50\": \"#F5F5F5\"\n      },\n      \"White\": {\n        \"White\": \"#FFFFFF\",\n        \"White 15%\": \"rgb(255 255 255 / 15%)\",\n        \"White 10%\": \"rgb(255 255 255 / 10%)\"\n      },\n      \"Background\": {\n        \"Primary\": \"#F4F6F9\",\n        \"Filter\": \"#EEF0F4\",\n        \"Secondary\": \"#DFE2F0\"\n      },\n      \"Aditional\": {\n        \"Red 100\": \"#CC1F1F\",\n        \"Red 100 15%\": \"rgb(204 31 31 / 15%)\",\n        \"Red 50\": \"#FBD5D5\",\n        \"Bright green\": \"#25983E\",\n        \"Bright green 15%\": \"rgb(37 152 62 / 15%)\",\n        \"Green\": \"#57965C\",\n        \"Green 15%\": \"rgb(87 150 92 / 15%)\",\n        \"Brown\": \"#9B7E46\",\n        \"Brown 15%\": \"rgb(155 126 70 / 15%)\",\n        \"Orange\": \"#D47E2E\",\n        \"Orange 15%\": \"rgb(212 126 46 / 15%)\",\n        \"Blue\": \"#245B99\",\n        \"Blue 15%\": \"rgb(36 91 153 / 15%)\",\n        \"Bright blue\": \"#3D88DE\",\n        \"Bright blue 15%\": \"rgb(61 136 222 / 15%)\",\n        \"Turquoise\": \"#4191B3\",\n        \"Turquoise 15%\": \"rgb(65 145 179 / 15%)\",\n        \"Violet\": \"#8131A7\",\n        \"Violet 15%\": \"rgb(129 49 167 / 15%)\",\n        \"Pink\": \"#A942A7\",\n        \"Pink 15%\": \"rgb(169 66 167 / 15%)\"\n      }\n    },\n    \"spacing\": {\n      \"4\": \"4px\",\n      \"8\": \"8px\",\n      \"16\": \"16px\",\n      \"24\": \"24px\",\n      \"32\": \"32px\",\n      \"40\": \"40px\",\n      \"48\": \"48px\",\n      \"56\": \"56px\",\n      \"64\": \"64px\"\n    },\n    \"radius\": {\n      \"Min\": \"8px\",\n      \"Regular\": \"12px\",\n      \"Medium\": \"16px\",\n      \"Large\": \"48px\",\n      \"Max\": \"100px\"\n    }\n  },\n  \"semantic\": {\n    \"color\": {\n      \"text\": {\n        \"primary\": \"{source.color.Dark Blue.Dark blue}\",\n        \"secondary\": \"{source.color.Gray.Gray 200}\",\n        \"supporting-accessible\": \"rgb(11 22 35 / 60%)\",\n        \"placeholder-accessible\": \"rgb(11 22 35 / 60%)\",\n        \"inverse\": \"{source.color.White.White}\"\n      },\n      \"surface\": {\n        \"base\": \"{source.color.White.White}\",\n        \"subtle\": \"{source.color.Gray.Gray 50}\",\n        \"muted\": \"{source.color.Blue.Blue 50}\",\n        \"page\": \"{source.color.Background.Primary}\"\n      },\n      \"border\": {\n        \"default\": \"{source.color.Gray.Gray 100}\"\n      },\n      \"action\": {\n        \"primary\": \"{source.color.Blue.Blue 200}\"\n      },\n      \"status\": {\n        \"success\": \"{source.color.Aditional.Bright green}\",\n        \"danger\": \"{source.color.Aditional.Red 100}\"\n      },\n      \"status-foreground\": {\n        \"green\": \"#3D6940\",\n        \"bright-green\": \"#1B6D2D\",\n        \"orange\": \"#8A521E\",\n        \"cyan\": \"#2E667D\",\n        \"pink\": \"#90388E\",\n        \"neutral\": \"#676D74\"\n      }\n    },\n    \"font\": {\n      \"family\": \"\\\"Golos Text\\\", system-ui, -apple-system, BlinkMacSystemFont, \\\"Segoe UI\\\", sans-serif\"\n    },\n    \"typography\": {\n      \"family\": {\n        \"golos\": \"\\\"Golos Text\\\", system-ui, -apple-system, BlinkMacSystemFont, \\\"Segoe UI\\\", sans-serif\",\n        \"fira\": \"\\\"Fira Sans\\\", system-ui, -apple-system, BlinkMacSystemFont, \\\"Segoe UI\\\", sans-serif\"\n      },\n      \"weight\": {\n        \"regular\": \"400\",\n        \"medium\": \"500\",\n        \"semibold\": \"600\"\n      },\n      \"role\": {\n        \"interactive-label\": {\n          \"size\": \"15px\",\n          \"line-height\": \"19.5px\",\n          \"letter-spacing\": \"-0.01em\"\n        },\n        \"interactive-label-small\": {\n          \"size\": \"14px\",\n          \"line-height\": \"18.2px\"\n        },\n        \"body-dense\": {\n          \"size\": \"14px\",\n          \"line-height\": \"20px\"\n        },\n        \"field-value\": {\n          \"size\": \"14px\",\n          \"line-height\": \"18px\"\n        },\n        \"data-heading\": {\n          \"size\": \"12px\",\n          \"line-height\": \"18px\"\n        },\n        \"compact-label\": {\n          \"size\": \"12px\",\n          \"line-height\": \"16px\"\n        },\n        \"overlay-title\": {\n          \"size\": \"20px\",\n          \"line-height\": \"24px\"\n        }\n      }\n    },\n    \"border\": {\n      \"width-default\": \"1px\",\n      \"width-icon\": \"1.5px\"\n    },\n    \"opacity\": {\n      \"disabled\": \"0.5\",\n      \"overlay\": \"0.75\"\n    },\n    \"control\": {\n      \"height-small\": \"32px\",\n      \"height-medium\": \"40px\"\n    }\n  }\n}\n",
+      "dist/index.d.ts": "import tokens from \"../dist/tokens.json\";\nexport { tokens };\nexport type TokenPath = keyof typeof tokens;\n"
+    }
+  },
+  "@shlz/icons": {
+    "version": "0.2.0",
+    "entries": {
+      ".": {
+        "runtime": [
+          "canonicalIconNames",
+          "compatibilityAliases",
+          "iconHref",
+          "iconNames",
+          "iconSymbolId",
+          "iconViewBox",
+          "resolveIconName"
+        ],
+        "types": "./dist/index.d.ts"
+      }
+    },
+    "files": {
+      "dist/index.d.ts": "export type CanonicalIconName = 'add-documents' | 'ai-brain-network' | 'align-center' | 'align-left' | 'align-left-editor' | 'align-right' | 'arrow-closed' | 'arrow-down-md' | 'arrow-left-md' | 'arrow-opened' | 'arrow-right-md' | 'arrow-up-md' | 'arrows-diagonal-maximize-alt' | 'bag' | 'bar-chart-square-plus' | 'bold-type' | 'book' | 'bulleted-list' | 'caret-up-down' | 'chat' | 'checkmark' | 'chevron-left-duo' | 'chevron-left-md' | 'chevron-right-duo' | 'chevron-right-md' | 'circle-grid-interface' | 'circle-grid-interface-sidebar' | 'close-remove' | 'cloud-refresh' | 'cloud-upload' | 'copy-2' | 'corner-left-down-circle' | 'data-set' | 'delete' | 'delete-contained' | 'delivery-4' | 'delivery-box' | 'docs' | 'document-badge-plus' | 'document-paper-2-lines' | 'down' | 'down-scan' | 'download' | 'email-open-3' | 'external-link' | 'eye' | 'file' | 'file-avi' | 'file-csv' | 'file-doc' | 'file-docx' | 'file-generic' | 'file-img' | 'file-mkv' | 'file-mp3' | 'file-mp4' | 'file-mpeg' | 'file-pdf' | 'file-png' | 'file-ppt' | 'file-pptx' | 'file-rar' | 'file-svg' | 'file-txt' | 'file-type-icon' | 'file-xls' | 'file-xlsx' | 'file-zip' | 'filter' | 'flag' | 'flag-alt' | 'flagq-uncertain' | 'folder-file-open' | 'gallery-view' | 'graph' | 'grid-interface' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'icon-20-uncertain' | 'icon-32-uncertain' | 'icon-wrapper-16-uncertain' | 'icon-wrapper-24-uncertain' | 'image' | 'info-circle' | 'italic' | 'link' | 'list' | 'logout' | 'loop-direction-repeat-circle-horizontal' | 'minus' | 'minus-alt' | 'monotone-add' | 'numbered-list' | 'paperclip' | 'plus-alt-2' | 'plus-alt-4' | 'printer-2' | 'priority' | 'refresh-right' | 'reply-share-left' | 'reply-share-right' | 'right' | 'search' | 'setting' | 'setting-tool-circle' | 'six-dot-grid' | 'star' | 'swap-right' | 'underline' | 'unsuccess-list' | 'up' | 'update-right' | 'user' | 'user-1' | 'user-sidebar' | 'vertical-mirror' | 'settings-sidebar' | 'panel' | 'globe' | 'pie-chart-sidebar' | 'chevrons-left' | 'chevrons-right' | 'user-circle' | 'edit-square' | 'apps-add-sidebar' | 'cloud-sync' | 'layers' | 'calendar-sidebar' | 'archive' | 'chart-add' | 'link-circle' | 'logout-sidebar' | 'chevron-down' | 'chevron-up' | 'chevron-left' | 'chevron-right' | 'chevron-right-small-interface-1' | 'chevron-left-small-interface-1' | 'arrow-left-interface-1' | 'arrow-right-interface-1' | 'arrow-down-interface-1' | 'arrow-up-interface-1' | 'expand-interface-1' | 'plus-interface-1' | 'minus-interface-1' | 'check' | 'close-interface-1' | 'sort' | 'sort-desc-interface-2' | 'sort-asc-interface-2' | 'edit' | 'trash-interface-2' | 'calendar-interface' | 'search-interface-2' | 'history' | 'sliders' | 'refresh' | 'angle' | 'search-bold' | 'more-vertical' | 'collapse-horizontal' | 'upload-cloud' | 'flag-interface-3' | 'message-circle' | 'paperclip-interface-3' | 'plus-circle-interface-3' | 'minus-circle-interface-3' | 'download-interface-3' | 'print' | 'undo' | 'redo' | 'mail' | 'note-add' | 'eye-interface-3' | 'folder' | 'external-link-interface-3' | 'link-interface-3' | 'caret-right' | 'sliders-alt' | 'info-circle-interface-4' | 'user-interface-4' | 'focus' | 'currency-circle' | 'copy' | 'table-interface-4' | 'menu' | 'search-small' | 'download-box-interface-4' | 'briefcase' | 'toggle' | 'laptop' | 'sync' | 'apps-add-alt-interface-5' | 'drag-handle' | 'formula' | 'grid' | 'user-alt' | 'sync-alt-interface-5' | 'xls-file' | 'flag-outline' | 'flag-filled-interface-5' | 'star-interface-5' | 'cube' | 'move-vertical' | 'strikethrough' | 'underline-text-editor' | 'italic-text-editor' | 'bold' | 'align-left-text-editor' | 'align-center-text-editor' | 'align-right-text-editor' | 'heading-1' | 'heading-2' | 'heading-3' | 'heading-4' | 'heading-5' | 'ordered-list' | 'unordered-list' | 'paperclip-editor' | 'image-text-editor' | 'pdf-file-types' | 'doc-file-types' | 'docx-file-types' | 'txt-file-types' | 'csv-file-types' | 'xls-file-types' | 'xlsx-file-types' | 'ppt-file-types' | 'pptx-file-types' | 'mp3-file-types' | 'mp4-file-types' | 'mpeg-file-types' | 'avi-file-types' | 'mkv-file-types' | 'zip-file-types' | 'rar-file-types' | 'img-file-types' | 'png-file-types' | 'svg-file-types' | 'pdf-alt-file-types' | 'file-file-types';\nexport type CompatibilityIconName = 'settings' | 'pie-chart' | 'apps-add' | 'chevron-right-small' | 'chevron-left-small' | 'arrow-left' | 'arrow-right' | 'arrow-down' | 'arrow-up' | 'expand' | 'plus' | 'close' | 'sort-desc' | 'sort-asc' | 'trash' | 'plus-circle' | 'minus-circle' | 'table' | 'download-box' | 'apps-add-alt' | 'sync-alt' | 'flag-filled' | 'pdf' | 'pdf-alt' | 'doc' | 'docx' | 'txt' | 'csv' | 'xls' | 'xlsx' | 'ppt' | 'pptx' | 'mp3' | 'mp4' | 'mpeg' | 'avi' | 'mkv' | 'zip' | 'rar' | 'img' | 'png' | 'svg';\nexport type IconName = CanonicalIconName | CompatibilityIconName;\nexport interface IconRecord { name: CanonicalIconName; file: string; category: string; colorMode: 'currentColor' | 'multicolor'; }\nexport interface IconAlias { alias: CompatibilityIconName; target: CanonicalIconName; variant: string; file: string; colorMode: 'currentColor' | 'multicolor'; }\nexport const canonicalIconNames: readonly CanonicalIconName[];\nexport const compatibilityAliases: readonly IconAlias[];\nexport const iconNames: readonly IconName[];\nexport function resolveIconName(name: IconName): CanonicalIconName;\nexport function iconViewBox(name: IconName): string;\nexport function iconSymbolId(name: IconName): string;\nexport function iconHref(spriteUrl: string, name: IconName): string;\n"
+    }
+  },
+  "@shlz/behaviors": {
+    "version": "0.2.0",
+    "entries": {
+      ".": {
+        "runtime": [
+          "BarChartController",
+          "CalendarController",
+          "CalendarGridController",
+          "DateFieldController",
+          "DatePickerController",
+          "DrawerController",
+          "DropdownController",
+          "FileUploadController",
+          "ModalController",
+          "PopoverController",
+          "SelectController",
+          "TabsController",
+          "TooltipController",
+          "addDays",
+          "addMonths",
+          "barChartNeighbor",
+          "canNavigateCalendarMonth",
+          "compareIsoDates",
+          "createBarChartModel",
+          "createBarChartSwatch",
+          "createCalendarState",
+          "daysInMonth",
+          "enhanceBarCharts",
+          "enhanceCalendarGrids",
+          "enhanceDrawers",
+          "enhanceDropdowns",
+          "enhanceFileUploads",
+          "enhanceModals",
+          "enhancePopovers",
+          "enhanceSelects",
+          "enhanceTabs",
+          "enhanceTooltips",
+          "firstBarChartDatumId",
+          "formatLocalizedDate",
+          "getCalendarConstraintMismatch",
+          "getIsoWeekday",
+          "getLocalizedDatePattern",
+          "getMonthMatrix",
+          "getWeekdayOrder",
+          "isCalendarDateDisabled",
+          "isIsoDate",
+          "isLeapYear",
+          "moveCalendarFocus",
+          "navigateCalendarMonth",
+          "parseIsoDate",
+          "parseLocalizedDate",
+          "resolveDateLocale",
+          "selectCalendarDate",
+          "setBarChartSeriesVisibility",
+          "validateBarChartData"
+        ],
+        "types": "./dist/index.d.ts"
+      },
+      "./dropdown": {
+        "runtime": ["DropdownController", "enhanceDropdowns"],
+        "types": "./dist/dropdown.d.ts"
+      },
+      "./select": {
+        "runtime": ["SelectController", "enhanceSelects"],
+        "types": "./dist/select.d.ts"
+      },
+      "./popover": {
+        "runtime": ["PopoverController", "enhancePopovers"],
+        "types": "./dist/popover.d.ts"
+      },
+      "./tooltip": {
+        "runtime": ["TooltipController", "enhanceTooltips"],
+        "types": "./dist/tooltip.d.ts"
+      },
+      "./tabs": {
+        "runtime": ["TabsController", "enhanceTabs"],
+        "types": "./dist/tabs.d.ts"
+      },
+      "./modal": {
+        "runtime": ["ModalController", "enhanceModals"],
+        "types": "./dist/modal.d.ts"
+      },
+      "./drawer": {
+        "runtime": ["DrawerController", "enhanceDrawers"],
+        "types": "./dist/drawer.d.ts"
+      },
+      "./file-upload": {
+        "runtime": ["FileUploadController", "enhanceFileUploads"],
+        "types": "./dist/file-upload.d.ts"
+      },
+      "./bar-chart": {
+        "runtime": ["BarChartController", "enhanceBarCharts"],
+        "types": "./dist/bar-chart.d.ts"
+      },
+      "./calendar": {
+        "runtime": ["CalendarController"],
+        "types": "./dist/calendar.d.ts"
+      },
+      "./calendar-grid": {
+        "runtime": ["CalendarGridController", "enhanceCalendarGrids"],
+        "types": "./dist/calendar-grid.d.ts"
+      },
+      "./date-field": {
+        "runtime": ["DateFieldController"],
+        "types": "./dist/date-field.d.ts"
+      },
+      "./date-picker": {
+        "runtime": ["DatePickerController"],
+        "types": "./dist/date-picker.d.ts"
+      },
+      "./browser": {
+        "runtime": [
+          "BarChartController",
+          "CalendarController",
+          "CalendarGridController",
+          "DateFieldController",
+          "DatePickerController",
+          "DrawerController",
+          "DropdownController",
+          "FileUploadController",
+          "ModalController",
+          "PopoverController",
+          "SelectController",
+          "TabsController",
+          "TooltipController",
+          "addDays",
+          "addMonths",
+          "barChartNeighbor",
+          "canNavigateCalendarMonth",
+          "compareIsoDates",
+          "createBarChartModel",
+          "createBarChartSwatch",
+          "createCalendarState",
+          "daysInMonth",
+          "enhanceBarCharts",
+          "enhanceCalendarGrids",
+          "enhanceDrawers",
+          "enhanceDropdowns",
+          "enhanceFileUploads",
+          "enhanceModals",
+          "enhancePopovers",
+          "enhanceSelects",
+          "enhanceTabs",
+          "enhanceTooltips",
+          "firstBarChartDatumId",
+          "formatLocalizedDate",
+          "getCalendarConstraintMismatch",
+          "getIsoWeekday",
+          "getLocalizedDatePattern",
+          "getMonthMatrix",
+          "getWeekdayOrder",
+          "isCalendarDateDisabled",
+          "isIsoDate",
+          "isLeapYear",
+          "moveCalendarFocus",
+          "navigateCalendarMonth",
+          "parseIsoDate",
+          "parseLocalizedDate",
+          "resolveDateLocale",
+          "selectCalendarDate",
+          "setBarChartSeriesVisibility",
+          "validateBarChartData"
+        ],
+        "types": "./dist/index.d.ts"
+      }
+    },
+    "files": {
+      "dist/bar-chart-model.d.ts": "export declare const barChartTones: readonly [\"blue\", \"green\", \"orange\", \"deep-blue\", \"violet\", \"turquoise\", \"pink\", \"bright-green\", \"gray\"];\nexport type BarChartTone = (typeof barChartTones)[number];\nexport interface BarChartPresentation {\n    density?: \"default\" | \"source\";\n    scaleMaximum?: number;\n    axisLabels?: string[];\n    tooltipPlacement?: \"above\" | \"below\";\n}\nexport interface BarChartCategory {\n    id: string;\n    label: string;\n}\nexport interface BarChartValue {\n    categoryId: string;\n    value: number;\n    displayValue: string;\n}\nexport interface BarChartSeries {\n    id: string;\n    label: string;\n    values: BarChartValue[];\n    tone?: BarChartTone;\n}\nexport interface BarChartData {\n    categories: BarChartCategory[];\n    series: BarChartSeries[];\n    presentation?: BarChartPresentation;\n}\nexport interface BarChartDatum extends BarChartValue {\n    id: string;\n    categoryLabel: string;\n    seriesId: string;\n    seriesLabel: string;\n    categoryIndex: number;\n    seriesIndex: number;\n}\nexport interface BarChartModel {\n    data: BarChartData;\n    dataById: ReadonlyMap<string, BarChartDatum>;\n    visibleSeriesIds: string[];\n    maximum: number;\n}\nexport declare function validateBarChartData(data: BarChartData): BarChartData;\nexport declare function createBarChartModel(data: BarChartData, requestedVisibleSeriesIds?: Iterable<string>): BarChartModel;\nexport declare function setBarChartSeriesVisibility(model: BarChartModel, seriesId: string, visible: boolean): BarChartModel;\nexport declare function barChartNeighbor(model: BarChartModel, datumId: string, keyName: \"ArrowLeft\" | \"ArrowRight\" | \"ArrowUp\" | \"ArrowDown\" | \"Home\" | \"End\"): string;\nexport declare function firstBarChartDatumId(model: BarChartModel): string;\n/** Source-specific group paint widths; never global spacing tokens. */\nexport declare function barChartLayout(model: BarChartModel): {\n    width: number;\n    height: number;\n    plotWidth: number;\n    plotHeight: number;\n    groupWidth: number;\n    barWidth: number;\n    gap: number;\n    maximum: number;\n    sparse: boolean;\n};\n",
+      "dist/bar-chart-mark.d.ts": "import { type BarChartTone } from \"./bar-chart-model.js\";\n/** Shared quantitative shape: preserve source top curves and a square baseline. */\nexport declare function clipBarChartMark(mark: SVGRectElement, id: string): SVGClipPathElement;\n/** Decorative 24×200 source swatch; callers supply its visible label. */\nexport declare function createBarChartSwatch(tone: BarChartTone, muted?: boolean): SVGSVGElement;\n",
+      "dist/dropdown.d.ts": "export declare class DropdownController {\n    #private;\n    readonly root: HTMLElement;\n    readonly trigger: HTMLButtonElement;\n    readonly menu: HTMLElement;\n    constructor(root: HTMLElement);\n    get expanded(): boolean;\n    open(focus?: \"first\" | \"last\" | false): void;\n    close({ restoreFocus }?: {\n        restoreFocus?: boolean | undefined;\n    }): void;\n    toggle(): void;\n    destroy(): void;\n}\nexport declare function enhanceDropdowns(scope?: ParentNode): DropdownController[];\n",
+      "dist/select.d.ts": "export declare class SelectController {\n    #private;\n    readonly root: HTMLElement;\n    readonly trigger: HTMLButtonElement;\n    readonly listbox: HTMLElement;\n    readonly input: HTMLInputElement;\n    constructor(root: HTMLElement);\n    get expanded(): boolean;\n    open(focusSelected?: boolean): void;\n    close({ restoreFocus }?: {\n        restoreFocus?: boolean | undefined;\n    }): void;\n    destroy(): void;\n    setValue(value: string, { emit }?: {\n        emit?: boolean | undefined;\n    }): void;\n}\nexport declare function enhanceSelects(scope?: ParentNode): SelectController[];\n",
+      "dist/popover.d.ts": "export declare class PopoverController {\n    #private;\n    readonly trigger: HTMLButtonElement;\n    readonly popover: HTMLElement;\n    constructor(trigger: HTMLButtonElement, options?: {\n        onExpandedChange?: (expanded: boolean) => void;\n    });\n    get expanded(): boolean;\n    open(): void;\n    close({ restoreFocus }?: {\n        restoreFocus?: boolean | undefined;\n    }): void;\n    toggle(): void;\n    updatePosition(): Promise<void>;\n    destroy(): void;\n}\nexport declare function enhancePopovers(scope?: ParentNode): PopoverController[];\n",
+      "dist/tooltip.d.ts": "export declare class TooltipController {\n    #private;\n    readonly trigger: HTMLElement;\n    readonly tooltip: HTMLElement;\n    constructor(trigger: HTMLElement);\n    get openDelay(): number;\n    get closeDelay(): number;\n    get expanded(): boolean;\n    open(): void;\n    close(): void;\n    updatePosition(): Promise<void>;\n    destroy(): void;\n}\nexport declare function enhanceTooltips(scope?: ParentNode): TooltipController[];\n",
+      "dist/tabs.d.ts": "export declare class TabsController {\n    #private;\n    readonly root: HTMLElement;\n    readonly tablist: HTMLElement;\n    constructor(root: HTMLElement);\n    activate(tab: HTMLElement, { focus }?: {\n        focus?: boolean | undefined;\n    }): void;\n    destroy(): void;\n}\nexport declare function enhanceTabs(scope?: ParentNode): TabsController[];\n",
+      "dist/modal.d.ts": "export declare class ModalController {\n    #private;\n    readonly dialog: HTMLDialogElement;\n    constructor(dialog: HTMLDialogElement);\n    open(trigger?: HTMLElement): void;\n    close(returnValue?: string): void;\n    destroy(): void;\n}\nexport declare function enhanceModals(scope?: ParentNode): ModalController[];\n",
+      "dist/drawer.d.ts": "export declare class DrawerController {\n    #private;\n    readonly dialog: HTMLDialogElement;\n    constructor(dialog: HTMLDialogElement);\n    open(trigger?: HTMLElement): void;\n    close(returnValue?: string): void;\n    destroy(): void;\n}\nexport declare function enhanceDrawers(scope?: ParentNode): DrawerController[];\n",
+      "dist/file-upload.d.ts": "export type FileUploadSource = \"input\" | \"drop\";\nexport interface FileUploadFilesDetail {\n    files: FileList;\n    source: FileUploadSource;\n    input: HTMLInputElement;\n}\nexport declare class FileUploadController {\n    #private;\n    readonly root: HTMLElement;\n    readonly input: HTMLInputElement;\n    constructor(root: HTMLElement);\n    destroy(): void;\n}\nexport declare function enhanceFileUploads(scope?: ParentNode): FileUploadController[];\n",
+      "dist/bar-chart.d.ts": "import { type BarChartData } from \"./bar-chart-model.js\";\nexport interface BarChartVisibilityChangeDetail {\n    visibleSeriesIds: string[];\n}\nexport declare class BarChartController {\n    #private;\n    readonly root: HTMLElement;\n    constructor(root: HTMLElement, data: BarChartData);\n    get visibleSeriesIds(): string[];\n    update(data: BarChartData): void;\n    destroy(): void;\n}\nexport declare function enhanceBarCharts(scope?: ParentNode): BarChartController[];\n",
+      "dist/calendar-model.d.ts": "export interface DateRange {\n    start: string;\n    end: string;\n}\nexport interface CalendarConstraints {\n    min?: string;\n    max?: string;\n    isDateDisabled?: (date: string) => boolean;\n}\ninterface CalendarStateBase {\n    visibleMonth: string;\n}\nexport interface SingleCalendarState extends CalendarStateBase {\n    mode: \"single\";\n    value: string;\n    provisionalStart: null;\n}\nexport interface RangeCalendarState extends CalendarStateBase {\n    mode: \"range\";\n    value: DateRange | null;\n    provisionalStart: string | null;\n}\nexport type CalendarState = SingleCalendarState | RangeCalendarState;\nexport type CreateCalendarOptions = {\n    mode: \"single\";\n    value?: string;\n    visibleMonth?: string;\n} | {\n    mode: \"range\";\n    value?: DateRange | null;\n    visibleMonth?: string;\n};\nexport interface CalendarSelectionResult {\n    state: CalendarState;\n    committed: boolean;\n    rejected: boolean;\n}\nexport declare function createCalendarState(options: CreateCalendarOptions): CalendarState;\nexport declare function isCalendarDateDisabled(date: string, constraints?: CalendarConstraints): boolean;\nexport declare function selectCalendarDate(state: CalendarState, date: string, constraints?: CalendarConstraints): CalendarSelectionResult;\nexport declare function canNavigateCalendarMonth(state: CalendarState, amount: number, constraints?: CalendarConstraints): boolean;\nexport declare function navigateCalendarMonth(state: CalendarState, amount: number, constraints?: CalendarConstraints): CalendarState;\nexport declare function getCalendarConstraintMismatch(state: CalendarState, constraints?: CalendarConstraints): boolean;\nexport type CalendarFocusCommand = \"ArrowLeft\" | \"ArrowRight\" | \"ArrowUp\" | \"ArrowDown\" | \"Home\" | \"End\" | \"PageUp\" | \"PageDown\";\nexport declare function moveCalendarFocus(current: string, command: CalendarFocusCommand, constraints?: CalendarConstraints, firstDay?: number): string;\nexport {};\n",
+      "dist/calendar.d.ts": "import { type CalendarConstraints, type CalendarState, type CreateCalendarOptions } from \"./calendar-model.js\";\nexport type CalendarControllerOptions = CreateCalendarOptions & CalendarConstraints & {\n    focusedDate?: string;\n    today?: string;\n    locale?: string;\n    label: string;\n    monthCount?: 1 | 2;\n};\nexport interface CalendarChangeDetail {\n    mode: CalendarState[\"mode\"];\n    value: CalendarState[\"value\"];\n    committed: boolean;\n}\nexport interface CalendarConstraintMismatchDetail {\n    mode: CalendarState[\"mode\"];\n    value: CalendarState[\"value\"];\n    mismatch: boolean;\n}\nexport declare class CalendarController {\n    #private;\n    readonly root: HTMLElement;\n    readonly locale: string;\n    readonly constraints: CalendarConstraints;\n    readonly label: string;\n    readonly today?: string;\n    readonly monthCount: 1 | 2;\n    state: CalendarState;\n    focusedDate: string;\n    constructor(root: HTMLElement, options: CalendarControllerOptions);\n    destroy(): void;\n    setConstraints(constraints: CalendarConstraints): void;\n    render({ focus }?: {\n        focus?: boolean | undefined;\n    }): void;\n}\n",
+      "dist/calendar-grid.d.ts": "export type CalendarGridDisclosureKind = \"row\" | \"cell\";\nexport interface CalendarGridDisclosureDetail {\n    kind: CalendarGridDisclosureKind;\n    id: string;\n    expanded: boolean;\n}\nexport declare class CalendarGridController {\n    #private;\n    readonly root: HTMLElement;\n    constructor(root: HTMLElement);\n    setRowExpanded(id: string, expanded: boolean): void;\n    setCellExpanded(id: string, expanded: boolean): void;\n    destroy(): void;\n}\nexport declare function enhanceCalendarGrids(scope?: ParentNode): CalendarGridController[];\n",
+      "dist/date-field.d.ts": "import { type CalendarConstraints } from \"./calendar-model.js\";\nexport interface DateFieldControllerOptions extends CalendarConstraints {\n    label: string;\n    size?: \"large\" | \"medium\";\n    name?: string;\n    value?: string;\n    locale?: string;\n    description?: string;\n    error?: string;\n    triggerLabel?: string;\n    disabled?: boolean;\n    readOnly?: boolean;\n    required?: boolean;\n}\nexport interface DateFieldChangeDetail {\n    value: string;\n}\nexport declare class DateFieldController {\n    #private;\n    readonly root: HTMLElement;\n    readonly input: HTMLInputElement;\n    readonly formInput: HTMLInputElement;\n    readonly trigger: HTMLButtonElement;\n    readonly locale: string;\n    readonly constraints: CalendarConstraints;\n    readonly initialValue: string;\n    constructor(root: HTMLElement, options: DateFieldControllerOptions);\n    get value(): string;\n    setValue(value: string, { emit }?: {\n        emit?: boolean | undefined;\n    }): void;\n    destroy(): void;\n}\n",
+      "dist/date-picker.d.ts": "import { CalendarController } from \"./calendar.js\";\nimport { type CalendarConstraints, type DateRange } from \"./calendar-model.js\";\nimport { DateFieldController } from \"./date-field.js\";\nimport { PopoverController } from \"./popover.js\";\ninterface DatePickerOptionsBase extends CalendarConstraints {\n    label: string;\n    calendarLabel: string;\n    locale?: string;\n    size?: \"large\" | \"medium\";\n    visibleMonth?: string;\n    monthCount?: 1 | 2;\n    disabled?: boolean;\n    readOnly?: boolean;\n    required?: boolean;\n}\nexport type DatePickerControllerOptions = (DatePickerOptionsBase & {\n    mode: \"single\";\n    name?: string;\n    value?: string;\n}) | (DatePickerOptionsBase & {\n    mode: \"range\";\n    endLabel: string;\n    startName?: string;\n    endName?: string;\n    value?: DateRange | null;\n});\nexport interface DatePickerChangeDetail {\n    mode: \"single\" | \"range\";\n    value: string | DateRange | null;\n}\nexport declare class DatePickerController {\n    #private;\n    readonly root: HTMLElement;\n    readonly field: DateFieldController;\n    readonly endField: DateFieldController | null;\n    readonly calendar: CalendarController;\n    readonly popover: PopoverController;\n    readonly surface: HTMLElement;\n    constructor(root: HTMLElement, options: DatePickerControllerOptions);\n    setDisabled(disabled: boolean): void;\n    setConstraints(constraints: CalendarConstraints): void;\n    destroy(): void;\n}\nexport {};\n",
+      "dist/date-only.d.ts": "export interface PlainDate {\n    year: number;\n    month: number;\n    day: number;\n}\nexport interface MonthCell {\n    date: string;\n    inMonth: boolean;\n}\nexport interface MonthMatrixOptions {\n    year: number;\n    month: number;\n    /** ISO weekday: Monday is 1 and Sunday is 7. */\n    firstDay: number;\n}\nexport type LocalizedDatePatternPart = {\n    type: \"day\" | \"month\";\n    value: \"2-digit\";\n} | {\n    type: \"year\";\n    value: \"numeric\";\n} | {\n    type: \"literal\";\n    value: string;\n};\nexport declare const positiveModulo: (value: number, divisor: number) => number;\nexport declare const monthOfIsoDate: (value: string) => string;\nexport declare function isLeapYear(year: number): boolean;\nexport declare function daysInMonth(year: number, month: number): number;\nexport declare function parseIsoDate(value: string): PlainDate | null;\nexport declare function isIsoDate(value: string): boolean;\nexport declare function compareIsoDates(left: string, right: string): -1 | 0 | 1;\nexport declare function addDays(value: string, amount: number): string;\nexport declare function addMonths(value: string, amount: number): string;\nexport declare function getIsoWeekday(value: string): number;\nexport declare function getMonthMatrix({ year, month, firstDay, }: MonthMatrixOptions): MonthCell[];\nexport declare function getWeekdayOrder(locale: string): number[];\nexport declare function resolveDateLocale(requested?: string, documentLanguage?: string): string;\nexport declare function getLocalizedDatePattern(locale: string): LocalizedDatePatternPart[];\nexport declare function formatLocalizedDate(value: string, locale: string): string;\nexport declare function parseLocalizedDate(value: string, locale: string): string | null;\n",
+      "dist/index.d.ts": "export { createBarChartSwatch } from \"./bar-chart-mark.js\";\nexport { DropdownController, enhanceDropdowns } from \"./dropdown.js\";\nexport { SelectController, enhanceSelects } from \"./select.js\";\nexport { PopoverController, enhancePopovers } from \"./popover.js\";\nexport { TooltipController, enhanceTooltips } from \"./tooltip.js\";\nexport { TabsController, enhanceTabs } from \"./tabs.js\";\nexport { ModalController, enhanceModals } from \"./modal.js\";\nexport { DrawerController, enhanceDrawers } from \"./drawer.js\";\nexport { FileUploadController, enhanceFileUploads } from \"./file-upload.js\";\nexport type { FileUploadFilesDetail, FileUploadSource } from \"./file-upload.js\";\nexport { BarChartController, enhanceBarCharts } from \"./bar-chart.js\";\nexport type { BarChartVisibilityChangeDetail } from \"./bar-chart.js\";\nexport { barChartNeighbor, createBarChartModel, firstBarChartDatumId, setBarChartSeriesVisibility, validateBarChartData, } from \"./bar-chart-model.js\";\nexport type { BarChartTone, BarChartPresentation, BarChartCategory, BarChartData, BarChartDatum, BarChartModel, BarChartSeries, BarChartValue, } from \"./bar-chart-model.js\";\nexport { CalendarController } from \"./calendar.js\";\nexport { CalendarGridController, enhanceCalendarGrids, } from \"./calendar-grid.js\";\nexport type { CalendarGridDisclosureDetail, CalendarGridDisclosureKind, } from \"./calendar-grid.js\";\nexport type { CalendarChangeDetail, CalendarControllerOptions, } from \"./calendar.js\";\nexport { DateFieldController } from \"./date-field.js\";\nexport type { DateFieldChangeDetail, DateFieldControllerOptions, } from \"./date-field.js\";\nexport { DatePickerController } from \"./date-picker.js\";\nexport type { DatePickerChangeDetail, DatePickerControllerOptions, } from \"./date-picker.js\";\nexport * from \"./calendar-model.js\";\nexport { addDays, addMonths, compareIsoDates, daysInMonth, formatLocalizedDate, getIsoWeekday, getLocalizedDatePattern, getMonthMatrix, getWeekdayOrder, isIsoDate, isLeapYear, parseIsoDate, parseLocalizedDate, resolveDateLocale, } from \"./date-only.js\";\nexport type { LocalizedDatePatternPart, MonthCell, MonthMatrixOptions, PlainDate, } from \"./date-only.js\";\n"
+    }
+  }
+}

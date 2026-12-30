@@ -1,0 +1,69 @@
+import assert from "node:assert/strict";
+import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import test from "node:test";
+import ts from "typescript";
+import { captureApi, compareApi } from "../lib/package-api.mjs";
+
+async function build(t, source, extra = "", includePrivate = true) {
+  const root = await mkdtemp(path.join(tmpdir(), "api-pair-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const dir = path.join(root, "@shlz/example");
+  await mkdir(dir, { recursive: true });
+  await writeFile(
+    path.join(dir, "package.json"),
+    JSON.stringify({
+      name: "@shlz/example",
+      version: "1.0.0",
+      type: "module",
+      exports: { "./public": { import: "./index.js", types: "./index.d.ts" } },
+    }),
+  );
+  const file = path.join(dir, "index.ts");
+  await writeFile(file, source);
+  const program = ts.createProgram([file], {
+    declaration: true,
+    module: ts.ModuleKind.ESNext,
+    target: ts.ScriptTarget.ES2022,
+    types: [],
+    skipLibCheck: true,
+    noEmitOnError: true,
+  });
+  assert.equal(program.emit().emitSkipped, false);
+  if (includePrivate)
+    await writeFile(path.join(dir, "private.js"), "export const hidden = 1");
+  await writeFile(path.join(dir, "index.js"), extra, { flag: "a" });
+  return captureApi(root, ["example"]);
+}
+
+const original = `export type Mode='a'|'b'; export function show(mode:Mode){return mode.length}
+export class Controller { #state = 0; }`;
+test("public package diff distinguishes additions from input narrowing and JS-only removal", async (t) => {
+  const before = await build(t, original, "export const live=1");
+  const after = await build(t, original.replace("|'b'", ""));
+  const changes = compareApi(before, after);
+  assert.deepEqual(
+    changes.sort(),
+    [
+      "- @shlz/example/public JS live",
+      "! @shlz/example/public type Mode",
+      "! @shlz/example/public value show",
+    ].sort(),
+  );
+  const added = await build(
+    t,
+    original.replace("#state = 0;", "#state = 1; reset() {}") +
+      "; export type NewType=number",
+    "export const live=1; export const added=2",
+    false,
+  );
+  assert.deepEqual(
+    compareApi(before, added),
+    [
+      "+ @shlz/example/public JS added",
+      "+ @shlz/example/public type NewType",
+    ].sort(),
+  );
+  assert.deepEqual(compareApi(before, {}), ["- @shlz/example/public"]);
+});
