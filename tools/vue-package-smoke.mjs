@@ -1,10 +1,21 @@
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
+import {
+  realpathSync,
+  mkdtempSync,
+  mkdirSync,
+  writeFileSync,
+  rmSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { checkQuickstarts } from "./packed-quickstarts.mjs";
 
 const root = process.cwd();
-const workspace = mkdtempSync(path.join(tmpdir(), "shlz-vue-consumer-"));
+const workspace = mkdtempSync(
+  path.join(realpathSync(tmpdir()), "shlz-vue-consumer-"),
+);
 const run = (args, cwd = root) =>
   execFileSync(path.join(path.dirname(process.execPath), "npm"), args, {
     cwd,
@@ -33,11 +44,17 @@ try {
     console.log(`Checking packed consumer with Vue ${version}`);
     checkConsumer(path.join(workspace, version), targets, version);
   }
+  const core = path.join(workspace, "core");
+  installConsumer(core, targets.slice(0, -1));
+  const consumer = createRequire(path.join(core, "package.json"));
+  for (const name of ["vue", "@shlz/vue"])
+    assert.throws(() => consumer.resolve(name), { code: "MODULE_NOT_FOUND" });
+  await checkQuickstarts(core, path.join(workspace, "3.5.42"));
 } finally {
   rmSync(workspace, { recursive: true, force: true });
 }
 
-function checkConsumer(dir, targets, version) {
+function installConsumer(dir, targets) {
   mkdirSync(dir);
   writeFileSync(
     path.join(dir, "package.json"),
@@ -51,11 +68,13 @@ function checkConsumer(dir, targets, version) {
       "--no-fund",
       ...targets,
       "--strict-peer-deps",
-      `vue@${version}`,
-      "typescript@5.9.2",
     ],
     dir,
   );
+}
+
+function checkConsumer(dir, targets, version) {
+  installConsumer(dir, [...targets, `vue@${version}`, "typescript@5.9.2"]);
   writeFileSync(
     path.join(dir, "consumer.ts"),
     String.raw`import { h, ref } from 'vue';

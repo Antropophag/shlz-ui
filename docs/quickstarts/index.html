@@ -1,0 +1,49 @@
+<!doctype html><meta charset="utf-8" />
+<body class="shlz-scope">
+  <div class="shlz-tabs" data-shlz-tabs>
+    <div class="shlz-tabs__list" role="tablist" aria-label="Карточка заявки">
+      <button
+        class="shlz-tabs__tab"
+        id="details-tab"
+        type="button"
+        role="tab"
+        aria-selected="true"
+        aria-controls="details-panel"
+      >
+        Детали
+      </button>
+      <button
+        class="shlz-tabs__tab"
+        id="history-tab"
+        type="button"
+        role="tab"
+        aria-selected="false"
+        aria-controls="history-panel"
+        tabindex="-1"
+      >
+        История
+      </button>
+    </div>
+    <div
+      class="shlz-tabs__panel"
+      id="details-panel"
+      role="tabpanel"
+      aria-labelledby="details-tab"
+      tabindex="0"
+    >
+      Содержимое заявки
+    </div>
+    <div
+      class="shlz-tabs__panel"
+      id="history-panel"
+      role="tabpanel"
+      aria-labelledby="history-tab"
+      tabindex="0"
+      hidden
+    >
+      История изменений
+    </div>
+  </div>
+  <button id="stop">Stop</button>
+  <script type="module" src="./tabs.js"></script>
+</body>

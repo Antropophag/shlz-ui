@@ -2,6 +2,8 @@
 
 Framework-agnostic foundation of the SHLZ corporate design system, reconstructed from the read-only Figma SVG evidence in `shlz-design-source/`.
 
+[Run the HTML, PHP and Vue quickstarts against packed dependencies](docs/quickstarts/README.md).
+
 ```sh
 npm install
 npm run dev
