@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "intent": "Issue #180: verify documented HTML, PHP and Vue quickstarts against packed dependencies in CI",
+  "route": "open-spec",
+  "openSpecChange": "packed-quickstarts",
+  "requiredDecisions": [
+    {
+      "id": "scope",
+      "owner": "user",
+      "blocking": true
+    },
+    {
+      "id": "source",
+      "owner": "repo",
+      "blocking": true
+    },
+    {
+      "id": "architecture",
+      "owner": "repo",
+      "blocking": true
+    },
+    {
+      "id": "compatibility",
+      "owner": "agent",
+      "blocking": true
+    }
+  ],
+  "materialSignals": {
+    "newCapability": true,
+    "publishingOrRelease": false,
+    "externalEffects": false,
+    "publicUrlOrDomain": false,
+    "deploymentSemantics": false,
+    "permissionsOrSecurity": false,
+    "destructiveOrIrreversible": false,
+    "externalAutomation": false,
+    "publicContract": false,
+    "materialAmbiguity": false
+  }
+}
