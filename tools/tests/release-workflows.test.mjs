@@ -39,7 +39,7 @@ test("package publication and rollback require protected manual authority", asyn
 });
 
 test("publish prepares lockfile Chromium from an empty cache before checks", async (t) => {
-  const steps = (await workflow("release.yml")).split(/^      - name: /m);
+  const steps = (await workflow("release.yml")).split(/^ {6}- name: /m);
   const ci = steps.findIndex((step) =>
     step.includes("run: npm ci --ignore-scripts"),
   );
@@ -49,7 +49,7 @@ test("publish prepares lockfile Chromium from an empty cache before checks", asy
   const check = steps.findIndex((step) => step.includes("npm run check"));
   assert.ok(ci > 0 && ci < setup && setup < check);
   for (const index of [setup, check]) {
-    assert.match(steps[index], /^        if: inputs.operation == 'publish'$/m);
+    assert.match(steps[index], /^ {8}if: inputs.operation == 'publish'$/m);
   }
   assert.doesNotMatch(steps[setup], /continue-on-error|secrets\./);
   const cli = "node_modules/@playwright/test/cli.js";
