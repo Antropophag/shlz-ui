@@ -479,6 +479,44 @@ test("repeated modal enhancement keeps one owner and one teardown", async ({
   await expect(page.locator("#showcase-modal")).toBeHidden();
 });
 
+for (const family of ["modal", "drawer"]) {
+  test(`${family} ignores queued close after same-task reopen`, async ({
+    page,
+  }) => {
+    const dialog = page.locator(`#showcase-${family}`);
+    const trigger = page.locator(
+      `[data-shlz-${family}-trigger="showcase-${family}"]`,
+    );
+    await trigger.evaluate(async (button, family) => {
+      const controller =
+        family === "modal"
+          ? window.__shlzModalControllers[0]
+          : window.__shlzDrawerControllers[0];
+      const dialog = document.getElementById(`showcase-${family}`);
+      const closed = new Promise((resolve) =>
+        dialog.addEventListener("close", resolve, { once: true }),
+      );
+      controller.open(button);
+      controller.close();
+      button.blur();
+      controller.open(button);
+      await closed;
+    }, family);
+    await expect(dialog).toBeVisible();
+    expect(await trigger.getAttribute("aria-expanded")).toBe("true");
+    await expect(dialog.locator(":focus")).toHaveCount(1);
+    await dialog.evaluate((element) => element.close());
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+    await expect(trigger).toBeFocused();
+
+    await trigger.click();
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    await page.keyboard.press("Escape");
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+    await expect(trigger).toBeFocused();
+  });
+}
+
 test("modal reopen uses only the current eligible opener", async ({ page }) => {
   const dialog = page.locator("#showcase-modal");
   const first = page.getByRole("button", { name: "Открыть Modal" });

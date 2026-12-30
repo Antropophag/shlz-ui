@@ -94,6 +94,7 @@
         "pass: real native open and keyboard focus precede computed geometry, paint and focus-visible assertions"
       ],
       "runtimeBehavior": [
+        "pass: same-task reopen preserves expanded state and focus through queued close, then native close restores the trigger",
         "pass: open, all close paths, focus, backdrop gesture, nested Escape, reopen, idempotence and destroy execute"
       ]
     },
