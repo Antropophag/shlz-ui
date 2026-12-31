@@ -1,5 +1,12 @@
 # @shlz/behaviors
 
+## 0.2.1
+
+### Patch Changes
+
+- 6706b75: Fix Modal and Drawer reopen behavior so focus stays inside the dialog and triggers retain `aria-expanded="true"` when a delayed close event arrives.
+- 655d15f: Prevent pointer and keyboard activation of disabled Select options without changing the behavior of programmatic selection.
+
 ## 0.2.0
 
 ### Minor Changes
