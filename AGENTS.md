@@ -116,7 +116,9 @@ Normal new implementation starts from clean current `origin/main` on a task bran
 
 ## Subagent model
 
-For every subagent, including nested agents and independent reviewers, explicitly select the main session’s current provider and model ID with `reasoning_effort: low`. Pass that selection to nested agents. If the runtime cannot enforce it, work locally and report any required independent review as blocked.
+For every subagent, including independent reviewers, explicitly select the main session’s current provider and model ID. Default to `reasoning_effort: low`. Use `max` only when the user explicitly requests maximum reasoning, and only for the specified task, review, or agent. Pass the selection and its scope to nested agents. Outside that scope, use `low`.
+
+If the runtime cannot enforce the selected model or effort, report the limitation and work locally. Treat any required independent review as blocked rather than silently lowering the effort.
 
 ## UI component completion gate
 
