@@ -490,3 +490,51 @@ test("Bar Chart isolates escaped text alternatives by request", async () => {
   expect(b).toContain("Opened: 9 items");
   expect(b).not.toMatch(/Today|0 items/);
 });
+
+test("independent SSR roots hydrate with unique Select IDs and local ARIA targets", async ({
+  page,
+}) => {
+  const errors = collectHydrationErrors(page);
+  const { createFilter } = await import("../fixtures/vue-select-roots.js");
+  const roots = ["orders", "returns"];
+  const markup = await Promise.all(
+    roots.map(
+      async (id) =>
+        `<div class="shlz-scope" id="${id}">${await renderToString(createFilter(id))}</div>`,
+    ),
+  );
+  // Keep Vite’s Vue bootstrap but replace the single-root consumer before hydration.
+  await page.route("/apps/vue-consumer/client.js", (route) =>
+    route.fulfill({ contentType: "text/javascript", body: "" }),
+  );
+  await page.goto("/");
+  await page.locator("#app").evaluate((node, html) => {
+    node.outerHTML = html;
+  }, markup.join(""));
+  const ids = () =>
+    page.locator("[id]").evaluateAll((nodes) => nodes.map((node) => node.id));
+  const serverIds = await ids();
+  expect(new Set(serverIds).size).toBe(serverIds.length);
+  await page.evaluate(async (roots) => {
+    const { createFilter } =
+      await import("/tools/fixtures/vue-select-roots.js");
+    for (const id of roots) createFilter(id).mount(`#${id}`);
+  }, roots);
+  expect(await ids()).toEqual(serverIds);
+  for (const id of roots) {
+    const root = page.locator(`#${id}`);
+    const trigger = root.getByRole("combobox", { name: `Status (${id}) New` });
+    const list = root.locator('[role="listbox"]');
+    await expect(trigger).toHaveAttribute(
+      "aria-controls",
+      await list.getAttribute("id"),
+    );
+    await trigger.click();
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    await expect(list).toBeVisible();
+    await expect(list).toHaveAccessibleName(`Status (${id})`);
+    await trigger.press("Escape");
+    await expect(list).toBeHidden();
+  }
+  expect(errors).toEqual([]);
+});
