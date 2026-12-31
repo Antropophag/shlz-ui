@@ -88,6 +88,7 @@
         "pass: real native open and focus precede computed right-edge, width, paint and narrow-layout assertions"
       ],
       "runtimeBehavior": [
+        "pass: same-task reopen preserves expanded state and focus through queued close, then native close restores the trigger",
         "pass: modal open, close, Escape, backdrop policy, focus, Data Workspace state, idempotence and teardown execute"
       ]
     },

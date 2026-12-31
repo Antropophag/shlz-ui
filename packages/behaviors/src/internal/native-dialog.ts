@@ -84,7 +84,8 @@ export function bindNativeDialog(
   };
 
   const completeCloseCleanup = (): void => {
-    if (!closeCleanupRequired) return;
+    // A queued native close can arrive after the next showModal().
+    if (dialog.open || !closeCleanupRequired) return;
     closeCleanupRequired = false;
     resetCycleState();
     syncTriggers(false);
