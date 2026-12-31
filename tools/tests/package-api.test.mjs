@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
-import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
+import { mkdtemp, mkdir, readFile, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
+import { URL } from "node:url";
 import ts from "typescript";
 import { captureApi, compareApi } from "../lib/package-api.mjs";
 
@@ -66,6 +67,12 @@ test("public package diff distinguishes additions from input narrowing and JS-on
     "export const live=1; export const added=2",
     false,
   );
+  const widenedInput = await build(
+    t,
+    original.replace("'b'", "'b'|'c'"),
+    "export const live=1",
+  );
+  assert.deepEqual(compareApi(before, widenedInput).breaking, []);
   const compatible = compareApi(before, added);
   assert.deepEqual(compatible.additions, [
     "+ @shlz/example/public JS added",
@@ -73,4 +80,51 @@ test("public package diff distinguishes additions from input narrowing and JS-on
   ]);
   assert.deepEqual(compatible.breaking, []);
   assert.deepEqual(compareApi(before, {}).breaking, ["- @shlz/example/public"]);
+});
+
+test("FileUploadFilesDetail protects readers across public entries", async () => {
+  const baseline = JSON.parse(
+    await readFile(
+      new URL("../fixtures/package-api.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  const name = "@shlz/behaviors";
+  const { files, entries } = baseline[name];
+  const [file, original] = Object.entries(files).find(([, text]) =>
+    text.includes("interface FileUploadFilesDetail"),
+  );
+  const subpath = Object.keys(entries).find(
+    (key) => entries[key].types === `./${file}`,
+  );
+  assert.ok(subpath);
+  function api(text) {
+    return { [name]: { ...baseline[name], files: { ...files, [file]: text } } };
+  }
+  const before = api(original);
+  const removed = api(original.replace("source: FileUploadSource;", ""));
+  const expected = (types) =>
+    new Set(
+      [name, `${name}/browser`, name + subpath.slice(1)].flatMap((entry) =>
+        types.map((type) => `! ${entry} type ${type}`),
+      ),
+    );
+  assert.deepEqual(
+    new Set(compareApi(before, removed).breaking),
+    expected(["FileUploadFilesDetail"]),
+  );
+  assert.deepEqual(compareApi(removed, before).breaking, []);
+
+  const optional = api(original.replace("source:", "source?:"));
+  assert.deepEqual(
+    new Set(compareApi(optional, removed).breaking),
+    expected(["FileUploadFilesDetail"]),
+  );
+
+  const wider = api(original.replace('"drop"', '"drop" | "paste"'));
+  assert.deepEqual(
+    new Set(compareApi(before, wider).breaking),
+    expected(["FileUploadFilesDetail", "FileUploadSource"]),
+  );
+  assert.deepEqual(compareApi(wider, before).breaking, []);
 });

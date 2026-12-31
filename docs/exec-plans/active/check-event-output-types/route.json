@@ -1,0 +1,31 @@
+{
+  "kind": "route",
+  "payload": {
+    "intent": "Check consumer event output compatibility (#208)",
+    "material": ["newCapability"],
+    "materialSignals": {
+      "deploymentSemantics": false,
+      "destructiveOrIrreversible": false,
+      "externalAutomation": false,
+      "externalEffects": false,
+      "materialAmbiguity": false,
+      "newCapability": true,
+      "permissionsOrSecurity": false,
+      "publicContract": false,
+      "publicUrlOrDomain": false,
+      "publishingOrRelease": false
+    },
+    "openSpecChange": "check-event-output-types",
+    "requiredDecisions": [
+      {
+        "blocking": false,
+        "id": "comparison",
+        "owner": "agent-owned"
+      }
+    ],
+    "route": "open-spec",
+    "unknown": []
+  },
+  "version": 1,
+  "digest": "35fef0579ed14a558df83455510d49cd5b5d2a17c180f1823702af236a1076f7"
+}
