@@ -115,8 +115,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Prepare empty browser directory
+        run: |
+          browsers=$(mktemp -d "$RUNNER_TEMP/playwright.XXXXXXXX")
+          echo "PLAYWRIGHT_BROWSERS_PATH=$browsers" >> "$GITHUB_ENV"
+
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        run: node node_modules/@playwright/test/cli.js install --with-deps chromium
 
       - name: Run browser and visual tests
         run: npm run test:e2e -- --workers=2

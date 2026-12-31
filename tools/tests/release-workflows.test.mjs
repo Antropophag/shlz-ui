@@ -37,6 +37,41 @@ test("package publication and rollback require protected manual authority", asyn
   assert.doesNotMatch(source, /npm unpublish|release-registry\.mjs delete/);
 });
 
+test("publish prepares lockfile Chromium from an empty cache before checks", async () => {
+  const steps = (await workflow("release.yml")).split(/^ {6}- name: /m);
+  const ci = steps.findIndex((step) =>
+    step.includes("run: npm ci --ignore-scripts"),
+  );
+  const setup = steps.findIndex((step) =>
+    step.includes("install --with-deps chromium"),
+  );
+  const check = steps.findIndex((step) => step.includes("npm run check"));
+  assert.ok(ci > 0 && ci < setup && setup < check);
+  for (const index of [setup, check]) {
+    assert.match(steps[index], /^ {8}if: inputs.operation == 'publish'$/m);
+  }
+  assert.doesNotMatch(steps[setup], /continue-on-error|secrets\./);
+  const install =
+    "run: node node_modules/@playwright/test/cli.js install --with-deps chromium";
+  assert.ok(steps[setup].trimEnd().endsWith(install));
+
+  const ciWorkflow = await workflow("ci.yml");
+  const job = ciWorkflow
+    .split("  browser-tests:\n")[1]
+    .split("  browser-smoke:\n")[0];
+  const emptyCache = job.indexOf(
+    'browsers=$(mktemp -d "$RUNNER_TEMP/playwright.XXXXXXXX")\n          echo "PLAYWRIGHT_BROWSERS_PATH=$browsers" >> "$GITHUB_ENV"',
+  );
+  const browser = job.indexOf(install);
+  const e2e = job.indexOf("run: npm run test:e2e");
+  const vue = job.indexOf("run: npm run test:vue");
+  assert.ok(
+    emptyCache > 0 && emptyCache < browser && browser < e2e && e2e < vue,
+  );
+  assert.equal(job.match(/PLAYWRIGHT_BROWSERS_PATH/g)?.length, 1);
+  assert.equal(job.match(/install --with-deps chromium/g)?.length, 1);
+});
+
 test("pull-request CI validates release policy and intent without credentials", async () => {
   const source = await workflow("ci.yml");
   assert.match(source, /npm run release:policy/);

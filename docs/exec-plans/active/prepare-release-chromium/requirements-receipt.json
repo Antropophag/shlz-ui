@@ -1,0 +1,20 @@
+{
+  "kind": "requirements",
+  "payload": {
+    "authorization": "pre-authorized",
+    "change": "prepare-release-chromium",
+    "decisions": [
+      {
+        "blocking": true,
+        "id": "release-boundary",
+        "owner": "user",
+        "status": "resolved"
+      }
+    ],
+    "intent": "Prepare lockfile Chromium before publish checks on a clean runner (#209)",
+    "revision": 1
+  },
+  "routeDigest": "15cbc9bf1cea3f912e3001215aeef93496c1f4dc61310466a0072fe173f4f174",
+  "version": 1,
+  "digest": "c8075f95e0c4ee0029872af5577d1aaa13cd7c3ee3c59df3ea377a55c5d2ad51"
+}

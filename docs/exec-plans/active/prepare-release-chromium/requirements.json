@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "intent": "Prepare lockfile Chromium before publish checks on a clean runner (#209)",
+  "revision": 1,
+  "route": "open-spec",
+  "decisions": [
+    {
+      "id": "release-boundary",
+      "owner": "user",
+      "blocking": true,
+      "status": "resolved",
+      "provenance": "User pre-authorized #209 through draft PR only; no release, secrets, activation or rollback changes."
+    }
+  ],
+  "openSpec": {
+    "change": "prepare-release-chromium",
+    "status": "synthesized"
+  },
+  "authorization": {
+    "status": "pre-authorized"
+  }
+}

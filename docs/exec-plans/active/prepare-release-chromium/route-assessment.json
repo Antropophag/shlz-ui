@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "intent": "Prepare lockfile Chromium before publish checks on a clean runner (#209)",
+  "route": "open-spec",
+  "openSpecChange": "prepare-release-chromium",
+  "requiredDecisions": [
+    {
+      "id": "release-boundary",
+      "owner": "user",
+      "blocking": true
+    }
+  ],
+  "materialSignals": {
+    "newCapability": false,
+    "publishingOrRelease": true,
+    "externalEffects": true,
+    "publicUrlOrDomain": false,
+    "deploymentSemantics": false,
+    "permissionsOrSecurity": false,
+    "destructiveOrIrreversible": false,
+    "externalAutomation": true,
+    "publicContract": false,
+    "materialAmbiguity": false
+  }
+}

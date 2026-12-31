@@ -64,6 +64,10 @@ jobs:
           DISPATCH_SHA: ${{ github.sha }}
         run: test "$(git rev-parse HEAD)" = "$DISPATCH_SHA"
 
+      - name: Install Chromium for publish checks
+        if: inputs.operation == 'publish'
+        run: node node_modules/@playwright/test/cli.js install --with-deps chromium
+
       - name: Validate release candidate
         if: inputs.operation == 'publish'
         env:
