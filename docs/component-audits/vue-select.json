@@ -62,7 +62,10 @@
       "evidence": "openspec/changes/vue-select-contract/specs/adapters/vue-select-integration/spec.md"
     }
   ],
-  "browserTests": ["tools/playwright-vue/select.spec.js"],
+  "browserTests": [
+    "tools/playwright-vue/select-disabled.spec.js",
+    "tools/playwright-vue/select.spec.js"
+  ],
   "visualSnapshots": [],
   "evidence": {
     "source-integrity": "pass: adapter reuses unchanged Select and Dropdown menu authority",
